@@ -3,32 +3,34 @@ layout: default
 ---
 {% assign papers = site.pages | where: "layout", "paper-brief" | sort_pages_by_date %}
 <section class="papers-view paper-library" aria-labelledby="papers-title">
-  <header>
-    <h1 id="papers-title" class="no_anchor">Papers</h1>
-    <p>Find papers by research question, method, or experimental setup.</p>
-  </header>
-  <div class="paper-tools">
-    <a class="paper-hierarchy-link" href="{{ '/paper/tags/' | relative_url }}">Browse tag hierarchy</a>
-    {% include paper-language.html %}
-  </div>
-  <div id="paper-filters" hidden>
-    <label class="paper-field" for="paper-query">Search papers</label>
-    <input id="paper-query" type="search" placeholder="Title, acronym, or tag" autocomplete="off">
+  <h1 id="papers-title" class="no_anchor">Papers</h1>
+  <div class="paper-search-panel">
+    <div id="paper-filters" hidden>
+      <label class="paper-field" for="paper-query">Search papers</label>
+      <input id="paper-query" type="search" placeholder="Title, acronym, or tag" autocomplete="off">
+    </div>
+    <div class="paper-tag-actions">
+      <button id="paper-browse-tags" type="button" aria-expanded="false" aria-controls="paper-tag-panel" hidden>Browse tags</button>
+      <a class="paper-hierarchy-link" href="{{ '/paper/tags/' | relative_url }}">Tag hierarchy <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="paper-chips" id="paper-active" aria-label="Selected tags"></div>
     <div id="paper-refinements" hidden></div>
-    <details class="paper-filter-panel"><summary>Browse tags</summary>
+    <div id="paper-tag-panel" hidden>
       <div class="paper-filter-fields">
         <label>Category<select id="paper-category"></select></label>
         <label>Find a tag<input id="paper-tag-query" type="search" placeholder="Search all categories" autocomplete="off"></label>
       </div>
+      <fieldset class="paper-scope"><legend>Match tags within</legend>
+        <label><input type="radio" name="paper-scope" value="condition" checked> Same experiment or dataset</label>
+        <label><input type="radio" name="paper-scope" value="paper"> Whole paper</label>
+      </fieldset>
       <div id="paper-tag-options"></div>
-    </details>
-    <div class="paper-chips" id="paper-active" aria-label="Selected tags"></div>
-    <fieldset class="paper-scope"><legend>Match tags within</legend>
-      <label><input type="radio" name="paper-scope" value="condition" checked> Same experiment or dataset</label>
-      <label><input type="radio" name="paper-scope" value="paper"> Whole paper</label>
-    </fieldset>
+    </div>
   </div>
-  <p id="paper-count" role="status">{{ papers.size }} {% if papers.size == 1 %}paper{% else %}papers{% endif %}</p>
+  <div class="paper-results-bar">
+    <p id="paper-count" role="status">{{ papers.size }} {% if papers.size == 1 %}paper{% else %}papers{% endif %}</p>
+    {% include paper-language.html %}
+  </div>
   <ul class="paper-cards">
     {% for article in papers %}
     <li data-paper-card data-title="{{ article.title | escape }}" data-aliases="{{ article.aliases | join: ' ' | escape }}" data-id="{{ article.paper_id | escape }}" data-rows="{{ article.catalog_rows | jsonify | escape }}">

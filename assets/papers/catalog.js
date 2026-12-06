@@ -4,6 +4,8 @@
   const category = byId("paper-category");
   const query = byId("paper-query");
   const tagQuery = byId("paper-tag-query");
+  const browseTags = byId("paper-browse-tags");
+  const tagPanel = byId("paper-tag-panel");
   const wholePaper = document.querySelector('input[name="paper-scope"][value="paper"]');
   const params = new URLSearchParams(location.search);
   const tags = new Map();
@@ -196,6 +198,11 @@
     }
     if (!container.children.length) container.append(make("p", "No matching tags."));
   }
+  function showTagPanel(open) {
+    tagPanel.hidden = !open;
+    browseTags.setAttribute("aria-expanded", String(open));
+  }
+  browseTags.addEventListener("click", () => showTagPanel(tagPanel.hidden));
   category.addEventListener("change", () => { tagQuery.value = ""; showOptions(); });
   tagQuery.addEventListener("input", showOptions);
   query.addEventListener("input", () => { refreshResults(); syncUrl(); });
@@ -209,5 +216,7 @@
   });
   showOptions();
   updateSelection();
+  showTagPanel(wholePaper.checked);
   byId("paper-filters").hidden = false;
+  browseTags.hidden = false;
 })();

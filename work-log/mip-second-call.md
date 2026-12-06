@@ -21,6 +21,7 @@ permalink: /work-log/mip-second-call/
 <aside class="series-preface" markdown="1">
 
 - **Paper examined:** [Much Ado About Noising: Dispelling the Myths of Generative Robotic Control](https://arxiv.org/abs/2512.01809){:target="_blank" rel="noopener noreferrer"} (Pan et al., ICLR 2026)
+- **Paper brief:** [a summary of the paper's method and evidence](/paper/p/2512.01809/) in Papers
 - **Period:** 2026-12-04 to 2026-12-05. The study has been stopped, and this record has not been peer reviewed
 - **Scope:** every result is in simulation with state observations
 - **How it was done:** three AI coding agent sessions (two Codex, one Claude) ran the experiments and the analysis. The sessions cross-checked the numbers against the raw data, and no person has verified them by hand. Claude also wrote this post from the sessions' final records
@@ -287,6 +288,7 @@ Three things are worth checking before using a two-call policy.
 <aside class="series-preface" markdown="1">
 
 - **대상 논문:** [Much Ado About Noising: Dispelling the Myths of Generative Robotic Control](https://arxiv.org/abs/2512.01809){:target="_blank" rel="noopener noreferrer"} (Pan et al., ICLR 2026)
+- **논문 요약:** 논문의 방법과 실험 근거는 Papers의 [요약 글](/paper/p/2512.01809/)에 정리했다
 - **기간:** 2026-12-04 ~ 2026-12-05. 지금은 중단한 연구이고, peer review를 거치지 않은 기록이다
 - **범위:** 모든 결과는 simulation, state observation 기준이다
 - **진행 방식:** 실험과 분석은 AI coding agent 세션 세 개(Codex 둘, Claude 하나)에 맡겨 진행했다. 수치는 세션들이 원자료에서 서로 검산한 값이고, 사람이 직접 검산하지는 못했다. 이 글도 세션들의 최종 기록을 바탕으로 Claude가 정리했다

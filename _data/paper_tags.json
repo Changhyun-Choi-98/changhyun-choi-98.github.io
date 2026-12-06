@@ -1268,6 +1268,10 @@
           },
           "ati-mini45": {
             "label": "ATI Mini45"
+          },
+          "xense": {
+            "label": "Xense",
+            "aliases": ["Xense tactile sensor", "젠스"]
           }
         }
       },
@@ -2007,6 +2011,10 @@
           },
           "robomimic": {
             "label": "robomimic"
+          },
+          "univtac": {
+            "label": "UniVTAC",
+            "aliases": ["UniVTAC benchmark", "유니브이택"]
           }
         }
       },

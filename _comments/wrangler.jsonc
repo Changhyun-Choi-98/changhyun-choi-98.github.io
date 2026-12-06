@@ -2,12 +2,20 @@
   "name": "changhyun-blog-comments",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "comments.changhyunchoi.com", "custom_domain": true, "zone_name": "changhyunchoi.com" }
+  ],
   "vars": {
     "SITE_ORIGIN": "https://changhyunchoi.com",
     "MAIL_FROM": "comments@notify.changhyunchoi.com"
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "changhyun-blog-comments" }
+    {
+      "binding": "DB",
+      "database_name": "changhyun-blog-comments",
+      "database_id": "4705b7fd-8947-4e14-8c3f-a4a35fccb4cc"
+    }
   ],
   "send_email": [{ "name": "MAIL" }],
   "ratelimits": [

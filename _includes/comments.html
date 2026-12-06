@@ -19,6 +19,7 @@
       <textarea name="body" rows="3" maxlength="2000" required></textarea>
     </label>
     <button type="submit" class="btn btn-primary">Post comment</button>
+    <a class="text-small ml-2" href="{{ '/comments/privacy/' | relative_url }}">Comment privacy</a>
   </form>
   <p data-status role="status" aria-live="polite"></p>
   <ol class="comment-list" aria-label="Comments, newest first"></ol>

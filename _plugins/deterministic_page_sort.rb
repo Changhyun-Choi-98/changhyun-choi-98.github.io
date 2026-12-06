@@ -10,16 +10,11 @@ module DeterministicPageSort
     sort_pages(input, include_leaf_order: true)
   end
 
-  def post_category_path(input)
-    category_paths.fetch(leaf_key(input), []).map { |page| page_value(page, "title") }.join(" / ")
-  end
-
   def nav_post_count(input)
     site = liquid_site
     return 0 unless site
 
     posts = site.pages.select { |page| page_value(page, "date") }
-    return posts.size if page_value(input, "count_all_posts") == true
 
     paths = category_paths
     posts.count do |post|

@@ -1,17 +1,8 @@
-{% if include.all %}
-  {% assign content_pages = site.pages | where_exp: "item", "item.date" %}
-{% else %}
-  {% assign content_pages = site.pages
-    | where: "section", include.section %}
-  {% if include.subcategory %}
-    {% assign content_pages = content_pages | where: "subcategory", include.subcategory %}
-  {% endif %}
+{% assign content_pages = site.pages | where: "section", include.section %}
+{% if include.subcategory %}
+  {% assign content_pages = content_pages | where: "subcategory", include.subcategory %}
 {% endif %}
-{% if include.all %}
-  {% assign content_pages = content_pages | sort_pages_for_home %}
-{% else %}
-  {% assign content_pages = content_pages | sort_pages_by_date %}
-{% endif %}
+{% assign content_pages = content_pages | sort_pages_by_date %}
 {% assign page_size = site.content_list_page_size | default: 10 %}
 
 {% assign content_count = 0 %}
@@ -28,20 +19,7 @@
     {% assign content_page_number = content_index | divided_by: page_size | plus: 1 %}
     <li data-content-list-item data-content-page="{{ content_page_number }}"{% if content_page_number > 1 %} hidden{% endif %}>
       <a href="{{ content_page.url | relative_url }}">{{ content_page.title }}</a>
-      {% assign content_category_path = "" %}
-      {% if include.show_category %}
-        {% assign content_category_path = content_page | post_category_path %}
-        {% if content_category_path != "" or content_page.date %}
-          <span class="content-list-meta">
-          {% if content_category_path != "" %}
-            <span class="content-list-category">{{ content_category_path }}</span>
-          {% endif %}
-          {% if content_page.date %}
-            <span class="text-grey-dk-000 content-list-date">{{ content_page.date | date: "%Y-%m-%d" }}</span>
-          {% endif %}
-          </span>
-        {% endif %}
-      {% elsif content_page.date %}
+      {% if content_page.date %}
         <span class="text-grey-dk-000 content-list-date">{{ content_page.date | date: "%Y-%m-%d" }}</span>
       {% endif %}
       {% if content_page.summary %}

@@ -38,7 +38,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
       </button>
       {%- endif -%}
-      <a href="{{ node.url | relative_url }}" class="nav-list-link"{% if node.url == "/paper/" %} target="_blank" rel="noopener" aria-label="Papers (opens in a new tab)"{% endif %}>
+      <a href="{{ node.url | relative_url }}" class="nav-list-link">
         <span class="nav-link-title">{{ node.title }}</span>
         {%- if show_post_count -%}
           <span class="nav-post-count" aria-label="{{ post_count }} post{% unless post_count == 1 %}s{% endunless %}">{{ post_count }}</span>

@@ -1,0 +1,11 @@
+{
+  "name": "changhyun-blog-comments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --var SITE_ORIGIN:http://127.0.0.1:4000 --var NOTIFY_TO:preview@example.test",
+    "test": "node --test"
+  },
+  "dependencies": { "jose": "6.3.0" },
+  "devDependencies": { "wrangler": "4.171.0" }
+}

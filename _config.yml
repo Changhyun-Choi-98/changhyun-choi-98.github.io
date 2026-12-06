@@ -15,8 +15,5 @@ color_scheme: light
 aux_links:
   GitHub Repository: https://github.com/Changhyun-Choi-98/changhyun-choi-98.github.io
 
-comments:
-  provider: "disqus"
-  enabled: true
-  disqus:
-    shortname: "changhyun-choi"
+# Set to the deployed comment Worker's origin when it is ready.
+comments_api_url: ""

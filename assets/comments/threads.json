@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+{
+  {%- assign articles = site.pages | where_exp: "entry", "entry.layout == 'post' or entry.layout == 'paper-brief' or entry.layout == 'bilingual-post'" -%}
+  {% for article in articles %}
+  {{ article.comment_id | default: article.url | jsonify }}: [{{ article.title | jsonify }}, {{ article.url | relative_url | jsonify }}]{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+}

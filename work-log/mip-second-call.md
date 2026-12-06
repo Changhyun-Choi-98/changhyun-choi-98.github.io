@@ -7,6 +7,7 @@ section: work-log
 date: 2026-12-06
 tags:
   - Korean
+  - English
   - Personal-Research
 language: en
 summary: "A record of measuring how much the second call of the Minimal Iterative Policy (MIP) raises success rate, and where that effect comes from"

@@ -490,6 +490,10 @@
             "label": "DINOv2",
             "aliases": ["DINO v2"]
           },
+          "dinov3": {
+            "label": "DINOv3",
+            "aliases": ["DINO v3"]
+          },
           "paligemma": {
             "label": "PaliGemma",
             "aliases": ["Pali Gemma"]
@@ -527,6 +531,14 @@
           },
           "vitacformer": {
             "label": "ViTacFormer"
+          },
+          "t-rex": {
+            "label": "T-Rex",
+            "aliases": ["Tactile-Reactive Dexterous Manipulation"]
+          },
+          "ftp-1": {
+            "label": "FTP-1",
+            "aliases": ["FTP1"]
           },
           "mip": {
             "label": "MIP",
@@ -690,6 +702,14 @@
             "parent": "reused",
             "match": {
               "backbone": ["modelname.dinov2"]
+            }
+          },
+          "dinov3-based": {
+            "label": "DINOv3-based",
+            "aliases": ["DINOv3 backbone", "DINOv3 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.dinov3"]
             }
           },
           "paligemma-based": {

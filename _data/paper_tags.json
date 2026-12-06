@@ -228,6 +228,20 @@
             "aliases": "에디터 추천 큐레이션"
           }
         }
+      },
+      {
+        "id": "post-language",
+        "name": "Post language",
+        "tags": {
+          "korean": {
+            "label": "Korean",
+            "aliases": ["한국어", "한글"]
+          },
+          "english": {
+            "label": "English",
+            "aliases": ["영어", "영문"]
+          }
+        }
       }
     ]
   },

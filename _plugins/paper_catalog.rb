@@ -91,6 +91,8 @@ module PaperCatalog
   end
 
   class Generator < Jekyll::Generator
+    POST_LANGUAGE_TAGS = %w[post-language.korean post-language.english].freeze
+
     def generate(site)
       taxonomy = Taxonomy.new(site.data.fetch("paper_tags"))
       labels = taxonomy.labels
@@ -116,7 +118,7 @@ module PaperCatalog
         fail_post.call("unknown or empty paper format #{format.inspect}") unless headings.is_a?(Array) && !headings.empty?
         validate_translations(page.content, headings, fail_post)
 
-        shared = Array(data["paper_tags"]).dup
+        shared = Array(data["paper_tags"]) | POST_LANGUAGE_TAGS
         pick = "collection.editors-pick"
         shared << pick if data["editor_pick"] == true && !shared.include?(pick)
         conditions = Array(data["conditions"])
@@ -125,7 +127,7 @@ module PaperCatalog
           fail_post.call("sensors must contain one tag array per sensor") unless Array(row["sensors"]).all? { |sensor| sensor.is_a?(Array) }
           Array(row["tags"]) + Array(row["sensors"]).flatten
         end).uniq
-        fail_post.call("select at least one catalog tag") if ids.empty?
+        fail_post.call("select at least one catalog tag") if (ids - POST_LANGUAGE_TAGS).empty?
         missing = ids.reject { |id| labels.key?(id) }
         fail_post.call("unregistered tags: #{missing.join(', ')}") unless missing.empty?
         assigned = ids.select { |id| taxonomy.computed?(id) }
@@ -135,12 +137,12 @@ module PaperCatalog
         data["catalog_rows"] = rows
         ids = rows.flat_map { |row| row["tags"] }.uniq
         featured = Array(data["featured_tags"])
-        featured = ids.first(4) if featured.empty?
+        featured = (ids - POST_LANGUAGE_TAGS).first(4) if featured.empty?
         fail_post.call("featured tags must also be assigned") unless (featured - ids).empty?
         data["paper_tags"] = shared
         data["tags"] = ids.map { |id| labels.fetch(id) }.uniq
         data["catalog_tags"] = ids.to_h { |id| [id, labels.fetch(id)] }
-        data["card_tags"] = featured.to_h { |id| [id, labels.fetch(id)] }
+        data["card_tags"] = (featured | POST_LANGUAGE_TAGS).to_h { |id| [id, labels.fetch(id)] }
         taxonomy.count_paper(ids)
         Array(data["figures"]).each do |figure|
           %w[image source locator].each do |key|

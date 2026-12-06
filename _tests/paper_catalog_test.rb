@@ -34,4 +34,16 @@ rows = taxonomy.evidence_rows(["metric.success-rate"], [
 ])
 raise "missing simulation metric" unless rows[0]["tags"].include?("metric.simulation-success-rate")
 raise "metric leaked between experiments" if rows[1]["tags"].include?("metric.real-robot-success-rate")
+
+site = Jekyll::Site.new(Jekyll.configuration("source" => File.expand_path("..", __dir__), "quiet" => true))
+site.read
+PaperCatalog::Generator.new.generate(site)
+site.pages.select { |page| page.data["layout"] == "paper-brief" }.each do |page|
+  %w[Korean English].each do |label|
+    id = "post-language.#{label.downcase}"
+    raise "#{page.path}: missing or duplicate #{label} site tag" unless page.data["tags"].count(label) == 1
+    raise "#{page.path}: missing #{label} card tag" unless page.data["card_tags"][id] == label
+    raise "#{page.path}: missing #{label} search tag" unless page.data["catalog_rows"].all? { |row| row["tags"].count(id) == 1 }
+  end
+end
 puts "Paper catalog evidence checks passed."

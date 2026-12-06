@@ -159,7 +159,9 @@ The Xense tasks used 100 target demonstrations each and Contactile used 50. Acro
 
 ## Further Analysis
 
-For a new gripper, the reusable design is the shared expert behind a small sensor-specific encoder. NTP-1 saw the same pretraining trajectories without touch and acquired the tactile branch at fine-tuning. Its 50.0% on UniVTAC versus FTP-1's 66.7% supports the value of that initialization, while leaving open how much the current touch frame changes an insertion command. **Proposed check.** At matched USB misalignments, hold the checkpoint, vision, proprioception and noise fixed, substitute a delayed tactile frame, then measure the first lateral correction and eventual insertion success. [Table 10](https://arxiv.org/html/2606.13102v4#A5.T10) · [Authors' scope for low-level control](https://arxiv.org/html/2606.13102v4#S6) · [Related paper on within-chunk feedback · T-Rex](/paper/p/2606.17055/)
+For a new gripper, the reusable design is the shared expert behind a small sensor-specific encoder. NTP-1 saw the same pretraining trajectories without touch and acquired the tactile branch at fine-tuning. Its 50.0% on UniVTAC versus FTP-1's 66.7% supports the value of that initialization, while leaving open how much the current touch frame changes an insertion command.
+
+**Proposed check.** At matched USB misalignments, hold the checkpoint, vision, proprioception and noise fixed, substitute a delayed tactile frame, then measure the first lateral correction and eventual insertion success. [Table 10](https://arxiv.org/html/2606.13102v4#A5.T10) · [Authors' scope for low-level control](https://arxiv.org/html/2606.13102v4#S6) · [Related paper on within-chunk feedback · T-Rex](/paper/p/2606.17055/)
 
 <!-- paper:ko -->
 
@@ -205,4 +207,6 @@ Xense는 과제별 시연 100개, Contactile은 50개로 fine-tuning했다. 세 
 
 ## 추가 분석
 
-새 gripper에 가져갈 설계는 센서별 encoder 뒤에서 공유하는 tactile expert다. NTP-1은 같은 pretraining 궤적을 touch 없이 본 뒤 fine-tuning 때 tactile branch를 추가했다. UniVTAC의 NTP-1 50.0%와 FTP-1 66.7% 차이는 tactile pretraining으로 얻은 초기값의 가치를 보여주며, 실제 insertion 명령이 현재 touch frame에 얼마나 반응하는지는 별도로 측정할 수 있다. **확인 제안.** USB가 같은 방향으로 어긋난 상태에서 checkpoint·vision·proprioception·noise를 고정하고 현재 touch를 지연된 frame으로 바꿔, 첫 측면 보정량과 최종 삽입 성공 여부를 함께 측정한다. [Table 10](https://arxiv.org/html/2606.13102v4#A5.T10) · [저자들이 제시한 low-level control의 범위](https://arxiv.org/html/2606.13102v4#S6) · [Chunk 안에서 접촉을 다시 읽는 T-Rex](/paper/p/2606.17055/)
+새 gripper에 가져갈 설계는 센서별 encoder 뒤에서 공유하는 tactile expert다. NTP-1은 같은 pretraining 궤적을 touch 없이 본 뒤 fine-tuning 때 tactile branch를 추가했다. UniVTAC의 NTP-1 50.0%와 FTP-1 66.7% 차이는 tactile pretraining으로 얻은 초기값의 가치를 보여주며, 실제 insertion 명령이 현재 touch frame에 얼마나 반응하는지는 별도로 측정할 수 있다.
+
+**확인 제안.** USB가 같은 방향으로 어긋난 상태에서 checkpoint·vision·proprioception·noise를 고정하고 현재 touch를 지연된 frame으로 바꿔, 첫 측면 보정량과 최종 삽입 성공 여부를 함께 측정한다. [Table 10](https://arxiv.org/html/2606.13102v4#A5.T10) · [저자들이 제시한 low-level control의 범위](https://arxiv.org/html/2606.13102v4#S6) · [Chunk 안에서 접촉을 다시 읽는 T-Rex](/paper/p/2606.17055/)

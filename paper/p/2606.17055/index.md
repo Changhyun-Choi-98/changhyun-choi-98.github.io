@@ -135,7 +135,9 @@ Card extraction shows where timing mattered most in the six-task comparison. The
 
 ## Further Analysis
 
-Caching the visual plan gives a finger-wise wrench policy a specific moment to change its next command. Table 2 measures the benefit of asynchronous updates over a whole task. It leaves open which contact first changed a command enough to help. **Proposed check.** During card extraction, hold the visual cache and noise seed fixed, swap fresh touch for time-delayed touch at the first slip, and measure the next finger command and whether the card comes free. [Table 2](https://arxiv.org/html/2606.17055v2#S5.T2) · [Recorded failure modes](https://arxiv.org/html/2606.17055v2#A8) · [Related paper on cross-sensor transfer · FTP-1](/paper/p/2606.13102/)
+Caching the visual plan gives a finger-wise wrench policy a specific moment to change its next command. Table 2 measures the benefit of asynchronous updates over a whole task. It leaves open which contact first changed a command enough to help.
+
+**Proposed check.** During card extraction, hold the visual cache and noise seed fixed, swap fresh touch for time-delayed touch at the first slip, and measure the next finger command and whether the card comes free. [Table 2](https://arxiv.org/html/2606.17055v2#S5.T2) · [Recorded failure modes](https://arxiv.org/html/2606.17055v2#A8) · [Related paper on cross-sensor transfer · FTP-1](/paper/p/2606.13102/)
 
 <!-- paper:ko -->
 
@@ -175,4 +177,6 @@ Caching the visual plan gives a finger-wise wrench policy a specific moment to c
 
 ## 추가 분석
 
-Visual plan을 cache하면 finger-wise wrench를 받아 다음 명령을 수정할 시점을 명시할 수 있다. Table 2는 비동기 갱신의 효과를 과제 전체 점수로 측정하므로, 어느 접촉에서 나온 첫 보정이 실제로 도움이 됐는지는 따로 살펴볼 여지가 있다. **확인 제안.** 카드를 뽑다 처음 미끄러진 시점에 visual cache와 noise seed를 고정하고, 최신 touch를 지연된 touch로 바꿔 다음 손가락 명령과 최종 카드 추출 성공 여부를 함께 측정한다. [Table 2](https://arxiv.org/html/2606.17055v2#S5.T2) · [저자들의 실패 사례](https://arxiv.org/html/2606.17055v2#A8) · [센서 간 transfer를 다룬 FTP-1](/paper/p/2606.13102/)
+Visual plan을 cache하면 finger-wise wrench를 받아 다음 명령을 수정할 시점을 명시할 수 있다. Table 2는 비동기 갱신의 효과를 과제 전체 점수로 측정하므로, 어느 접촉에서 나온 첫 보정이 실제로 도움이 됐는지는 따로 살펴볼 여지가 있다.
+
+**확인 제안.** 카드를 뽑다 처음 미끄러진 시점에 visual cache와 noise seed를 고정하고, 최신 touch를 지연된 touch로 바꿔 다음 손가락 명령과 최종 카드 추출 성공 여부를 함께 측정한다. [Table 2](https://arxiv.org/html/2606.17055v2#S5.T2) · [저자들의 실패 사례](https://arxiv.org/html/2606.17055v2#A8) · [센서 간 transfer를 다룬 FTP-1](/paper/p/2606.13102/)

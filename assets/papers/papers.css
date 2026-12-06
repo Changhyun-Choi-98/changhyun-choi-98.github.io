@@ -16,8 +16,8 @@ html[data-theme="dark"] :is(.papers-view, .paper-language, .paper-brief, #paper-
   --paper-link: #78b7ff;
 }
 .papers-view [hidden] { display: none !important; }
-.main:has(.papers-view) { max-width: none; }
-.paper-library, .paper-taxonomy { max-width: 56rem; margin-inline: auto; }
+.main:has(.paper-taxonomy) { max-width: none; }
+.paper-taxonomy { max-width: 56rem; margin-inline: auto; }
 .papers-view h1 { letter-spacing: -.045em; line-height: 1.12; overflow-wrap: anywhere; }
 .papers-view a { color: var(--paper-link); }
 .paper-match, .paper-figure figcaption, .paper-card-date, #paper-count, #paper-empty { color: var(--paper-muted); }

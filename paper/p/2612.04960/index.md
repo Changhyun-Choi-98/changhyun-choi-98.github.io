@@ -1,6 +1,5 @@
 ---
 layout: paper-brief
-published: false
 nav_exclude: true
 section: paper
 paper_id: arxiv:2612.04960

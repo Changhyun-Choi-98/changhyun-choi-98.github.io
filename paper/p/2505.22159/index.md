@@ -4,7 +4,6 @@ title: "ForceVLA: Enhancing VLA Models with a Force-aware MoE for Contact-rich M
 permalink: /paper/p/2505.22159/
 nav_exclude: true
 section: paper
-published: false
 date: 2026-12-06
 published_on: 2025-05-28
 language: en

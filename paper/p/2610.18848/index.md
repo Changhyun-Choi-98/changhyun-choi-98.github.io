@@ -4,7 +4,6 @@ title: "Contact Trajectory Prompting: In-Context Transfer of Contact-Rich Behavi
 permalink: /paper/p/2610.18848/
 nav_exclude: true
 section: paper
-published: false
 date: 2026-12-06
 published_on: 2026-10-13
 language: en

@@ -1,0 +1,2928 @@
+[
+  {
+    "id": "identity",
+    "name": "Field and contribution",
+    "facets": [
+      {
+        "id": "domain",
+        "name": "Research field",
+        "tags": {
+          "robotics": {
+            "label": "Robotics",
+            "aliases": "로보틱스 로봇공학"
+          },
+          "physical-ai": {
+            "label": "Physical AI",
+            "aliases": "피지컬 AI 체화 인공지능"
+          },
+          "machine-learning": {
+            "label": "Machine Learning",
+            "aliases": "머신러닝 기계학습"
+          },
+          "computer-vision": {
+            "label": "Computer Vision",
+            "aliases": "컴퓨터 비전"
+          },
+          "generative-modeling": {
+            "label": "Generative Modeling",
+            "aliases": "생성 모델 생성모델 생성 모델링"
+          },
+          "nlp": {
+            "label": "NLP"
+          },
+          "ml-systems": {
+            "label": "ML Systems"
+          },
+          "control-theory": {
+            "label": "Control Theory"
+          },
+          "hci": {
+            "label": "HCI"
+          },
+          "neuroscience": {
+            "label": "Neuroscience"
+          },
+          "signal-processing": {
+            "label": "Signal Processing"
+          },
+          "optimization": {
+            "label": "Optimization"
+          },
+          "mathematics": {
+            "label": "Mathematics"
+          },
+          "data-science": {
+            "label": "Data Science"
+          }
+        }
+      },
+      {
+        "id": "topic",
+        "name": "Research topic",
+        "tags": {
+          "robot-learning": {
+            "label": "Robot Learning",
+            "aliases": "로봇 학습 로봇학습"
+          },
+          "robot-manipulation": {
+            "label": "Robot Manipulation"
+          },
+          "dexterous-manipulation": {
+            "label": "Dexterous Manipulation",
+            "aliases": "정교 조작 다지 조작"
+          },
+          "tactile-sensing": {
+            "label": "Tactile Sensing",
+            "aliases": "촉각 센싱 촉각 감지"
+          },
+          "contact-rich-manipulation": {
+            "label": "Contact-Rich Manipulation",
+            "aliases": "접촉 풍부 조작 접촉 조작"
+          },
+          "agentic-robotics": {
+            "label": "Agentic Robotics",
+            "aliases": "에이전틱 로보틱스 로봇 에이전트"
+          },
+          "embodied-ai": {
+            "label": "Embodied AI"
+          },
+          "representation-learning": {
+            "label": "Representation Learning"
+          },
+          "3d-perception": {
+            "label": "3D Perception"
+          },
+          "time-series": {
+            "label": "Time Series"
+          },
+          "scientific-ml": {
+            "label": "Scientific ML"
+          }
+        }
+      },
+      {
+        "id": "contribution",
+        "name": "Paper type",
+        "tags": {
+          "method": {
+            "label": "Method",
+            "aliases": "방법론 방법 제안"
+          },
+          "model": {
+            "label": "Model",
+            "aliases": "모델"
+          },
+          "dataset": {
+            "label": "Dataset",
+            "aliases": "데이터셋 데이터 세트"
+          },
+          "benchmark": {
+            "label": "Benchmark",
+            "aliases": "벤치마크"
+          },
+          "audit": {
+            "label": "Audit",
+            "aliases": "감사 오딧 오디트 검증"
+          },
+          "empirical-analysis": {
+            "label": "Empirical Analysis",
+            "aliases": "실증 분석 경험적 분석 메커니즘 분석"
+          },
+          "theory": {
+            "label": "Theory",
+            "aliases": "이론"
+          },
+          "system": {
+            "label": "System",
+            "aliases": "시스템"
+          },
+          "hardware": {
+            "label": "Hardware",
+            "aliases": "하드웨어"
+          },
+          "simulator": {
+            "label": "Simulator"
+          },
+          "tool": {
+            "label": "Tool"
+          },
+          "survey": {
+            "label": "Survey",
+            "aliases": "서베이 리뷰 문헌 조사"
+          },
+          "replication": {
+            "label": "Replication",
+            "aliases": "재현 연구"
+          },
+          "position-paper": {
+            "label": "Position Paper"
+          }
+        }
+      },
+      {
+        "id": "artifact",
+        "name": "Contribution artifact",
+        "tags": {
+          "policy": {
+            "label": "Policy"
+          },
+          "encoder": {
+            "label": "Encoder"
+          },
+          "controller": {
+            "label": "Controller"
+          },
+          "sensor": {
+            "label": "Sensor"
+          },
+          "dataset-release": {
+            "label": "Dataset Release"
+          },
+          "benchmark-suite": {
+            "label": "Benchmark Suite"
+          },
+          "evaluation-protocol": {
+            "label": "Evaluation Protocol"
+          },
+          "training-recipe": {
+            "label": "Training Recipe"
+          },
+          "toolkit": {
+            "label": "Toolkit"
+          },
+          "theorem": {
+            "label": "Theorem"
+          },
+          "taxonomy": {
+            "label": "Taxonomy"
+          },
+          "world-model-release": {
+            "label": "World Model Release"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "editorial",
+    "name": "Collections",
+    "facets": [
+      {
+        "id": "collection",
+        "name": "Editorial collection",
+        "tags": {
+          "cross-field": {
+            "label": "Cross-Field",
+            "aliases": "분야 밖 타 분야 외부 분야 인접 분야 분야 간 전이 beyond robotics"
+          },
+          "trend-watch": {
+            "label": "Trend Watch",
+            "aliases": "동향 트렌드 주목"
+          },
+          "foundations": {
+            "label": "Foundations",
+            "aliases": "기초 고전 기반"
+          },
+          "editors-pick": {
+            "label": "Editor’s Pick",
+            "aliases": "에디터 추천 큐레이션"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "model",
+    "name": "Models and agents",
+    "facets": [
+      {
+        "id": "modelscope",
+        "name": "Model scope",
+        "tags": {
+          "foundation-model": {
+            "label": "Foundation Model",
+            "aliases": "파운데이션 모델 기초 모델 기반 모델"
+          },
+          "generalist-model": {
+            "label": "Generalist Model"
+          },
+          "specialist-model": {
+            "label": "Specialist Model"
+          }
+        }
+      },
+      {
+        "id": "family",
+        "name": "Model family",
+        "tags": {
+          "llm": {
+            "label": "LLM",
+            "aliases": "large language model 거대 언어 모델"
+          },
+          "vlm": {
+            "label": "VLM",
+            "aliases": "vision language model 시각 언어 모델"
+          },
+          "vla": {
+            "label": "VLA",
+            "aliases": "vision language action 시각 언어 행동 모델"
+          },
+          "wam": {
+            "label": "WAM",
+            "aliases": "world action model 월드 액션 모델 세계 행동 모델"
+          },
+          "world-model": {
+            "label": "World Model",
+            "aliases": "세계 모델 월드 모델"
+          },
+          "action-model": {
+            "label": "Action Model"
+          },
+          "vision-encoder": {
+            "label": "Vision Encoder"
+          },
+          "tactile-encoder": {
+            "label": "Tactile Encoder"
+          },
+          "multimodal-encoder": {
+            "label": "Multimodal Encoder"
+          }
+        }
+      },
+      {
+        "id": "system",
+        "name": "Agent design",
+        "tags": {
+          "rua": {
+            "label": "RUA",
+            "aliases": "robot-use agent robot use agent 로봇 사용 에이전트"
+          },
+          "code-as-policy": {
+            "label": "Code-as-Policy",
+            "aliases": "code as policy 코드 정책 코드로 제어"
+          },
+          "task-and-motion-planning": {
+            "label": "Task and Motion Planning"
+          },
+          "hierarchical-policy": {
+            "label": "Hierarchical Policy"
+          },
+          "end-to-end-policy": {
+            "label": "End-to-End Policy"
+          },
+          "reactive-policy": {
+            "label": "Reactive Policy"
+          }
+        }
+      },
+      {
+        "id": "role",
+        "name": "Component role",
+        "tags": {
+          "planner": {
+            "label": "Planner",
+            "aliases": "플래너 계획기"
+          },
+          "executor": {
+            "label": "Executor",
+            "aliases": "실행기"
+          },
+          "verifier": {
+            "label": "Verifier",
+            "aliases": "검증기"
+          },
+          "critic": {
+            "label": "Critic"
+          },
+          "reward-model": {
+            "label": "Reward Model"
+          },
+          "state-estimator": {
+            "label": "State Estimator"
+          },
+          "controller": {
+            "label": "Controller"
+          },
+          "router": {
+            "label": "Router"
+          }
+        }
+      },
+      {
+        "id": "agent",
+        "name": "Agent capability",
+        "tags": {
+          "tool-use": {
+            "label": "Tool Use",
+            "aliases": "도구 사용 도구 호출"
+          },
+          "code-generation": {
+            "label": "Code Generation"
+          },
+          "skill-library": {
+            "label": "Skill Library"
+          },
+          "subgoal-planning": {
+            "label": "Subgoal Planning"
+          },
+          "replanning": {
+            "label": "Replanning",
+            "aliases": "재계획"
+          },
+          "episodic-memory": {
+            "label": "Episodic Memory"
+          },
+          "failure-recovery": {
+            "label": "Failure Recovery",
+            "aliases": "실패 복구"
+          },
+          "self-verification": {
+            "label": "Self-Verification"
+          }
+        }
+      },
+      {
+        "id": "methodrole",
+        "name": "Method role",
+        "tags": {
+          "proposed-method": {
+            "label": "Proposed Method",
+            "aliases": "제안 방법"
+          },
+          "baseline": {
+            "label": "Baseline",
+            "aliases": "기준선 비교 모델 베이스라인"
+          },
+          "ablation": {
+            "label": "Ablation",
+            "aliases": "제거 대조 절제"
+          },
+          "frozen-tool": {
+            "label": "Frozen Tool",
+            "aliases": "고정 도구 동결 도구"
+          }
+        }
+      },
+      {
+        "id": "modelname",
+        "name": "Model or policy",
+        "tags": {
+          "openvla": {
+            "label": "OpenVLA"
+          },
+          "pi0": {
+            "label": "π0",
+            "aliases": "pi0 pi zero 파이제로 파이0"
+          },
+          "pi0-5": {
+            "label": "π0.5",
+            "aliases": "pi0.5 pi05 파이제로점오"
+          },
+          "gr00t-n1": {
+            "label": "GR00T N1"
+          },
+          "octo": {
+            "label": "Octo"
+          },
+          "rt-2": {
+            "label": "RT-2"
+          },
+          "act": {
+            "label": "ACT",
+            "aliases": "Action Chunking with Transformers"
+          },
+          "diffusion-policy": {
+            "label": "Diffusion Policy",
+            "aliases": "DP 디퓨전 정책"
+          },
+          "mip": {
+            "label": "MIP",
+            "aliases": "minimum iterative policy minimal iterative policy 반복 정책"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "generation",
+    "name": "Algorithms and architecture",
+    "facets": [
+      {
+        "id": "mechanism",
+        "name": "Prediction method",
+        "tags": {
+          "regression": {
+            "label": "Regression",
+            "aliases": "회귀"
+          },
+          "autoregression": {
+            "label": "Autoregression",
+            "aliases": "자기회귀"
+          },
+          "diffusion": {
+            "label": "Diffusion",
+            "aliases": "확산 디퓨전"
+          },
+          "flow-matching": {
+            "label": "Flow Matching",
+            "aliases": "플로우 매칭 플로매칭 흐름 매칭 유량 정합 FM"
+          },
+          "rectified-flow": {
+            "label": "Rectified Flow",
+            "aliases": "렉티파이드 플로우"
+          },
+          "consistency-model": {
+            "label": "Consistency Model"
+          },
+          "continuous-normalizing-flow": {
+            "label": "Continuous Normalizing Flow",
+            "aliases": "CNF 연속 정규화 흐름"
+          },
+          "energy-based-model": {
+            "label": "Energy-Based Model"
+          },
+          "iterative-refinement": {
+            "label": "Iterative Refinement",
+            "aliases": "반복 보정"
+          },
+          "retrieval": {
+            "label": "Retrieval"
+          },
+          "score-matching": {
+            "label": "Score Matching"
+          }
+        }
+      },
+      {
+        "id": "backbone",
+        "name": "Network backbone",
+        "tags": {
+          "transformer": {
+            "label": "Transformer"
+          },
+          "dit": {
+            "label": "DiT"
+          },
+          "u-net": {
+            "label": "U-Net"
+          },
+          "cnn": {
+            "label": "CNN"
+          },
+          "rnn": {
+            "label": "RNN"
+          },
+          "gnn": {
+            "label": "GNN"
+          },
+          "state-space-model": {
+            "label": "State Space Model"
+          },
+          "mlp": {
+            "label": "MLP"
+          },
+          "mixture-of-experts": {
+            "label": "Mixture of Experts"
+          }
+        }
+      },
+      {
+        "id": "fusion",
+        "name": "Modality fusion",
+        "tags": {
+          "early-fusion": {
+            "label": "Early Fusion"
+          },
+          "late-fusion": {
+            "label": "Late Fusion"
+          },
+          "concatenation": {
+            "label": "Concatenation"
+          },
+          "cross-attention": {
+            "label": "Cross-Attention"
+          },
+          "gating": {
+            "label": "Gating"
+          },
+          "film": {
+            "label": "FiLM"
+          },
+          "residual-adapter": {
+            "label": "Residual Adapter"
+          },
+          "token-injection": {
+            "label": "Token Injection"
+          }
+        }
+      },
+      {
+        "id": "objective",
+        "name": "Training objective",
+        "tags": {
+          "action-regression": {
+            "label": "Action Regression"
+          },
+          "velocity-prediction": {
+            "label": "Velocity Prediction"
+          },
+          "noise-prediction": {
+            "label": "Noise Prediction"
+          },
+          "next-token-prediction": {
+            "label": "Next-Token Prediction"
+          },
+          "contrastive-learning": {
+            "label": "Contrastive Learning"
+          },
+          "reconstruction": {
+            "label": "Reconstruction"
+          },
+          "inverse-dynamics": {
+            "label": "Inverse Dynamics"
+          },
+          "forward-dynamics": {
+            "label": "Forward Dynamics"
+          },
+          "reward-prediction": {
+            "label": "Reward Prediction"
+          }
+        }
+      },
+      {
+        "id": "inference",
+        "name": "Inference method",
+        "tags": {
+          "single-step": {
+            "label": "Single-Step"
+          },
+          "multi-step": {
+            "label": "Multi-Step"
+          },
+          "deterministic": {
+            "label": "Deterministic"
+          },
+          "stochastic": {
+            "label": "Stochastic"
+          },
+          "sampling": {
+            "label": "Sampling"
+          },
+          "reranking": {
+            "label": "Reranking"
+          },
+          "test-time-search": {
+            "label": "Test-Time Search"
+          },
+          "distillation-based-sampling": {
+            "label": "Distillation-Based Sampling"
+          }
+        }
+      },
+      {
+        "id": "acceleration",
+        "name": "Inference optimization",
+        "tags": {
+          "step-reduction": {
+            "label": "Step Reduction"
+          },
+          "early-exit": {
+            "label": "Early Exit",
+            "aliases": "조기 종료"
+          },
+          "caching": {
+            "label": "Caching",
+            "aliases": "캐싱"
+          },
+          "quantization": {
+            "label": "Quantization",
+            "aliases": "양자화"
+          },
+          "pruning": {
+            "label": "Pruning"
+          },
+          "compilation": {
+            "label": "Compilation"
+          },
+          "speculative-decoding": {
+            "label": "Speculative Decoding"
+          },
+          "policy-distillation": {
+            "label": "Policy Distillation"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hardware",
+    "name": "Robot hardware",
+    "facets": [
+      {
+        "id": "embodiment",
+        "name": "Embodiment",
+        "tags": {
+          "fixed-base-arm": {
+            "label": "Fixed-Base Arm"
+          },
+          "mobile-manipulator": {
+            "label": "Mobile Manipulator",
+            "aliases": "이동 조작 로봇 모바일 매니퓰레이터"
+          },
+          "humanoid": {
+            "label": "Humanoid",
+            "aliases": "휴머노이드"
+          },
+          "quadruped": {
+            "label": "Quadruped"
+          },
+          "mobile-base": {
+            "label": "Mobile Base"
+          },
+          "aerial-robot": {
+            "label": "Aerial Robot"
+          },
+          "test-rig": {
+            "label": "Test Rig"
+          },
+          "wearable": {
+            "label": "Wearable"
+          }
+        }
+      },
+      {
+        "id": "armcount",
+        "name": "Arm configuration",
+        "tags": {
+          "single-arm": {
+            "label": "Single Arm",
+            "aliases": "단팔 단일 팔"
+          },
+          "bimanual": {
+            "label": "Bimanual",
+            "aliases": "양팔 두 팔"
+          },
+          "multi-arm": {
+            "label": "Multi-Arm"
+          }
+        }
+      },
+      {
+        "id": "armmodel",
+        "name": "Robot model",
+        "tags": {
+          "franka-panda": {
+            "label": "Franka Panda",
+            "aliases": "프랑카 판다"
+          },
+          "franka-research-3": {
+            "label": "Franka Research 3",
+            "aliases": "FR3 프랑카"
+          },
+          "flexiv-rizon-4s": {
+            "label": "Flexiv Rizon 4s",
+            "aliases": "플렉시브 라이존"
+          },
+          "ur5e": {
+            "label": "UR5e"
+          },
+          "ur10e": {
+            "label": "UR10e"
+          },
+          "xarm-7": {
+            "label": "xArm 7"
+          },
+          "kinova-gen3": {
+            "label": "Kinova Gen3"
+          },
+          "kuka-lbr-iiwa": {
+            "label": "KUKA LBR iiwa"
+          },
+          "unitree-g1": {
+            "label": "Unitree G1"
+          }
+        }
+      },
+      {
+        "id": "eef",
+        "name": "End-effector type",
+        "tags": {
+          "parallel-gripper": {
+            "label": "Parallel Gripper",
+            "aliases": "평행 그리퍼 평행 집게"
+          },
+          "adaptive-gripper": {
+            "label": "Adaptive Gripper"
+          },
+          "dexterous-hand": {
+            "label": "Dexterous Hand",
+            "aliases": "다지손 다지 손 로봇 핸드 덱스터러스 핸드"
+          },
+          "soft-gripper": {
+            "label": "Soft Gripper",
+            "aliases": "소프트 그리퍼"
+          },
+          "suction-cup": {
+            "label": "Suction Cup",
+            "aliases": "흡착 그리퍼"
+          },
+          "tool": {
+            "label": "Tool"
+          },
+          "bare-flange": {
+            "label": "Bare Flange"
+          }
+        }
+      },
+      {
+        "id": "eefmodel",
+        "name": "End-effector model",
+        "tags": {
+          "franka-hand": {
+            "label": "Franka Hand"
+          },
+          "robotiq-2f-85": {
+            "label": "Robotiq 2F-85",
+            "aliases": "로보티크 2F85"
+          },
+          "robotiq-2f-140": {
+            "label": "Robotiq 2F-140"
+          },
+          "wsg-50": {
+            "label": "WSG 50"
+          },
+          "allegro-hand": {
+            "label": "Allegro Hand",
+            "aliases": "알레그로 핸드"
+          },
+          "leap-hand": {
+            "label": "LEAP Hand",
+            "aliases": "리프 핸드"
+          },
+          "shadow-dexterous-hand": {
+            "label": "Shadow Dexterous Hand"
+          },
+          "sharpa-wave": {
+            "label": "Sharpa Wave",
+            "aliases": "Sharpa W01 W01 샤르파 웨이브 샤르파 손"
+          }
+        }
+      },
+      {
+        "id": "morphology",
+        "name": "Hand morphology",
+        "tags": {
+          "two-finger": {
+            "label": "Two-Finger"
+          },
+          "three-finger": {
+            "label": "Three-Finger"
+          },
+          "four-finger": {
+            "label": "Four-Finger"
+          },
+          "five-finger": {
+            "label": "Five-Finger"
+          },
+          "fully-actuated": {
+            "label": "Fully Actuated"
+          },
+          "underactuated": {
+            "label": "Underactuated"
+          },
+          "tendon-driven": {
+            "label": "Tendon-Driven"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "observation",
+    "name": "Sensing and touch",
+    "facets": [
+      {
+        "id": "modality",
+        "name": "Observation modality",
+        "tags": {
+          "rgb": {
+            "label": "RGB",
+            "aliases": "컬러 영상 색상"
+          },
+          "depth": {
+            "label": "Depth"
+          },
+          "rgb-d": {
+            "label": "RGB-D",
+            "aliases": "깊이 카메라 RGBD"
+          },
+          "point-cloud": {
+            "label": "Point Cloud",
+            "aliases": "점군 포인트 클라우드"
+          },
+          "proprioception": {
+            "label": "Proprioception",
+            "aliases": "고유감각 관절 상태"
+          },
+          "touch": {
+            "label": "Touch",
+            "aliases": "촉각 택타일 tactile"
+          },
+          "force-torque": {
+            "label": "Force/Torque",
+            "aliases": "힘 토크 F/T 힘토크 포스토크"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "language": {
+            "label": "Language"
+          },
+          "event-stream": {
+            "label": "Event Stream"
+          },
+          "imu": {
+            "label": "IMU"
+          }
+        }
+      },
+      {
+        "id": "cameraview",
+        "name": "Camera view",
+        "tags": {
+          "wrist-camera": {
+            "label": "Wrist Camera",
+            "aliases": [
+              "wrist-mounted camera",
+              "손목 카메라"
+            ]
+          },
+          "external-camera": {
+            "label": "External Camera"
+          },
+          "head-camera": {
+            "label": "Head Camera"
+          },
+          "multi-view": {
+            "label": "Multi-View"
+          },
+          "egocentric": {
+            "label": "Egocentric"
+          }
+        }
+      },
+      {
+        "id": "sensor",
+        "name": "Sensing principle",
+        "tags": {
+          "optical-tactile": {
+            "label": "Optical Tactile",
+            "aliases": "광학식 촉각 비전 기반 촉각"
+          },
+          "capacitive": {
+            "label": "Capacitive"
+          },
+          "resistive": {
+            "label": "Resistive"
+          },
+          "magnetic": {
+            "label": "Magnetic"
+          },
+          "piezoelectric": {
+            "label": "Piezoelectric"
+          },
+          "strain-gauge": {
+            "label": "Strain Gauge"
+          },
+          "joint-torque-sensor": {
+            "label": "Joint Torque Sensor"
+          }
+        }
+      },
+      {
+        "id": "sensormodel",
+        "name": "Sensor model",
+        "tags": {
+          "digit": {
+            "label": "DIGIT",
+            "aliases": "디짓 디지트"
+          },
+          "gelsight-mini": {
+            "label": "GelSight Mini",
+            "aliases": "젤사이트 미니"
+          },
+          "gelsight": {
+            "label": "GelSight"
+          },
+          "gelslim": {
+            "label": "GelSlim"
+          },
+          "biotac": {
+            "label": "BioTac"
+          },
+          "reskin": {
+            "label": "ReSkin"
+          },
+          "xela-uskin": {
+            "label": "XELA uSkin"
+          },
+          "ati-nano17": {
+            "label": "ATI Nano17"
+          },
+          "ati-mini45": {
+            "label": "ATI Mini45"
+          }
+        }
+      },
+      {
+        "id": "site",
+        "name": "Sensor location",
+        "tags": {
+          "fingertip": {
+            "label": "Fingertip",
+            "aliases": [
+              "finger tip",
+              "finger-tip",
+              "손끝",
+              "손가락 끝",
+              "손끝에서",
+              "손가락 끝에서",
+              "손끝의",
+              "손가락 끝의"
+            ]
+          },
+          "finger-pad": {
+            "label": "Finger Pad",
+            "aliases": "손가락 패드 지문면"
+          },
+          "finger-link": {
+            "label": "Finger Link",
+            "aliases": "손가락 마디 지절"
+          },
+          "palm": {
+            "label": "Palm",
+            "aliases": [
+              "손바닥",
+              "손바닥에서",
+              "손바닥의"
+            ]
+          },
+          "wrist": {
+            "label": "Wrist",
+            "aliases": [
+              "손목",
+              "손목에서",
+              "손목에",
+              "손목의",
+              "wrist-mounted"
+            ]
+          },
+          "tool-tip": {
+            "label": "Tool Tip",
+            "aliases": "도구 끝 공구 끝"
+          },
+          "fixture": {
+            "label": "Fixture"
+          },
+          "object-mounted": {
+            "label": "Object-Mounted"
+          },
+          "forearm": {
+            "label": "Forearm"
+          }
+        }
+      },
+      {
+        "id": "reference",
+        "name": "Wrench reference point",
+        "tags": {
+          "tcp": {
+            "label": "Tool Center Point (TCP)",
+            "aliases": [
+              "tcp",
+              "tool centre point",
+              "도구 중심점"
+            ]
+          },
+          "sensor-origin": {
+            "label": "Sensor Origin",
+            "aliases": [
+              "센서 원점"
+            ]
+          },
+          "contact-point": {
+            "label": "Contact Point",
+            "aliases": [
+              "접촉점"
+            ]
+          }
+        }
+      },
+      {
+        "id": "granularity",
+        "name": "Sensing granularity",
+        "tags": {
+          "per-finger": {
+            "label": "Per-Finger",
+            "aliases": [
+              "손가락별",
+              "finger-wise",
+              "fingerwise",
+              "per finger"
+            ]
+          },
+          "per-link": {
+            "label": "Per-Link"
+          },
+          "per-taxel": {
+            "label": "Per-Taxel",
+            "aliases": "택셀별"
+          },
+          "end-effector": {
+            "label": "End-Effector",
+            "aliases": "말단 엔드 이펙터"
+          },
+          "whole-hand": {
+            "label": "Whole-Hand"
+          }
+        }
+      },
+      {
+        "id": "signal",
+        "name": "Signal representation",
+        "tags": {
+          "contact-binary": {
+            "label": "Contact Binary"
+          },
+          "normal-force": {
+            "label": "Normal Force",
+            "aliases": "법선력 수직력"
+          },
+          "shear-force": {
+            "label": "Shear Force",
+            "aliases": "전단력"
+          },
+          "3d-force": {
+            "label": "3D Force",
+            "aliases": [
+              "3-axis force",
+              "three-axis force",
+              "3축 힘",
+              "삼축 힘"
+            ]
+          },
+          "3d-torque": {
+            "label": "3D Torque",
+            "aliases": "3축 토크"
+          },
+          "6d-wrench": {
+            "label": "6D Wrench",
+            "aliases": [
+              "6-DoF wrench",
+              "6-axis wrench",
+              "six-axis wrench",
+              "6-axis force torque",
+              "six-axis force torque",
+              "6축 힘 토크",
+              "6축 힘토크",
+              "6축 렌치",
+              "6축 힘/토크",
+              "6D 렌치",
+              "6축 F/T",
+              "6-axis F/T",
+              "six-axis F/T",
+              "6D F/T",
+              "6-DoF F/T",
+              "6-axis force/torque"
+            ]
+          },
+          "tactile-rgb": {
+            "label": "Tactile RGB",
+            "aliases": "촉각 영상 촉각 이미지"
+          },
+          "pressure-map": {
+            "label": "Pressure Map",
+            "aliases": [
+              "pressure distribution",
+              "압력 맵",
+              "압력 분포"
+            ]
+          },
+          "tacmap": {
+            "label": "TacMap",
+            "aliases": "tac map 택맵 택트맵 택타일맵"
+          },
+          "indentation-map": {
+            "label": "Indentation Map",
+            "aliases": "압입 깊이 맵 눌림 깊이"
+          },
+          "shear-map": {
+            "label": "Shear Map"
+          },
+          "marker-flow": {
+            "label": "Marker Flow"
+          },
+          "slip": {
+            "label": "Slip",
+            "aliases": "미끄러짐"
+          },
+          "contact-pose": {
+            "label": "Contact Pose"
+          },
+          "deformation-field": {
+            "label": "Deformation Field"
+          },
+          "fingertip-6d-wrench": {
+            "label": "Fingertip 6D Wrench",
+            "aliases": [
+              "fingertip wrench",
+              "손끝 wrench",
+              "손끝 6축 렌치",
+              "손가락 끝 wrench",
+              "손가락 끝 6축 렌치"
+            ],
+            "parent": "6d-wrench",
+            "match": {
+              "sensor": [
+                "site.fingertip"
+              ]
+            }
+          },
+          "measured-fingertip-6d-wrench": {
+            "label": "Measured Fingertip 6D Wrench",
+            "aliases": [
+              "손끝 실측 6D wrench",
+              "손가락 끝 실측 6D wrench"
+            ],
+            "parent": "fingertip-6d-wrench",
+            "match": {
+              "sensor": [
+                "origin.measured"
+              ]
+            }
+          },
+          "estimated-fingertip-6d-wrench": {
+            "label": "Estimated Fingertip 6D Wrench",
+            "aliases": [
+              "손끝 추정 6D wrench",
+              "손가락 끝 추정 6D wrench"
+            ],
+            "parent": "fingertip-6d-wrench",
+            "match": {
+              "sensor": [
+                "origin.estimated"
+              ]
+            }
+          },
+          "simulated-fingertip-6d-wrench": {
+            "label": "Simulated Fingertip 6D Wrench",
+            "aliases": [
+              "손끝 시뮬레이션 6D wrench",
+              "손가락 끝 시뮬레이션 6D wrench"
+            ],
+            "parent": "fingertip-6d-wrench",
+            "match": {
+              "sensor": [
+                "origin.simulated"
+              ]
+            }
+          },
+          "wrist-6d-wrench": {
+            "label": "Wrist 6D Wrench",
+            "aliases": [
+              "wrist wrench",
+              "손목 wrench",
+              "손목 6축 렌치"
+            ],
+            "parent": "6d-wrench",
+            "match": {
+              "sensor": [
+                "site.wrist"
+              ]
+            }
+          },
+          "measured-wrist-6d-wrench": {
+            "label": "Measured Wrist 6D Wrench",
+            "aliases": [
+              "손목 실측 6D wrench"
+            ],
+            "parent": "wrist-6d-wrench",
+            "match": {
+              "sensor": [
+                "origin.measured"
+              ]
+            }
+          },
+          "estimated-wrist-6d-wrench": {
+            "label": "Estimated Wrist 6D Wrench",
+            "aliases": [
+              "손목 추정 6D wrench"
+            ],
+            "parent": "wrist-6d-wrench",
+            "match": {
+              "sensor": [
+                "origin.estimated"
+              ]
+            }
+          },
+          "simulated-wrist-6d-wrench": {
+            "label": "Simulated Wrist 6D Wrench",
+            "aliases": [
+              "손목 시뮬레이션 6D wrench"
+            ],
+            "parent": "wrist-6d-wrench",
+            "match": {
+              "sensor": [
+                "origin.simulated"
+              ]
+            }
+          },
+          "estimated-tcp-6d-wrench": {
+            "label": "Estimated TCP 6D Wrench",
+            "aliases": [
+              "tcp wrench estimate",
+              "estimated TCP wrench",
+              "tcp 6d wrench estimate",
+              "TCP 추정 wrench"
+            ],
+            "parent": "6d-wrench",
+            "match": {
+              "sensor": [
+                "reference.tcp",
+                "origin.estimated"
+              ]
+            }
+          },
+          "fingertip-3d-force": {
+            "label": "Fingertip 3D Force",
+            "aliases": [
+              "손끝 3축 힘",
+              "손가락 끝 3축 힘"
+            ],
+            "parent": "3d-force",
+            "match": {
+              "sensor": [
+                "site.fingertip"
+              ]
+            }
+          },
+          "wrist-3d-force": {
+            "label": "Wrist 3D Force",
+            "aliases": [
+              "손목 3축 힘"
+            ],
+            "parent": "3d-force",
+            "match": {
+              "sensor": [
+                "site.wrist"
+              ]
+            }
+          },
+          "fingertip-pressure-map": {
+            "label": "Fingertip Pressure Map",
+            "aliases": [
+              "손끝 압력 분포",
+              "손가락 끝 압력 분포"
+            ],
+            "parent": "pressure-map",
+            "match": {
+              "sensor": [
+                "site.fingertip"
+              ]
+            }
+          },
+          "palm-pressure-map": {
+            "label": "Palm Pressure Map",
+            "aliases": [
+              "손바닥 압력 분포"
+            ],
+            "parent": "pressure-map",
+            "match": {
+              "sensor": [
+                "site.palm"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "origin",
+        "name": "Signal origin",
+        "tags": {
+          "measured": {
+            "label": "Measured",
+            "aliases": [
+              "실측",
+              "직접 측정",
+              "측정한",
+              "재는",
+              "directly measured"
+            ]
+          },
+          "simulated": {
+            "label": "Simulated",
+            "aliases": [
+              "가상 신호",
+              "모사",
+              "simulated signal"
+            ]
+          },
+          "derived": {
+            "label": "Derived"
+          },
+          "estimated": {
+            "label": "Estimated",
+            "aliases": [
+              "추정",
+              "추정한",
+              "추정 신호",
+              "inferred"
+            ]
+          },
+          "privileged": {
+            "label": "Privileged",
+            "aliases": "특권 관측"
+          }
+        }
+      },
+      {
+        "id": "use",
+        "name": "Signal role",
+        "tags": {
+          "policy-input": {
+            "label": "Policy Input",
+            "aliases": [
+              "정책 입력",
+              "policy 입력",
+              "policy input"
+            ]
+          },
+          "verifier-input": {
+            "label": "Verifier Input",
+            "aliases": "검증기 입력"
+          },
+          "planner-input": {
+            "label": "Planner Input"
+          },
+          "critic-input": {
+            "label": "Critic Input"
+          },
+          "controller-feedback": {
+            "label": "Controller Feedback"
+          },
+          "training-target": {
+            "label": "Training Target",
+            "aliases": "학습 정답 감독 신호 교사 신호"
+          },
+          "reference-measurement": {
+            "label": "Reference Measurement",
+            "aliases": "기준 측정 기준기"
+          },
+          "evaluation-only": {
+            "label": "Evaluation Only"
+          }
+        }
+      },
+      {
+        "id": "stage",
+        "name": "Signal usage stage",
+        "tags": {
+          "training-only": {
+            "label": "Training Only",
+            "aliases": "학습 시에만 학습 전용"
+          },
+          "inference-only": {
+            "label": "Inference Only",
+            "aliases": "추론 시에만 실행 전용"
+          },
+          "training-and-inference": {
+            "label": "Training and Inference",
+            "aliases": "학습 실행 모두"
+          },
+          "data-collection": {
+            "label": "Data Collection",
+            "aliases": "데이터 수집"
+          },
+          "offline-assessment": {
+            "label": "Offline Assessment"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "control",
+    "name": "Action and control",
+    "facets": [
+      {
+        "id": "action",
+        "name": "Action space",
+        "tags": {
+          "joint-position": {
+            "label": "Joint Position"
+          },
+          "joint-velocity": {
+            "label": "Joint Velocity"
+          },
+          "joint-torque": {
+            "label": "Joint Torque"
+          },
+          "cartesian-pose": {
+            "label": "Cartesian Pose",
+            "aliases": "직교 자세"
+          },
+          "cartesian-delta": {
+            "label": "Cartesian Delta"
+          },
+          "cartesian-twist": {
+            "label": "Cartesian Twist"
+          },
+          "wrench-command": {
+            "label": "Wrench Command",
+            "aliases": "힘 제어 명령 렌치 명령"
+          },
+          "gripper-command": {
+            "label": "Gripper Command"
+          },
+          "discrete-skill": {
+            "label": "Discrete Skill"
+          },
+          "policy-code": {
+            "label": "Policy Code"
+          }
+        }
+      },
+      {
+        "id": "frame",
+        "name": "Coordinate frame",
+        "tags": {
+          "world-frame": {
+            "label": "World Frame"
+          },
+          "robot-base-frame": {
+            "label": "Robot Base Frame"
+          },
+          "wrist-frame": {
+            "label": "Wrist Frame"
+          },
+          "end-effector-frame": {
+            "label": "End-Effector Frame"
+          },
+          "object-frame": {
+            "label": "Object Frame"
+          },
+          "camera-frame": {
+            "label": "Camera Frame"
+          }
+        }
+      },
+      {
+        "id": "control",
+        "name": "Control method",
+        "tags": {
+          "position-control": {
+            "label": "Position Control"
+          },
+          "velocity-control": {
+            "label": "Velocity Control"
+          },
+          "torque-control": {
+            "label": "Torque Control"
+          },
+          "impedance-control": {
+            "label": "Impedance Control",
+            "aliases": "임피던스 제어"
+          },
+          "admittance-control": {
+            "label": "Admittance Control",
+            "aliases": "어드미턴스 제어"
+          },
+          "hybrid-force-position-control": {
+            "label": "Hybrid Force-Position Control"
+          },
+          "mpc": {
+            "label": "MPC"
+          },
+          "operational-space-control": {
+            "label": "Operational Space Control"
+          }
+        }
+      },
+      {
+        "id": "execution",
+        "name": "Policy execution",
+        "tags": {
+          "open-loop": {
+            "label": "Open Loop",
+            "aliases": "개루프 개회로"
+          },
+          "closed-loop": {
+            "label": "Closed Loop",
+            "aliases": "폐루프 폐회로 피드백"
+          },
+          "action-chunking": {
+            "label": "Action Chunking",
+            "aliases": "행동 청킹 액션 청크"
+          },
+          "receding-horizon": {
+            "label": "Receding Horizon"
+          },
+          "asynchronous-inference": {
+            "label": "Asynchronous Inference"
+          },
+          "temporal-ensembling": {
+            "label": "Temporal Ensembling"
+          },
+          "event-triggered-control": {
+            "label": "Event-Triggered Control"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "task",
+    "name": "Tasks and environments",
+    "facets": [
+      {
+        "id": "evalenv",
+        "name": "Evaluation environment",
+        "tags": {
+          "real-robot": {
+            "label": "Real Robot",
+            "aliases": [
+              "real world",
+              "real-world robot",
+              "physical robot",
+              "실제 로봇",
+              "실물 로봇",
+              "실세계",
+              "실물",
+              "실기",
+              "real",
+              "실제"
+            ]
+          },
+          "simulation": {
+            "label": "Simulation",
+            "aliases": [
+              "sim",
+              "시뮬레이션",
+              "시뮬",
+              "가상 실험"
+            ]
+          },
+          "hardware-in-the-loop": {
+            "label": "Hardware-in-the-Loop"
+          },
+          "offline-replay": {
+            "label": "Offline Replay",
+            "aliases": "오프라인 재생"
+          },
+          "physical-test-rig": {
+            "label": "Physical Test Rig",
+            "aliases": "실물 시험 장치"
+          },
+          "software-benchmark": {
+            "label": "Software Benchmark",
+            "aliases": "소프트웨어 벤치마크"
+          },
+          "human-study": {
+            "label": "Human Study"
+          }
+        }
+      },
+      {
+        "id": "sim",
+        "name": "Simulator or physics engine",
+        "tags": {
+          "mujoco": {
+            "label": "MuJoCo",
+            "aliases": "무조코"
+          },
+          "isaac-sim": {
+            "label": "Isaac Sim",
+            "aliases": "아이작 심"
+          },
+          "physx": {
+            "label": "PhysX"
+          },
+          "sapien": {
+            "label": "SAPIEN"
+          },
+          "pybullet": {
+            "label": "PyBullet"
+          },
+          "genesis": {
+            "label": "Genesis"
+          }
+        }
+      },
+      {
+        "id": "envframework",
+        "name": "Environment framework",
+        "tags": {
+          "isaac-lab": {
+            "label": "Isaac Lab",
+            "aliases": "아이작 랩"
+          },
+          "robosuite": {
+            "label": "robosuite"
+          },
+          "mjlab": {
+            "label": "MJLab"
+          },
+          "gymnasium": {
+            "label": "Gymnasium"
+          }
+        }
+      },
+      {
+        "id": "bench",
+        "name": "Benchmark",
+        "tags": {
+          "libero": {
+            "label": "LIBERO"
+          },
+          "libero-pro": {
+            "label": "LIBERO-PRO"
+          },
+          "rlbench": {
+            "label": "RLBench"
+          },
+          "robotwin-2-0": {
+            "label": "RoboTwin 2.0"
+          },
+          "maniskill3": {
+            "label": "ManiSkill3"
+          },
+          "robocasa365": {
+            "label": "RoboCasa365"
+          },
+          "vlabench": {
+            "label": "VLABench"
+          },
+          "meta-world": {
+            "label": "Meta-World"
+          },
+          "finest": {
+            "label": "FINEST"
+          },
+          "robomimic": {
+            "label": "robomimic"
+          }
+        }
+      },
+      {
+        "id": "task",
+        "name": "Robotic task",
+        "tags": {
+          "reaching": {
+            "label": "Reaching"
+          },
+          "grasping": {
+            "label": "Grasping",
+            "aliases": "파지 잡기"
+          },
+          "pick-and-place": {
+            "label": "Pick-and-Place",
+            "aliases": "집어 옮기기 픽앤플레이스"
+          },
+          "in-hand-rotation": {
+            "label": "In-Hand Rotation",
+            "aliases": "손안 회전 인핸드"
+          },
+          "regrasping": {
+            "label": "Regrasping"
+          },
+          "insertion": {
+            "label": "Insertion",
+            "aliases": "삽입 끼우기"
+          },
+          "assembly": {
+            "label": "Assembly",
+            "aliases": "조립"
+          },
+          "tool-use": {
+            "label": "Tool Use",
+            "aliases": "도구 사용 도구 호출"
+          },
+          "wiping": {
+            "label": "Wiping"
+          },
+          "pouring": {
+            "label": "Pouring"
+          },
+          "folding": {
+            "label": "Folding"
+          },
+          "handover": {
+            "label": "Handover"
+          },
+          "locomotion": {
+            "label": "Locomotion"
+          },
+          "mobile-manipulation": {
+            "label": "Mobile Manipulation"
+          },
+          "button-pressing": {
+            "label": "Button Pressing",
+            "aliases": "버튼 누르기"
+          }
+        }
+      },
+      {
+        "id": "taskname",
+        "name": "Named task",
+        "tags": {
+          "type-c-insertion": {
+            "label": "Type-C Insertion"
+          },
+          "triangle-insertion": {
+            "label": "Triangle Insertion"
+          },
+          "peg-gear-assembly": {
+            "label": "Peg-Gear Assembly"
+          },
+          "peg-in-hole": {
+            "label": "Peg-in-Hole"
+          },
+          "tool-hang": {
+            "label": "Tool-Hang"
+          },
+          "nut-assembly": {
+            "label": "Nut Assembly"
+          }
+        }
+      },
+      {
+        "id": "taskgen",
+        "name": "General task",
+        "tags": {
+          "image-generation": {
+            "label": "Image Generation",
+            "aliases": "이미지 생성 영상 생성"
+          },
+          "video-prediction": {
+            "label": "Video Prediction"
+          },
+          "language-modeling": {
+            "label": "Language Modeling"
+          },
+          "classification": {
+            "label": "Classification"
+          },
+          "forecasting": {
+            "label": "Forecasting"
+          },
+          "retrieval": {
+            "label": "Retrieval"
+          },
+          "representation-probing": {
+            "label": "Representation Probing"
+          },
+          "force-estimation": {
+            "label": "Force Estimation",
+            "aliases": "힘 추정 힘 판독"
+          },
+          "state-estimation": {
+            "label": "State Estimation"
+          }
+        }
+      },
+      {
+        "id": "object",
+        "name": "Object and contact conditions",
+        "tags": {
+          "rigid-object": {
+            "label": "Rigid Object"
+          },
+          "deformable-object": {
+            "label": "Deformable Object"
+          },
+          "articulated-object": {
+            "label": "Articulated Object"
+          },
+          "granular-material": {
+            "label": "Granular Material"
+          },
+          "fragile-object": {
+            "label": "Fragile Object"
+          },
+          "clutter": {
+            "label": "Clutter"
+          },
+          "occlusion": {
+            "label": "Occlusion"
+          },
+          "tight-tolerance": {
+            "label": "Tight Tolerance",
+            "aliases": "좁은 공차 정밀 삽입"
+          },
+          "sustained-contact": {
+            "label": "Sustained Contact"
+          },
+          "intermittent-contact": {
+            "label": "Intermittent Contact"
+          },
+          "partial-observability": {
+            "label": "Partial Observability"
+          }
+        }
+      },
+      {
+        "id": "scenario",
+        "name": "Scene and horizon",
+        "tags": {
+          "tabletop": {
+            "label": "Tabletop"
+          },
+          "in-hand": {
+            "label": "In-Hand"
+          },
+          "in-the-wild": {
+            "label": "In-the-Wild"
+          },
+          "unstructured-scene": {
+            "label": "Unstructured Scene"
+          },
+          "short-horizon": {
+            "label": "Short Horizon"
+          },
+          "long-horizon": {
+            "label": "Long Horizon",
+            "aliases": "장기 장시간 긴 지평"
+          },
+          "multi-stage": {
+            "label": "Multi-Stage"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "training",
+    "name": "Training and adaptation",
+    "facets": [
+      {
+        "id": "learning",
+        "name": "Learning paradigm",
+        "tags": {
+          "imitation-learning": {
+            "label": "Imitation Learning",
+            "aliases": "모방학습 모방 학습 IL"
+          },
+          "behavior-cloning": {
+            "label": "Behavior Cloning",
+            "aliases": "행동 복제 행동 모방 BC"
+          },
+          "offline-rl": {
+            "label": "Offline RL"
+          },
+          "online-rl": {
+            "label": "Online RL"
+          },
+          "model-based-rl": {
+            "label": "Model-Based RL"
+          },
+          "supervised-learning": {
+            "label": "Supervised Learning"
+          },
+          "self-supervised-learning": {
+            "label": "Self-Supervised Learning"
+          },
+          "unsupervised-learning": {
+            "label": "Unsupervised Learning"
+          }
+        }
+      },
+      {
+        "id": "trainstage",
+        "name": "Training stage",
+        "tags": {
+          "pretraining": {
+            "label": "Pretraining"
+          },
+          "co-training": {
+            "label": "Co-Training"
+          },
+          "fine-tuning": {
+            "label": "Fine-Tuning",
+            "aliases": "파인튜닝 미세조정 fine tuning finetune"
+          },
+          "post-training": {
+            "label": "Post-Training"
+          },
+          "test-time-adaptation": {
+            "label": "Test-Time Adaptation"
+          },
+          "training-free": {
+            "label": "Training-Free",
+            "aliases": "학습 불필요 무학습"
+          }
+        }
+      },
+      {
+        "id": "adapt",
+        "name": "Parameter adaptation",
+        "tags": {
+          "full-fine-tuning": {
+            "label": "Full Fine-Tuning",
+            "aliases": "전체 미세조정 풀 파인튜닝"
+          },
+          "lora": {
+            "label": "LoRA"
+          },
+          "adapter-tuning": {
+            "label": "Adapter Tuning"
+          },
+          "prompt-tuning": {
+            "label": "Prompt Tuning"
+          },
+          "head-only-tuning": {
+            "label": "Head-Only Tuning"
+          },
+          "frozen-backbone": {
+            "label": "Frozen Backbone",
+            "aliases": "동결 백본"
+          }
+        }
+      },
+      {
+        "id": "transfer",
+        "name": "Transfer method",
+        "tags": {
+          "sim-to-real": {
+            "label": "Sim-to-Real",
+            "aliases": "심투리얼 시뮬 실물 전이"
+          },
+          "real-to-sim": {
+            "label": "Real-to-Sim"
+          },
+          "cross-embodiment-transfer": {
+            "label": "Cross-Embodiment Transfer"
+          },
+          "cross-task-transfer": {
+            "label": "Cross-Task Transfer"
+          },
+          "domain-adaptation": {
+            "label": "Domain Adaptation"
+          },
+          "few-shot-adaptation": {
+            "label": "Few-Shot Adaptation"
+          },
+          "distillation": {
+            "label": "Distillation"
+          }
+        }
+      },
+      {
+        "id": "traincoverage",
+        "name": "Training coverage",
+        "tags": {
+          "single-task-training": {
+            "label": "Single-Task Training",
+            "aliases": "단일 과제 학습"
+          },
+          "multi-task-training": {
+            "label": "Multi-Task Training",
+            "aliases": "다중 과제 학습 멀티태스크 학습"
+          },
+          "multi-domain-training": {
+            "label": "Multi-Domain Training"
+          },
+          "multi-embodiment-training": {
+            "label": "Multi-Embodiment Training"
+          }
+        }
+      },
+      {
+        "id": "datasetname",
+        "name": "Dataset name",
+        "tags": {
+          "open-x-embodiment": {
+            "label": "Open X-Embodiment"
+          },
+          "droid": {
+            "label": "DROID"
+          },
+          "bridgedata-v2": {
+            "label": "BridgeData V2"
+          },
+          "rh20t": {
+            "label": "RH20T"
+          },
+          "imagenet": {
+            "label": "ImageNet"
+          },
+          "rosetta-touch": {
+            "label": "Rosetta Touch"
+          }
+        }
+      },
+      {
+        "id": "resourcerole",
+        "name": "Resource role",
+        "tags": {
+          "introduced": {
+            "label": "Introduced"
+          },
+          "training-source": {
+            "label": "Training Source"
+          },
+          "fine-tuning-source": {
+            "label": "Fine-Tuning Source"
+          },
+          "evaluation-source": {
+            "label": "Evaluation Source"
+          },
+          "audited-resource": {
+            "label": "Audited Resource"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "name": "Dataset studies",
+    "facets": [
+      {
+        "id": "datasource",
+        "name": "Data source",
+        "tags": {
+          "real-world-data": {
+            "label": "Real-World Data",
+            "aliases": "실측 데이터 실물 데이터 실세계 데이터"
+          },
+          "simulation-data": {
+            "label": "Simulation Data",
+            "aliases": "시뮬레이션 데이터"
+          },
+          "synthetic-data": {
+            "label": "Synthetic Data"
+          },
+          "internet-data": {
+            "label": "Internet Data"
+          },
+          "human-video": {
+            "label": "Human Video"
+          },
+          "robot-demonstrations": {
+            "label": "Robot Demonstrations"
+          },
+          "human-demonstrations": {
+            "label": "Human Demonstrations"
+          }
+        }
+      },
+      {
+        "id": "collectionmethod",
+        "name": "Collection method",
+        "tags": {
+          "teleoperation": {
+            "label": "Teleoperation",
+            "aliases": "원격 조작 텔레옵"
+          },
+          "kinesthetic-teaching": {
+            "label": "Kinesthetic Teaching"
+          },
+          "scripted-collection": {
+            "label": "Scripted Collection"
+          },
+          "policy-rollouts": {
+            "label": "Policy Rollouts"
+          },
+          "autonomous-collection": {
+            "label": "Autonomous Collection"
+          },
+          "motion-capture": {
+            "label": "Motion Capture"
+          },
+          "instrumented-rig": {
+            "label": "Instrumented Rig"
+          },
+          "human-annotation": {
+            "label": "Human Annotation"
+          },
+          "synthetic-generation": {
+            "label": "Synthetic Generation"
+          }
+        }
+      },
+      {
+        "id": "dataunit",
+        "name": "Sample unit",
+        "tags": {
+          "frame": {
+            "label": "Frame"
+          },
+          "image-pair": {
+            "label": "Image Pair"
+          },
+          "trajectory": {
+            "label": "Trajectory",
+            "aliases": "궤적"
+          },
+          "episode": {
+            "label": "Episode"
+          },
+          "contact-event": {
+            "label": "Contact Event"
+          },
+          "video-clip": {
+            "label": "Video Clip"
+          },
+          "scene": {
+            "label": "Scene"
+          },
+          "document": {
+            "label": "Document"
+          }
+        }
+      },
+      {
+        "id": "alignment",
+        "name": "Dataset alignment",
+        "tags": {
+          "time-synchronized": {
+            "label": "Time-Synchronized"
+          },
+          "asynchronous-streams": {
+            "label": "Asynchronous Streams"
+          },
+          "paired": {
+            "label": "Paired",
+            "aliases": "쌍 데이터 짝지음"
+          },
+          "unpaired": {
+            "label": "Unpaired"
+          },
+          "force-matched": {
+            "label": "Force-Matched",
+            "aliases": "힘 일치 하중 매칭 하중 정렬"
+          },
+          "cross-sensor": {
+            "label": "Cross-Sensor",
+            "aliases": "센서 간 센서 전이"
+          },
+          "cross-embodiment": {
+            "label": "Cross-Embodiment"
+          },
+          "longitudinal": {
+            "label": "Longitudinal"
+          }
+        }
+      },
+      {
+        "id": "annotation",
+        "name": "Annotation",
+        "tags": {
+          "action-label": {
+            "label": "Action Label"
+          },
+          "language-instruction": {
+            "label": "Language Instruction"
+          },
+          "object-pose": {
+            "label": "Object Pose"
+          },
+          "contact-label": {
+            "label": "Contact Label"
+          },
+          "force-label": {
+            "label": "Force Label",
+            "aliases": "힘 라벨 힘 정답"
+          },
+          "segmentation-mask": {
+            "label": "Segmentation Mask"
+          },
+          "success-label": {
+            "label": "Success Label"
+          },
+          "preference-label": {
+            "label": "Preference Label"
+          },
+          "pseudo-label": {
+            "label": "Pseudo-Label"
+          }
+        }
+      },
+      {
+        "id": "split",
+        "name": "Split unit",
+        "tags": {
+          "episode-split": {
+            "label": "Episode Split"
+          },
+          "object-split": {
+            "label": "Object Split"
+          },
+          "task-split": {
+            "label": "Task Split"
+          },
+          "scene-split": {
+            "label": "Scene Split"
+          },
+          "subject-split": {
+            "label": "Subject Split"
+          },
+          "sensor-unit-split": {
+            "label": "Sensor-Unit Split"
+          },
+          "sensor-model-split": {
+            "label": "Sensor-Model Split"
+          },
+          "temporal-split": {
+            "label": "Temporal Split"
+          }
+        }
+      },
+      {
+        "id": "dataquality",
+        "name": "Data quality and utility",
+        "tags": {
+          "coverage": {
+            "label": "Coverage"
+          },
+          "diversity": {
+            "label": "Diversity"
+          },
+          "annotation-agreement": {
+            "label": "Annotation Agreement"
+          },
+          "calibration": {
+            "label": "Calibration"
+          },
+          "missingness": {
+            "label": "Missingness"
+          },
+          "data-scaling": {
+            "label": "Data Scaling"
+          },
+          "transfer-evaluation": {
+            "label": "Transfer Evaluation"
+          },
+          "downstream-utility": {
+            "label": "Downstream Utility"
+          },
+          "label-quality": {
+            "label": "Label Quality"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "audit",
+    "name": "Audits and analysis",
+    "facets": [
+      {
+        "id": "audittarget",
+        "name": "Audit target",
+        "tags": {
+          "model-audit": {
+            "label": "Model Audit",
+            "aliases": "모델 감사"
+          },
+          "dataset-audit": {
+            "label": "Dataset Audit",
+            "aliases": "데이터셋 감사"
+          },
+          "benchmark-audit": {
+            "label": "Benchmark Audit",
+            "aliases": "벤치마크 감사"
+          },
+          "metric-audit": {
+            "label": "Metric Audit"
+          },
+          "protocol-audit": {
+            "label": "Protocol Audit"
+          },
+          "evaluator-audit": {
+            "label": "Evaluator Audit"
+          }
+        }
+      },
+      {
+        "id": "issue",
+        "name": "Audit question",
+        "tags": {
+          "privileged-information": {
+            "label": "Privileged Information",
+            "aliases": "특권 정보 정답 정보"
+          },
+          "data-leakage": {
+            "label": "Data Leakage",
+            "aliases": "데이터 누출 누수"
+          },
+          "contamination": {
+            "label": "Contamination"
+          },
+          "shortcut-learning": {
+            "label": "Shortcut Learning"
+          },
+          "baseline-fairness": {
+            "label": "Baseline Fairness"
+          },
+          "prompt-sensitivity": {
+            "label": "Prompt Sensitivity",
+            "aliases": "프롬프트 민감도"
+          },
+          "metric-validity": {
+            "label": "Metric Validity",
+            "aliases": "지표 타당성"
+          },
+          "annotation-bias": {
+            "label": "Annotation Bias"
+          },
+          "distribution-shift": {
+            "label": "Distribution Shift"
+          },
+          "reproducibility": {
+            "label": "Reproducibility"
+          }
+        }
+      },
+      {
+        "id": "probe",
+        "name": "Audit protocol",
+        "tags": {
+          "controlled-ablation": {
+            "label": "Controlled Ablation",
+            "aliases": "제거 대조 통제 실험 어블레이션"
+          },
+          "re-evaluation": {
+            "label": "Re-Evaluation"
+          },
+          "counterfactual-test": {
+            "label": "Counterfactual Test"
+          },
+          "input-perturbation": {
+            "label": "Input Perturbation"
+          },
+          "matched-baseline": {
+            "label": "Matched Baseline"
+          },
+          "independent-judge": {
+            "label": "Independent Judge"
+          },
+          "example-removal": {
+            "label": "Example Removal",
+            "aliases": "예시 제거 예제 제거"
+          },
+          "oracle-removal": {
+            "label": "Oracle Removal",
+            "aliases": "정답 정보 제거"
+          },
+          "error-analysis": {
+            "label": "Error Analysis"
+          },
+          "stress-test": {
+            "label": "Stress Test"
+          }
+        }
+      },
+      {
+        "id": "auditoutcome",
+        "name": "Audit finding",
+        "tags": {
+          "performance-gap": {
+            "label": "Performance Gap"
+          },
+          "ranking-reversal": {
+            "label": "Ranking Reversal"
+          },
+          "failure-mode": {
+            "label": "Failure Mode"
+          },
+          "spurious-correlation": {
+            "label": "Spurious Correlation"
+          },
+          "sensitivity": {
+            "label": "Sensitivity"
+          },
+          "negative-result": {
+            "label": "Negative Result"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "eval",
+    "name": "Evaluation and generalization",
+    "facets": [
+      {
+        "id": "evalcoverage",
+        "name": "Evaluation coverage",
+        "tags": {
+          "single-task-evaluation": {
+            "label": "Single-Task Evaluation"
+          },
+          "multi-task-evaluation": {
+            "label": "Multi-Task Evaluation",
+            "aliases": "멀티 태스크 평가 다중 과제 평가"
+          },
+          "multi-domain-evaluation": {
+            "label": "Multi-Domain Evaluation"
+          },
+          "multi-embodiment-evaluation": {
+            "label": "Multi-Embodiment Evaluation"
+          }
+        }
+      },
+      {
+        "id": "exposure",
+        "name": "Test exposure",
+        "tags": {
+          "seen": {
+            "label": "Seen"
+          },
+          "held-out": {
+            "label": "Held-Out",
+            "aliases": "보류 홀드아웃"
+          },
+          "zero-shot": {
+            "label": "Zero-Shot",
+            "aliases": "제로샷 제로 샷"
+          },
+          "few-shot": {
+            "label": "Few-Shot",
+            "aliases": "퓨샷"
+          },
+          "in-distribution": {
+            "label": "In-Distribution"
+          },
+          "out-of-distribution": {
+            "label": "Out-of-Distribution"
+          },
+          "one-shot": {
+            "label": "One-Shot"
+          }
+        }
+      },
+      {
+        "id": "unseen",
+        "name": "Held-out factor",
+        "tags": {
+          "unseen-object": {
+            "label": "Unseen Object",
+            "aliases": "미학습 물체 새 물체 미지 물체"
+          },
+          "unseen-category": {
+            "label": "Unseen Category"
+          },
+          "unseen-pose": {
+            "label": "Unseen Pose"
+          },
+          "unseen-task": {
+            "label": "Unseen Task",
+            "aliases": "미학습 과제 미지 과제"
+          },
+          "unseen-scene": {
+            "label": "Unseen Scene"
+          },
+          "unseen-instruction": {
+            "label": "Unseen Instruction"
+          },
+          "unseen-robot": {
+            "label": "Unseen Robot"
+          },
+          "unseen-sensor-model": {
+            "label": "Unseen Sensor Model",
+            "aliases": "미학습 센서 모델 새 센서 기종"
+          },
+          "unseen-sensor-unit": {
+            "label": "Unseen Sensor Unit",
+            "aliases": "미학습 센서 개체 새 센서 개체"
+          },
+          "unseen-material": {
+            "label": "Unseen Material"
+          },
+          "unseen-combination": {
+            "label": "Unseen Combination"
+          },
+          "unseen-layout": {
+            "label": "Unseen Layout"
+          }
+        }
+      },
+      {
+        "id": "heldfrom",
+        "name": "Holdout stage",
+        "tags": {
+          "pretraining-holdout": {
+            "label": "Pretraining Holdout"
+          },
+          "fine-tuning-holdout": {
+            "label": "Fine-Tuning Holdout"
+          },
+          "joint-holdout": {
+            "label": "Joint Holdout"
+          },
+          "evaluation-only-split": {
+            "label": "Evaluation-Only Split"
+          }
+        }
+      },
+      {
+        "id": "protocol",
+        "name": "Evaluation protocol",
+        "tags": {
+          "closed-loop-rollout": {
+            "label": "Closed-Loop Rollout",
+            "aliases": "폐루프 롤아웃 실제 실행 평가"
+          },
+          "open-loop-prediction": {
+            "label": "Open-Loop Prediction"
+          },
+          "offline-evaluation": {
+            "label": "Offline Evaluation",
+            "aliases": "오프라인 평가"
+          },
+          "user-study": {
+            "label": "User Study"
+          },
+          "theoretical-proof": {
+            "label": "Theoretical Proof",
+            "aliases": "이론적 증명"
+          },
+          "manual-rating": {
+            "label": "Manual Rating"
+          },
+          "automated-scoring": {
+            "label": "Automated Scoring"
+          },
+          "qualitative-demo": {
+            "label": "Qualitative Demo"
+          }
+        }
+      },
+      {
+        "id": "ablation",
+        "name": "Control or ablation",
+        "tags": {
+          "vision-only": {
+            "label": "Vision Only"
+          },
+          "with-force-torque": {
+            "label": "With Force/Torque",
+            "aliases": "힘 입력 사용 F/T 사용"
+          },
+          "without-force-torque": {
+            "label": "Without Force/Torque",
+            "aliases": "힘 입력 제거 F/T 제거"
+          },
+          "with-touch": {
+            "label": "With Touch",
+            "aliases": "촉각 사용"
+          },
+          "without-touch": {
+            "label": "Without Touch",
+            "aliases": "촉각 제거"
+          },
+          "shuffled-touch": {
+            "label": "Shuffled Touch"
+          },
+          "sensor-dropout": {
+            "label": "Sensor Dropout"
+          },
+          "frozen-policy": {
+            "label": "Frozen Policy"
+          },
+          "compute-matched": {
+            "label": "Compute-Matched"
+          },
+          "data-matched": {
+            "label": "Data-Matched"
+          },
+          "oracle-state": {
+            "label": "Oracle State"
+          }
+        }
+      },
+      {
+        "id": "robust",
+        "name": "Robustness test",
+        "tags": {
+          "sensor-noise": {
+            "label": "Sensor Noise"
+          },
+          "sensor-failure": {
+            "label": "Sensor Failure"
+          },
+          "force-perturbation": {
+            "label": "Force Perturbation"
+          },
+          "object-perturbation": {
+            "label": "Object Perturbation"
+          },
+          "visual-shift": {
+            "label": "Visual Shift"
+          },
+          "latency-shift": {
+            "label": "Latency Shift"
+          },
+          "calibration-drift": {
+            "label": "Calibration Drift"
+          },
+          "recovery-trial": {
+            "label": "Recovery Trial"
+          }
+        }
+      },
+      {
+        "id": "statistics",
+        "name": "Statistical reporting",
+        "tags": {
+          "multiple-seeds": {
+            "label": "Multiple Seeds"
+          },
+          "confidence-interval": {
+            "label": "Confidence Interval"
+          },
+          "standard-error": {
+            "label": "Standard Error"
+          },
+          "standard-deviation": {
+            "label": "Standard Deviation"
+          },
+          "paired-trials": {
+            "label": "Paired Trials"
+          },
+          "significance-test": {
+            "label": "Significance Test"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "name": "Goals and metrics",
+    "facets": [
+      {
+        "id": "goal",
+        "name": "Improvement target",
+        "tags": {
+          "success-improvement": {
+            "label": "Success Improvement",
+            "aliases": "성공률 향상 개선"
+          },
+          "inference-acceleration": {
+            "label": "Inference Acceleration",
+            "aliases": "추론 가속 속도 개선"
+          },
+          "control-responsiveness": {
+            "label": "Control Responsiveness"
+          },
+          "precision": {
+            "label": "Precision"
+          },
+          "robustness": {
+            "label": "Robustness"
+          },
+          "generalization": {
+            "label": "Generalization"
+          },
+          "sample-efficiency": {
+            "label": "Sample Efficiency"
+          },
+          "compute-efficiency": {
+            "label": "Compute Efficiency"
+          },
+          "contact-safety": {
+            "label": "Contact Safety"
+          },
+          "interpretability": {
+            "label": "Interpretability"
+          },
+          "energy-efficiency": {
+            "label": "Energy Efficiency"
+          }
+        }
+      },
+      {
+        "id": "metric",
+        "name": "Reported metric",
+        "tags": {
+          "success-rate": {
+            "label": "Success Rate",
+            "aliases": [
+              "성공률",
+              "성공 비율"
+            ]
+          },
+          "task-score": {
+            "label": "Task Score"
+          },
+          "latency": {
+            "label": "Latency",
+            "aliases": "지연 시간 지연시간 레이턴시"
+          },
+          "throughput": {
+            "label": "Throughput",
+            "aliases": "처리량"
+          },
+          "policy-frequency": {
+            "label": "Policy Frequency",
+            "aliases": "정책 주파수 제어 주기 Hz"
+          },
+          "cycle-time": {
+            "label": "Cycle Time"
+          },
+          "peak-force": {
+            "label": "Peak Force"
+          },
+          "pose-error": {
+            "label": "Pose Error"
+          },
+          "slip-rate": {
+            "label": "Slip Rate"
+          },
+          "recovery-rate": {
+            "label": "Recovery Rate"
+          },
+          "sample-count": {
+            "label": "Sample Count"
+          },
+          "flops": {
+            "label": "FLOPs"
+          },
+          "memory-footprint": {
+            "label": "Memory Footprint"
+          },
+          "fid": {
+            "label": "FID"
+          },
+          "likelihood": {
+            "label": "Likelihood"
+          },
+          "rmse": {
+            "label": "RMSE"
+          },
+          "r2": {
+            "label": "R²",
+            "aliases": "R2 결정계수"
+          },
+          "intervention-rate": {
+            "label": "Intervention Rate"
+          },
+          "energy": {
+            "label": "Energy"
+          },
+          "training-time": {
+            "label": "Training Time"
+          },
+          "real-robot-success-rate": {
+            "label": "Real-Robot Success Rate",
+            "aliases": [
+              "실물 성공률",
+              "실물 success rate"
+            ],
+            "parent": "success-rate",
+            "match": {
+              "condition": [
+                "evalenv.real-robot"
+              ]
+            }
+          },
+          "simulation-success-rate": {
+            "label": "Simulation Success Rate",
+            "aliases": [
+              "시뮬레이션 성공률",
+              "시뮬레이션 success rate"
+            ],
+            "parent": "success-rate",
+            "match": {
+              "condition": [
+                "evalenv.simulation"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "release",
+    "name": "Resources and reproducibility",
+    "facets": [
+      {
+        "id": "release",
+        "name": "Available resources",
+        "tags": {
+          "open-code": {
+            "label": "Open Code",
+            "aliases": "코드 공개"
+          },
+          "open-weights": {
+            "label": "Open Weights"
+          },
+          "open-data": {
+            "label": "Open Data",
+            "aliases": "데이터 공개"
+          },
+          "training-code": {
+            "label": "Training Code"
+          },
+          "evaluation-code": {
+            "label": "Evaluation Code"
+          },
+          "simulator-assets": {
+            "label": "Simulator Assets"
+          },
+          "hardware-cad": {
+            "label": "Hardware CAD"
+          },
+          "demo-video": {
+            "label": "Demo Video"
+          }
+        }
+      },
+      {
+        "id": "access",
+        "name": "Access conditions",
+        "tags": {
+          "public-download": {
+            "label": "Public Download"
+          },
+          "gated-access": {
+            "label": "Gated Access"
+          },
+          "api-access": {
+            "label": "API Access"
+          },
+          "on-request": {
+            "label": "On Request"
+          }
+        }
+      },
+      {
+        "id": "repro",
+        "name": "Reproduction materials",
+        "tags": {
+          "versioned-split": {
+            "label": "Versioned Split"
+          },
+          "evaluation-script": {
+            "label": "Evaluation Script"
+          },
+          "environment-spec": {
+            "label": "Environment Spec"
+          },
+          "hyperparameters": {
+            "label": "Hyperparameters"
+          },
+          "seeds": {
+            "label": "Seeds"
+          },
+          "per-trial-results": {
+            "label": "Per-Trial Results"
+          }
+        }
+      }
+    ]
+  }
+]

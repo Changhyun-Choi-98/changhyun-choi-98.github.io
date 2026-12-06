@@ -1,0 +1,13 @@
+<li class="taxonomy-node" id="tag-{{ include.node.id | escape }}" data-tax-label="{{ include.node.label | escape }}" data-tax-aliases="{{ include.node.aliases | join: ' ' | escape }}">
+  {% if include.node.children.size > 0 %}
+  <details{% if include.root %} open{% endif %}>
+    <summary{% if include.node.branch_label %} aria-label="{{ include.node.label | escape }}" title="{{ include.node.label | escape }}"{% endif %}>{{ include.node.branch_label | default: include.node.label | escape }}</summary>
+    <ul>{% for child in include.node.children %}
+      {% include paper-taxonomy-node.html node=child %}
+    {% endfor %}</ul>
+  </details>
+  {% else %}
+  <span class="taxonomy-leaf" title="{{ include.node.label | escape }}">{{ include.node.branch_label | default: include.node.label | escape }}</span>
+  {% endif %}
+  <a class="taxonomy-papers" href="{{ '/paper/' | relative_url }}?tag={{ include.node.id | url_encode }}" aria-label="View papers for {{ include.node.label | escape }} ({{ include.node.count }})">View papers <span>{{ include.node.count }}</span></a>
+</li>

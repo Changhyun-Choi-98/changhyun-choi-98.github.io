@@ -1,0 +1,26 @@
+---
+layout: default
+title: Tag hierarchy
+permalink: /paper/tags/
+nav_exclude: true
+search_exclude: true
+has_toc: false
+---
+<section class="papers-view paper-taxonomy" aria-labelledby="taxonomy-title">
+  <a href="{{ '/paper/' | relative_url }}">← Papers</a>
+  <header>
+    <h1 id="taxonomy-title" class="no_anchor">Tag hierarchy</h1>
+    <p>Follow a branch to a specific experimental setup. View papers at any level.</p>
+  </header>
+  <div id="taxonomy-search" hidden>
+    <label class="paper-field" for="taxonomy-query">Find a branch</label>
+    <input id="taxonomy-query" type="search" placeholder="Fingertip, 6D wrench, success rate…" autocomplete="off">
+  </div>
+  <ul class="taxonomy-tree" aria-label="Paper tags">
+    {% for category in site.data.paper_tag_tree %}
+    {% include paper-taxonomy-node.html node=category root=true %}
+    {% endfor %}
+  </ul>
+  <p id="taxonomy-empty" role="status" hidden>No matching tags.</p>
+</section>
+<script src="{{ '/assets/papers/taxonomy.js' | relative_url }}" defer></script>

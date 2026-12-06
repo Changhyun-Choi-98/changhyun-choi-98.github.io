@@ -9,7 +9,7 @@ permalink: /archive/
 
 # Archive
 
-Earlier categories retained for reference. New posts are published under [Papers / Tactile](/paper/tactile/) and [Work Log](/work-log/).
+Earlier categories retained for reference. New posts are published under [Papers](/paper/) and [Work Log](/work-log/).
 
 ## Categories
 {: .text-delta }

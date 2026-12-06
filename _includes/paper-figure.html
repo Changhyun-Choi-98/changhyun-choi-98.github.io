@@ -1,0 +1,8 @@
+{% assign fig = include.figure %}
+{% assign language = include.lang %}
+<figure class="paper-figure">
+  <a href="{{ fig.image | relative_url | escape }}" data-zoom-figure aria-label="{% if language == 'ko' %}그림 확대{% else %}Enlarge figure{% endif %} · {{ fig.alt[language] | escape }}">
+    <img src="{{ fig.image | relative_url | escape }}" alt="{{ fig.alt[language] | escape }}" loading="lazy">
+  </a>
+  <figcaption>{{ fig.caption[language] | escape }} <a href="{{ fig.source | escape }}">{{ fig.locator | escape }}</a></figcaption>
+</figure>

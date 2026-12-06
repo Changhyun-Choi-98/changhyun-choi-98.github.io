@@ -1,0 +1,4 @@
+<p class="{{ include.class | default: 'paper-summary' }}">
+  <span data-paper-lang="en" lang="en">{{ include.article.summary | escape }}</span>
+  <span data-paper-lang="ko" lang="ko">{{ include.article.summary_ko | escape }}</span>
+</p>

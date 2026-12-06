@@ -120,6 +120,8 @@
 
           item.className = "post-outline-item";
           item.setAttribute("role", "listitem");
+          var translation = heading.closest(".paper-brief [data-paper-lang]");
+          if (translation) item.dataset.paperLang = translation.lang;
           link.className = "post-outline-link post-outline-link-level-" + level;
           link.href = "#" + heading.id;
           link.textContent = title;

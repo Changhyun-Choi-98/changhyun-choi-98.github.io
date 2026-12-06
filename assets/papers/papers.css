@@ -1,0 +1,131 @@
+.papers-view, .paper-language, .paper-brief, #paper-zoom {
+  --paper-ink: #1d1d1f;
+  --paper-muted: #626269;
+  --paper-line: #d7d7dc;
+  --paper-surface: #fff;
+  --paper-soft: #f5f5f7;
+  --paper-link: #06c;
+  color: var(--paper-ink);
+}
+html[data-theme="dark"] :is(.papers-view, .paper-language, .paper-brief, #paper-zoom) {
+  --paper-ink: #f5f5f7;
+  --paper-muted: #b3b3bb;
+  --paper-line: #48484e;
+  --paper-surface: #232326;
+  --paper-soft: #303034;
+  --paper-link: #78b7ff;
+}
+.papers-view [hidden] { display: none !important; }
+.papers-view h1 { letter-spacing: -.045em; line-height: 1.12; overflow-wrap: anywhere; }
+.papers-view a { color: var(--paper-link); }
+.paper-library header p, .paper-match, .paper-figure figcaption,
+.paper-tools, .paper-card-date, #paper-count, #paper-empty { color: var(--paper-muted); }
+.paper-hierarchy-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .95rem;
+  border: 1px solid var(--paper-link); border-radius: 1.5rem; font-size: .9rem; font-weight: 600;
+  text-decoration: none;
+}
+.paper-hierarchy-link:hover { background: var(--paper-soft); }
+.paper-tools, .paper-language, .paper-chips, .paper-scope { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+.paper-tools { justify-content: space-between; margin: .8rem 0; }
+.paper-language { gap: .2rem; font-size: .82rem; }
+.paper-language span { margin-right: .35rem; }
+.paper-language button, .paper-chips :is(button,a), .paper-zoom-tools button {
+  border: 1px solid var(--paper-line); border-radius: 1.4rem; background: var(--paper-surface);
+  color: var(--paper-ink); font: inherit; font-size: .82rem; line-height: 1.4;
+  padding: .32rem .68rem; text-decoration: none; cursor: pointer;
+}
+.paper-language button[aria-pressed="true"], .paper-chips button[aria-pressed="true"] {
+  background: var(--paper-ink); color: var(--paper-surface); border-color: var(--paper-ink);
+}
+.papers-view :is(a,button,input,select,summary):focus-visible, .paper-language button:focus-visible, #paper-zoom button:focus-visible {
+  outline: 3px solid var(--paper-link); outline-offset: 2px;
+}
+html:not([data-paper-language="ko"]) [data-paper-lang="ko"],
+html[data-paper-language="ko"] [data-paper-lang="en"] { display: none !important; }
+.post-meta .paper-language { margin-inline-start: auto; }
+.post-meta .post-tags a { text-decoration: none; }
+.paper-more-tags { max-width: 100%; }
+.paper-more-tags summary { cursor: pointer; }
+.paper-field, .paper-filter-fields label { font-size: .88rem; font-weight: 600; display: block; }
+.paper-library input[type="search"], .paper-library select, #taxonomy-query {
+  display: block; width: 100%; margin: .3rem 0 .6rem; min-height: 2.65rem;
+  padding: .5rem .7rem; font: inherit; color: var(--paper-ink); background: var(--paper-surface);
+  border: 1px solid var(--paper-line); border-radius: .6rem;
+}
+.paper-filter-panel { border-block: 1px solid var(--paper-line); padding: .65rem 0; }
+.papers-view summary { cursor: pointer; font-weight: 600; }
+.paper-filter-fields { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem; margin-top: .75rem; }
+.paper-facet { padding: .5rem 0; }
+.paper-facet h3 { font-size: .85rem; margin: 0 0 .35rem; letter-spacing: 0; }
+.paper-facet p, .paper-scope, #paper-count, .paper-match { font-size: .85rem; }
+#paper-active:not(:empty) { margin-top: .7rem; }
+.paper-scope { gap: .35rem .85rem; border: 0; margin: .7rem 0; padding: 0; }
+.paper-scope legend { font-weight: 600; margin-bottom: .2rem; }
+.papers-view .paper-cards { list-style: none; padding: 0; }
+.papers-view .paper-cards > li { display: flex; gap: 1rem; padding: 1rem 0; margin: 0; border-top: 1px solid var(--paper-line); }
+.papers-view .paper-cards > li::before { content: none; }
+.paper-thumb { flex: 0 0 min(20%, 8rem); align-self: flex-start; }
+.paper-thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper-soft); border-radius: .4rem; }
+.paper-card-copy { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.paper-card-copy h2 { margin: 0; font-size: 1.15rem; letter-spacing: -.02em; }
+.paper-summary, .paper-match { margin: .45rem 0; line-height: 1.55; }
+.paper-figure { margin: 1.1rem 0; }
+.paper-figure img { width: auto; max-width: 100%; max-height: 42rem; height: auto; display: block; margin-inline: auto; cursor: zoom-in; }
+.paper-figure figcaption { font-size: .85rem; margin-top: .35rem; }
+#paper-zoom { width: 94vw; max-width: 100rem; max-height: 94dvh; padding: .8rem; border: 1px solid var(--paper-line); background: var(--paper-surface); border-radius: .8rem; }
+#paper-zoom::backdrop { background: rgb(0 0 0 / 66%); }
+.paper-zoom-tools { display: flex; justify-content: flex-end; gap: .45rem; margin-bottom: .5rem; }
+.paper-zoom-image { max-height: 78dvh; overflow: auto; }
+.paper-zoom-image img { display: block; width: 100%; height: auto; }
+.paper-zoom-image.is-original img { width: auto; max-width: none; }
+#paper-refinements { margin: .4rem 0 .85rem; }
+#paper-refinements .paper-chips > span { font-size: .82rem; color: var(--paper-muted); }
+.paper-taxonomy { --branch-indent: 1.3rem; --tree-action: 7.7rem; max-width: 56rem; }
+.paper-taxonomy header p { margin: .4rem 0 1.35rem; color: var(--paper-muted); }
+#taxonomy-search { max-width: 35rem; margin-bottom: 1.4rem; }
+.paper-taxonomy .taxonomy-tree, .paper-taxonomy .taxonomy-node ul { list-style: none; padding: 0; margin: 0; }
+.paper-taxonomy .taxonomy-node { position: relative; margin: 0; padding: 0; }
+.paper-taxonomy .taxonomy-node::before { content: none; }
+.taxonomy-tree > .taxonomy-node { border-top: 1px solid var(--paper-line); padding-block: .3rem; }
+.taxonomy-tree > .taxonomy-node:last-child { border-bottom: 1px solid var(--paper-line); }
+.paper-taxonomy .taxonomy-node ul { margin-left: .62rem; }
+.taxonomy-node ul > .taxonomy-node { padding-left: var(--branch-indent); }
+.paper-taxonomy .taxonomy-node ul > li::before, .paper-taxonomy .taxonomy-node ul > li::after {
+  content: ""; position: absolute; left: 0; margin: 0; pointer-events: none;
+}
+.paper-taxonomy .taxonomy-node ul > li::before { top: 0; height: 100%; border-left: 1px solid var(--paper-line); }
+.paper-taxonomy .taxonomy-node ul > li:nth-last-child(1 of :not([hidden]))::before { height: 22px; }
+.paper-taxonomy .taxonomy-node ul > li::after { top: 22px; width: calc(var(--branch-indent) - .17rem); border-top: 1px solid var(--paper-line); }
+.paper-taxonomy summary, .taxonomy-leaf {
+  display: flex; align-items: center; min-height: 44px; gap: .48rem; padding: .35rem .22rem;
+  margin-right: var(--tree-action); box-sizing: border-box; overflow-wrap: anywhere; line-height: 1.35;
+  font-size: .92rem; font-weight: 500;
+}
+.paper-taxonomy summary { list-style: none; border-radius: .35rem; }
+.paper-taxonomy summary::-webkit-details-marker { display: none; }
+.paper-taxonomy summary:hover, .taxonomy-node:target > details > summary, .taxonomy-node:target > .taxonomy-leaf { background: var(--paper-soft); }
+.paper-taxonomy summary::before {
+  content: ""; width: .44rem; height: .44rem; flex: none; margin-inline: .2rem .16rem;
+  border: solid var(--paper-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
+}
+.paper-taxonomy details[open] > summary::before { transform: rotate(45deg); }
+.taxonomy-tree > li > details > summary { font-size: 1.08rem; font-weight: 650; letter-spacing: -.015em; }
+.taxonomy-leaf { color: var(--paper-muted); }
+.taxonomy-papers {
+  position: absolute; right: 0; top: 0; display: inline-flex; justify-content: flex-end; align-items: center;
+  box-sizing: border-box; width: var(--tree-action); min-height: 44px; gap: .4rem; padding: 0 .2rem;
+  font-size: .8rem; white-space: nowrap; text-decoration: none;
+}
+.taxonomy-tree > li > .taxonomy-papers { top: .3rem; }
+.taxonomy-papers:hover { text-decoration: underline; }
+.taxonomy-papers span { min-width: 1.7em; border-radius: .4em; background: var(--paper-soft); color: var(--paper-muted); text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 36rem) {
+  .paper-taxonomy { --branch-indent: .7rem; --tree-action: 6.8rem; }
+  .paper-taxonomy .taxonomy-node ul { margin-left: .35rem; }
+  #taxonomy-query { font-size: 1rem; }
+  .paper-filter-fields { grid-template-columns: 1fr; gap: 0; }
+  .paper-library select, .paper-library input[type="search"] { font-size: 1rem; }
+  .papers-view .paper-cards > li { flex-direction: column; gap: .45rem; }
+  .paper-thumb { width: 7rem; }
+}

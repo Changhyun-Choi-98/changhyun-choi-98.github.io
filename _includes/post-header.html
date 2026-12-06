@@ -7,7 +7,18 @@
     {% if page.date %}
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
     {% endif %}
-    {% if page.tags %}
+    {% if page.layout == "paper-brief" %}
+      <span class="post-tags">
+        {% for tag in page.card_tags %}<a href="{{ '/paper/' | relative_url }}?tag={{ tag[0] | url_encode }}"><code>{{ tag[1] | escape }}</code></a>{% endfor %}
+      </span>
+      {% assign more_count = page.catalog_tags.size | minus: page.card_tags.size %}
+      {% if more_count > 0 %}
+        <details class="paper-more-tags"><summary>+{{ more_count }} tags</summary>
+          <span class="post-tags">{% for tag in page.catalog_tags %}{% assign key = tag[0] %}{% unless page.card_tags[key] %}<a href="{{ '/paper/' | relative_url }}?tag={{ key | url_encode }}"><code>{{ tag[1] | escape }}</code></a>{% endunless %}{% endfor %}</span>
+        </details>
+      {% endif %}
+      {% include paper-language.html %}
+    {% elsif page.tags %}
       <span class="post-tags">
         {% for tag in page.tags %}
           <code>{{ tag | escape }}</code>{% unless forloop.last %} {% endunless %}
@@ -15,7 +26,9 @@
       </span>
     {% endif %}
   </div>
-  {% if page.summary %}
+  {% if page.layout == "paper-brief" %}
+    {% include paper-summary.html article=page class="post-summary" %}
+  {% elsif page.summary %}
     <p class="post-summary">{{ page.summary | escape }}</p>
   {% endif %}
 </header>

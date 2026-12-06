@@ -1,6 +1,8 @@
 {%- if page.nav_exclude == true and page.section -%}
   {%- assign post_pages = site.pages | where: "section", page.section -%}
-  {%- if page.subcategory -%}
+  {%- if page.layout == "paper-brief" -%}
+    {%- assign post_pages = post_pages | where: "layout", "paper-brief" -%}
+  {%- elsif page.subcategory -%}
     {%- assign post_pages = post_pages | where: "subcategory", page.subcategory -%}
   {%- endif -%}
   {%- assign post_pages = post_pages | sort_pages_by_date -%}
@@ -36,7 +38,9 @@
     {%- assign list_url_parts = page.url | split: "/" | pop -%}
     {%- assign list_url = list_url_parts | join: "/" | append: "/" -%}
     {%- assign list_href = list_url | relative_url -%}
-    {%- if list_page_number > 1 -%}
+    {%- if page.layout == "paper-brief" -%}
+      {%- assign list_href = "/paper/" | relative_url -%}
+    {%- elsif list_page_number > 1 -%}
       {%- assign list_href = list_href | append: "?page=" | append: list_page_number -%}
     {%- endif -%}
 

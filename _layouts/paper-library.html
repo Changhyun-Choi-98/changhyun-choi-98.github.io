@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign papers = site.pages | where: "layout", "paper-brief" | sort_pages_by_date %}
+<section class="papers-view paper-library" aria-labelledby="papers-title">
+  <header>
+    <h1 id="papers-title" class="no_anchor">Papers</h1>
+    <p>Find papers by research question, method, or experimental setup.</p>
+  </header>
+  <div class="paper-tools">
+    <a class="paper-hierarchy-link" href="{{ '/paper/tags/' | relative_url }}">Browse tag hierarchy</a>
+    {% include paper-language.html %}
+  </div>
+  <div id="paper-filters" hidden>
+    <label class="paper-field" for="paper-query">Search papers</label>
+    <input id="paper-query" type="search" placeholder="Title, acronym, or tag" autocomplete="off">
+    <div id="paper-refinements" hidden></div>
+    <details class="paper-filter-panel"><summary>Browse tags</summary>
+      <div class="paper-filter-fields">
+        <label>Category<select id="paper-category"></select></label>
+        <label>Find a tag<input id="paper-tag-query" type="search" placeholder="Search all categories" autocomplete="off"></label>
+      </div>
+      <div id="paper-tag-options"></div>
+    </details>
+    <div class="paper-chips" id="paper-active" aria-label="Selected tags"></div>
+    <fieldset class="paper-scope"><legend>Match tags within</legend>
+      <label><input type="radio" name="paper-scope" value="condition" checked> Same experiment or dataset</label>
+      <label><input type="radio" name="paper-scope" value="paper"> Whole paper</label>
+    </fieldset>
+  </div>
+  <p id="paper-count" role="status">{{ papers.size }} {% if papers.size == 1 %}paper{% else %}papers{% endif %}</p>
+  <ul class="paper-cards">
+    {% for article in papers %}
+    <li data-paper-card data-title="{{ article.title | escape }}" data-aliases="{{ article.aliases | join: ' ' | escape }}" data-id="{{ article.paper_id | escape }}" data-rows="{{ article.catalog_rows | jsonify | escape }}">
+      {% if article.figures.first %}<a class="paper-thumb" href="{{ article.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ article.figures.first.image | relative_url | escape }}" alt="" loading="lazy"></a>{% endif %}
+      <div class="paper-card-copy">
+        <h2 class="no_anchor"><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+        <small class="paper-card-date">Added <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%b %d, %Y" }}</time></small>
+        {% include paper-summary.html article=article %}
+        <div class="paper-chips">{% for tag in article.card_tags %}<a href="?tag={{ tag[0] | url_encode }}" data-paper-tag="{{ tag[0] | escape }}">{{ tag[1] | escape }}</a>{% endfor %}</div>
+        <p class="paper-match" hidden></p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <p id="paper-empty"{% if papers.size > 0 %} hidden{% endif %}>{% if papers.size == 0 %}No papers have been added to this collection yet.{% else %}No papers match these filters.{% endif %}</p>
+</section>
+<script type="application/json" id="paper-registry">{{ site.data.paper_tag_tree | jsonify | replace: '<', '\u003c' }}</script>
+<script src="{{ '/assets/papers/catalog.js' | relative_url }}" defer></script>

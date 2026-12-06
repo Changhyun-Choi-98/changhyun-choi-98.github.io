@@ -1,0 +1,42 @@
+{
+  "method": {
+    "name": "Method or model",
+    "headings": ["Mechanism", "Evidence"],
+    "focus": "Trace inputs, supervision and execution. Compare the proposed change with the strongest relevant baseline under the same conditions."
+  },
+  "dataset": {
+    "name": "Dataset",
+    "headings": ["Collection and Coverage", "Validation"],
+    "focus": "Describe the unit, acquisition, labels and split. Show what the data enables on a held-out or downstream evaluation."
+  },
+  "benchmark": {
+    "name": "Benchmark",
+    "headings": ["Tasks and Protocol", "What the Benchmark Reveals"],
+    "focus": "Explain tasks, observations, splits and scoring. Give a result that separates methods or changes how a reader should interpret the score."
+  },
+  "audit": {
+    "name": "Audit",
+    "headings": ["Audit Design", "Findings"],
+    "focus": "Name the audited claim, control and intervention. Show the result before and after the intervention, then discuss confounds."
+  },
+  "analysis": {
+    "name": "Empirical analysis or replication",
+    "headings": ["Question and Controls", "Findings"],
+    "focus": "Explain competing explanations, the comparison that distinguishes them and the conditions under which the conclusion holds."
+  },
+  "system": {
+    "name": "System, hardware or tool",
+    "headings": ["System Design", "Operating Conditions"],
+    "focus": "Trace the system or sensor interface. Report reliability, latency, precision or calibration on the actual device or workload."
+  },
+  "theory": {
+    "name": "Theory",
+    "headings": ["Result and Assumptions", "Implications"],
+    "focus": "State what follows under which assumptions. Use one example, counterexample or empirical check to show its scope."
+  },
+  "synthesis": {
+    "name": "Survey or position",
+    "headings": ["Organizing Argument", "Evidence and Open Questions"],
+    "focus": "Show the organizing distinction, one concrete example on each side and what evidence supports or challenges it."
+  }
+}

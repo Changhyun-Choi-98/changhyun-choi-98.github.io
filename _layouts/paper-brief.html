@@ -1,0 +1,22 @@
+---
+layout: post
+---
+<aside class="series-preface">
+  <ul>
+    <li><strong>Authors:</strong> {{ page.authors | join: ", " | escape }}</li>
+    {% if page.affiliations %}<li><strong>Affiliations:</strong> {{ page.affiliations | join: " · " | escape }}</li>{% endif %}
+    <li><strong>Links:</strong> <a href="{{ page.paper_url | escape }}">{% if page.paper_id contains "arxiv:" %}arXiv{% else %}Paper{% endif %}{% if page.paper_version %} {{ page.paper_version | escape }}{% endif %}</a>{% for link in page.resource_links %}, <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}</li>
+    {% if page.published_on %}<li><strong>{% if page.paper_id contains "arxiv:" %}arXiv Submitted{% else %}Published{% endif %}:</strong> <time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: "%Y-%m-%d" }}</time></li>{% endif %}
+    {% if page.venue %}<li><strong>Venue:</strong> {{ page.venue | escape }}</li>{% endif %}
+  </ul>
+</aside>
+{% assign translation = content | split: "<!-- paper:ko -->" %}
+<article class="paper-brief">
+  <section data-paper-lang="en" lang="en">{{ translation[0] }}</section>
+  <section data-paper-lang="ko" lang="ko">{{ translation[1] }}</section>
+</article>
+{% include comments.html %}
+<dialog id="paper-zoom" aria-label="Enlarged figure">
+  <div class="paper-zoom-tools"><button type="button" data-zoom-size aria-pressed="false">Actual size</button><button type="button" data-zoom-close>Close</button></div>
+  <div class="paper-zoom-image"><img alt=""></div>
+</dialog>

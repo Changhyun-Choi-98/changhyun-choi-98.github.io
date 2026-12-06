@@ -15,7 +15,7 @@
       <input name="nickname" type="text" maxlength="60" autocomplete="nickname">
     </label>
     <div data-google-button hidden></div>
-    <label>Comment
+    <label><span data-body-label>Comment</span>
       <textarea name="body" rows="3" maxlength="2000" required></textarea>
     </label>
     <button type="submit" class="btn btn-primary">Post comment</button>
@@ -25,5 +25,5 @@
   <ol class="comment-list" aria-label="Comments, newest first"></ol>
   <button type="button" data-load class="btn" hidden>Load older comments</button>
 </section>
-<script src="{{ '/assets/comments/comments.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/comments/comments.js' | relative_url }}?v=2" defer></script>
 {% endif %}

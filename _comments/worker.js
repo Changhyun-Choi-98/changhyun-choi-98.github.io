@@ -1,11 +1,15 @@
 import { createRemoteJWKSet, errors, jwtVerify } from "jose";
 
 const googleKeys = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
-const publicFields = "id, author, verified, body, created";
+const publicFields = "id, parent_id AS parentId, author, verified, body, created";
 const pageSize = 25;
 
 function problem(status, message) {
   return Response.json({ error: message }, { status });
+}
+
+function isCommentId(value) {
+  return Number.isSafeInteger(value) && value > 0;
 }
 
 async function readDraft(request) {
@@ -78,7 +82,7 @@ async function notify(env, id) {
   // Atomically claim delivery so the immediate send and the retry job cannot race.
   const row = await env.DB.prepare(
     "UPDATE comments SET mail_due = unixepoch() + 600 WHERE id = ? AND mail_due <= unixepoch() " +
-    "RETURNING author, verified, body, post_title, post_path"
+    "RETURNING author, verified, body, post_title, post_path, parent_id"
   ).bind(id).first();
   if (!row) return;
   try {
@@ -87,7 +91,7 @@ async function notify(env, id) {
     await env.MAIL.send({
       from: env.MAIL_FROM,
       to: env.NOTIFY_TO,
-      subject: "New comment on " + row.post_title,
+      subject: (row.parent_id === null ? "New comment on " : "New reply on ") + row.post_title,
       text: row.author + (row.verified ? " (Google account)" : "") + "\n\n" + row.body + "\n\n" + link.href,
     });
     await env.DB.prepare("UPDATE comments SET mail_due = NULL WHERE id = ?").bind(id).run();
@@ -109,10 +113,14 @@ async function handle(request, env, ctx) {
 
   if (request.method === "GET") {
     const before = Number(url.searchParams.get("before") ?? Number.MAX_SAFE_INTEGER);
-    if (!Number.isSafeInteger(before) || before < 1) return problem(400, "Invalid comment page.");
+    if (!isCommentId(before)) return problem(400, "Invalid comment page.");
+    const parentId = url.searchParams.has("parentId") ? Number(url.searchParams.get("parentId")) : null;
+    if (parentId !== null && !isCommentId(parentId)) return problem(400, "Invalid reply target.");
     const { results } = await env.DB.prepare(
-      `SELECT ${publicFields} FROM comments WHERE thread = ? AND id < ? ORDER BY id DESC LIMIT ?`
-    ).bind(thread, before, pageSize + 1).all();
+      `SELECT ${publicFields}, (SELECT COUNT(*) FROM comments AS child ` +
+      "WHERE child.thread = c.thread AND child.parent_id = c.id) AS replyCount " +
+      "FROM comments AS c WHERE c.thread = ? AND c.parent_id IS ? AND c.id < ? ORDER BY c.id DESC LIMIT ?"
+    ).bind(thread, parentId, before, pageSize + 1).all();
     const comments = results.slice(0, pageSize);
     return Response.json({
       comments,
@@ -124,6 +132,8 @@ async function handle(request, env, ctx) {
   const limit = await env.POST_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "local" });
   if (!limit.success) return problem(429, "Please wait a minute before posting again.");
   const draft = await readDraft(request);
+  const parentId = draft.parentId ?? null;
+  if (parentId !== null && !isCommentId(parentId)) return problem(400, "Invalid reply target.");
   const author = await commentAuthor(request, draft, env.GOOGLE_CLIENT_ID);
   const registry = await fetch(new URL("/assets/comments/threads.json", env.SITE_ORIGIN), {
     cf: { cacheEverything: true, cacheTtl: 60 },
@@ -135,9 +145,11 @@ async function handle(request, env, ctx) {
   const [title, path] = posts[thread];
   const body = draft.body.trim();
   const saved = await env.DB.prepare(
-    "INSERT INTO comments (thread, request_id, author, verified, body, post_title, post_path) " +
-    `VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (thread, request_id) DO NOTHING RETURNING ${publicFields}`
-  ).bind(thread, draft.requestId, author.name, author.verified, body, title, path).first();
+    "INSERT INTO comments (thread, request_id, author, verified, body, post_title, post_path, parent_id) " +
+    "SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8 WHERE ?8 IS NULL " +
+    "OR EXISTS (SELECT 1 FROM comments WHERE thread = ?1 AND id = ?8) " +
+    `ON CONFLICT (thread, request_id) DO NOTHING RETURNING ${publicFields}`
+  ).bind(thread, draft.requestId, author.name, author.verified, body, title, path, parentId).first();
   if (saved) {
     ctx.waitUntil(notify(env, saved.id));
     return Response.json(saved, { status: 201 });
@@ -145,7 +157,9 @@ async function handle(request, env, ctx) {
   const existing = await env.DB.prepare(
     `SELECT ${publicFields} FROM comments WHERE thread = ? AND request_id = ?`
   ).bind(thread, draft.requestId).first();
-  if (existing.author !== author.name || existing.verified !== author.verified || existing.body !== body) {
+  if (!existing) return problem(404, "The comment you are replying to is unavailable.");
+  if (existing.parentId !== parentId || existing.author !== author.name ||
+      existing.verified !== author.verified || existing.body !== body) {
     return problem(409, "This submission ID was already used for another comment.");
   }
   return Response.json(existing);

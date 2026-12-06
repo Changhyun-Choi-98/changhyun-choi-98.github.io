@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
@@ -11,7 +11,10 @@ const clientId = "blog-test.apps.googleusercontent.com";
 
 function setup(t, jwk) {
   const db = new DatabaseSync(":memory:");
-  db.exec(readFileSync(new URL("./migrations/0001_comments.sql", import.meta.url), "utf8"));
+  const migrations = new URL("./migrations/", import.meta.url);
+  for (const file of readdirSync(migrations).sort()) {
+    db.exec(readFileSync(new URL(file, migrations), "utf8"));
+  }
   t.after(() => db.close());
   const prepare = (sql) => {
     const statement = db.prepare(sql);
@@ -30,7 +33,7 @@ function setup(t, jwk) {
   };
   t.mock.method(globalThis, "fetch", async (url) => {
     if (String(url) === origin + "/assets/comments/threads.json") {
-      return Response.json({ article: ["Example post", "/paper/example/"] });
+      return Response.json({ article: ["Example post", "/paper/example/"], another: ["Another post", "/another/"] });
     }
     assert.equal(String(url), "https://www.googleapis.com/oauth2/v3/certs");
     return Response.json({ keys: [jwk] });
@@ -77,17 +80,66 @@ test("verified names come from a signed Google credential for this blog", async 
     new SignJWT({ name: "Google reader", email_verified: verified })
       .setProtectedHeader({ alg: "RS256", kid: jwk.kid }).setSubject("test-reader")
       .setIssuer("https://accounts.google.com").setAudience(audience).setExpirationTime(expiration).sign(privateKey);
-  const post = (token) => request("thread=article", { ...draft("google"), name: "Ignored" }, {
+  const post = (token, parentId) => request("thread=article", { ...draft("google"), name: "Ignored", parentId }, {
     Authorization: "Bearer " + token,
   });
   const verified = await post(await issue(clientId));
   assert.equal(verified.status, 201);
-  assert.deepEqual(await verified.json().then(({ author, verified }) => [author, verified]), ["Google reader", 1]);
+  const root = await verified.json();
+  assert.deepEqual([root.author, root.verified], ["Google reader", 1]);
+  const reply = await (await post(await issue(clientId), root.id)).json();
+  assert.deepEqual([reply.parentId, reply.verified], [root.id, 1]);
   for (const token of [await issue("other-app"), await issue(clientId, 1), await issue(clientId, "5m", false)]) {
     assert.equal((await post(token)).status, 401);
   }
   assert.equal((await request("thread=article", draft("google"))).status, 401);
-  assert.equal(sent.length, 1);
+  assert.equal(sent.length, 2);
+});
+
+test("replies stay with their parent and post, including on retry", async (t) => {
+  const { request, sent } = setup(t);
+  const root = await (await request("thread=article", draft())).json();
+  const data = { ...draft("nickname"), name: "Reader", parentId: root.id };
+  const responses = await Promise.all([request("thread=article", data), request("thread=article", data)]);
+  assert.deepEqual(responses.map((r) => r.status).sort(), [200, 201]);
+  const reply = await responses[0].json();
+  const nested = await (await request("thread=article", { ...draft(), parentId: reply.id })).json();
+  const list = async (query) => (await (await request(query)).json()).comments.map(
+    ({ id, parentId, replyCount }) => [id, parentId, replyCount]
+  );
+  assert.deepEqual(await list("thread=article"), [[root.id, null, 1]]);
+  assert.deepEqual(await list("thread=article&parentId=" + root.id), [[reply.id, root.id, 1]]);
+  assert.deepEqual(await list("thread=article&parentId=" + reply.id), [[nested.id, reply.id, 0]]);
+  assert.deepEqual(await list("thread=another&parentId=" + root.id), []);
+  assert.equal((await request("thread=another", { ...draft(), parentId: root.id })).status, 404);
+  assert.equal((await request("thread=article", { ...draft(), parentId: 9999 })).status, 404);
+  for (const parentId of [0, -1, 1.5, "1", false]) {
+    assert.equal((await request("thread=article", { ...draft(), parentId })).status, 400);
+  }
+  assert.equal((await request("thread=article&parentId=bad")).status, 400);
+  assert.equal((await request("thread=article", { ...data, parentId: null })).status, 409);
+  assert.equal((await request("thread=article", { ...data, parentId: nested.id })).status, 409);
+  assert.deepEqual(sent.map((mail) => mail.subject), ["New comment on Example post", "New reply on Example post", "New reply on Example post"]);
+  assert.ok(sent.every((mail) => mail.to === recipient));
+});
+
+test("replies are paged independently of other branches and top-level comments", async (t) => {
+  const { request } = setup(t);
+  const root = await (await request("thread=article", draft())).json();
+  const other = await (await request("thread=article", draft())).json();
+  const ids = [];
+  for (let i = 0; i < 27; i++) {
+    ids.push((await (await request("thread=article", { ...draft(), parentId: root.id })).json()).id);
+  }
+  await request("thread=article", { ...draft(), parentId: other.id });
+  const query = "thread=article&parentId=" + root.id;
+  const first = await (await request(query)).json();
+  const second = await (await request(query + "&before=" + first.before)).json();
+  assert.equal(first.comments.length, 25);
+  assert.equal(second.before, null);
+  assert.deepEqual([...first.comments, ...second.comments].map((row) => row.id), ids.reverse());
+  const roots = await (await request("thread=article")).json();
+  assert.deepEqual(roots.comments.map((row) => [row.id, row.replyCount]), [[other.id, 1], [root.id, 27]]);
 });
 
 test("failed email is retried independently of the saved comment", async (t) => {

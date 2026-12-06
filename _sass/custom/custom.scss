@@ -505,7 +505,21 @@ html[data-theme="dark"] {
   .comment-list p { margin: $sp-1 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .comment-list strong { overflow-wrap: anywhere; }
   .comment-list small, .comment-list time { margin-left: $sp-2; font-size: 0.8em; }
-  [data-status]:empty { display: none; }
+  .comment-action {
+    padding: $sp-1 0;
+    border: 0;
+    background: transparent;
+    color: $link-color;
+    font: inherit;
+    cursor: pointer;
+  }
+  .comment-action:hover { text-decoration: underline; }
+  .comment-reply-context { overflow-wrap: anywhere; }
+  .comment-reply-context .comment-action { margin-inline-start: $sp-2; }
+  .comment-list details > summary { width: fit-content; color: $link-color; cursor: pointer; }
+  .comment-list .comment-list { margin: $sp-2 0 0; padding-inline-start: $sp-3; border-inline-start: $border $border-color; }
+  .comment-list .comment-list .comment-list .comment-list { padding-inline-start: 0; border-inline-start: 0; }
+  [role="status"]:empty { display: none; }
 }
 
 .post-navigation {

@@ -401,11 +401,11 @@
         "tags": {
           "proposed-method": {
             "label": "Proposed Method",
-            "aliases": "제안 방법"
+            "aliases": ["제안 방법", "제안 모델"]
           },
           "baseline": {
             "label": "Baseline",
-            "aliases": "기준선 비교 모델 베이스라인"
+            "aliases": ["기준선", "비교 모델", "비교군", "베이스라인"]
           },
           "ablation": {
             "label": "Ablation",
@@ -424,16 +424,84 @@
           "openvla": {
             "label": "OpenVLA"
           },
+          "pi": {
+            "label": "π",
+            "aliases": ["pi", "π family", "pi family", "Physical Intelligence", "파이"]
+          },
           "pi0": {
-            "label": "π0",
-            "aliases": "pi0 pi zero 파이제로 파이0"
+            "label": "π₀",
+            "aliases": ["pi0", "pi zero", "π₀-base", "pi0-base", "파이제로", "파이0"],
+            "parent": "pi"
           },
           "pi0-5": {
-            "label": "π0.5",
-            "aliases": "pi0.5 pi05 파이제로점오"
+            "label": "π₀.₅",
+            "aliases": ["pi0.5", "pi05", "π0.5-FT", "pi0.5-FT", "파이제로점오"],
+            "parent": "pi"
+          },
+          "pi0-fast": {
+            "label": "π₀-FAST",
+            "aliases": ["pi0-fast", "pi0 fast"],
+            "parent": "pi"
+          },
+          "gr00t": {
+            "label": "GR00T",
+            "aliases": ["Isaac GR00T", "NVIDIA GR00T", "Groot", "그루트"]
           },
           "gr00t-n1": {
-            "label": "GR00T N1"
+            "label": "GR00T N1",
+            "aliases": ["Isaac GR00T N1", "Groot N1"],
+            "parent": "gr00t"
+          },
+          "gr00t-n1-5": {
+            "label": "GR00T N1.5",
+            "aliases": ["Isaac GR00T N1.5", "Groot N1.5"],
+            "parent": "gr00t"
+          },
+          "gr00t-n1-6": {
+            "label": "GR00T N1.6",
+            "aliases": ["Isaac GR00T N1.6", "Groot N1.6"],
+            "parent": "gr00t"
+          },
+          "gr00t-n1-7": {
+            "label": "GR00T N1.7",
+            "aliases": ["Isaac GR00T N1.7", "Groot N1.7"],
+            "parent": "gr00t"
+          },
+          "qwen": {
+            "label": "Qwen",
+            "aliases": ["큐웬", "큐원"]
+          },
+          "qwen-vl": {
+            "label": "Qwen-VL",
+            "aliases": ["Qwen VL"],
+            "parent": "qwen"
+          },
+          "qwen2-5-vl": {
+            "label": "Qwen2.5-VL",
+            "aliases": ["Qwen 2.5 VL"],
+            "parent": "qwen-vl"
+          },
+          "qwen3-vl": {
+            "label": "Qwen3-VL",
+            "aliases": ["Qwen 3 VL"],
+            "parent": "qwen-vl"
+          },
+          "dinov2": {
+            "label": "DINOv2",
+            "aliases": ["DINO v2"]
+          },
+          "paligemma": {
+            "label": "PaliGemma",
+            "aliases": ["Pali Gemma"]
+          },
+          "cosmos": {
+            "label": "Cosmos",
+            "aliases": ["NVIDIA Cosmos"]
+          },
+          "cosmos-predict2": {
+            "label": "Cosmos-Predict2",
+            "aliases": ["Cosmos Predict 2"],
+            "parent": "cosmos"
           },
           "octo": {
             "label": "Octo"
@@ -449,9 +517,204 @@
             "label": "Diffusion Policy",
             "aliases": "DP 디퓨전 정책"
           },
+          "bpp": {
+            "label": "Behavior Prompting Policy",
+            "aliases": ["BPP", "BPP*"]
+          },
+          "rdp": {
+            "label": "Reactive Diffusion Policy",
+            "aliases": ["RDP"]
+          },
+          "vitacformer": {
+            "label": "ViTacFormer"
+          },
           "mip": {
             "label": "MIP",
             "aliases": "minimum iterative policy minimal iterative policy 반복 정책"
+          }
+        }
+      },
+      {
+        "id": "lineage",
+        "name": "Backbone of the proposed method",
+        "tags": {
+          "reused": {
+            "label": "Reused Backbone",
+            "aliases": ["existing model backbone", "backbone reuse", "기존 모델 기반", "백본 재사용"]
+          },
+          "pretrained": {
+            "label": "Pretrained Backbone",
+            "aliases": ["pretrained backbone reuse", "사전학습 백본", "pretrained model adaptation"],
+            "parent": "reused"
+          },
+          "foundation-vla": {
+            "label": "Foundation VLA Backbone",
+            "aliases": ["pretrained VLA", "VLA backbone", "foundation VLA 기반", "VLA 기반"],
+            "parent": "pretrained"
+          },
+          "vlm": {
+            "label": "VLM Backbone",
+            "aliases": ["pretrained VLM", "vision-language backbone", "VLM 기반"],
+            "parent": "pretrained"
+          },
+          "llm": {
+            "label": "LLM Backbone",
+            "aliases": ["pretrained LLM", "language model backbone", "LLM 기반"],
+            "parent": "pretrained"
+          },
+          "world-model": {
+            "label": "World Model Backbone",
+            "aliases": ["pretrained world model", "world model 기반", "월드 모델 기반"],
+            "parent": "pretrained"
+          },
+          "vision-encoder": {
+            "label": "Vision Encoder Backbone",
+            "aliases": ["pretrained vision encoder", "visual backbone", "vision encoder 기반"],
+            "parent": "pretrained"
+          },
+          "pi-based": {
+            "label": "π-based",
+            "aliases": ["pi-based", "pi backbone", "π backbone", "π 기반", "pi 기반", "파이 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.pi"]
+            }
+          },
+          "pi0-based": {
+            "label": "π₀-based",
+            "aliases": ["pi0-based", "pi0 backbone", "π₀ 기반", "pi0 기반"],
+            "parent": "pi-based",
+            "match": {
+              "backbone": ["modelname.pi0"]
+            }
+          },
+          "pi0-5-based": {
+            "label": "π₀.₅-based",
+            "aliases": ["pi0.5-based", "pi05-based", "pi0.5 backbone", "π₀.₅ 기반", "pi0.5 기반"],
+            "parent": "pi-based",
+            "match": {
+              "backbone": ["modelname.pi0-5"]
+            }
+          },
+          "pi0-fast-based": {
+            "label": "π₀-FAST-based",
+            "aliases": ["π₀-FAST backbone", "π₀-FAST 기반", "pi0 fast based", "pi0 fast 기반"],
+            "parent": "pi-based",
+            "match": {
+              "backbone": ["modelname.pi0-fast"]
+            }
+          },
+          "gr00t-based": {
+            "label": "GR00T-based",
+            "aliases": ["GR00T backbone", "Groot-based", "GR00T 기반", "그루트 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.gr00t"]
+            }
+          },
+          "gr00t-n1-based": {
+            "label": "GR00T N1-based",
+            "aliases": ["GR00T N1 backbone", "GR00T N1 기반"],
+            "parent": "gr00t-based",
+            "match": {
+              "backbone": ["modelname.gr00t-n1"]
+            }
+          },
+          "gr00t-n1-5-based": {
+            "label": "GR00T N1.5-based",
+            "aliases": ["GR00T N1.5 backbone", "GR00T N1.5 기반"],
+            "parent": "gr00t-based",
+            "match": {
+              "backbone": ["modelname.gr00t-n1-5"]
+            }
+          },
+          "gr00t-n1-6-based": {
+            "label": "GR00T N1.6-based",
+            "aliases": ["GR00T N1.6 backbone", "GR00T N1.6 기반"],
+            "parent": "gr00t-based",
+            "match": {
+              "backbone": ["modelname.gr00t-n1-6"]
+            }
+          },
+          "gr00t-n1-7-based": {
+            "label": "GR00T N1.7-based",
+            "aliases": ["GR00T N1.7 backbone", "GR00T N1.7 기반"],
+            "parent": "gr00t-based",
+            "match": {
+              "backbone": ["modelname.gr00t-n1-7"]
+            }
+          },
+          "qwen-based": {
+            "label": "Qwen-based",
+            "aliases": ["Qwen backbone", "Qwen 기반", "큐웬 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.qwen"]
+            }
+          },
+          "qwen-vl-based": {
+            "label": "Qwen-VL-based",
+            "aliases": ["Qwen VL backbone", "Qwen VL 기반"],
+            "parent": "qwen-based",
+            "match": {
+              "backbone": ["modelname.qwen-vl"]
+            }
+          },
+          "qwen2-5-vl-based": {
+            "label": "Qwen2.5-VL-based",
+            "aliases": ["Qwen2.5-VL backbone", "Qwen2.5-VL 기반"],
+            "parent": "qwen-vl-based",
+            "match": {
+              "backbone": ["modelname.qwen2-5-vl"]
+            }
+          },
+          "qwen3-vl-based": {
+            "label": "Qwen3-VL-based",
+            "aliases": ["Qwen3-VL backbone", "Qwen3-VL 기반"],
+            "parent": "qwen-vl-based",
+            "match": {
+              "backbone": ["modelname.qwen3-vl"]
+            }
+          },
+          "openvla-based": {
+            "label": "OpenVLA-based",
+            "aliases": ["OpenVLA backbone", "OpenVLA 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.openvla"]
+            }
+          },
+          "dinov2-based": {
+            "label": "DINOv2-based",
+            "aliases": ["DINOv2 backbone", "DINOv2 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.dinov2"]
+            }
+          },
+          "paligemma-based": {
+            "label": "PaliGemma-based",
+            "aliases": ["PaliGemma backbone", "PaliGemma 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.paligemma"]
+            }
+          },
+          "cosmos-predict2-based": {
+            "label": "Cosmos-Predict2-based",
+            "aliases": ["Cosmos-Predict2 backbone", "Cosmos-Predict2 기반"],
+            "parent": "cosmos-based",
+            "match": {
+              "backbone": ["modelname.cosmos-predict2"]
+            }
+          },
+          "cosmos-based": {
+            "label": "Cosmos-based",
+            "aliases": ["Cosmos backbone", "Cosmos 기반"],
+            "parent": "reused",
+            "match": {
+              "backbone": ["modelname.cosmos"]
+            }
           }
         }
       }
@@ -1962,7 +2225,7 @@
           },
           "fine-tuning": {
             "label": "Fine-Tuning",
-            "aliases": "파인튜닝 미세조정 fine tuning finetune"
+            "aliases": ["파인튜닝", "미세조정", "fine tuning", "fine-tuned", "finetune", "finetuning"]
           },
           "post-training": {
             "label": "Post-Training"
@@ -1978,8 +2241,20 @@
       },
       {
         "id": "adapt",
-        "name": "Parameter adaptation",
+        "name": "Model adaptation",
         "tags": {
+          "module-addition": {
+            "label": "Module Addition",
+            "aliases": ["added module", "module augmentation", "모듈 추가"]
+          },
+          "input-extension": {
+            "label": "Input Modality Extension",
+            "aliases": ["new input modality", "modality extension", "입력 modality 추가"]
+          },
+          "architecture-reuse": {
+            "label": "Architecture Reuse",
+            "aliases": ["architecture adaptation", "architecture 재사용", "구조 재사용"]
+          },
           "full-fine-tuning": {
             "label": "Full Fine-Tuning",
             "aliases": "전체 미세조정 풀 파인튜닝"
@@ -1998,7 +2273,7 @@
           },
           "frozen-backbone": {
             "label": "Frozen Backbone",
-            "aliases": "동결 백본"
+            "aliases": ["frozen encoder", "frozen feature extractor", "동결 백본"]
           }
         }
       },

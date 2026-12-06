@@ -34,11 +34,8 @@ paper_tags:
   - contribution.model
   - contribution.dataset
   - artifact.policy
-  - family.vla
-  - modelscope.foundation-model
   - goal.success-improvement
   - learning.imitation-learning
-  - trainstage.fine-tuning
   - embodiment.fixed-base-arm
   - armcount.single-arm
   - eef.adaptive-gripper
@@ -52,65 +49,87 @@ paper_tags:
   - release.training-code
   - release.open-data
   - release.demo-video
-featured_tags: [goal.success-improvement, family.vla, signal.estimated-tcp-6d-wrench, backbone.mixture-of-experts]
+featured_tags: [goal.success-improvement, lineage.pi0-based, signal.estimated-tcp-6d-wrench, backbone.mixture-of-experts]
 conditions:
   - label: "Real robot · plug insertion · ForceVLA · 16/20"
     source: "Sections 4–5, Fig. 5 and Table 4"
-    tags: [methodrole.proposed-method, evalenv.real-robot, metric.success-rate, task.insertion, protocol.closed-loop-rollout, traincoverage.single-task-training,
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.input-extension, evalenv.real-robot, metric.success-rate, task.insertion, protocol.closed-loop-rollout, traincoverage.single-task-training,
            backbone.mixture-of-experts, backbone.transformer, fusion.late-fusion, fusion.gating, fusion.token-injection, mechanism.flow-matching, objective.velocity-prediction,
            inference.multi-step, inference.sampling, execution.action-chunking, action.cartesian-pose, action.gripper-command]
     sensors: &wrench
       - [modality.force-torque, signal.6d-wrench, origin.estimated, reference.tcp, granularity.end-effector, frame.world-frame, use.policy-input, stage.training-and-inference, ablation.with-force-torque]
   - label: "Real robot · USB insertion · ForceVLA · 5/20"
     source: "Sections 4–5, Fig. 5 and Table 4"
-    tags: [methodrole.proposed-method, evalenv.real-robot, metric.success-rate, task.insertion, protocol.closed-loop-rollout, traincoverage.single-task-training,
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.input-extension, evalenv.real-robot, metric.success-rate, task.insertion, protocol.closed-loop-rollout, traincoverage.single-task-training,
            backbone.mixture-of-experts, backbone.transformer, fusion.late-fusion, fusion.gating, fusion.token-injection, mechanism.flow-matching, objective.velocity-prediction,
            inference.multi-step, inference.sampling, execution.action-chunking, action.cartesian-pose, action.gripper-command]
     sensors: *wrench
   - label: "Real robot · bottle pumping · ForceVLA · 67%"
     source: "Section 5.1 and Fig. 5"
-    tags: [methodrole.proposed-method, evalenv.real-robot, metric.success-rate, scenario.tabletop, protocol.closed-loop-rollout, traincoverage.single-task-training,
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.input-extension, evalenv.real-robot, metric.success-rate, scenario.tabletop, protocol.closed-loop-rollout, traincoverage.single-task-training,
            backbone.mixture-of-experts, backbone.transformer, fusion.late-fusion, fusion.gating, fusion.token-injection, mechanism.flow-matching, objective.velocity-prediction,
            inference.multi-step, inference.sampling, execution.action-chunking, action.cartesian-pose, action.gripper-command]
     sensors: *wrench
   - label: "Real robot · board wiping · ForceVLA · 64% motion / 27% full erasure"
     source: "Section 5.1 and Fig. 5"
-    tags: [methodrole.proposed-method, evalenv.real-robot, metric.success-rate, task.wiping, task.tool-use, protocol.closed-loop-rollout, traincoverage.single-task-training,
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.input-extension, evalenv.real-robot, metric.success-rate, task.wiping, task.tool-use, protocol.closed-loop-rollout, traincoverage.single-task-training,
            backbone.mixture-of-experts, backbone.transformer, fusion.late-fusion, fusion.gating, fusion.token-injection, mechanism.flow-matching, objective.velocity-prediction,
            inference.multi-step, inference.sampling, execution.action-chunking, action.cartesian-pose, action.gripper-command]
     sensors: *wrench
   - label: "Real robot · cucumber peeling · ForceVLA · 100%"
     source: "Section 5.1 and Fig. 5"
-    tags: [methodrole.proposed-method, evalenv.real-robot, metric.success-rate, task.tool-use, protocol.closed-loop-rollout, traincoverage.single-task-training,
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.input-extension, evalenv.real-robot, metric.success-rate, task.tool-use, protocol.closed-loop-rollout, traincoverage.single-task-training,
            backbone.mixture-of-experts, backbone.transformer, fusion.late-fusion, fusion.gating, fusion.token-injection, mechanism.flow-matching, objective.velocity-prediction,
            inference.multi-step, inference.sampling, execution.action-chunking, action.cartesian-pose, action.gripper-command]
     sensors: *wrench
   - label: "Real robot · plug insertion · π₀-base with wrench in state · 12/20"
     source: "Section 5.1 and Fig. 5"
-    tags: [methodrole.baseline, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, fusion.concatenation, mechanism.flow-matching, protocol.closed-loop-rollout]
+    tags: [methodrole.baseline, family.vla, modelscope.foundation-model, trainstage.fine-tuning, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, fusion.concatenation, adapt.input-extension, mechanism.flow-matching, protocol.closed-loop-rollout]
     sensors: *wrench
   - label: "Real robot · USB insertion · π₀-base with wrench in state · 1/20"
     source: "Section 5.1 and Fig. 5"
-    tags: [methodrole.baseline, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, fusion.concatenation, mechanism.flow-matching, protocol.closed-loop-rollout]
+    tags: [methodrole.baseline, family.vla, modelscope.foundation-model, trainstage.fine-tuning, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, fusion.concatenation, adapt.input-extension, mechanism.flow-matching, protocol.closed-loop-rollout]
     sensors: *wrench
   - label: "Real robot · plug insertion · π₀-base without force · 9/20"
     source: "Section 5.1 and Fig. 5"
-    tags: [methodrole.baseline, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, mechanism.flow-matching, ablation.without-force-torque, protocol.closed-loop-rollout]
+    tags: [methodrole.baseline, family.vla, modelscope.foundation-model, trainstage.fine-tuning, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, mechanism.flow-matching, ablation.without-force-torque, protocol.closed-loop-rollout]
   - label: "Real robot · USB insertion · π₀-base without force · 1/20"
     source: "Section 5.1 and Fig. 5"
-    tags: [methodrole.baseline, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, mechanism.flow-matching, ablation.without-force-torque, protocol.closed-loop-rollout]
+    tags: [methodrole.baseline, family.vla, modelscope.foundation-model, trainstage.fine-tuning, evalenv.real-robot, metric.success-rate, task.insertion, modelname.pi0, mechanism.flow-matching, ablation.without-force-torque, protocol.closed-loop-rollout]
+  - label: "Real robot · π₀-FAST baseline with wrench in state"
+    source: "Section 5.1 and Fig. 5"
+    tags: [methodrole.baseline, family.vla, modelscope.foundation-model, modelname.pi0-fast, evalenv.real-robot, metric.success-rate, fusion.concatenation, adapt.input-extension, protocol.closed-loop-rollout]
+    sensors: *wrench
+  - label: "Real robot · π₀-FAST baseline without force"
+    source: "Section 5.1 and Fig. 5"
+    tags: [methodrole.baseline, family.vla, modelscope.foundation-model, modelname.pi0-fast, evalenv.real-robot, metric.success-rate, ablation.without-force-torque, protocol.closed-loop-rollout]
   - label: "Partially occluded plug insertion · ForceVLA"
     source: "Section 5.3, Fig. 6 and Table 2"
-    tags: [methodrole.proposed-method, evalenv.real-robot, metric.success-rate, task.insertion, object.occlusion, robust.visual-shift, protocol.closed-loop-rollout,
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.input-extension, evalenv.real-robot, metric.success-rate, task.insertion, object.occlusion, robust.visual-shift, protocol.closed-loop-rollout,
            backbone.mixture-of-experts, backbone.transformer, fusion.late-fusion, fusion.gating, fusion.token-injection, mechanism.flow-matching, objective.velocity-prediction,
            inference.multi-step, inference.sampling, execution.action-chunking, action.cartesian-pose, action.gripper-command]
     sensors: *wrench
   - label: "Bottle, plug, USB and board wiping · one multi-task ForceVLA policy"
     source: "Proceedings Appendix D, Table 5"
-    tags: [methodrole.proposed-method, evalenv.real-robot, metric.success-rate, traincoverage.multi-task-training, evalcoverage.multi-task-evaluation, task.insertion, task.wiping, protocol.closed-loop-rollout,
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.input-extension, evalenv.real-robot, metric.success-rate, traincoverage.multi-task-training, evalcoverage.multi-task-evaluation, task.insertion, task.wiping, protocol.closed-loop-rollout,
            backbone.mixture-of-experts, backbone.transformer, fusion.late-fusion, fusion.gating, fusion.token-injection, mechanism.flow-matching, objective.velocity-prediction,
            inference.multi-step, inference.sampling, execution.action-chunking, action.cartesian-pose, action.gripper-command]
     sensors: *wrench
+  - label: "Released training configuration · π₀-base checkpoint · LoRA on the VLM and action expert"
+    source: "Official ForceVLA code at 79de88f, training/config.py, lines 811–823"
+    base_model: modelname.pi0
+    tags: [methodrole.proposed-method, family.vla, modelscope.foundation-model, lineage.foundation-vla, trainstage.fine-tuning, adapt.module-addition, adapt.lora]
+  - label: "π₀ vision-language component · PaliGemma encodes RGB and instruction before FVLMoE"
+    source: "Sections 3–4, Fig. 3 and released forcevla_lora configuration"
+    base_model: modelname.paligemma
+    tags: [methodrole.proposed-method, family.vlm, modelscope.foundation-model, lineage.vlm, trainstage.fine-tuning, adapt.lora, adapt.module-addition, modality.rgb, modality.language, fusion.late-fusion]
   - label: "ForceVLA-Data · synchronized robot demonstrations"
     source: "Section 4.3 and Appendix A"
     tags: [datasource.real-world-data, datasource.robot-demonstrations, collectionmethod.teleoperation, dataunit.trajectory, alignment.time-synchronized, resourcerole.introduced, resourcerole.fine-tuning-source]

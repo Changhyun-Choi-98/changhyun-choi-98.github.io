@@ -6,7 +6,7 @@ module PaperCatalog
 
     def initialize(sections)
       @labels, @nodes, @ancestors, @matches = {}, {}, {}, {}
-      @rules = { "sensor" => [], "condition" => [] }
+      @rules = { "sensor" => [], "condition" => [], "backbone" => [] }
       @roots = sections.map do |section|
         category = node("category:#{section.fetch('id')}", section.fetch("name"))
         section.fetch("facets").each do |facet|
@@ -54,6 +54,9 @@ module PaperCatalog
       common = expand(shared)
       (conditions.empty? ? [{}] : conditions).flat_map do |condition|
         context = common + expand(Array(condition["tags"]), "condition")
+        if (base = condition["base_model"])
+          context.concat(expand(["lineage.reused", base], "backbone"))
+        end
         sensors = Array(condition["sensors"])
         (sensors.empty? ? [[]] : sensors).map do |sensor|
           signals = expand(sensor, "sensor")
@@ -119,19 +122,26 @@ module PaperCatalog
         validate_translations(page.content, headings, fail_post)
 
         shared = Array(data["paper_tags"]) | POST_LANGUAGE_TAGS
+        fail_post.call("record backbone tags on a proposed-method condition") if shared.any? { |id| id.start_with?("lineage.") }
         pick = "collection.editors-pick"
         shared << pick if data["editor_pick"] == true && !shared.include?(pick)
         conditions = Array(data["conditions"])
         ids = (shared + conditions.flat_map do |row|
           fail_post.call("each condition needs a label and a source") if row["label"].to_s.empty? || row["source"].to_s.empty?
           fail_post.call("sensors must contain one tag array per sensor") unless Array(row["sensors"]).all? { |sensor| sensor.is_a?(Array) }
-          Array(row["tags"]) + Array(row["sensors"]).flatten
+          tags = Array(row["tags"])
+          base = row["base_model"]
+          if base || tags.any? { |tag| tag.start_with?("lineage.") }
+            fail_post.call("a backbone needs a proposed-method condition of its own") unless tags.include?("methodrole.proposed-method") && !tags.include?("methodrole.baseline")
+          end
+          fail_post.call("base_model needs one registered modelname ID") if base && !(base.is_a?(String) && base.start_with?("modelname.") && labels.key?(base))
+          tags + Array(base) + Array(row["sensors"]).flatten
         end).uniq
         fail_post.call("select at least one catalog tag") if (ids - POST_LANGUAGE_TAGS).empty?
         missing = ids.reject { |id| labels.key?(id) }
         fail_post.call("unregistered tags: #{missing.join(', ')}") unless missing.empty?
         assigned = ids.select { |id| taxonomy.computed?(id) }
-        fail_post.call("record the underlying sensor or experiment evidence for #{assigned.join(', ')}") unless assigned.empty?
+        fail_post.call("record the underlying sensor, experiment or backbone evidence for #{assigned.join(', ')}") unless assigned.empty?
         fail_post.call("Editor's Pick requires the owner's selection (editor_pick: true)") if ids.include?(pick) && data["editor_pick"] != true
         rows = taxonomy.evidence_rows(shared, conditions)
         data["catalog_rows"] = rows

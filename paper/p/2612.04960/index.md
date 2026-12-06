@@ -58,61 +58,70 @@ featured_tags:
 conditions:
 - label: "Real robot · Type-C insertion · ACT · exploratory demos · wrist F/T · 16/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.with-force-torque]
   sensors: &wrist_ft
     - [modality.force-torque, signal.6d-wrench, site.wrist, origin.measured, use.policy-input]
 - label: "Real robot · Triangle insertion · ACT · exploratory demos · wrist F/T · 14/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.with-force-torque]
   sensors: *wrist_ft
 - label: "Real robot · Peg-Gear assembly · ACT · exploratory demos · wrist F/T · 10/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.with-force-torque]
   sensors: *wrist_ft
 - label: "Real robot · Type-C insertion · ACT · exploratory demos · no F/T · 13/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.without-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.without-force-torque]
 - label: "Real robot · Triangle insertion · ACT · exploratory demos · no F/T · 11/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.without-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.without-force-torque]
 - label: "Real robot · Peg-Gear assembly · ACT · exploratory demos · no F/T · 7/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.without-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.without-force-torque]
 - label: "Real robot · Type-C insertion · ACT · direct demos · wrist F/T · 6/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.with-force-torque]
   sensors: *wrist_ft
 - label: "Real robot · Triangle insertion · ACT · direct demos · wrist F/T · 5/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.with-force-torque]
   sensors: *wrist_ft
 - label: "Real robot · Peg-Gear assembly · ACT · direct demos · wrist F/T · 3/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.with-force-torque]
   sensors: *wrist_ft
 - label: "Real robot · Type-C insertion · ACT · direct demos · no F/T · 6/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.without-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.type-c-insertion, metric.success-rate, ablation.without-force-torque]
 - label: "Real robot · Triangle insertion · ACT · direct demos · no F/T · 3/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.without-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.triangle-insertion, metric.success-rate, ablation.without-force-torque]
 - label: "Real robot · Peg-Gear assembly · ACT · direct demos · no F/T · 1/20"
   source: Table V
-  tags: [evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.without-force-torque]
+  tags: [methodrole.baseline, evalenv.real-robot, modelname.act, armmodel.flexiv-rizon-4s, taskname.peg-gear-assembly, metric.success-rate, ablation.without-force-torque]
 - label: "MuJoCo simulation · FINEST ten-task average · ACT · direct vs exploratory demos · 10.3% to 68.4%"
   source: Table III
-  tags: [evalenv.simulation, sim.mujoco, modelname.act, metric.success-rate, taskname.peg-in-hole, taskname.triangle-insertion, taskname.type-c-insertion, taskname.peg-gear-assembly, statistics.multiple-seeds, statistics.confidence-interval]
+  tags: [methodrole.baseline, evalenv.simulation, sim.mujoco, modelname.act, metric.success-rate, taskname.peg-in-hole, taskname.triangle-insertion, taskname.type-c-insertion, taskname.peg-gear-assembly, statistics.multiple-seeds, statistics.confidence-interval]
 - label: "MuJoCo simulation · exploratory demos · ACT with wrist F/T"
   source: Fig. 5, lower panel
-  tags: [evalenv.simulation, sim.mujoco, modelname.act, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.simulation, sim.mujoco, modelname.act, metric.success-rate, ablation.with-force-torque]
   sensors: &sim_wrist
     - [modality.force-torque, signal.6d-wrench, site.wrist, origin.simulated, use.policy-input]
 - label: "MuJoCo simulation · FINEST ten-task average · Diffusion Policy · direct vs exploratory demos · 11.2% to 68.1%"
   source: Table III
-  tags: [evalenv.simulation, sim.mujoco, modelname.diffusion-policy, mechanism.diffusion, metric.success-rate, taskname.peg-in-hole, taskname.triangle-insertion, taskname.type-c-insertion, taskname.peg-gear-assembly, statistics.multiple-seeds, statistics.confidence-interval]
+  tags: [methodrole.baseline, evalenv.simulation, sim.mujoco, modelname.diffusion-policy, mechanism.diffusion, metric.success-rate, taskname.peg-in-hole, taskname.triangle-insertion, taskname.type-c-insertion, taskname.peg-gear-assembly, statistics.multiple-seeds, statistics.confidence-interval]
+- label: "MuJoCo simulation · pretrained π₀.₅ baseline · ten-task average · direct 15.5% vs exploratory 72.3%"
+  source: "Section IV-A and Table III"
+  tags: [methodrole.baseline, modelname.pi0-5, family.vla, modelscope.foundation-model, trainstage.fine-tuning, traincoverage.single-task-training, evalenv.simulation, sim.mujoco, metric.success-rate, taskname.peg-in-hole, taskname.triangle-insertion, taskname.type-c-insertion, taskname.peg-gear-assembly, statistics.multiple-seeds]
+- label: "MuJoCo simulation · ViTacFormer built on ACT · direct 12.2% vs exploratory 77.7%"
+  source: "Section IV-A and Table III"
+  tags: [methodrole.baseline, modelname.vitacformer, modelname.act, adapt.architecture-reuse, traincoverage.single-task-training, evalenv.simulation, sim.mujoco, metric.success-rate]
+- label: "MuJoCo simulation · Reactive Diffusion Policy built on Diffusion Policy · direct 13.7% vs exploratory 76.6%"
+  source: "Section IV-A and Table III"
+  tags: [methodrole.baseline, modelname.rdp, modelname.diffusion-policy, adapt.architecture-reuse, traincoverage.single-task-training, evalenv.simulation, sim.mujoco, metric.success-rate]
 - label: "MuJoCo simulation · exploratory demos · Diffusion Policy with wrist F/T"
   source: Fig. 5, lower panel
-  tags: [evalenv.simulation, sim.mujoco, modelname.diffusion-policy, mechanism.diffusion, metric.success-rate, ablation.with-force-torque]
+  tags: [methodrole.baseline, evalenv.simulation, sim.mujoco, modelname.diffusion-policy, mechanism.diffusion, metric.success-rate, ablation.with-force-torque]
   sensors: *sim_wrist
 figures:
 - image: /paper/p/2612.04960/images/finest-real-setup.png
@@ -161,7 +170,7 @@ A clean trajectory shows a successful insertion. When the part hits an edge, the
 
 | Setting and tasks | Comparison | Success rate |
 | --- | --- | --- |
-| **Simulation · FINEST** in MuJoCo. Ten tasks across peg-in-hole, connectors, charger insertion and gears. | Direct vs exploratory demonstrations, 100 demos per task and regime. Three training seeds, 100 rollouts per seed. | Ten-task average for ACT **10.3% → 68.4%**, for Diffusion Policy **11.2% → 68.1%**. [Table III](https://arxiv.org/html/2612.04960v1#S3.T3) |
+| **Simulation · FINEST** in MuJoCo. Ten tasks across peg-in-hole, connectors, charger insertion and gears. | Direct vs exploratory demonstrations, 100 demos per task and regime. Three training seeds, 100 rollouts per seed. | Ten-task average for ACT **10.3% → 68.4%**, for Diffusion Policy **11.2% → 68.1%**, and for fine-tuned π₀.₅ **15.5% → 72.3%**. [Table III](https://arxiv.org/html/2612.04960v1#S3.T3) |
 | **Real robot · hardware validation.** Flexiv Rizon 4s with wrist F/T, ACT. Triangle insertion, Type-C insertion and peg-gear assembly. | Exploratory demos in both groups. Toggle wrist F/T at the policy input, 20 trials per task and condition. | Across three tasks **51.7% → 66.7%**. On Type-C alone **13/20 → 16/20**. With direct demos both Type-C groups scored 6/20. [Table V](https://arxiv.org/html/2612.04960v1#S4.T5) |
 
 {% assign evidence_figure = page.figures[1] %}
@@ -193,7 +202,7 @@ FINEST studies recovery after contact by varying the corrective actions in the d
 
 | 실험 환경과 task | 비교 조건 | Success rate |
 | --- | --- | --- |
-| **Simulation · FINEST**. MuJoCo에서 peg-in-hole, connector, charger insertion, gear 계열의 task 10개를 평가했다. | Task와 조건마다 demonstration 100개로 학습했다. Direct demo와 exploratory demo를 비교했고, training seed 3개에서 각각 rollout 100회를 실행했다. | 10개 task 평균은 ACT **10.3% → 68.4%**, Diffusion Policy **11.2% → 68.1%**였다. [Table III](https://arxiv.org/html/2612.04960v1#S3.T3) |
+| **Simulation · FINEST**. MuJoCo에서 peg-in-hole, connector, charger insertion, gear 계열의 task 10개를 평가했다. | Task와 조건마다 demonstration 100개로 학습했다. Direct demo와 exploratory demo를 비교했고, training seed 3개에서 각각 rollout 100회를 실행했다. | 10개 task 평균은 ACT **10.3% → 68.4%**, Diffusion Policy **11.2% → 68.1%**, pretrained checkpoint에서 fine-tuning한 π₀.₅ **15.5% → 72.3%**였다. [Table III](https://arxiv.org/html/2612.04960v1#S3.T3) |
 | **Real robot · hardware validation**. Flexiv Rizon 4s와 wrist F/T로 triangle insertion, Type-C insertion, peg-gear assembly를 평가했다. | ACT와 exploratory demo를 고정하고 wrist F/T를 policy input에 넣었을 때와 뺐을 때를 비교했다. Task별로 조건당 20회다. | Wrist F/T를 추가하자 세 task 평균은 **51.7% → 66.7%**, Type-C는 **13/20 → 16/20**이었다. Direct demo로 학습한 Type-C는 두 조건 모두 6/20이었다. [Table V](https://arxiv.org/html/2612.04960v1#S4.T5) |
 
 {% assign evidence_figure = page.figures[1] %}

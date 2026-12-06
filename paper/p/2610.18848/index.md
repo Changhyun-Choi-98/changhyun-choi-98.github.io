@@ -22,25 +22,41 @@ summary: "CTP turns one demonstration into a contact prompt. A frozen policy rea
 summary_ko: "CTP는 demonstration 한 편에서 contact prompt를 만들고, 양쪽 fingertip에서 각각 실측한 6D wrench와 optical deformation map을 읽어 동작을 조절한다. 처음 보는 물체 9개에서 success rate는 78.7%, 가장 높은 baseline은 65.7%였다."
 paper_format: method
 paper_tags: [domain.robotics, topic.robot-manipulation, topic.contact-rich-manipulation, topic.tactile-sensing, contribution.method, artifact.policy, learning.imitation-learning, goal.success-improvement, goal.generalization, armcount.single-arm, armmodel.xarm-7, morphology.two-finger, cameraview.external-camera, cameraview.multi-view]
-featured_tags: [signal.measured-fingertip-6d-wrench, exposure.one-shot, mechanism.flow-matching, evalenv.real-robot]
+featured_tags: [signal.measured-fingertip-6d-wrench, exposure.one-shot, mechanism.flow-matching, lineage.dinov2-based, evalenv.real-robot]
 conditions:
   - label: "Real robot · one-shot wiping on unseen objects · CTP"
-    source: "Section IV and Table I"
-    tags: [evalenv.real-robot, task.wiping, unseen.unseen-object, exposure.one-shot, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, fusion.cross-attention, execution.action-chunking, execution.receding-horizon, modality.rgb, modality.proprioception]
+    source: "Sections III-B1 and IV, Table I"
+    base_model: modelname.dinov2
+    tags: [methodrole.proposed-method, family.vision-encoder, lineage.vision-encoder, adapt.frozen-backbone, evalenv.real-robot, task.wiping, unseen.unseen-object, exposure.one-shot, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, fusion.cross-attention, execution.action-chunking, execution.receding-horizon, modality.rgb, modality.proprioception]
     sensors: &contact
       - [site.fingertip, modality.force-torque, signal.6d-wrench, origin.measured, granularity.per-finger, use.policy-input, stage.training-and-inference]
       - [site.fingertip, sensor.optical-tactile, modality.touch, signal.deformation-field, granularity.per-finger, use.policy-input, stage.training-and-inference]
   - label: "Real robot · one-shot cap rotation on unseen objects · CTP"
-    source: "Section IV and Table I"
-    tags: [evalenv.real-robot, unseen.unseen-object, exposure.one-shot, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, fusion.cross-attention, execution.action-chunking, execution.receding-horizon, modality.rgb, modality.proprioception]
+    source: "Sections III-B1 and IV, Table I"
+    base_model: modelname.dinov2
+    tags: [methodrole.proposed-method, family.vision-encoder, lineage.vision-encoder, adapt.frozen-backbone, evalenv.real-robot, unseen.unseen-object, exposure.one-shot, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, fusion.cross-attention, execution.action-chunking, execution.receding-horizon, modality.rgb, modality.proprioception]
     sensors: *contact
   - label: "Real robot · one-shot insertion on unseen objects · CTP"
-    source: "Section IV and Table I"
-    tags: [evalenv.real-robot, task.insertion, unseen.unseen-object, exposure.one-shot, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, fusion.cross-attention, execution.action-chunking, execution.receding-horizon, modality.rgb, modality.proprioception]
+    source: "Sections III-B1 and IV, Table I"
+    base_model: modelname.dinov2
+    tags: [methodrole.proposed-method, family.vision-encoder, lineage.vision-encoder, adapt.frozen-backbone, evalenv.real-robot, task.insertion, unseen.unseen-object, exposure.one-shot, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, fusion.cross-attention, execution.action-chunking, execution.receding-horizon, modality.rgb, modality.proprioception]
     sensors: *contact
   - label: "Real robot · wiping with contact height shifted by ±2 cm · full online contact"
-    source: "Fig. 7"
-    tags: [evalenv.real-robot, task.wiping, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, robust.object-perturbation]
+    source: "Section III-B1 and Fig. 7"
+    base_model: modelname.dinov2
+    tags: [methodrole.proposed-method, family.vision-encoder, lineage.vision-encoder, adapt.frozen-backbone, evalenv.real-robot, task.wiping, protocol.closed-loop-rollout, metric.success-rate, mechanism.flow-matching, robust.object-perturbation]
+    sensors: *contact
+  - label: "Real robot · π₀.₅-FT baseline · one reference for test-time fine-tuning · 37.0%"
+    source: "Section IV-A3 and Table I"
+    tags: [methodrole.baseline, modelname.pi0-5, family.vla, modelscope.foundation-model, adapt.input-extension, trainstage.post-training, trainstage.fine-tuning, trainstage.test-time-adaptation, evalenv.real-robot, exposure.one-shot, unseen.unseen-object, task.wiping, task.insertion, metric.success-rate, protocol.closed-loop-rollout]
+    sensors: *contact
+  - label: "Real robot · DP-FT baseline · one reference for test-time fine-tuning · 40.7%"
+    source: "Section IV-A3 and Table I"
+    tags: [methodrole.baseline, modelname.diffusion-policy, adapt.input-extension, trainstage.fine-tuning, trainstage.test-time-adaptation, evalenv.real-robot, exposure.one-shot, unseen.unseen-object, task.wiping, task.insertion, metric.success-rate, protocol.closed-loop-rollout]
+    sensors: *contact
+  - label: "Real robot · BPP* baseline · Behavior Prompting Policy extended with bilateral contact inputs · 65.7%"
+    source: "Section IV-A3 and Table I"
+    tags: [methodrole.baseline, modelname.bpp, adapt.input-extension, evalenv.real-robot, exposure.one-shot, unseen.unseen-object, task.wiping, task.insertion, metric.success-rate, protocol.closed-loop-rollout]
     sensors: *contact
 figures:
   - image: /paper/p/2610.18848/images/ctp-architecture.png
@@ -82,7 +98,7 @@ A light wipe and a heavy wipe can trace the same path. CTP represents the refere
 
 | Evaluation | Main result |
 | --- | --- |
-| Nine unseen objects, four references per object, three trials per reference (108 trials per method). Success requires task completion and matching the demonstrated behavior. | CTP **78.7%**, BPP* **65.7%**, DP-FT **40.7%**, π₀.₅-FT **37.0%**. On insertion object C, BPP* reached 41.7% and CTP 33.3%. [Table I](https://arxiv.org/pdf/2610.18848v1#page=6) |
+| Nine unseen objects, four references per object, three trials per reference (108 trials per method). Success requires task completion and matching the demonstrated behavior. | CTP **78.7%**, BPP* **65.7%**, DP-FT **40.7%**, π₀.₅-FT **37.0%**. Both FT baselines fine-tune on the single reference before evaluation. On insertion object C, BPP* reached 41.7% and CTP 33.3%. [Table I](https://arxiv.org/pdf/2610.18848v1#page=6) |
 | Wiping on a training object, with contact height shifted by ±2 cm. The reference stays available in both variants. | **95.8%** with live contact and **20.8%** with live contact removed. Both reached 100% at nominal height. [Fig. 7](https://arxiv.org/pdf/2610.18848v1#page=7) |
 
 {% assign hardware = page.figures[1] %}
@@ -123,7 +139,7 @@ CTP preserves each finger’s contact history so the policy can compare live con
 
 | 평가 조건 | 핵심 결과 |
 | --- | --- |
-| 처음 보는 물체 9개, 물체당 reference 4개, reference당 3회로 방법마다 총 108회. Task를 끝내고 demonstration의 강도·방향까지 맞춰야 성공이다. | CTP **78.7%**, BPP* **65.7%**, DP-FT **40.7%**, π₀.₅-FT **37.0%**였다. Insertion 물체 C에서는 BPP* 41.7%, CTP 33.3%였다. [Table I](https://arxiv.org/pdf/2610.18848v1#page=6) |
+| 처음 보는 물체 9개, 물체당 reference 4개, reference당 3회로 방법마다 총 108회. Task를 끝내고 demonstration의 강도·방향까지 맞춰야 성공이다. | CTP **78.7%**, BPP* **65.7%**, DP-FT **40.7%**, π₀.₅-FT **37.0%**였다. 두 FT baseline은 평가 전에 reference 한 개로 fine-tuning했다. Insertion 물체 C에서는 BPP* 41.7%, CTP 33.3%였다. [Table I](https://arxiv.org/pdf/2610.18848v1#page=6) |
 | 학습에 쓴 wiping 물체의 contact 높이를 ±2 cm 바꿨다. 두 조건 모두 같은 reference를 볼 수 있다. | 실행 중 contact를 읽으면 **95.8%**, 해당 입력을 끄면 **20.8%**였다. 원래 높이에서는 둘 다 100%였다. [Fig. 7](https://arxiv.org/pdf/2610.18848v1#page=7) |
 
 {% assign hardware = page.figures[1] %}

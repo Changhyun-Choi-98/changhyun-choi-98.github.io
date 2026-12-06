@@ -35,6 +35,18 @@ rows = taxonomy.evidence_rows(["metric.success-rate"], [
 raise "missing simulation metric" unless rows[0]["tags"].include?("metric.simulation-success-rate")
 raise "metric leaked between experiments" if rows[1]["tags"].include?("metric.real-robot-success-rate")
 
+models = taxonomy.evidence_rows([], [
+  { "base_model" => "modelname.gr00t-n1-6", "tags" => %w[methodrole.proposed-method lineage.foundation-vla modelname.qwen3-vl] },
+  { "base_model" => "modelname.qwen3-vl", "tags" => %w[methodrole.proposed-method lineage.vlm adapt.frozen-backbone] },
+  { "tags" => %w[methodrole.baseline modelname.pi0-5 trainstage.fine-tuning] },
+  { "base_model" => "modelname.pi0", "tags" => %w[methodrole.proposed-method adapt.architecture-reuse] }
+]).map { |row| row["tags"] }
+raise "missing GR00T lineage" unless (%w[modelname.gr00t lineage.gr00t-based lineage.gr00t-n1-6-based lineage.pretrained] - models[0]).empty?
+raise "a second named model became a backbone" if models[0].include?("lineage.qwen-based")
+raise "missing Qwen-VL lineage" unless (%w[lineage.qwen-based lineage.qwen-vl-based lineage.qwen3-vl-based] - models[1]).empty?
+raise "baseline became a proposed backbone" unless models[2].include?("modelname.pi") && models[2].none? { |id| id.start_with?("lineage.") }
+raise "architecture reuse implied pretrained weights" unless models[3].include?("lineage.pi0-based") && !models[3].include?("lineage.pretrained")
+
 site = Jekyll::Site.new(Jekyll.configuration("source" => File.expand_path("..", __dir__), "quiet" => true))
 site.read
 PaperCatalog::Generator.new.generate(site)

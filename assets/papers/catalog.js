@@ -13,6 +13,7 @@
   const qualified = [];
   const byFacet = new Map();
   const sensorFacets = new Set(["signal", "site", "reference", "origin", "granularity", "sensor", "sensormodel", "use", "stage"]);
+  const modelFacets = new Set(["modelname", "lineage", "adapt"]);
   const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
   let phraseLength = 1;
 
@@ -31,7 +32,7 @@
     if (node.id.startsWith("facet:")) byFacet.set(node.id, []);
     if (node.id.includes(".")) byFacet.get("facet:" + facet).push(tag);
     if (node.requires) qualified.push(node);
-    if (node.requires || sensorFacets.has(facet) || ["cameraview", "evalenv", "metric"].includes(facet)) {
+    if (node.requires || sensorFacets.has(facet) || modelFacets.has(facet) || ["methodrole", "trainstage", "cameraview", "evalenv", "sim", "metric"].includes(facet)) {
       const names = Array.isArray(node.aliases) ? aliases : [node.label];
       for (const name of names) {
         const key = normalize(name);
@@ -107,6 +108,12 @@
     const wanted = [...ids];
     const sensorIds = wanted.filter(id => sensorFacets.has(tags.get(id).facet));
     const settings = wanted.filter(id => ["evalenv", "sim", "task", "taskname", "armmodel", "eef", "protocol", "bench"].includes(tags.get(id).facet));
+    const models = wanted.filter(id => modelFacets.has(tags.get(id).facet));
+    const modelContext = [...models, ...settings, ...sensorIds, ...wanted.filter(id =>
+      ["methodrole", "trainstage", "family", "backbone", "fusion", "metric"].includes(tags.get(id).facet))];
+    // Bare model names can be compared across a paper. A model and its qualifiers belong to one condition.
+    const bindModel = models.length && (modelContext.length > models.length ||
+      (models.length > 1 && models.some(id => tags.get(id).facet !== "modelname")));
     const score = row => Number(row.sensor.has("origin.measured")) * 4 +
       Number(row.sensor.has("use.policy-input") || row.sensor.has("use.controller-feedback")) * 2 +
       Number(row.ids.has("evalenv.real-robot"));
@@ -116,8 +123,9 @@
         words.every(word => paper.title.includes(word) || row.text.some(text => text.includes(word)));
       // Even a whole-paper query must locate the requested sensor in its stated setup.
       const bindSensor = sensorIds.length > 1 || (sensorIds.length && settings.length);
-      const eligible = paper.rows.filter(row => !bindSensor ||
-        (sensorIds.every(id => row.sensor.has(id)) && settings.every(id => row.ids.has(id))));
+      const eligible = paper.rows.filter(row =>
+        (!bindSensor || (sensorIds.every(id => row.sensor.has(id)) && settings.every(id => row.ids.has(id)))) &&
+        (!bindModel || modelContext.every(id => row.ids.has(id))));
       const matching = eligible.filter(matches);
       if (sensorIds.length) matching.sort((a, b) => score(b) - score(a));
       const row = matching[0];
@@ -183,6 +191,7 @@
         const group = make("div", "", "paper-facet");
         group.append(make("h3", facet.label));
         if (facet.id === "facet:collection") group.append(make("p", "Editor’s Pick marks papers personally selected by Changhyun Choi."));
+        if (facet.id === "facet:lineage") group.append(make("p", "For a comparison model, select its name under Model or policy and add Baseline."));
         const chips = make("div", "", "paper-chips");
         for (const tag of options) {
           const button = make("button", tag.label);

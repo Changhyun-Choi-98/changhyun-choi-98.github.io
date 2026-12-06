@@ -17,6 +17,17 @@
     }
   }
 
+  .bilingual-post .table-wrapper {
+    width: fit-content;
+    margin-right: auto;
+    margin-left: auto;
+
+    > table {
+      display: table;
+      min-width: 0;
+    }
+  }
+
   img {
     max-width: 100%;
     height: auto;

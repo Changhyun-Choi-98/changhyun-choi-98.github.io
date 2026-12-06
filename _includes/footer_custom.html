@@ -125,6 +125,16 @@
           link.className = "post-outline-link post-outline-link-level-" + level;
           link.href = "#" + heading.id;
           link.textContent = title;
+          var titleVariants = heading.querySelectorAll("[data-paper-lang]");
+          if (titleVariants.length > 0) {
+            link.textContent = "";
+            Array.prototype.forEach.call(titleVariants, function (variant) {
+              var label = document.createElement("span");
+              label.dataset.paperLang = variant.lang;
+              label.textContent = variant.textContent.trim();
+              link.appendChild(label);
+            });
+          }
           link.addEventListener("click", function (event) {
             event.preventDefault();
             window.history.pushState(null, "", link.getAttribute("href"));

@@ -5,10 +5,10 @@
 {% if page.url == "/profile/" %}
 <link rel="stylesheet" href="{{ '/profile/stylesheet.css' | relative_url }}">
 {% endif %}
-{% if page.layout == "paper-library" or page.layout == "paper-brief" or page.url == "/paper/tags/" %}
+{% if page.layout == "paper-library" or page.layout == "paper-brief" or page.layout == "bilingual-post" or page.url == "/paper/tags/" %}
 <link rel="stylesheet" href="{{ '/assets/papers/papers.css' | relative_url }}">
 {% endif %}
-{% if page.layout == "paper-library" or page.layout == "paper-brief" %}
+{% if page.layout == "paper-library" or page.layout == "paper-brief" or page.layout == "bilingual-post" %}
 <script src="{{ '/assets/papers/reading.js' | relative_url }}"></script>
 {% endif %}
 

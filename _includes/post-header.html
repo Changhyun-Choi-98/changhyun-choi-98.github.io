@@ -1,7 +1,12 @@
 <header class="post-header">
   {% assign post_title_id = page.title | slugify %}
   <h1 class="post-title" id="{{ post_title_id }}">
-    <strong>{{ page.title | escape }}</strong>
+    {% if page.layout == "bilingual-post" %}
+      <strong data-paper-lang="en" lang="en">{{ page.title | escape }}</strong>
+      <strong data-paper-lang="ko" lang="ko">{{ page.title_ko | escape }}</strong>
+    {% else %}
+      <strong>{{ page.title | escape }}</strong>
+    {% endif %}
   </h1>
   <div class="post-meta">
     {% if page.date %}
@@ -25,8 +30,9 @@
         {% endfor %}
       </span>
     {% endif %}
+    {% if page.layout == "bilingual-post" %}{% include paper-language.html %}{% endif %}
   </div>
-  {% if page.layout == "paper-brief" %}
+  {% if page.layout == "paper-brief" or page.layout == "bilingual-post" %}
     {% include paper-summary.html article=page class="post-summary" %}
   {% elsif page.summary %}
     <p class="post-summary">{{ page.summary | escape }}</p>

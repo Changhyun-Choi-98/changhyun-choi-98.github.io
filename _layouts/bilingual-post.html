@@ -1,0 +1,8 @@
+---
+layout: post
+---
+{% assign translation = content | split: "<!-- paper:ko -->" %}
+<article class="paper-brief">
+  <section data-paper-lang="en" lang="en">{{ translation[0] }}</section>
+  <section data-paper-lang="ko" lang="ko">{{ translation[1] }}</section>
+</article>

@@ -25,7 +25,6 @@ permalink: /work-log/mip-second-call/
 - **Released code:** [simchowitzlabpublic/much-ado-about-noising](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"}, the implementation released by the paper's authors
 - **Period:** 2026-12-04 to 2026-12-05. The study has been stopped, and this record has not been peer reviewed
 - **Scope:** every result is in simulation with state observations
-- **How it was done:** three AI coding agent sessions (two Codex, one Claude) ran the experiments and the analysis. The sessions cross-checked the numbers against the raw data, and no person has verified them by hand. Claude also wrote this post from the sessions' final records
 
 </aside>
 
@@ -293,7 +292,6 @@ Three things are worth checking before using a two-call policy.
 - **공개 code:** [simchowitzlabpublic/much-ado-about-noising](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"}, 원 논문 저자들이 공개한 구현이다
 - **기간:** 2026-12-04 ~ 2026-12-05. 지금은 중단한 연구이고, peer review를 거치지 않은 기록이다
 - **범위:** 모든 결과는 simulation, state observation 기준이다
-- **진행 방식:** 실험과 분석은 AI coding agent 세션 세 개(Codex 둘, Claude 하나)에 맡겨 진행했다. 수치는 세션들이 원자료에서 서로 검산한 값이고, 사람이 직접 검산하지는 못했다. 이 글도 세션들의 최종 기록을 바탕으로 Claude가 정리했다
 
 </aside>
 

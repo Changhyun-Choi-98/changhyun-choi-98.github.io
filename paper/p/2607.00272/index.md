@@ -72,6 +72,15 @@ figures:
       ko: 실패 실행의 기록이 coding agent로 돌아가고, 검증된 수정 규칙이 아래 공용 저장소로 들어가는 경로를 따라가면 된다.
     locator: Fig. 1
     source: https://arxiv.org/pdf/2607.00272v2#page=2
+  - image: /paper/p/2607.00272/images/figure-2.webp
+    alt:
+      en: Radio navigation failure traced from camera frames to planner logs and a revised approach
+      ko: 라디오 접근 실패에 대응하는 영상·planner 로그·수정된 접근 방향
+    caption:
+      en: Read the camera frame beside each log entry. The radio has been found when navigation fails; trying a new approach direction resolves that particular failure.
+      ko: 영상마다 옆의 로그를 함께 읽으면 라디오를 이미 찾은 뒤에 주행이 실패한 것을 알 수 있다. 새 접근 방향으로 바꾼 뒤 집기가 이어진다.
+    locator: Fig. 2
+    source: https://arxiv.org/pdf/2607.00272v2#page=4
 ---
 
 ## At a Glance
@@ -86,7 +95,18 @@ figures:
 
 ## Mechanism
 
-Primitive calls leave before/after images, overlays, candidate grasps, arguments and planner outcomes. An actor edits the program using this trace. For example, an approach point inside an obstacle margin can be replaced by a search over several directions. The coordinator saves a verified repair as a condition and remedy. Hard tasks can branch into candidate programs selected on debug seeds. New long tasks receive retrieved skills and one new program, frozen for the evaluation seeds. Model weights stay fixed. [Method and design](https://arxiv.org/pdf/2607.00272v2#page=6)
+### Find the failing primitive before changing the program
+
+In the paper’s BEHAVIOR-1K example, a mobile robot has to navigate to a radio and pick it up. A coordinator assigns the task to a coding agent. Its program calls perception, navigation and grasp primitives. Around each call the execution engine saves the arguments, return value, status and before/after RGB frames, with overlays or grasp candidates where relevant. In this episode the detector repeatedly returns a radio pose, but navigation reports a planning error. The target approach position is inside the obstacle margin. Changing the detector would leave that error intact. The actor edits the program to try approach points from different directions, reruns it on development layouts and checks whether navigation now reaches a graspable pose. [Trace-guided radio repair, Fig. 2](https://arxiv.org/pdf/2607.00272v2#page=4)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="en" %}
+
+### Turn a successful fix into reusable experience
+
+The coordinator admits a compact skill describing the failure signature, when it applies and what fixed it, optionally with a short code fragment. Another actor can therefore retrieve “vary the approach direction after this planning failure” without inheriting a whole radio-specific program. For a stubborn task, evolutionary search proposes multiple candidates from the best three prior programs, their traces and the skill library. The execution engine scores each on debug seeds. The best version survives if it improves the score, and search stops at the threshold or round budget. Only then is the selected program evaluated on held-out seeds. Model weights stay fixed throughout. [Skill library](https://arxiv.org/pdf/2607.00272v2#page=6) · [Algorithm 1](https://arxiv.org/pdf/2607.00272v2#page=7)
+
+In the transfer experiment, the transferable asset is the library. For each unseen long task the agent uses the library to write one new program, then freezes that program over evaluation layouts without further debugging. On the physical YAM, debugging on hardware was allowed. The YAM measurement includes that hardware development budget. [Held-out task protocol](https://arxiv.org/pdf/2607.00272v2#page=9) · [Real robot](https://arxiv.org/pdf/2607.00272v2#page=10)
 
 ## Evidence
 
@@ -113,7 +133,18 @@ A diagnosis can transfer when the executable implementation needs to change. The
 
 ## 작동 원리
 
-primitive마다 전후 영상, overlay, 파지 후보, 인수, planner 결과가 남는다. actor는 이 기록으로 프로그램을 수정한다. 예를 들어 접근점이 장애물 여유 거리 안에 있다면 여러 방향에서 접근점을 찾도록 고친다. coordinator는 재현된 수정법의 조건과 해결책을 저장한다. 어려운 task는 여러 후보를 만들고 debug seed에서 고른다. 새로운 장기 task에서는 검색한 skill로 프로그램 하나를 만든 뒤 평가 seed 동안 고정한다. 모델 가중치는 고정한다. [원문 설계](https://arxiv.org/pdf/2607.00272v2#page=6)
+### 프로그램을 고치기 전에 어디서 실패했는지 찾는다
+
+BEHAVIOR-1K의 원문 예에서 이동 로봇은 라디오에 접근해 집어야 한다. Coordinator가 과제를 코딩 agent에 배정하면 agent의 프로그램이 지각·주행·grasp primitive를 차례로 호출한다. 실행기는 각 호출의 인자·반환값·상태·직전과 직후 RGB를, 해당되면 overlay와 grasp 후보까지 기록한다. 여기서는 detector가 매번 라디오 위치를 반환하는데 주행 단계가 planning error를 낸다. 접근점이 장애물 회피 여유 영역 안에 있었기 때문이다. Detector만 바꾸면 같은 오류가 남는다. Agent는 여러 방향에서 접근점을 시도하도록 코드를 고치고 개발용 배치에서 실제로 잡을 수 있는 위치에 도달하는지 확인한다. [라디오 실패 추적, Fig. 2](https://arxiv.org/pdf/2607.00272v2#page=4)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="ko" %}
+
+### 고친 한 줄의 아이디어를 다른 과제에 넘긴다
+
+Coordinator는 실패 징후, 적용 조건, 해결책을 담은 짧은 skill을 저장하고 필요하면 코드 예시도 붙인다. 다른 agent는 라디오 전용 프로그램 전체를 가져올 필요 없이 “이런 계획 실패가 반복되면 접근 방향을 바꾼다”는 지식을 검색할 수 있다. 어려운 과제에서는 지금까지 잘한 프로그램 세 개와 실패 기록·skill library에서 여러 수정 후보를 만든다. 후보마다 debug seed에서 실행해 성적이 좋아지는 버전을 남기고, 기준점 또는 탐색 예산에 도달하면 종료한다. 그 후 선정한 프로그램을 held-out seed에서 평가한다. 이 과정에서 모델 weight는 고정한다. [Skill library](https://arxiv.org/pdf/2607.00272v2#page=6) · [Algorithm 1](https://arxiv.org/pdf/2607.00272v2#page=7)
+
+전이 실험에서 옮기는 것은 library다. 처음 보는 긴 과제마다 이를 참고해 프로그램 하나를 새로 쓰고, 평가 배치에서는 그 프로그램을 고정해 추가 debugging 없이 실행한다. 실물 YAM 조건에서는 하드웨어를 사용한 debugging이 허용됐다. 따라서 YAM 결과를 읽을 때는 미공개 LIBERO 과제의 zero-shot 결과와 개발 예산을 구분해야 한다. [미공개 과제 평가](https://arxiv.org/pdf/2607.00272v2#page=9) · [실물 절차](https://arxiv.org/pdf/2607.00272v2#page=10)
 
 ## 검증 결과
 

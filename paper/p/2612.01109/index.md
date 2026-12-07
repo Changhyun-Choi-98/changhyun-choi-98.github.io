@@ -96,9 +96,18 @@ figures:
 
 ## Mechanism
 
-The frozen CaP-X coding model queries a tactile interface during execution. Each active pad yields seven physical feature channels derived from contact depth, marker motion and surface structure. The compressor links changes during one contact with its executed motion and outcome, then stores reusable conditions and actions across trials. A retrieved skill can request another measurement before continuing. The physical setup is a Franka Panda with a Robotiq gripper, two Xense optical pads and wrist and external RGB-D. [Method and design](https://arxiv.org/pdf/2612.01109v1#page=4)
+### What the code can sense when two bottles look alike
+
+The physical Franka Panda has wrist and external RGB-D views and a Robotiq gripper with two Xense optical pads. The system reduces each pad’s tactile image, distance map and marker motion to seven feature channels (eight scalar values because mean marker displacement has two components). Contact onset and minimum distance indicate whether both sides engage. Marker-motion magnitude, mean direction and directional consistency distinguish markers moving together under lateral load from displacements that cancel out. Surface anisotropy and residual roughness describe texture. Each primitive returns the updated tactile state with its action log. A weight-sorting program can therefore lift an object and compare the change in vertical marker displacement instead of trying to identify its contents from its appearance. [Feature definitions, Eq. 3](https://arxiv.org/pdf/2612.01109v1#page=5) · [Physical cases, Fig. 7](https://arxiv.org/pdf/2612.01109v1#page=12)
+
+### From a contact episode to a decision on the next object
+
+One event starts when a pad makes contact and ends when all pads release. The record ties the executed code and task stage to the initial contact state, change in features and observed outcome. Closing, lifting and turning can thus form a single record. Across episodes the compressor also extracts short *Sense*, *Act* and *Place* skills with conditions of use and counterexamples. For instance, first contact in a bin can be the bin wall. A rule that treated it as contact with the target on an open table should not automatically transfer. [Event record, Eq. 4](https://arxiv.org/pdf/2612.01109v1#page=5) · [Skill routing](https://arxiv.org/pdf/2612.01109v1#page=6)
+
+At episode start the system selects skills relevant to the task. At each turn it bins selected scalar features into intervals reflecting sensor repeatability to form a situation key. It retrieves task-scoped records with the same key and supplies their supporting measurements alongside the live readings. The frozen coding agent can probe again, recenter, adjust motion or release. A retrieved threshold is a hypothesis to check. Repeated recentering in real weight sorting took longer and scored below the preceding-log baseline. With the same feature representation, richer memory improved bulb tightening. [Lookup and verification](https://arxiv.org/pdf/2612.01109v1#page=6) · [Real-robot results, Table S2](https://arxiv.org/pdf/2612.01109v1#page=19)
 
 {% assign detail_figure = page.figures[1] %}
+
 {% include paper-figure.html figure=detail_figure lang="en" %}
 
 ## Evidence
@@ -127,9 +136,18 @@ A useful tactile representation and a useful memory are separate design choices.
 
 ## 작동 원리
 
-고정한 CaP-X coding model이 실행 중 촉각 인터페이스를 조회한다. 각 pad는 접촉 깊이, marker 이동과 표면 구조에서 계산한 물리 특징 7개를 반환한다. 한 접촉 동안 변한 특징을 그때 실행한 동작 및 결과와 묶고, 시행 사이에 재사용할 조건과 동작을 저장한다. 검색된 skill은 다음 동작 전 측정을 다시 요청할 수 있다. 실물은 Franka Panda, Robotiq gripper, Xense 광학 패드 두 개, 손목·외부 RGB-D를 사용했다. [원문 설계](https://arxiv.org/pdf/2612.01109v1#page=4)
+### 똑같이 보이는 병 두 개에서 코드가 읽는 값
+
+실물 Franka Panda에는 외부·손목 RGB-D 카메라가 있고, Robotiq gripper에는 Xense 광학식 촉각 패드 두 개가 달려 있다. 각 패드의 촉각 영상, 표면 거리 맵, 마커 이동을 일곱 feature channel로 압축한다. 평균 마커 이동은 2차원이어서 펼치면 손끝당 스칼라 여덟 개다. 접촉 여부와 최소 거리는 양쪽 손가락이 모두 닿았는지 보여 준다. 마커 이동 크기·평균 방향·방향 일치도를 보면 횡하중으로 마커가 함께 밀렸는지, 서로 다른 방향으로 움직여 상쇄됐는지 구별할 수 있다. 나머지는 표면 방향성과 곡률을 제거한 거칠기다. Primitive 실행 후에는 갱신된 값과 동작 로그가 함께 돌아온다. 무게 분류에서는 물체를 들기 전후의 수직 마커 변위를 비교해 외형이 비슷한 내용물을 판단할 수 있다. [특징 정의, 식 3](https://arxiv.org/pdf/2612.01109v1#page=5) · [실물 사례, Fig. 7](https://arxiv.org/pdf/2612.01109v1#page=12)
+
+### 한 번의 접촉에서 다음 물체를 다룰 판단으로
+
+어느 한 패드가 닿으면 사건을 시작하고 모든 패드가 떨어지면 닫는다. 기록에는 실행한 코드, 물체와 과제 단계, 처음 접촉 상태, 특징 변화량, 관측된 결과가 연결된다. 손을 닫고 들어 돌리는 여러 동작도 하나의 연속 접촉으로 묶을 수 있다. 여러 시행을 모아 적용 조건과 반례가 있는 *Sense·Act·Place* skill도 추출한다. 예를 들어 열린 테이블에서는 최초 접촉이 목표 물체일 수 있지만 통 속에서는 벽을 먼저 건드릴 수 있다. 이 차이가 skill의 적용 범위를 정한다. [사건 기록, 식 4](https://arxiv.org/pdf/2612.01109v1#page=5) · [Skill 선택](https://arxiv.org/pdf/2612.01109v1#page=6)
+
+에피소드 시작에는 과제에 맞는 skill을 고른다. 매 턴에는 선택한 실측값을 센서 반복성에 맞춘 구간으로 나눠 상황 키를 만들고, 같은 과제에서 키가 일치하는 과거 접촉 기록을 찾는다. 과거 측정 근거와 현재 측정값을 함께 받은 고정 코딩 agent는 다시 probe할지, 중심을 맞출지, 동작을 바꾸거나 놓을지 정한다. 따라서 과거의 문턱값도 새 접촉에서 맞는지 확인해야 한다. 이 확인에는 비용이 든다. 동일 표현을 쓴 전구 조이기에서는 메모리가 도움이 됐지만, 실물 무게 분류에서는 중심을 재확인하느라 더 오래 걸렸고 직전 로그만 보존한 조건보다 성공률이 높아지지 않았다. [검색·검증](https://arxiv.org/pdf/2612.01109v1#page=6) · [실물 결과, Table S2](https://arxiv.org/pdf/2612.01109v1#page=19)
 
 {% assign detail_figure = page.figures[1] %}
+
 {% include paper-figure.html figure=detail_figure lang="ko" %}
 
 ## 검증 결과

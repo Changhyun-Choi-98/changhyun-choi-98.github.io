@@ -76,7 +76,15 @@ figures:
 
 ## Mechanism
 
-At a control step, the policy proposes an action chunk from RGB, proprioception and the active subtask. A monitor reads sparse earlier views, denser recent views and a sequence of verified interaction records. Training combines next-subtask token loss, cross-entropy on progress and a binary loss on transition requests. Normally a prefix executes. At a trigger, the agent can authorize the prefix, repair the motion or revise the plan. After execution a verified outcome updates memory. [Method and design](https://arxiv.org/pdf/2611.26341v1#page=4)
+### Three predictions before the next action
+
+Imagine a robot sorting objects into a drawer. Knowing it just opened the drawer matters when the handle is no longer visible. RoC keeps a chronological record of *verified* interactions, including the instruction, executed actions, outcome and timestamps of supporting frames. It samples old frames sparsely and the current subtask more densely. A Robometer-initialized monitor sees this history and the active goal. One head predicts a distribution over ten progress levels, whose mean estimates progress. A second head predicts whether to request a transition. Only when that request crosses a threshold does the language branch generate the proposed next subtask or termination. A proposed transition still needs verification. [Monitor and Eq. 3](https://arxiv.org/pdf/2611.26341v1#page=4) · [Memory example, Fig. 3](https://arxiv.org/pdf/2611.26341v1#page=5)
+
+Training pairs progress labels with categorical cross-entropy, transition labels with binary cross-entropy, and successor text with an autoregressive loss. Sampling twice as densely around annotated boundaries gives the monitor more examples of when the active instruction should change. The separate FastWAM-based action policy sees the initial, recent and current frame plus robot state and the active subtask. In the reported setup it uses 50 denoising steps to propose 32 actions. [Learning signals](https://arxiv.org/pdf/2611.26341v1#page=4) · [Implementation](https://arxiv.org/pdf/2611.26341v1#page=5)
+
+### When the intended grasp and the current scene disagree
+
+Before dispatching the prefix, RoC checks for a requested transition, declining/oscillating/stalled progress, or an impending grasp closure or placement release. In routine motion the prefix runs and the scene is observed again. Before closing on the wrong object, the agent can withhold the affected actions, shorten the prefix, adjust a pose or gripper command, or take over the subtask. It also decides whether the proposed successor makes sense. Once observations confirm the completed interaction and the next goal is approved, the record is committed. If the successor is rejected the system replans without repeating the completed action. On resuming the policy it discards stale commands and predicts a new chunk from the fresh state. This is how a planner correction reaches the motor loop. [Events and control handoff](https://arxiv.org/pdf/2611.26341v1#page=4) · [Real drawer task](https://arxiv.org/pdf/2611.26341v1#page=8)
 
 ## Evidence
 
@@ -103,7 +111,15 @@ An event-triggered agent is only as timely as the evidence used to trigger it. T
 
 ## 작동 원리
 
-매 제어 단계에서 policy는 RGB, proprioception, 현재 subtask로 action chunk를 제안한다. 감시기는 드물게 뽑은 과거 영상과 촘촘한 최근 영상, 검증된 상호작용 이력을 읽는다. 학습에는 다음 subtask의 token loss, 진행도 cross-entropy, 전환 요청의 이진 loss를 쓴다. 보통은 chunk의 앞부분을 실행한다. 사건 감지 시 agent가 동작을 승인·수정하거나 계획을 바꾸고, 확인된 실행 결과가 기억에 추가된다. [원문 설계](https://arxiv.org/pdf/2611.26341v1#page=4)
+### 다음 동작 전에 세 가지를 따로 예측한다
+
+로봇이 서랍에 물체를 분류한다고 하자. 지금 손잡이가 가려져도 이미 서랍을 열었는지 알아야 한다. RoC는 **검증된** 상호작용들을 시간순으로 남긴다. 각 항목에는 지시, 실행한 동작, 결과, 이를 뒷받침하는 영상의 시점이 있다. 이전 구간의 영상은 성기게, 현재 subtask 영상은 조밀하게 골라 Robometer에서 초기화한 monitor에 넣는다. 첫 head는 열 단계 progress의 확률 분포를 예측하고 기댓값을 진행도로 쓴다. 둘째 head는 subtask 전환을 요청할지를 예측한다. 그 값이 문턱을 넘을 때만 언어 branch가 다음 subtask 또는 종료를 제안한다. 제안이 나왔다는 사실만으로 단계를 넘기지는 않는다. [Monitor와 식 3](https://arxiv.org/pdf/2611.26341v1#page=4) · [메모리 사례, Fig. 3](https://arxiv.org/pdf/2611.26341v1#page=5)
+
+Monitor 학습에는 진행 단계의 categorical cross-entropy, 전환 여부의 binary cross-entropy, 후속 지시문을 생성하는 autoregressive loss를 함께 쓴다. 주석이 달린 subtask 경계 주변은 두 배 조밀하게 뽑아 드문 전환 사례를 더 학습한다. 별도의 FastWAM 기반 action policy는 첫·최근·현재 영상, 로봇 상태, 현재 subtask를 받아 논문의 설정에서 denoising 50회로 32개 action을 예측한다. [학습 신호](https://arxiv.org/pdf/2611.26341v1#page=4) · [실행 설정](https://arxiv.org/pdf/2611.26341v1#page=5)
+
+### 잡으려는 물체와 눈앞의 상황이 다르면
+
+Chunk 앞부분을 실행하기 전에 전환 요청, 진행도의 하락·진동·정체, 곧 있을 gripper 닫힘 또는 배치 후 열림을 검사한다. 평소에는 앞부분을 실행하고 새 영상을 받는다. 다른 물체를 쥐려 한다면 해당 동작을 보류하고, agent가 실행 길이를 줄이거나 pose·gripper 값을 보정하거나 그 subtask를 직접 맡을 수 있다. 후속 지시의 타당성도 따로 검토한다. 관측으로 현재 단계 완료가 확인되고 다음 목표가 승인돼야 기록을 확정한다. 후속 목표가 틀렸다면 완료한 동작을 반복하지 않고 다시 계획한다. Policy에 제어권을 돌려줄 때는 남은 옛 명령을 버리고 새 관측에서 chunk를 다시 만든다. [사건 감지와 제어권 전환](https://arxiv.org/pdf/2611.26341v1#page=4) · [실물 서랍 과제](https://arxiv.org/pdf/2611.26341v1#page=8)
 
 ## 검증 결과
 

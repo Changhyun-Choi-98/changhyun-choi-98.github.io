@@ -56,6 +56,15 @@ figures:
       ko: 가운데 열은 다음 턴에도 남는 근거다. 동작 후 앞서 저장한 파일과 영상을 다시 확인할 수 있다.
     locator: Fig. 1
     source: https://arxiv.org/pdf/2610.02459v1#page=2
+  - image: /paper/p/2610.02459/images/figure-7.webp
+    alt:
+      en: Failed bottle grasp, remeasurement and recovery in a four-frame sequence
+      ko: 케첩병 grasp 실패에서 재측정·복구까지의 네 장면
+    caption:
+      en: In panels b and c the same bottle changes orientation. The agent sees the failed grasp before choosing a new approach; panel d shows what it verifies after placement.
+      ko: b와 c 사이에서 병이 넘어져 방향이 바뀐다. Agent가 실패를 확인한 뒤 새 접근 방향을 택하고, d에서 놓은 결과를 검증한다.
+    locator: Fig. 7
+    source: https://arxiv.org/pdf/2610.02459v1#page=9
 ---
 
 ## At a Glance
@@ -70,7 +79,18 @@ figures:
 
 ## System Design
 
-Each reset gives the agent an instruction, sensor and actuator documentation, and a fresh workspace. The agent can combine RGB-D, transforms, joint states and gripper readings into a motion program. For example, a drawer routine can compare the observed finger gap and achieved displacement with the command before continuing to pull. The next decision can inspect what the previous program saved. The policy has no task-specific weight updates or memory carried over from earlier episodes. [Method and design](https://arxiv.org/pdf/2610.02459v1#page=4)
+### What is on the robot’s computer?
+
+A fresh episode starts with a task, terminal access and a workspace documenting the machine. The robot description supplies sensors, coordinate frames, joint limits and control interfaces. Starter scripts show how to save a camera frame or send a trajectory. The coding agent can read or modify them, inspect ROS 2 topics and write Python clients. An RGB image is a file it can open. A depth array and a camera transform are numbers its program can use to estimate a point in the robot frame. It decides what to capture and when. Programs, measurements and notes survive subsequent turns in the same workspace. Each evaluation episode starts fresh. [Workspace and interfaces](https://arxiv.org/pdf/2610.02459v1#page=4) · [Observation and execution protocol](https://arxiv.org/pdf/2610.02459v1#page=5)
+
+### What happens when the grasp misses?
+
+In the paper’s kitchen example the first grasp topples a ketchup bottle. A successful return from the motion command says the controller executed that request. The measured finger gap and a new camera view show the bottle is outside the hand. The agent requests a wrist view, reconstructs the fallen bottle’s geometry from depth, estimates its orientation and issues a new grasp. After placing it upright in the basket, it checks the result. A single generated program can read state and stop or correct motion while it runs. Between programs the agent can inspect saved observations, revise its geometry and launch another command. These are two different opportunities for feedback, with different costs in model calls. [Control clients, Fig. 6](https://arxiv.org/pdf/2610.02459v1#page=9) · [Bottle recovery, Fig. 7](https://arxiv.org/pdf/2610.02459v1#page=9)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="en" %}
+
+The authors counted these behaviours by inspecting programs and traces. A script that sends a trajectory is a motion client. To count as feedback control, a sensor reading must actually change the subsequent motion or stopping condition. This explains why almost every episode can contain a motion client while only about half contain a sensor-conditioned control program. The outcome measures below come from the simulator’s task criteria. [Tables 2–3](https://arxiv.org/pdf/2610.02459v1#page=8)
 
 ## Operating Conditions
 
@@ -97,7 +117,18 @@ A fresh workspace tests whether a model can build a solution on first exposure w
 
 ## 시스템 설계
 
-reset마다 지시문, 센서·구동기 문서와 새 작업 공간을 준다. 에이전트는 RGB-D, 좌표 변환, 관절 상태와 gripper 측정값을 조합해 동작 프로그램을 만든다. 서랍을 당기는 코드는 실제 손가락 간격과 이동량을 명령값과 대조한 뒤 계속 당길지 정할 수 있다. 다음 판단에서 이전 프로그램이 저장한 값을 다시 읽는다. task별 가중치 학습과 에피소드 간 기억은 쓰지 않는다. [원문 설계](https://arxiv.org/pdf/2610.02459v1#page=4)
+### 로봇 컴퓨터에 처음부터 있는 것
+
+에피소드를 시작하면 task, 터미널 접근권, 로봇 문서가 담긴 작업 폴더를 받는다. 기계 명세에는 센서, 좌표계, 관절 한계, 제어 인터페이스가 있다. 예제 스크립트는 카메라 영상을 저장하거나 trajectory를 보내는 방법을 보여 준다. 에이전트는 코드를 열어 수정하고 ROS 2 topic을 살펴 자신만의 Python client를 작성할 수 있다. RGB는 열어 볼 수 있는 파일이고, depth 배열과 카메라 좌표 변환은 물체 위치를 로봇 좌표로 계산하는 입력이다. 언제 어떤 관측을 저장할지도 에이전트가 고른다. 같은 에피소드의 다음 턴에는 이전 코드·측정값·메모가 남으며, 새 평가 에피소드는 빈 작업 기록에서 시작한다. [작업 폴더와 인터페이스](https://arxiv.org/pdf/2610.02459v1#page=4) · [관측·실행 절차](https://arxiv.org/pdf/2610.02459v1#page=5)
+
+### 처음 집기에 실패하면 어디서 발견하나
+
+원문의 주방 사례에서 첫 grasp는 케첩병을 넘어뜨린다. 모션 명령의 정상 반환만 보면 제어기는 요청을 수행했다. 그러나 실제 손가락 간격과 새 카메라 영상을 보면 손안에 병이 없다. 에이전트는 손목 영상을 요청하고 depth에서 넘어진 병의 형상과 방향을 구해 새 grasp를 보낸다. 병을 바구니에 세운 뒤 배치 결과도 확인한다. 여기에는 두 피드백 경로가 있다. 이미 실행 중인 프로그램이 센서값을 읽어 모션을 수정·중단할 수 있고, 프로그램 종료 후에는 에이전트가 기록을 읽고 기하 추정을 바꿔 새 명령을 낼 수 있다. 어느 경로를 쓰느냐에 따라 추가 모델 호출이 필요한지가 달라진다. [제어 client, Fig. 6](https://arxiv.org/pdf/2610.02459v1#page=9) · [케첩병 복구, Fig. 7](https://arxiv.org/pdf/2610.02459v1#page=9)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="ko" %}
+
+저자들은 생성 코드와 실행 기록을 보고 두 행동의 빈도를 따로 셌다. trajectory를 보내는 함수는 motion client에 해당한다. Feedback control로 세려면 실제 센서값에 따라 다음 동작이나 종료 조건이 바뀌어야 한다. 그래서 거의 모든 에피소드에 motion client가 있어도 센서에 반응하는 제어 프로그램을 실행한 비율은 약 절반일 수 있다. 아래 성공률은 시뮬레이터의 과제별 판정으로 계산했다. [Tables 2–3](https://arxiv.org/pdf/2610.02459v1#page=8)
 
 ## 실행 조건과 결과
 

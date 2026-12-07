@@ -102,7 +102,15 @@ figures:
 
 ## Mechanism
 
-Eight exploration agents interact with independent simulator instances. A distiller condenses successful code into a skill library and one candidate program. The refinement stage runs randomized cases, analyzes where a trajectory fails, edits the program and selects a frozen version. At execution it uses the state and action primitives available in that environment. Development can use simulator information and repeated trials; a deployed program need not query a language model. [Method and design](https://arxiv.org/pdf/2611.33144v1#page=4)
+### First find a way through, then find the stage that breaks
+
+A dexterous task becomes a setup function that measures the scene and a sequence of stage functions. For example, a cube must be located, grasped, carried and released in a basket. Each function inherits the actual hand and object state and checks its own completion. The runner can revisit failed stages while steps remain. The robot description groups differently named hand joints by roles such as bend, curl and spread. Common primitives can therefore shape a hand, check fingertip contact or commanded-versus-measured joint lag, move the wrist and return a reason if an operation fails. A stage function can react to those readings without calling a coding model. [Program and primitives](https://arxiv.org/pdf/2611.33144v1#page=5) · [Contact and hand interface](https://arxiv.org/pdf/2611.33144v1#page=6)
+
+During exploration, eight coding agents receive different training layouts and unsolved stages. They can checkpoint a simulator and retry a stage without replaying the entire prefix. They share the code that reached each stage. A distiller compares programs on eight fresh training layouts and can combine the most reliable stage functions, testing the combination before accepting it. Refinement then runs the selected code without an agent on 32 fresh training layouts and groups failures by the *first stage missed*. This distinguishes a weak grasp from a later transport that was never reached. A single agent edits the bottleneck and retests it. A separate fixed set of 32 validation layouts decides whether the program improves. The agent sees only aggregate counts. The test robot runs the frozen code. [Exploration and refinement](https://arxiv.org/pdf/2611.33144v1#page=6) · [Selection](https://arxiv.org/pdf/2611.33144v1#page=7)
+
+### What crosses from the simulator to the physical hand?
+
+For the two FR3 arms and 22-joint Sharpa Wave SE hands, the authors calibrate camera poses, hand mounts and actuator response. Deployment inputs include RGB cameras, calibrated head depth, joint positions, and force and contact point at each fingertip. A real execution can reveal a mismatch such as table height or coupled thumb motion. The team updates the simulation and refines again before freezing the new version. The often-quoted 119/192 to 168/192 measures six tasks on **simulated validation layouts**. The photographs and videos document separate physical performances. [Calibrated platform](https://arxiv.org/pdf/2611.33144v1#page=10) · [Table 3 and Fig. 5](https://arxiv.org/pdf/2611.33144v1#page=11) · [Physical demonstrations](https://arxiv.org/pdf/2611.33144v1#page=12)
 
 ## Evidence
 
@@ -132,7 +140,15 @@ A repeatable task can amortize the search cost over many executions. For a new t
 
 ## 작동 원리
 
-탐색 agent 8개가 독립된 시뮬레이터 인스턴스를 사용한다. distiller가 성공한 코드를 skill library와 후보 프로그램 하나로 합친다. 정제 단계에서는 무작위 조건을 돌려 궤적의 실패 지점을 찾고 코드를 수정한 뒤 배포 버전을 고정한다. 실행 때 해당 환경이 제공하는 상태와 action primitive를 사용한다. 개발 중에는 시뮬레이터 정보와 반복 시행을 쓸 수 있고, 완성한 프로그램은 언어 모델 호출 없이 동작한다. [원문 설계](https://arxiv.org/pdf/2611.33144v1#page=4)
+### 일단 끝까지 가는 방법을 찾고, 어느 단계가 자주 깨지는지 찾는다
+
+과제를 장면을 측정하는 setup 함수와 순서가 있는 stage 함수들로 나눈다. 예를 들어 큐브를 찾아 잡고 옮겨 바구니에서 놓아야 한다. 각 함수는 직전 단계가 남긴 실제 손·물체 상태에서 출발해 자체 기준으로 완료를 검사한다. 실패하면 남은 step 안에서 다시 시도할 수 있다. 로봇 명세로부터 이름이 다른 손가락 관절들을 굽힘·말기·벌리기 같은 역할로 묶어 공통 primitive를 제공한다. 손 모양을 정하고, 손끝 접촉이나 명령 관절각과 실제 관절각의 차이로 파지를 확인하고, 손목을 이동한 후 실패 이유를 받을 수 있다. Stage 함수는 코딩 모델을 다시 부르지 않고 이 값에 반응한다. [프로그램 형식](https://arxiv.org/pdf/2611.33144v1#page=5) · [손·접촉 인터페이스](https://arxiv.org/pdf/2611.33144v1#page=6)
+
+탐색 단계에서는 여덟 코딩 agent가 서로 다른 학습 배치와 미해결 단계를 받는다. 시뮬레이터를 checkpoint로 되돌려 이전 동작 전체를 반복하지 않고 한 단계씩 재시도하고, 도달한 단계와 코드를 공유한다. Distiller는 새 학습 배치 여덟 개에서 후보 성과를 비교한다. 단계별 최선 함수를 합칠 수도 있지만 합친 버전도 실행해 검증한다. 다음으로 선정한 코드를 agent 없이 새 학습 배치 32개에서 돌려 **처음 놓친 단계**로 실패를 묶는다. 이러면 약한 grasp와 grasp가 실패해 시도조차 못 한 운반을 구분한다. 한 agent가 병목 함수를 고치고 재시험한다. 별도 고정 검증 배치 32개로 버전 채택을 결정하며 agent에게는 집계 횟수만 보인다. 테스트에서는 고정 코드를 실행한다. [탐색과 보강](https://arxiv.org/pdf/2611.33144v1#page=6) · [버전 선정](https://arxiv.org/pdf/2611.33144v1#page=7)
+
+### 실물 손으로 가져가는 것은 무엇인가
+
+FR3 두 대와 22관절 Sharpa Wave SE 양손의 카메라·손 장착 위치·구동 응답을 보정한다. 실행 입력은 RGB 영상, 보정된 머리 카메라 depth, 관절 위치, 손끝마다의 힘과 접촉점이다. 실물에서 테이블 높이나 엄지 관절의 연동 차이가 드러나면 시뮬레이션을 수정하고 다시 보강한 뒤 프로그램을 고정한다. 자주 인용되는 119/192회에서 168/192회로의 증가는 여섯 과제의 **시뮬레이션 검증 배치** 결과다. 실물 연주나 큐브 쌓기는 별도 수행 장면으로 제시된다. [플랫폼 보정](https://arxiv.org/pdf/2611.33144v1#page=10) · [Table 3과 Fig. 5](https://arxiv.org/pdf/2611.33144v1#page=11) · [실물 시연](https://arxiv.org/pdf/2611.33144v1#page=12)
 
 ## 검증 결과
 

@@ -1,6 +1,7 @@
 title: "Changhyun Choi"
 description: "Technical notes on robotics AI, AI systems performance, GPU optimization, and research."
 url: "https://changhyunchoi.com"
+internal_link_hosts: [changhyunchoi.com, www.changhyunchoi.com, changhyun-choi-98.github.io]
 baseurl: ""
 theme: just-the-docs
 

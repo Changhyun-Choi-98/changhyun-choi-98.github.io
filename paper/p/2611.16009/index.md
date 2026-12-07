@@ -67,6 +67,15 @@ figures:
       ko: 가운데 줄의 고정 planner를 따라가면 비교 실험에서 바꾼 관측과 동작 설정을 구분할 수 있다.
     locator: Fig. 2
     source: https://arxiv.org/pdf/2611.16009v1#page=4
+  - image: /paper/p/2611.16009/images/figure-9.webp
+    alt:
+      en: Pixel rays and triangulation for a tube and its target holes
+      ko: 튜브와 랙 구멍에 대한 픽셀 광선·삼각측량
+    caption:
+      en: The first pair of images concerns the tube; the later pair concerns alignment with the rack. The numerical output below is the coordinate solution supplied to the next motion command.
+      ko: 앞부분은 튜브 좌표, 뒷부분은 랙 정렬을 위한 계산이다. 아래 수치 결과가 다음 모션 명령의 좌표가 된다.
+    locator: Fig. 9
+    source: https://arxiv.org/pdf/2611.16009v1#page=14
 ---
 
 ## At a Glance
@@ -81,7 +90,18 @@ figures:
 
 ## Question and Controls
 
-The model receives head and wrist images from a simulated two-arm robot. It chooses world-frame gripper poses and opening targets. The same CuRobo planner converts them into a joint trajectory in every condition. Capping a move at 20 steps gives the model a new view after about 0.8 seconds of motion. Comparing the actual opening to the command lets it spot an empty grasp before it attempts a lift. The authors also inspect the first layout of each task to classify failures. [Method and design](https://arxiv.org/pdf/2611.16009v1#page=4)
+### Change one part of the decision loop
+
+Start with the published RoboDojo interface. A frozen model sees three RGB views, arm and gripper state, the task recipe and the history. It asks for a world-frame grasp-point pose. CuRobo plans the joint path. The simulator executes it and returns the achieved state. The study keeps that planner and varies the session history and reasoning budget, the action interface, experience supplied from other episodes, and scene geometry. The Codex session preserves earlier images from the current episode, useful when an arm now hides something that was visible before. The authors compare each change against the best preceding configuration, so a gain is conditional on the choices already made. [Testbed and controls](https://arxiv.org/pdf/2611.16009v1#page=3) · [Selection protocol](https://arxiv.org/pdf/2611.16009v1#page=4)
+
+Two decisions illustrate how a harness changes the physical outcome. First, the runner executes at most the first 20 control steps of a planned move, about 0.8 s. It discards the rest, including a gripper command that has not yet run, and reports the executed length and remaining error against the original target. The next image can justify changing direction. Second, on tube insertion the model picks image pixels and runs code using camera calibration. A ray from one pixel intersects a known surface to locate the tube. Two views can triangulate the rack holes. This produces numerical targets for the **same** planner. The reported 1.2 mm is the difference between the command and the computed tube axis, not a ground-truth localization error. [Motion cap, Fig. 5](https://arxiv.org/pdf/2611.16009v1#page=7) · [Coordinate solving, Fig. 9](https://arxiv.org/pdf/2611.16009v1#page=14)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="en" %}
+
+### What the comparison measures
+
+Twenty-three tasks with variable layouts get four fixed layouts each. Nineteen others get one each. The resulting 111 episodes are shared across variants. First average layouts per task, then tasks per capability group, then the five groups. In the final configuration enabling code also removes a 100-decision cap while retaining the 500-control-step limit. The measured improvement therefore includes both changes. On the insertion layout in Table 9, the code-enabled run finished in 496 steps, while the depth-only run used all 500 for partial credit. [Sampling](https://arxiv.org/pdf/2611.16009v1#page=4) · [Table 9](https://arxiv.org/pdf/2611.16009v1#page=14)
 
 ## Findings
 
@@ -108,7 +128,18 @@ A commanded gripper opening can look equally good after a successful or an empty
 
 ## 질문과 통제 조건
 
-모델은 모사 양팔 로봇의 머리·손목 영상으로 world frame에서 gripper pose와 간격을 정한다. 모든 조건에서 동일한 CuRobo planner가 이를 관절 경로로 바꾼다. 한 동작을 20스텝으로 제한하면 약 0.8초 움직인 뒤 새 화면을 본다. 명령한 간격과 실제 간격이 다르면 들어 올리기 전에 빈 파지를 알아차릴 수 있다. 저자들은 각 task의 첫 배치 영상으로 실패 원인도 분류했다. [원문 설계](https://arxiv.org/pdf/2611.16009v1#page=4)
+### 한 번의 판단에서 무엇을 바꾸어 비교했나
+
+출발점은 RoboDojo의 공개 인터페이스다. 고정된 모델은 머리·양쪽 손목 RGB, 팔과 gripper 상태, task 설명과 이력을 보고 world frame의 grasp-point pose를 요청한다. CuRobo가 관절 경로를 계산하고 시뮬레이터가 실행한 뒤 실제 도달 상태를 반환한다. 이 planner를 공통으로 두고 세션 이력·추론 예산, action 형식, 다른 에피소드에서 가져온 경험, 장면의 기하 정보라는 네 축을 바꾼다. Codex 세션에 현재 에피소드의 이전 영상들을 보존하면 지금 팔에 가려진 위치도 다시 볼 수 있다. 각 실험의 기준은 직전까지 채택한 설정이므로 효과는 그 조건에서의 증분이다. [실험 기반과 통제](https://arxiv.org/pdf/2611.16009v1#page=3) · [설계 선택 순서](https://arxiv.org/pdf/2611.16009v1#page=4)
+
+두 가지 변경은 실제 움직임까지 추적할 수 있다. 첫째, 계획한 모션의 처음 20 control step, 약 0.8초만 실행한다. 뒤쪽 경로와 아직 실행하지 않은 gripper 명령은 폐기한다. 모델은 실행한 길이와 원래 목표까지 남은 오차를 새 영상과 함께 받아 방향을 고칠 수 있다. 둘째, 튜브 삽입에서는 모델이 고른 영상 픽셀과 카메라 보정값을 코드에 넣는다. 한 픽셀의 시선과 알려진 평면의 교점에서 튜브 위치를 구하고, 두 시점으로 랙 구멍을 삼각측량한다. 그 결과가 **같은 planner**에 들어가는 수치 목표가 된다. 보고된 1.2 mm는 명령 위치와 코드가 계산한 튜브 축의 차이다. 실제 물체 좌표를 계측한 오차로 해석할 수는 없다. [모션 제한, Fig. 5](https://arxiv.org/pdf/2611.16009v1#page=7) · [좌표 풀이, Fig. 9](https://arxiv.org/pdf/2611.16009v1#page=14)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="ko" %}
+
+### 어떤 시행을 평균했나
+
+배치에 따라 성과가 크게 바뀐 23개 과제는 고정 배치 네 개씩, 나머지 19개는 한 개씩 사용한다. 모든 설정에 같은 111개 에피소드를 주고, 배치를 과제 안에서 평균한 뒤 과제를 능력 그룹 안에서 평균하고 다시 다섯 그룹을 평균한다. 최종 설정은 코드 실행을 허용하면서 100회 판단 제한도 해제했다. 전체 500 control step 제한은 유지했다. 따라서 전체 개선량에는 두 변경이 함께 들어간다. Table 9의 동일 삽입 배치에서는 코드 사용 시 496 step 안에 끝냈고 depth만 제공한 조건은 500 step을 모두 쓰고도 부분 점수에 그쳤다. [표본 설계](https://arxiv.org/pdf/2611.16009v1#page=4) · [Table 9](https://arxiv.org/pdf/2611.16009v1#page=14)
 
 ## 검증 결과
 

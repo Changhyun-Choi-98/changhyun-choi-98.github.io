@@ -82,7 +82,15 @@ figures:
 
 ## Mechanism
 
-A UR5e carries a WSG-50 gripper and wrist F/T sensing. An external RGB-D camera supplies the scene. The model receives the task and a library of perception, motion and logging functions. Generated code reads the wrench and robot state at 100 Hz, for example adjusting tool velocity when normal force departs from the target. After execution the model can revise this rule using synchronized logs. Learning here consists of editing a program over physical trials. No demonstration labels or policy loss are required. [Method and design](https://arxiv.org/pdf/2610.31841v1#page=3)
+### The inner loop runs during contact
+
+For a wiping task the agent receives the instruction, an external RGB-D view and a codebase with object-pose, grasp and motion-planning routines. Those routines help a UR5e with a WSG-50 acquire the eraser and approach the vase. The agent must still write the part that decides how to keep the eraser pressed against the curved surface. During a trial a host-side loop reads robot state and the six-axis wrist force/torque signal at 100 Hz and updates Cartesian velocity. The program can use the difference between measured and desired surface load to adjust its motion normal to the surface while it traverses the mark. If the vase moves, that signal changes on the next control tick. A model inference is not required at each tick. [Program synthesis and contact regulation](https://arxiv.org/pdf/2610.31841v1#page=2) · [Moving-vase evaluation](https://arxiv.org/pdf/2610.31841v1#page=5)
+
+### The outer loop runs between trials
+
+After a rollout the coding agent receives synchronized images, wrench and motion traces. It can write analysis code to line up a visible gap with the time at which the tool lost contact. In the authors’ illustrative surface-treatment example, a program initially keeps travelling after losing contact and leaves untreated patches. A revision suspends forward progress until contact returns. The photos come from real runs. Fig. 3 idealizes the traces and simplifies the code to show the reasoning. The agent can also use a brief probe to estimate the location of a surface from robot pose at first contact. It then uses that geometry to plan a subsequent grasp. Revision ends when the program is accepted as converged or the rollout/time budget runs out. The learned artifact is executable feedback logic. [Illustrative revision and stopping rule](https://arxiv.org/pdf/2610.31841v1#page=3) · [Contact probing](https://arxiv.org/pdf/2610.31841v1#page=4)
+
+In the held-vase test, the force-aware and vision-only programs had already been developed on a stationary vase. The fixed programs were then run with a person moving it. The evaluation measures the fraction of marked area removed and the fraction of time contact was lost. They measure the running program’s response to movement, separate from the number of real trials needed to develop it. [Table II](https://arxiv.org/pdf/2610.31841v1#page=5) · [Development cost](https://arxiv.org/pdf/2610.31841v1#page=7)
 
 ## Evidence
 
@@ -112,7 +120,15 @@ The moving vase tests a frozen controller’s ability to correct an observable c
 
 ## 작동 원리
 
-UR5e에 WSG-50 gripper와 손목 F/T를 사용하고 고정 RGB-D 카메라가 장면을 본다. 모델은 지시문과 지각·동작·기록 함수를 받는다. 생성 코드는 100 Hz로 wrench와 로봇 상태를 읽는다. 예를 들어 측정한 수직력이 목표에서 벗어나면 도구 속도를 조절한다. 실행 뒤 모델이 동기화된 기록으로 규칙을 수정한다. 실물 시행으로 프로그램을 고치는 학습이므로 시연 레이블이나 policy loss가 필요하지 않다. [원문 설계](https://arxiv.org/pdf/2610.31841v1#page=3)
+### 접촉 중에 도는 안쪽 루프
+
+꽃병 닦기에서 agent는 지시문, 외부 RGB-D 영상, 물체 pose·grasp·경로 계획을 지원하는 기존 코드베이스를 받는다. UR5e와 WSG-50 gripper가 지우개를 집어 꽃병으로 접근할 때 이 함수들을 쓴다. 곡면에 지우개가 계속 닿도록 하는 부분은 agent가 작성해야 한다. 한 시행 동안 호스트의 100 Hz 루프가 로봇 상태와 손목 6축 F/T를 읽어 Cartesian 속도 명령을 갱신한다. 얼룩을 따라 옆으로 이동하면서 실제 표면 하중과 목표 하중의 차이에 맞춰 표면에 수직인 방향의 모션을 조절할 수 있다. 꽃병이 움직이면 다음 control tick의 측정값에 그 변화가 나타난다. 매 tick마다 모델 추론을 기다리지는 않는다. [프로그램 생성과 접촉 제어](https://arxiv.org/pdf/2610.31841v1#page=2) · [움직이는 꽃병 평가](https://arxiv.org/pdf/2610.31841v1#page=5)
+
+### 시행 사이에서 도는 바깥 루프
+
+시행 후 코딩 agent는 시간축이 맞춰진 영상, wrench, 모션 기록을 받는다. 분석 코드를 작성해 육안으로 보이는 작업 누락 구간과 접촉이 끊긴 시점을 대조할 수 있다. 원문의 표면 작업 예에서 처음 코드는 접촉을 잃어도 계속 전진해 처리되지 않은 구간을 남겼다. 수정본은 접촉이 회복될 때까지 전진을 보류한다. Fig. 3은 실제 사진에 이상화한 힘 궤적과 간략화한 코드를 조합해 이 수정 이유를 보여 준다. 다른 과제에서는 짧은 probe 중 처음 접촉한 순간의 로봇 pose로 표면 위치를 추정해 다음 grasp에 활용한다. 프로그램이 수렴했다고 판단하거나 시행·시간 예산이 소진되면 수정을 멈춘다. 이렇게 남는 결과물은 실행 가능한 피드백 코드다. [수정 사례와 종료 기준](https://arxiv.org/pdf/2610.31841v1#page=3) · [접촉으로 기하 보정](https://arxiv.org/pdf/2610.31841v1#page=4)
+
+사람이 들고 움직이는 꽃병 평가는 정지한 꽃병에서 미리 개발한 힘 사용·시각 전용 코드를 고정한 뒤 수행한다. 측정값 하나는 잉크가 지워진 면적 비율이고 다른 하나는 접촉을 잃은 시간 비율이다. 움직임에 대응한 능력을 읽으려면 이 두 값과 프로그램을 만들면서 쓴 실물 시행 수를 구분해야 한다. [Table II](https://arxiv.org/pdf/2610.31841v1#page=5) · [개발 비용](https://arxiv.org/pdf/2610.31841v1#page=7)
 
 ## 검증 결과
 

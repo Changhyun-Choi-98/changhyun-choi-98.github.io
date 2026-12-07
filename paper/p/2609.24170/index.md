@@ -81,7 +81,15 @@ figures:
 
 ## Question and Controls
 
-At each decision the model sees head and wrist RGB images, a 14-dimensional end-effector and gripper state, 12 joint angles, and recent execution history. It chooses a grasp-point pose and a gripper command for either or both arms. A geometric solver checks the target and executes a joint path at 25 Hz. Only then does the model receive the next observation. The 25 Hz clock belongs to path execution. [Method and design](https://arxiv.org/pdf/2609.24170v2#page=4)
+### Follow an insertion attempt
+
+The question is deliberately narrow. Can a frozen language model choose each physical motion from what it sees? At reset it gets the robot description, the task instruction and a RoboDojo wiki recipe explaining the scoring stages. On each turn it sees RGB from the head and two wrists, 14 numbers describing the grasp points and grippers, 12 read-only joint angles and the remaining budget. The text record keeps previous notes, commands and outcomes. Only the most recent two sets of camera images remain visible. No object poses or metric depth are supplied. [§3.1–3.2](https://arxiv.org/pdf/2609.24170v2#page=3)
+
+When the held tube obscures the rack, the model can move the other wrist to see the holes. This use of the idle camera is explicitly suggested in the prompt. It must then turn those views into a world-frame grasp-point target for one or both arms through `move_eef`. Unspecified components hold their observed values. The interface converts a grasp-point target to a flange pose, plans a joint trajectory and samples it at 25 Hz. The gripper change follows the arm motion. A rejected target produces an error **without moving the robot**. An accepted move ends with new images, the measured state and the discrepancy from the requested pose. Those data support the next correction. Asking to give up terminates the attempt. Only the environment awards success. [Fig. 2](https://arxiv.org/pdf/2609.24170v2#page=4) · [Insertion example](https://arxiv.org/pdf/2609.24170v2#page=6)
+
+### How those turns become a score
+
+Each of the 42 simulated tasks gets 50 episodes for Astra. RoboDojo records both partial stage completion and full success. Tasks are averaged within each of five capability groups, then the groups receive equal weight. A well-chosen inspection move can therefore coexist with a failed insertion. The separate piano experiment changes the policy interface by having the model revise a program in simulation. The frozen program then emits 45 joint targets every 50 ms. Its note F1 measures the transfer of the separate piano program. [RoboDojo protocol](https://arxiv.org/pdf/2609.24170v2#page=5) · [Piano controller, Appendix G](https://arxiv.org/pdf/2609.24170v2#page=23)
 
 ## Findings
 
@@ -108,7 +116,15 @@ The piano test makes “transfer” tangible. The same program tolerates a faste
 
 ## 질문과 통제 조건
 
-모델은 머리와 손목의 RGB 영상, 14차원 end-effector·gripper 상태, 12개 관절각과 직전 실행 이력을 읽는다. 한 팔 또는 양팔의 파지점 pose와 gripper 명령을 내면 기하 solver가 목표를 검사한 뒤 관절 경로를 25 Hz로 실행한다. 경로 실행이 끝나야 모델에 새 관측이 들어간다. 따라서 25 Hz는 경로 실행 주파수다. [원문 설계](https://arxiv.org/pdf/2609.24170v2#page=4)
+### 튜브 삽입 시도 한 번을 따라가면
+
+질문은 weight를 고정한 언어 모델이 눈앞의 정보로 매번 물리 동작을 고를 수 있느냐는 것이다. 초기에는 로봇 설명, 과제 지시, 채점 단계를 알려 주는 RoboDojo 위키 설명을 받는다. 매 턴에는 머리·양쪽 손목의 RGB 영상 세 장, 양팔 grasp point와 gripper 상태 14개 값, 읽기 전용 관절각 12개, 남은 예산이 들어온다. 이전 메모·명령·결과는 텍스트로 유지하고 영상은 최근 두 턴만 남긴다. 물체의 실제 좌표나 metric depth는 주어지지 않는다. [§3.1–3.2](https://arxiv.org/pdf/2609.24170v2#page=3)
+
+쥔 튜브가 랙을 가리면 반대쪽 손목을 움직여 구멍을 볼 수 있다. 빈 손목 카메라로 시야를 확보하라는 조언은 처음부터 prompt에 있다. 이제 모델이 영상을 보고 한 팔 또는 양팔의 grasp point 목표를 world frame에서 정해 `move_eef`로 요청한다. 생략한 성분은 현재 값으로 유지한다. 실행기는 이를 flange pose로 변환해 관절 경로를 계획하고 25 Hz로 실행한 뒤 gripper 명령을 반영한다. **목표가 거절되면 로봇은 움직이지 않고** 오류가 돌아온다. 수락되면 실제 이동 후에 새 영상, 도달 상태, 요청 위치와의 오차가 들어온다. 모델은 이 차이로 다음 동작을 수정한다. 포기를 요청할 수 있지만 성공 여부는 환경이 판정한다. [Fig. 2](https://arxiv.org/pdf/2609.24170v2#page=4) · [튜브 삽입 사례](https://arxiv.org/pdf/2609.24170v2#page=6)
+
+### 각 시도를 어떤 점수로 바꾸나
+
+Astra는 시뮬레이션 과제 42개를 각각 50회 수행했다. 중간 단계를 달성한 점수와 모든 조건을 만족한 성공률을 따로 계산한다. 과제 점수를 다섯 능력 그룹 안에서 평균한 뒤 각 그룹에 같은 가중치를 준다. 따라서 시야를 잘 확보한 에피소드도 최종 삽입에는 실패할 수 있다. 별도의 피아노 실험은 실행 방식이 다르다. 모델이 시뮬레이션에서 코드를 고친 뒤 고정한 코드가 50 ms마다 관절 목표 45개를 출력한다. 음표 F1은 이 프로그램을 옮겼을 때의 결과로, 위 2,100회 tabletop 평가와 분리해 읽어야 한다. [RoboDojo 채점](https://arxiv.org/pdf/2609.24170v2#page=5) · [피아노 제어기, Appendix G](https://arxiv.org/pdf/2609.24170v2#page=23)
 
 ## 검증 결과
 

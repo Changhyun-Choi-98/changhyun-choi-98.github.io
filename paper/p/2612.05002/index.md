@@ -62,6 +62,15 @@ figures:
       ko: 들어 올리기 예시에서 요청한 이동량과 planner에 반환되는 실제 도달 상태를 비교하면 된다.
     locator: Fig. 2
     source: https://arxiv.org/pdf/2612.05002v1#page=4
+  - image: /paper/p/2612.05002/images/figure-3.webp
+    alt:
+      en: A sweeping episode from the handoff mismatch to measured pose correction
+      ko: 빗자루 인계 오차에서 실측 pose 수정까지
+    caption:
+      en: Read the returned pose error between the first and revised commands. The new image lets the agent locate the broom again before it collects the blocks.
+      ko: 첫 명령과 수정 명령 사이에 반환된 pose 오차를 본다. Agent는 새 영상에서 빗자루를 다시 찾아 블록을 모은다.
+    locator: Fig. 3
+    source: https://arxiv.org/pdf/2612.05002v1#page=5
 ---
 
 ## At a Glance
@@ -76,7 +85,18 @@ figures:
 
 ## System Design
 
-The planner reads RGB, calibration and robot state and chooses an explicit Cartesian goal for the gripper. It can preserve an existing orientation or define the jaw direction from ordered reference points. The runtime builds the target, solves inverse kinematics without silently changing the requested pose and monitors tracking. It returns fresh views, measured position and orientation errors, and a structured outcome after each motion. The interface changes execution and feedback without training the language model. [Method and design](https://arxiv.org/pdf/2612.05002v1#page=4)
+### Specify which way the jaws point
+
+A fresh camera view tells the planner what moved. RGB, camera calibration and robot state support geometric localization on RoboDojo and RoboCasa365. RoboTwin also supplies depth. SAM 3 can turn an image point or description into a 2D mask. In RGB-only settings the program combines calibrated views or projects a pixel onto a plane at a specified height. It keeps intermediate values in a Python session. To specify a pose it can supply a world-frame position and angles, or two ordered jaw points and a rear point. The midpoint of the jaw points fixes the tool center. The rear-to-center direction fixes the tool axis, and the ordered jaw line fixes the gripper’s twist around it. Swapping jaw points rotates the tool by 180°. Adding 5 cm vertically to all three moves the tool up without rotating it. Opening the fingers is a separate command. [Observations and instructions](https://arxiv.org/pdf/2612.05002v1#page=3) · [Three-point geometry, Eq. 2](https://arxiv.org/pdf/2612.05002v1#page=4)
+
+### Verify what actually moved
+
+The runtime tries inverse kinematics for the requested pose, checks joint and table clearance and constructs the permitted path. Changing solver initialization may help it realize the *same* target. It cannot silently flip the gripper to obtain a convenient solution. A rejected path returns a replanning status. An accepted path is tracked joint step by joint step, comparing commanded and measured positions. The result includes fresh images, measured pose and remaining errors. Only one state-changing primitive is allowed per code cell, ensuring the agent receives this feedback before a second physical action. [Target preservation](https://arxiv.org/pdf/2612.05002v1#page=4) · [Tracking and replanning](https://arxiv.org/pdf/2612.05002v1#page=5)
+
+In the paper’s sweeping example the attempted handoff finishes with 38.7 mm of position error and 7.0° of orientation error. The numerical result identifies a mismatch, while the image reveals where the broom ended up. The agent relocalizes the broom, changes the grasp target and subsequently collects all three blocks. The study compares this verified interface with direct control across different planners. The cost and success rows below belong to their respective model and benchmark. Cheaper or more capable planning alone cannot explain every change. [Handoff trace, Fig. 3](https://arxiv.org/pdf/2612.05002v1#page=5) · [Model comparison](https://arxiv.org/pdf/2612.05002v1#page=7)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="en" %}
 
 ## Operating Conditions
 
@@ -103,7 +123,18 @@ Measured arrival is especially valuable when the planner would otherwise build i
 
 ## 시스템 설계
 
-planner는 RGB, 보정 정보와 로봇 상태로 gripper의 Cartesian 목표를 정한다. 기존 방향을 유지하거나 순서 있는 기준점으로 jaw 방향을 지정할 수 있다. runtime은 요청 pose를 보존하며 역기구학을 풀고 추적 상태를 확인한다. 동작 뒤 새 영상과 실제 위치·자세 오차, 성공 여부를 돌려준다. 언어 모델 학습 없이 실행 방식과 피드백을 바꾸는 설계다. [원문 설계](https://arxiv.org/pdf/2612.05002v1#page=4)
+### 집게의 어느 쪽이 어디를 향할지 지정한다
+
+RoboDojo와 RoboCasa365에서는 RGB·카메라 보정값·로봇 상태로 위치를 추정하고, RoboTwin에서는 depth도 쓸 수 있다. SAM 3는 영상의 한 점이나 설명을 2D mask로 바꾼다. RGB 전용 환경에서는 보정된 여러 시점을 결합하거나 픽셀에서 높이가 지정된 평면으로 투영한다. 계산한 값은 Python 세션에 남는다. Pose는 world frame의 위치·각도로 직접 보내거나, 순서가 있는 두 jaw point와 뒤쪽 점 하나로 정의할 수 있다. 두 jaw point의 중점은 tool center가 되고 뒤쪽 점에서 중점으로 향하는 방향은 공구 축이 된다. 두 jaw point의 순서가 그 축 주변의 회전까지 결정한다. 점 순서를 바꾸면 180° 뒤집힌다. 세 점을 함께 5 cm 위로 옮기면 자세를 유지하며 들어 올린다. 손가락을 벌리는 명령은 별도다. [관측과 명령](https://arxiv.org/pdf/2612.05002v1#page=3) · [세 점의 기하, 식 2](https://arxiv.org/pdf/2612.05002v1#page=4)
+
+### 실행이 끝났을 때 정말 어디까지 갔는지 확인한다
+
+실행기는 요청 pose에 대해 역기구학을 풀고 관절·테이블 간섭 조건을 확인해 허용된 경로를 만든다. 다른 초기값으로 풀어도 목표 pose 자체는 같다. 풀기 쉽다는 이유로 gripper 방향을 뒤집을 수 없다. 거절되면 재계획 상태가 돌아온다. 수락되면 관절 명령을 한 step씩 보내며 명령값과 실측값을 비교한다. 결과에는 새 영상, 실측 pose, 남은 오차가 포함된다. 코드 셀 하나에서 상태를 바꾸는 primitive는 한 번만 실행할 수 있으므로 다음 물리 행동 전에 이 피드백을 받는다. [목표 보존](https://arxiv.org/pdf/2612.05002v1#page=4) · [추종과 재계획](https://arxiv.org/pdf/2612.05002v1#page=5)
+
+빗자루를 넘겨주는 원문 사례에서 실행 후 위치 오차는 38.7 mm, 회전 오차는 7.0°였다. 숫자는 어긋남을 알려 주고 영상은 빗자루가 실제 어디에 있는지 보여 준다. Agent가 다시 위치를 구하고 grasp 목표를 바꾼 뒤 블록 세 개를 모두 쓰레받기에 담는다. 실험은 서로 다른 planner에서 이 인터페이스와 direct control을 비교했다. 아래 비용과 성공률을 읽을 때는 각각의 모델과 benchmark를 함께 봐야 어느 조건에서 검증 절차가 이득이었는지 드러난다. [인계 실패와 복구, Fig. 3](https://arxiv.org/pdf/2612.05002v1#page=5) · [모델별 비교](https://arxiv.org/pdf/2612.05002v1#page=7)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="ko" %}
 
 ## 실행 조건과 결과
 

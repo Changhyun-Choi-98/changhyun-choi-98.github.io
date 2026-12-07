@@ -83,7 +83,15 @@ figures:
 
 ## System Design
 
-The Rokae setup pairs an AG-95 gripper with two DM-Tac W2 fingertip sensors and a six-axis wrist wrench. The primary tactile reading is three-axis torque from each pad, expressed in the fingertip frame. The frozen agent looks at contact evidence in the current phase. If lateral loading increases while insertion depth stalls, it can choose a new alignment or a short search. A local compliant controller limits contact force between decisions. The Franka setup uses an external-force estimate and has a different sensing configuration. The policies require textual skill design and no task-specific gradient training. [Method and design](https://arxiv.org/pdf/2611.29377v1#page=4)
+### How the agent distinguishes contact from insertion
+
+Start with the connector already held in the Rokae gripper. The task skill gives the goal, stages and completion criteria. The agent requests selected camera views, wrist wrench, gripper tactile readings and end-effector state. Cameras indicate alignment and visible insertion depth. The base-frame wrist wrench indicates loading but cannot by itself say which edge is touching. The two DM-Tac W2 fingertip sensors on the AG-95 measure pad torques that help reveal bending of the held connector. The agent also compares the controller’s accepted reference pose with the actual pose to detect a sustained error indicative of blocked motion. No single observation proves that a narrow connector is fully seated. [Skill and observation interface](https://arxiv.org/pdf/2611.29377v1#page=4) · [Rokae and Franka sensor configurations](https://arxiv.org/pdf/2611.29377v1#page=5)
+
+A useful decision sequence is to approach under a light contact limit, inspect depth and lateral load, correct orientation or search along the surface, then attempt seating and verify it. The agent emits a displacement and duration, or a short batch of these commands. Between agent decisions an impedance controller tracks the reference as a virtual spring and damper. An outer loop subdivides each command. Once force along an axis exceeds its soft limit, a translation further into contact on that axis is clipped. Tangential motion and retreat remain possible. At the hard limit the rest of the batch is cancelled. Clipped displacement is discarded. The **accepted reference** and the **measured final pose** go back to the agent, so it can reason about what actually moved before issuing a correction. [Execution loop](https://arxiv.org/pdf/2611.29377v1#page=5) · [Algorithm 1](https://arxiv.org/pdf/2611.29377v1#page=20)
+
+### Which contribution was actually tested?
+
+The Franka uses a different external-force estimate. Its observations should not be treated as the Rokae’s tactile configuration. In the simulation ablation, hiding wrench from the VLM still leaves force feedback available to the compliant controller. A difference in success there tests explicit high-level access to force with the protective low-level loop operating in both conditions. The real 136/150 result concerns connector insertion from a pre-held start, and its reported time averages successful trials. [Platform details](https://arxiv.org/pdf/2611.29377v1#page=5) · [Real-robot outcomes](https://arxiv.org/pdf/2611.29377v1#page=6) · [Ablation](https://arxiv.org/pdf/2611.29377v1#page=9)
 
 ## Operating Conditions
 
@@ -110,7 +118,15 @@ This study makes two places to use force experimentally distinguishable. A contr
 
 ## 시스템 설계
 
-Rokae 구성은 AG-95 gripper, 양쪽 손끝의 DM-Tac W2, 6축 손목 wrench를 쓴다. 주요 촉각 관측은 각 pad의 3축 토크를 fingertip frame으로 변환한 값이다. 고정 agent가 현재 단계의 접촉 증거를 해석한다. 삽입 깊이가 늘지 않는데 횡력이 커지면 자세를 조정하거나 짧게 탐색할 수 있다. 판단 사이에는 로컬 compliant 제어기가 접촉력을 제한한다. Franka 구성은 외력 추정값을 쓰며 센서 배치가 다르다. task별 gradient 학습 없이 텍스트 skill을 설계한다. [원문 설계](https://arxiv.org/pdf/2611.29377v1#page=4)
+### 닿았다는 것과 삽입됐다는 것을 어떻게 구별하나
+
+Rokae gripper가 이미 커넥터를 쥔 상태에서 시작한다. Task skill은 목표·단계·완료 기준을 제공한다. Agent는 필요한 카메라, 손목 wrench, gripper 촉각, end-effector 상태를 요청한다. 영상은 정렬과 보이는 삽입 깊이를 알려 준다. Base frame의 손목 wrench는 하중을 보여 주지만 어느 모서리가 닿았는지 하나로 결정하지 못한다. AG-95 양쪽의 DM-Tac W2는 패드별 토크로 쥔 커넥터의 휨을 추정하는 단서를 준다. 제어기가 수락한 reference pose와 실제 pose의 차이가 지속되면 움직임이 막혔다는 근거도 된다. 좁은 커넥터가 끝까지 들어갔는지는 이 신호들을 함께 해석해야 한다. [Skill과 관측 인터페이스](https://arxiv.org/pdf/2611.29377v1#page=4) · [두 로봇의 센서 구성](https://arxiv.org/pdf/2611.29377v1#page=5)
+
+가벼운 접촉 한도로 접근한 뒤 깊이와 횡하중을 확인하고, 방향을 고치거나 표면을 따라 탐색한 다음 끝까지 안착시켜 확인하는 순서를 생각하면 된다. Agent는 변위와 실행 시간 한 쌍 또는 짧은 명령 묶음을 낸다. 다음 agent 판단 전까지는 impedance controller가 가상 스프링·댐퍼처럼 reference를 추종한다. 바깥 제어 루프가 한 명령을 작은 증분으로 나눈다. 한 축의 힘이 soft limit을 넘으면 그 축에서 접촉을 더 누르는 성분만 버린다. 표면을 따라 미끄러지거나 물러나는 성분은 남긴다. Hard limit에서는 남은 묶음을 취소한다. 잘린 이동분은 나중에 보충하지 않는다. **수락된 reference**와 **실제 최종 pose**가 함께 돌아오므로 agent는 실제 움직인 정도를 보고 다음 보정을 정한다. [실행 루프](https://arxiv.org/pdf/2611.29377v1#page=5) · [Algorithm 1](https://arxiv.org/pdf/2611.29377v1#page=20)
+
+### 실험에서 어느 부분의 효과를 측정했나
+
+Franka는 다른 방식으로 외력을 추정하므로 Rokae의 손끝 촉각 구성을 그대로 대입하면 안 된다. 시뮬레이션 ablation에서 VLM에 wrench를 감춰도 하위 compliant controller는 계속 힘을 쓴다. 따라서 이 비교는 양쪽 모두에서 하위 제어가 작동하는 상태로 상위 모델이 힘을 직접 읽는 효과를 본다. 실물 136/150회는 커넥터를 이미 쥔 상태의 삽입 성공이고, 보고된 평균 시간은 성공한 시행들에 대해 계산했다. [장비](https://arxiv.org/pdf/2611.29377v1#page=5) · [실물 결과](https://arxiv.org/pdf/2611.29377v1#page=6) · [Ablation](https://arxiv.org/pdf/2611.29377v1#page=9)
 
 ## 실행 조건과 결과
 

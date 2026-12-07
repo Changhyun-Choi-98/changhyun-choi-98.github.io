@@ -63,6 +63,15 @@ figures:
       ko: 왼쪽의 교사·학생 격차에서 출발해 학생의 실패가 다음 학습에 쓸 시연 수정으로 이어지는 과정을 볼 수 있다.
     locator: Fig. 1
     source: https://arxiv.org/pdf/2612.06252v1#page=1
+  - image: /paper/p/2612.06252/images/figure-4.webp
+    alt:
+      en: Coffee student failures aligned to teacher nodes and a diagnosis-to-retest workflow
+      ko: 커피 과제에서 교사 단계에 맞춘 학생 실패와 재학습 검증 절차
+    caption:
+      en: The top panel counts the node where an attempt first diverges and the outcome it eventually reaches. Read the wrist-angle comparison beside those counts before attributing failures to a data flaw.
+      ko: 위 패널에서 최초로 어긋난 단계와 최종 실패 유형을 각각 센다. 오른쪽 손목 각도별 비교까지 보아야 어떤 시연 차이가 데이터 문제였는지 해석할 수 있다.
+    locator: Fig. 4
+    source: https://arxiv.org/pdf/2612.06252v1#page=7
 ---
 
 ## At a Glance
@@ -77,7 +86,18 @@ figures:
 
 ## Mechanism
 
-The teacher is a graph of perception and motion primitives. The student keeps its own architecture, observation interface and imitation objective. Development rollouts are aligned to the teacher’s execution stages. If the first failure repeatedly occurs near grasp closure, the agent can change approach clearance, collect recovery examples or change the executed chunk length. In noise-injected collection the teacher’s intended action is the label. Development evaluations guide revisions; final scoring uses held-out scenes. At deployment the student runs the learned policy. [Method and design](https://arxiv.org/pdf/2612.06252v1#page=4)
+### Why a successful teacher can produce a failing student
+
+The coding agent writes a teacher as a graph of stages such as approach, grasp, lift and place. During data collection that program may read privileged simulator state. The student must act from its own observations and learns by imitating recorded actions. A teacher that waits for a hidden condition or chooses different grasps in two visually similar states can be an excellent controller and a poor source of labels. On MimicGen Coffee the initial teacher grasped the pod at two wrist angles. The student failed more often at the rarer angle. That diagnosis requires looking at the demonstrations, not just counting the teacher’s successes. [Teacher–student gap](https://arxiv.org/pdf/2612.06252v1#page=3) · [Coffee example, Fig. 4](https://arxiv.org/pdf/2612.06252v1#page=7)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="en" %}
+
+### Change the demonstrations and retest the policy
+
+First, collect successful rollouts from the initial teacher, train the baseline student, then run its checkpoint on separate development scenes. An analysis tool aligns failed student trajectories with teacher stages and reports the **first divergence**. The agent inspects video, compares measurements across successes and failures and asks whether the student can observe the relevant cue, whether the labels agree, and whether examples cover likely mistakes. In the dual-bottle task, small errors caused slipping because the teacher’s nominal grasps used the fingertips. Moving the demonstration grasp deeper gave the student more margin. In assembly tasks the agent can instead add noise to executed teacher actions or push an object during a chosen stage. The logged label remains the teacher’s **intended** corrective action, so the student sees both the off-center state and a useful way back. [Collection and alignment](https://arxiv.org/pdf/2612.06252v1#page=4) · [Repair examples](https://arxiv.org/pdf/2612.06252v1#page=8)
+
+The agent may change the data mixture, demonstration count, training duration or how many actions the student executes before replanning. Each iteration trains and evaluates a student again. Held-out scenes are separate. Only aggregate success is returned and submissions are capped. The final deployed controller is the student policy. On the two physical digital-twin transfers it received no real demonstrations or fine-tuning. Thus the intervention that crossed into hardware was a policy trained on revised simulation data, not the privileged teacher or the coding agent running alongside the robot. [Development and stopping](https://arxiv.org/pdf/2612.06252v1#page=3) · [Evaluation protocol](https://arxiv.org/pdf/2612.06252v1#page=4) · [Physical results, Table 4](https://arxiv.org/pdf/2612.06252v1#page=7)
 
 ## Evidence
 
@@ -104,7 +124,18 @@ The teacher succeeding on every scene can conceal an observation or recovery pro
 
 ## 작동 원리
 
-교사는 지각과 동작 primitive로 만든 그래프다. 학생의 architecture, 관측 인터페이스와 모방학습 objective는 유지한다. 개발 rollout을 교사의 단계별 실행에 맞춘다. 파지를 닫는 지점에서 계속 처음 어긋나면 접근 여유를 바꾸거나 복구 시연을 모으거나 실행 chunk 길이를 조절할 수 있다. 잡음을 넣어 수집할 때는 교사가 의도한 행동을 label로 쓴다. 개발 평가로 수정안을 고르고 held-out 장면에서 최종 채점한다. 배포 때는 학습된 학생 policy가 실행된다. [원문 설계](https://arxiv.org/pdf/2612.06252v1#page=4)
+### 잘하는 교사가 잘 배우기 어려운 데이터를 만들 수 있다
+
+코딩 agent가 접근·grasp·들기·놓기 같은 단계로 교사 프로그램을 작성한다. 데이터 수집 중 교사는 시뮬레이터 내부 상태에 접근할 수 있다. 학생 policy는 자신의 관측으로만 행동하고 기록된 동작을 모방한다. 교사가 보이지 않는 조건을 기다리거나 겉보기에는 같은 장면에서 서로 다른 grasp를 고르면, 교사 자체는 잘해도 학생에게 모호한 정답이 생긴다. MimicGen Coffee의 초기 교사는 커피 캡슐을 두 가지 손목 각도로 잡았고 학생은 더 드문 각도에서 자주 실패했다. 교사의 성공 횟수만으로는 드러나지 않고 시연들을 서로 비교해야 발견되는 문제다. [교사–학생 격차](https://arxiv.org/pdf/2612.06252v1#page=3) · [커피 사례, Fig. 4](https://arxiv.org/pdf/2612.06252v1#page=7)
+
+{% assign trace_figure = page.figures[1] %}
+{% include paper-figure.html figure=trace_figure lang="ko" %}
+
+### 데이터를 어떻게 고치고 다시 평가하나
+
+먼저 초기 교사의 성공 시연으로 학생을 학습하고 개발 장면에서 그 checkpoint를 실행한다. 분석 도구가 실패한 학생 trajectory를 교사의 단계에 맞춰 **처음 갈라진 지점**을 찾는다. Agent는 영상을 보고 성공·실패 시행의 측정값을 비교해 필요한 단서가 눈에 보이는지, 시연 간 정답이 일관적인지, 흔한 오차를 겪는 예가 있는지 확인한다. 두 병 잡기에서는 교사가 손끝에 가깝게 잡아 학생이 조금만 덜 접근해도 병이 미끄러졌다. 시연에서부터 깊게 잡도록 바꾸면 허용 오차가 커진다. 조립 과제에서는 교사의 실행 동작에 noise를 섞거나 특정 단계에서 물체를 밀어 복구 예시를 만들 수 있다. 저장하는 정답은 교사가 **의도한 보정 action**이다. 따라서 학생은 어긋난 상태와 그곳에서 돌아오는 동작을 함께 본다. [데이터 수집과 정렬](https://arxiv.org/pdf/2612.06252v1#page=4) · [실제 수정 사례](https://arxiv.org/pdf/2612.06252v1#page=8)
+
+Agent는 데이터 혼합 비율·시연 수·학습 길이·다시 관측하기 전 실행할 action 수를 조정하고 매번 학생을 다시 학습·평가한다. Held-out 장면은 개발용과 분리하고, 제출 횟수를 제한하며 합산 성공률만 돌려준다. 마지막에 로봇이 실행하는 것은 학생 policy다. 두 실물 digital-twin 전이 과제에서는 실물 시연이나 fine-tuning을 사용하지 않았다. 즉 실물로 옮겨간 것은 고친 시뮬레이션 데이터로 학습한 policy이고, 특권 상태를 읽는 교사나 데이터 큐레이션 agent가 로봇 옆에서 제어한 결과와는 구분된다. [개발 종료 기준](https://arxiv.org/pdf/2612.06252v1#page=3) · [평가 절차](https://arxiv.org/pdf/2612.06252v1#page=4) · [실물 결과, Table 4](https://arxiv.org/pdf/2612.06252v1#page=7)
 
 ## 검증 결과
 

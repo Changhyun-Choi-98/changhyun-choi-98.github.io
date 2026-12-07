@@ -85,9 +85,18 @@ figures:
 
 ## Mechanism
 
-A semantic expert based on PaliGemma writes key/value memory. The fast action expert reads current DINOv3 image features and proprioception, and applies a time-axis rotary encoding to cached keys when it reads them. It learns a flow-matching velocity target on noisy demonstration chunks paired with earlier memory. On RoboLab it predicts 16 actions and executes eight. A separate Qwen3-VL planner can propose the remaining subgoals while the old plan is running. Completed steps and prefixes inconsistent with the gripper state are removed before switching. [Method and design](https://arxiv.org/pdf/2611.05155v2#page=3)
+### Two clocks inside the policy
+
+A robot approaching an object needs a current estimate of the gripper even if its language instruction has not changed. At semantic update time, PaliGemma-3B encodes the instruction and images. Keys and values from eight spaced layers pass through normalization, projection and learned positional embeddings to produce per-layer memory for a smaller Gemma-300M vision–action expert. Between updates that expert sees **new** DINOv3 image features and proprioception. At step *t* it rotates the cached keys with a temporal embedding representing how many control steps have elapsed since those images. The cached representation can be reused without pretending the old image is current. [Memory construction and readout, Eqs. 1–3](https://arxiv.org/pdf/2611.05155v2#page=3)
+
+DROID demonstrations supply action targets. During training an older cache is paired with a later observation from the same demonstration. The action loss stops at the semantic expert. The fast expert sees a mixture of the demonstrated chunk and Gaussian noise and predicts the velocity *noise minus demonstrated action*. At inference it integrates the learned field from noise back to an action chunk. On RoboLab it predicts 16 actions and executes eight before refreshing the chunk. Fig. 3 illustrates the separation between roughly 2 Hz semantic refresh and 15 Hz action execution. [Training and flow matching](https://arxiv.org/pdf/2611.05155v2#page=3) · [Gradient boundary and timing](https://arxiv.org/pdf/2611.05155v2#page=4)
+
+### A third clock above the policy
+
+For a pick-and-place sequence the Qwen3-VL planner takes a snapshot containing the instruction, annotated images, object geometry, active and pending operations, and recent outcomes. It returns object queries and an ordered list of remaining operations. Calibrated depth grounds a selected object in the base frame. Inverse-kinematics primitives position or transport the gripper, and ARP handles grasping or release. Perceptual checks estimate whether the object is held or placed. While a revision is being generated, the old plan keeps running. When it arrives, completed operations and steps inconsistent with the current gripper are removed. The active operation can continue while the pending list changes. If nothing is executable the robot holds position. A completion request is accepted only with the gripper empty. This reconciliation prevents a delayed “pick” from replaying after the object is already in hand. [Planner, reconciliation and Fig. 3](https://arxiv.org/pdf/2611.05155v2#page=4) · [Five-object rollout](https://arxiv.org/pdf/2611.05155v2#page=7)
 
 {% assign detail_figure = page.figures[1] %}
+
 {% include paper-figure.html figure=detail_figure lang="en" %}
 
 ## Evidence
@@ -115,9 +124,18 @@ Fresh motor observations and fresh task plans solve different problems. A contro
 
 ## 작동 원리
 
-PaliGemma 기반 semantic expert가 key/value memory를 만든다. 빠른 action expert는 DINOv3의 최신 영상 특징과 proprioception을 보고, 캐시된 key를 읽는 시점에 시간축 rotary encoding을 적용한다. 학습 때는 이전 memory와 noisy demonstration chunk를 짝지어 flow-matching velocity를 맞춘다. RoboLab에서는 16개 action을 예측해 8개씩 실행한다. Qwen3-VL planner는 기존 계획이 실행되는 중에 남은 subgoal을 제안한다. 완료한 단계와 현재 gripper 상태에 맞지 않는 앞부분을 지운 뒤 전환한다. [원문 설계](https://arxiv.org/pdf/2611.05155v2#page=3)
+### Policy 내부의 두 주기
+
+물체에 접근하는 동안 지시문은 그대로여도 gripper의 현재 위치는 계속 바뀐다. 느린 semantic 경로에서는 PaliGemma-3B가 지시문과 영상을 읽는다. 일정 간격으로 고른 여덟 층의 key·value를 정규화·투영하고 학습한 위치 임베딩을 더해, 작은 Gemma-300M vision–action expert가 각 층에서 읽을 메모리를 만든다. 다음 갱신 전에도 빠른 expert는 **현재** 영상의 DINOv3 특징과 관절 상태를 받는다. 캐시를 읽을 때만 마지막 semantic 관측 이후 지난 control step 수에 맞춰 key에 시간축 rotary embedding을 적용한다. 그래서 옛 영상에서 온 의미 정보의 나이와 현재 손 위치를 구분할 수 있다. [메모리 생성·읽기, 식 1–3](https://arxiv.org/pdf/2611.05155v2#page=3)
+
+학습 정답은 DROID 시연의 action이다. 같은 시연에서 이전 시점의 cache와 이후 시점의 관측을 짝짓고 action loss의 gradient는 semantic expert 앞에서 끊는다. 빠른 expert는 시연 chunk에 Gaussian noise를 섞은 입력으로 *noise에서 시연 action을 뺀 velocity*를 예측한다. 추론에서는 noise에서 시작해 그 흐름을 역방향으로 적분하여 action chunk를 복원한다. RoboLab에서는 16개를 예측하고 8개를 실행한 뒤 다시 예측한다. Fig. 3의 예시 시간축은 의미 정보 갱신 약 2 Hz, action 실행 15 Hz를 구분한다. [Flow matching](https://arxiv.org/pdf/2611.05155v2#page=3) · [Gradient 경계와 주기](https://arxiv.org/pdf/2611.05155v2#page=4)
+
+### Policy 바깥의 세 번째 주기
+
+집고 놓는 과제에서 Qwen3-VL planner는 지시문, 주석을 단 영상, 물체 기하, 실행 중·대기 중인 작업, 최근 결과의 스냅샷을 읽는다. 반환값은 찾을 물체와 남은 작업의 순서다. 보정된 depth로 물체를 base frame에 놓으면 역기구학 primitive가 접근·운반을, ARP가 grasp·release를 담당한다. 실제로 물체를 쥐었거나 놓았는지는 지각 결과로 판정한다. Planner가 수정안을 만드는 동안 기존 작업은 계속된다. 수정안이 도착하면 그사이 끝난 작업과 현재 gripper 상태에 맞지 않는 단계를 지우고 대기열을 교체한다. 실행 중인 작업은 이어갈 수 있다. 실행할 작업이 없으면 자세를 유지하고, 종료 요청은 gripper가 비었을 때만 받아들인다. 이미 물체를 든 뒤에 늦게 도착한 “집어라”를 반복하지 않는 이유다. [Planner와 수정안 병합, Fig. 3](https://arxiv.org/pdf/2611.05155v2#page=4) · [물체 다섯 개 rollout](https://arxiv.org/pdf/2611.05155v2#page=7)
 
 {% assign detail_figure = page.figures[1] %}
+
 {% include paper-figure.html figure=detail_figure lang="ko" %}
 
 ## 검증 결과

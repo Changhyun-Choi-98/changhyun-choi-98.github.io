@@ -69,7 +69,15 @@ figures:
 
 ## System Design
 
-Consider placing two flowers in one vase. Both arms can prepare a flower, but insertion requires exclusive access to the vase. Each member maintains its own observation and action history, writes commands for its assigned group and reports events to the lead. An ownership check prevents two members from commanding the same group. The lead can change the allocation when a dependency arises. This coordination uses the agents at execution time without fitting a new low-level policy. [Method and design](https://arxiv.org/pdf/2611.31205v1#page=5)
+### Two flowers, one vase
+
+ACAP partitions the hardware into control groups. An arm and its gripper can form one group, another arm a second, and the torso and chassis a third. Each activated member keeps its own session, observes, writes code and commands its group at its own pace. The low-level controllers keep tracking the last commanded motion while another agent reasons. In the flower task the arms can prepare two flowers concurrently. Because the vase is a shared physical resource, the lead can order one member to wait for the other to finish inserting before it enters the same space. A report that the first stem is in place releases the dependency for the second. [Flower sequence, Fig. 1](https://arxiv.org/pdf/2611.31205v1#page=1) · [Agent loops](https://arxiv.org/pdf/2611.31205v1#page=4)
+
+### Who can move the arm during a handover?
+
+At each coordination decision the hyper-agent sees the interaction history, member reports and the current owner of each group. It can ask a member for evidence, delegate, change a dependency or take control itself. Each group has **one command owner** at a time. On transfer, the controller retains its target, so a held object can stay gripped while responsibility changes. The new owner checks physical feedback before commanding another move. During a tightly coupled towel fold the lead can control both arms directly, then delegate independent finishing work. The lead and hyper-agent share one model session in the experiments. There is no separate learned scheduler. [Ownership and transfer, Fig. 2](https://arxiv.org/pdf/2611.31205v1#page=5) · [Towel sequence, Fig. 4](https://arxiv.org/pdf/2611.31205v1#page=9)
+
+The comparison manipulates responsibility as well as concurrency. *Direct* gives one agent control of the entire robot. *Fixed* keeps member ownership permanent. *ACAP* permits the transfers above. All start with fresh sessions. Direct uses the lead’s higher reasoning setting while the members use a lighter setting, so Direct versus ACAP includes that difference. Fixed versus ACAP better isolates flexible ownership. The authors track progress over elapsed time as well as completion, so overlapping preparation can earn credit even before the final placement. [Variants](https://arxiv.org/pdf/2611.31205v1#page=6) · [Settings and metrics](https://arxiv.org/pdf/2611.31205v1#page=7)
 
 ## Operating Conditions
 
@@ -96,7 +104,15 @@ Task duration depends on which actions can overlap. Preparing two flowers admits
 
 ## 시스템 설계
 
-꽃 두 송이를 한 꽃병에 꽂을 때 양팔은 각자 꽃을 준비할 수 있지만 같은 꽃병에 넣는 순서는 맞춰야 한다. 각 agent가 자기 부위의 관측·동작 이력을 유지하며 명령을 쓰고 상위 agent에 사건을 보고한다. 제어권 검사를 거쳐 같은 부위에 이중 명령이 도착하는 것을 막는다. 상위 agent는 의존 관계에 따라 역할을 다시 나눈다. 별도의 저수준 policy 학습 없이 실행 중 조정하는 방식이다. [원문 설계](https://arxiv.org/pdf/2611.31205v1#page=5)
+### 꽃 두 송이와 꽃병 하나
+
+ACAP는 하드웨어를 명령 단위인 control group으로 나눈다. 예를 들어 한 팔과 gripper, 반대쪽 팔과 gripper, 몸통과 차대를 각각 묶을 수 있다. 활성화된 member마다 독립된 세션이 있고, 각자 관측하고 코드를 작성해 자기 그룹에 명령한다. 다른 agent가 추론하는 동안에도 하위 제어기는 마지막 모션을 추종한다. 꽃 두 송이를 꽂을 때 양팔은 꽃을 동시에 준비할 수 있다. 그러나 병 입구는 공유 공간이다. Lead는 첫 member가 꽃을 꽂아 끝냈다는 보고를 받을 때까지 다른 member의 진입을 보류하고, 이후 두 번째 삽입을 진행시킬 수 있다. [꽃 꽂기, Fig. 1](https://arxiv.org/pdf/2611.31205v1#page=1) · [독립 실행 루프](https://arxiv.org/pdf/2611.31205v1#page=4)
+
+### 도중에 담당자가 바뀌면 누가 팔을 움직이나
+
+Hyper-agent는 조정이 필요할 때 이력, member 보고, 그룹별 현재 명령권자를 본다. 측정 근거를 요청하거나, 작업과 의존 관계를 바꾸거나, 직접 명령권을 회수할 수 있다. **각 그룹의 명령권자는 한 번에 하나**다. 인계해도 제어기가 추종하던 목표를 보존하므로 쥔 물체를 놓지 않고 담당자를 바꿀 수 있다. 새 담당자는 실측 상태를 확인한 뒤 다음 동작을 낸다. 양팔 협응이 필요한 수건 접기에서는 lead가 양팔을 직접 제어하다가 분리 가능한 마무리 동작을 다시 위임한다. 실험에서 lead와 hyper-agent는 한 모델 세션을 공유한다. 별도 scheduler를 학습하는 절차는 없다. [명령권과 인계, Fig. 2](https://arxiv.org/pdf/2611.31205v1#page=5) · [수건 접기, Fig. 4](https://arxiv.org/pdf/2611.31205v1#page=9)
+
+비교 조건은 병렬성뿐 아니라 명령권 배분도 바꾼다. *Direct*는 agent 하나가 로봇 전체를 담당하고, *Fixed*는 member별 명령권을 고정하며, *ACAP*는 실행 중 인계를 허용한다. 모두 빈 세션에서 시작한다. Direct와 lead는 높은 추론 설정을, member는 가벼운 설정을 쓰므로 Direct 대비 ACAP 차이에는 이 효과도 포함된다. 유연한 인계의 효과는 Fixed와 ACAP 비교에서 더 직접적으로 볼 수 있다. 저자들은 완주 여부와 함께 경과 시간별 진척을 기록하므로, 최종 배치 전이라도 양팔이 준비 작업을 겹쳐 수행한 효과를 읽을 수 있다. [비교 조건](https://arxiv.org/pdf/2611.31205v1#page=6) · [실험 설정과 지표](https://arxiv.org/pdf/2611.31205v1#page=7)
 
 ## 실행 조건과 결과
 

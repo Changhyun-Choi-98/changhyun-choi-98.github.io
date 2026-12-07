@@ -93,7 +93,15 @@ figures:
 
 ## Question and Controls
 
-The harness determines what a VLM can see and when its decision reaches a robot. It can recover a 3D target using a perception tool, describe a subgoal to a frozen VLA, or run code that repeatedly reads fresh sensor values. Offline refinement runs failures again and checks that a repair still works on previously solved cases. During deployment an exception detector can call the model only when the prepared program appears stuck. [Method and design](https://arxiv.org/pdf/2611.34778v1#page=3)
+### From an instruction to a motor command
+
+Think of a request to grasp the red cube. A harness specifies the images, task notes, history and tools visible to the language model. One design asks it for a 3D gripper pose directly. Another lets it mark an image target and pass a language subgoal to an already trained VLA, which produces the motor actions. A third lets generated Python call a detector, combine the image location with depth to recover a 3D target, then call a motion primitive. In the last case a depth error becomes a wrong motion target. A VLA using live RGB may correct some of that error during the approach. This is why changing the action interface can change results with exactly the same language model. [Harness, Fig. 2](https://arxiv.org/pdf/2611.34778v1#page=3) · [Action interfaces](https://arxiv.org/pdf/2611.34778v1#page=4) · [Depth ablation](https://arxiv.org/pdf/2611.34778v1#page=5)
+
+### Preparing a program and deciding when to call back
+
+The coding model can prepare a free-form program for a task before test time. That program can read new observations, check whether the gripper holds the object, retry, or choose another subgoal. During development it can be run on training layouts and revised using action logs and outcomes. A selection rule keeps a revision when training success improves without a major regression on previously solved cases. Blind evaluation then runs the selected version. In *offline* mode the code still reads live state, even though no VLM is called. *Semi-online* execution calls the model when a guard detects a stall or failure. A fully online agent repeatedly decides what to do with current feedback. These names describe the timing of **model calls**, not whether the robot has feedback. [Timing and guards](https://arxiv.org/pdf/2611.34778v1#page=5) · [Code evolution and selection](https://arxiv.org/pdf/2611.34778v1#page=7) · [Execution modes](https://arxiv.org/pdf/2611.34778v1#page=8)
+
+The authors compare these choices over different benchmark–controller pairs. They score task completion and count VLM calls and wait time separately. A cheaper call pattern only helps if the program can recognize the situations that need another decision. The results below retain the benchmark and whether offline revision has already happened, since both affect that tradeoff. [Composition across benchmarks](https://arxiv.org/pdf/2611.34778v1#page=9) · [Call counts](https://arxiv.org/pdf/2611.34778v1#page=20)
 
 ## Findings
 
@@ -123,7 +131,15 @@ The marginal value of calling the model depends on the program already in hand. 
 
 ## 질문과 통제 조건
 
-harness가 VLM에 보여 줄 정보와 판단을 로봇에 전달할 시점을 정한다. 지각 도구로 3D 목표를 구하거나, 고정 VLA에 subgoal을 넘기거나, 최신 센서값을 반복해서 읽는 코드를 실행할 수 있다. 배포 전에는 실패 사례를 다시 돌리고 수정한 코드가 이전 성공 사례도 푸는지 검사한다. 실행 중에는 준비한 코드가 막혔다고 감지한 경우에 모델을 호출할 수 있다. [원문 설계](https://arxiv.org/pdf/2611.34778v1#page=3)
+### “빨간 큐브를 집어라”가 모터 명령이 되기까지
+
+Harness는 언어 모델이 어떤 영상·메모·이력·도구를 받고 어떤 형식으로 동작을 내보낼지 정한다. 한 설계에서는 모델이 영상만 보고 gripper의 3D pose를 직접 정한다. 다른 설계에서는 영상에 목표점을 표시하고 “이 큐브를 잡아라”라는 subgoal을 학습된 VLA에 넘긴다. 그때 실제 motor action은 VLA가 만든다. 세 번째 방식에서는 모델이 쓴 Python이 detector의 영상 위치와 depth로 3D 목표를 구해 motion primitive를 호출한다. 마지막 경로에서는 depth 오차가 곧바로 모션 목표의 오차가 된다. RGB를 다시 보며 접근하는 VLA는 그 오차 일부를 실행 중에 보정할 수 있다. 같은 언어 모델로도 action 인터페이스에 따라 결과가 달라지는 이유다. [Harness, Fig. 2](https://arxiv.org/pdf/2611.34778v1#page=3) · [Action 비교](https://arxiv.org/pdf/2611.34778v1#page=4) · [Depth ablation](https://arxiv.org/pdf/2611.34778v1#page=5)
+
+### 코드를 언제 만들고 모델은 언제 다시 부르나
+
+코딩 모델은 평가 전에 task별 Python 프로그램을 만들 수 있다. 이 프로그램은 새 관측을 읽어 손안에 물체가 있는지 검사하고, 다시 시도하거나 다음 subgoal로 넘어간다. 개발 중에는 학습용 배치에서 코드를 실행하고 action 기록과 성공 여부를 보고 수정한다. 새 버전은 학습 과제 성과가 나아지면서 이전 성공 사례에 큰 퇴행이 없을 때 채택한다. 이후 보지 않은 평가 사례에 그 버전을 쓴다. *Offline*에서는 VLM을 부르지 않아도 코드가 현재 센서값을 계속 읽는다. *Semi-online*에서는 코드의 검사 조건이 정체나 실패를 포착할 때 모델을 부른다. 완전한 online agent는 최신 피드백으로 동작을 여러 번 결정한다. 이 구분이 가리키는 것은 **모델 호출 시점**이다. [호출 시점과 실패 감시](https://arxiv.org/pdf/2611.34778v1#page=5) · [코드 수정본 선택](https://arxiv.org/pdf/2611.34778v1#page=7) · [실행 방식](https://arxiv.org/pdf/2611.34778v1#page=8)
+
+저자들은 benchmark와 controller 조합을 바꾸어 이 설계들을 실행하고, 과제 성공과 VLM 호출 횟수·대기 시간을 따로 측정한다. 프로그램이 스스로 알아차릴 수 없는 실패라면 호출을 줄였을 때 복구 기회도 사라진다. 아래의 수치는 이 차이를 읽을 수 있도록 어떤 benchmark인지, 평가 전에 코드를 개선한 조건인지 함께 제시한다. [Benchmark별 조합](https://arxiv.org/pdf/2611.34778v1#page=9) · [호출 횟수](https://arxiv.org/pdf/2611.34778v1#page=20)
 
 ## 검증 결과
 

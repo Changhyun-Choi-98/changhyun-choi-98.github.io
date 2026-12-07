@@ -255,7 +255,11 @@ The paper prints these counts per setup and states the 300 N and grip totals. Th
 
 ## Further Analysis
 
-The reusable part is the design: fixing the model, prompt and task and changing only the clock separates thinking time from knowledge, and moving the model's thinking between rides lets a 20 Hz loop run code with no late step. **Stated by the author.** The claims are limited to one simulated robot, bike and course and to this PPO recipe, and differences of one or two rides out of 42 are within the spread between sessions. [Section VII](https://arxiv.org/pdf/2612.06920v1#page=11) **Read from the tables.** The inside-range advantage over PPO is one setup and two seeds that never learned, and the "under a thousandth of the experience" comparison counts ride decisions only, leaving out the G1 geometry the model recalled from memory and its 41 to 75 minutes of reasoning per session. The clock result also has only two points, unlimited time and 3 s, and by our arithmetic from Table 7 the finished frozen rides used roughly 7 to 9 s of model time per 50 ms step, so the study does not locate how much time is enough. [Table 3](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 7](https://arxiv.org/pdf/2612.06920v1#page=18)
+The reusable part is the design: fixing the model, prompt and task and changing only the clock separates thinking time from knowledge, and moving the model's thinking between rides lets a 20 Hz loop run code with no late step.
+
+**Stated by the author.** The claims are limited to one simulated robot, bike and course and to this PPO recipe, and differences of one or two rides out of 42 are within the spread between sessions. [Section VII](https://arxiv.org/pdf/2612.06920v1#page=11)
+
+**Read from the tables.** The inside-range advantage over PPO is one setup and two seeds that never learned, and the "under a thousandth of the experience" comparison counts ride decisions only, leaving out the G1 geometry the model recalled from memory and its 41 to 75 minutes of reasoning per session. The clock result also has only two points, unlimited time and 3 s, and by our arithmetic from Table 7 the finished frozen rides used roughly 7 to 9 s of model time per 50 ms step, so the study does not locate how much time is enough. [Table 3](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 7](https://arxiv.org/pdf/2612.06920v1#page=18)
 
 **Proposed check.** Sweep the per-step deadline, for example 10 s and 30 s, and the reasoning effort on the two e-bike setups with three rides per cell. The deadline at which rides start to finish would turn "the clock is the obstacle" into a required inference time per control step.
 
@@ -383,6 +387,10 @@ Free pedaling은 예외다. Step마다 시간을 무제한으로 줘도 Opus는 
 
 ## 추가 분석
 
-다른 연구에 가져갈 수 있는 것은 실험 설계다. 모델, prompt, task를 고정하고 clock만 바꾸면 생각할 시간과 지식을 분리할 수 있고, 모델의 생각을 ride 사이로 옮기면 20 Hz loop에서는 코드가 late step 없이 돈다. **저자가 밝힌 한계.** 결론은 simulation의 로봇, 자전거, course 하나씩과 이 PPO recipe에 한정되고, 42 ride 중 한두 ride 차이는 session 간 편차 안에 있다. [Section VII](https://arxiv.org/pdf/2612.06920v1#page=11) **표에서 읽은 한계.** Range 안에서 PPO를 앞선 것은 setup 하나에서 seed 2개가 학습에 실패한 결과이고, "under a thousandth of its experience"라는 비교는 ride decision만 센 것이어서 모델이 이미 외우고 있던 G1 geometry와 session당 41–75분의 reasoning이 빠져 있다. Clock 결과도 시간 무제한과 3 s라는 두 점뿐이고, Table 7로 글쓴이가 계산하면 time frozen에서 완주한 ride는 50 ms step 하나에 모델이 대략 7–9 s를 썼으므로, 이 연구로는 시간이 얼마나 있어야 충분한지 알 수 없다. [Table 3](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 7](https://arxiv.org/pdf/2612.06920v1#page=18)
+다른 연구에 가져갈 수 있는 것은 실험 설계다. 모델, prompt, task를 고정하고 clock만 바꾸면 생각할 시간과 지식을 분리할 수 있고, 모델의 생각을 ride 사이로 옮기면 20 Hz loop에서는 코드가 late step 없이 돈다.
+
+**저자가 밝힌 한계.** 결론은 simulation의 로봇, 자전거, course 하나씩과 이 PPO recipe에 한정되고, 42 ride 중 한두 ride 차이는 session 간 편차 안에 있다. [Section VII](https://arxiv.org/pdf/2612.06920v1#page=11)
+
+**표에서 읽은 한계.** Range 안에서 PPO를 앞선 것은 setup 하나에서 seed 2개가 학습에 실패한 결과이고, "under a thousandth of its experience"라는 비교는 ride decision만 센 것이어서 모델이 이미 외우고 있던 G1 geometry와 session당 41–75분의 reasoning이 빠져 있다. Clock 결과도 시간 무제한과 3 s라는 두 점뿐이고, Table 7로 글쓴이가 계산하면 time frozen에서 완주한 ride는 50 ms step 하나에 모델이 대략 7–9 s를 썼으므로, 이 연구로는 시간이 얼마나 있어야 충분한지 알 수 없다. [Table 3](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 7](https://arxiv.org/pdf/2612.06920v1#page=18)
 
 **확인 제안.** E-bike 두 setup에서 step당 deadline(예: 10 s, 30 s)과 reasoning effort를 바꿔 가며 cell당 3회씩 달려 본다. Ride가 완주하기 시작하는 deadline을 찾으면 "clock이 문제"라는 결론을 control step당 필요한 inference time으로 바꿔 말할 수 있다.

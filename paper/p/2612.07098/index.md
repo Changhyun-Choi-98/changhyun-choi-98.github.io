@@ -208,7 +208,11 @@ Sources: [Table 11](https://arxiv.org/pdf/2612.07098v1#page=26) · [runtime READ
 
 ## Further Analysis
 
-Isaac 0.5 targets the cost of action-labeled data by making every output read one backbone and leaving the action loss attached to it, so cheap video and scarce teleoperation shape the same features; the grid then turns "does video help" into teleoperation hours at a fixed loss, a design that can be reused without the proprietary objective. **Limitation (authors).** The grid has one run per cell, nested video subsets and no standard errors, the ratio moves from 5.7× to 210.3× with the threshold, and the runs without L_sem differ in more than the objective, so the percept loss's own effect is not measured. [Section 4.3](https://arxiv.org/pdf/2612.07098v1#page=16) · [Table 13](https://arxiv.org/pdf/2612.07098v1#page=48) **Limitation (my reading).** The 210.3× endpoint rests on the 1k-video crossing at 5,884 h, interpolated between the 2,500 h and 6,000 h rungs near the top of the grid, while the form of the loss and its evaluation task are undisclosed; LIBERO sits within 0.5 points of baselines run under other protocols, and no real-robot success rate connects offline loss to task success.
+Isaac 0.5 targets the cost of action-labeled data by making every output read one backbone and leaving the action loss attached to it, so cheap video and scarce teleoperation shape the same features; the grid then turns "does video help" into teleoperation hours at a fixed loss, a design that can be reused without the proprietary objective.
+
+**Limitation (authors).** The grid has one run per cell, nested video subsets and no standard errors, the ratio moves from 5.7× to 210.3× with the threshold, and the runs without L_sem differ in more than the objective, so the percept loss's own effect is not measured. [Section 4.3](https://arxiv.org/pdf/2612.07098v1#page=16) · [Table 13](https://arxiv.org/pdf/2612.07098v1#page=48)
+
+**Limitation (my reading).** The 210.3× endpoint rests on the 1k-video crossing at 5,884 h, interpolated between the 2,500 h and 6,000 h rungs near the top of the grid, while the form of the loss and its evaluation task are undisclosed; LIBERO sits within 0.5 points of baselines run under other protocols, and no real-robot success rate connects offline loss to task success.
 
 **Proposed check.** Fine-tune the released 1M-video checkpoint and a 1k-video grid checkpoint on the same teleoperation hours and run both closed loop on one real task with Wilson intervals. If the loss gap at τ = 2.50 does not become a success-rate gap, the 1k-to-1M ratio describes offline loss rather than control. [Section 4.2](https://arxiv.org/pdf/2612.07098v1#page=15)
 
@@ -320,6 +324,10 @@ Thinking을 끄고 greedy decoding으로 돌린 perception·embodied reasoning b
 
 ## 추가 분석
 
-Isaac 0.5는 모든 출력이 하나의 backbone을 읽고 action loss도 그 backbone에 연결해 두는 방식으로, 값싼 video와 양이 적은 teleoperation이 같은 feature를 만들게 해서 action label 데이터의 비용 문제를 겨냥한다. 이어서 grid로 "video가 도움이 되는가"를 같은 loss에 필요한 teleoperation 시간으로 바꿔 쟀는데, 이 측정 설계는 비공개 objective 없이도 가져다 쓸 수 있다. **한계(저자).** Grid는 cell마다 run이 1회이고 video subset이 중첩되며 standard error가 없다. 배율은 threshold에 따라 5.7배에서 210.3배까지 움직이고, L_sem 없는 run은 objective 외의 조건도 달라 percept loss 자체의 효과는 측정되지 않았다. [Section 4.3](https://arxiv.org/pdf/2612.07098v1#page=16) · [Table 13](https://arxiv.org/pdf/2612.07098v1#page=48) **한계(글쓴이의 판단).** 210.3배라는 끝값은 grid 상단의 2,500 h와 6,000 h rung 사이에서 interpolation한 1k video 교차점 5,884 h에 기대고 있으며, loss의 형태와 평가 task도 공개되지 않았다. LIBERO는 다른 protocol로 잰 baseline과 0.5%p 이내이고, offline loss를 task success와 연결하는 real robot success rate는 없다.
+Isaac 0.5는 모든 출력이 하나의 backbone을 읽고 action loss도 그 backbone에 연결해 두는 방식으로, 값싼 video와 양이 적은 teleoperation이 같은 feature를 만들게 해서 action label 데이터의 비용 문제를 겨냥한다. 이어서 grid로 "video가 도움이 되는가"를 같은 loss에 필요한 teleoperation 시간으로 바꿔 쟀는데, 이 측정 설계는 비공개 objective 없이도 가져다 쓸 수 있다.
+
+**한계(저자).** Grid는 cell마다 run이 1회이고 video subset이 중첩되며 standard error가 없다. 배율은 threshold에 따라 5.7배에서 210.3배까지 움직이고, L_sem 없는 run은 objective 외의 조건도 달라 percept loss 자체의 효과는 측정되지 않았다. [Section 4.3](https://arxiv.org/pdf/2612.07098v1#page=16) · [Table 13](https://arxiv.org/pdf/2612.07098v1#page=48)
+
+**한계(글쓴이의 판단).** 210.3배라는 끝값은 grid 상단의 2,500 h와 6,000 h rung 사이에서 interpolation한 1k video 교차점 5,884 h에 기대고 있으며, loss의 형태와 평가 task도 공개되지 않았다. LIBERO는 다른 protocol로 잰 baseline과 0.5%p 이내이고, offline loss를 task success와 연결하는 real robot success rate는 없다.
 
 **확인 제안.** 공개된 1M video checkpoint와 1k video grid checkpoint를 같은 teleoperation 시간으로 fine-tuning한 뒤, real task 하나에서 둘 다 closed loop로 돌려 Wilson interval과 함께 비교한다. τ = 2.50에서의 loss 차이가 success rate 차이로 이어지지 않는다면, 1k 대비 1M의 배율은 control이 아니라 offline loss에 관한 값으로 봐야 한다. [Section 4.2](https://arxiv.org/pdf/2612.07098v1#page=15)

@@ -178,7 +178,9 @@ A clean trajectory shows a successful insertion. When the part hits an edge, the
 
 ## Further Analysis
 
-FINEST studies recovery after contact by varying the corrective actions in the demonstrations independently of the wrist feedback available during execution. **Limitation.** On real Type-C insertion with exploratory demonstrations, wrist feedback yielded three more successes (13/20 to 16/20), leaving the size of the gain uncertain. [Table V](https://arxiv.org/html/2612.04960v1#S4.T5)
+FINEST studies recovery after contact by varying the corrective actions in the demonstrations independently of the wrist feedback available during execution.
+
+**Limitation.** On real Type-C insertion with exploratory demonstrations, wrist feedback yielded three more successes (13/20 to 16/20), leaving the size of the gain uncertain. [Table V](https://arxiv.org/html/2612.04960v1#S4.T5)
 
 **Proposed check.** Repeat the wrist-feedback comparison on a fresh set of initial poses shared by both conditions and report a confidence interval for the success-rate difference. Train a fingertip-feedback policy with the same demonstrations and architecture and test it on those poses to compare sensor placements.
 
@@ -210,6 +212,8 @@ FINEST studies recovery after contact by varying the corrective actions in the d
 
 ## 추가 분석
 
-FINEST는 접촉 후 어긋난 부품을 다시 맞출 때 demonstration에서 recovery action을 본 경험과 실행 중 wrist feedback을 받는 효과를 따로 비교한다. **한계.** 실제 Type-C insertion에서 exploratory demonstration으로 학습한 ACT에 wrist feedback을 추가하자 세 번 더 성공했지만(13/20 → 16/20), 조건당 20회로는 개선 폭을 정밀하게 추정하기 어렵다. [Table V](https://arxiv.org/html/2612.04960v1#S4.T5)
+FINEST는 접촉 후 어긋난 부품을 다시 맞출 때 demonstration에서 recovery action을 본 경험과 실행 중 wrist feedback을 받는 효과를 따로 비교한다.
+
+**한계.** 실제 Type-C insertion에서 exploratory demonstration으로 학습한 ACT에 wrist feedback을 추가하자 세 번 더 성공했지만(13/20 → 16/20), 조건당 20회로는 개선 폭을 정밀하게 추정하기 어렵다. [Table V](https://arxiv.org/html/2612.04960v1#S4.T5)
 
 **확인 제안.** 새로 정한 initial pose에서 두 조건을 각각 반복해 success rate 차이의 confidence interval을 구할 수 있다. 같은 demonstration과 architecture로 학습한 fingertip-feedback policy도 이 pose에서 평가하면 sensor 위치의 영향을 비교할 수 있다.

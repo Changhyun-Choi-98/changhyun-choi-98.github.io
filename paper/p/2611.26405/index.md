@@ -169,7 +169,9 @@ When the baselines used TacInno's execution horizon instead of their released on
 
 ## Further Analysis
 
-TacInno targets the case where a tactile branch learns little because images and commands already predict most of what the gel will do. The reusable idea is to build the auxiliary target with a decoder that already receives those predictors, then hide the target from the action tokens so that it can only shape the shared tactile features. **Limitation (my reading).** In simulation, the no-touch row of the ablation is the multi-task π₀.₅ from Table 1 rather than a variant trained with TacInno's recipe, so its 57.5-point gap mixes touch with training differences. The real-world ablations share demonstrations: touch with the code loss reached 70.5%, touch without it 47.5%, and no touch 51.5%. [Table 2](https://arxiv.org/html/2611.26405v3#S4.T2) · [Table 4](https://arxiv.org/html/2611.26405v3#S4.T4)
+TacInno targets the case where a tactile branch learns little because images and commands already predict most of what the gel will do. The reusable idea is to build the auxiliary target with a decoder that already receives those predictors, then hide the target from the action tokens so that it can only shape the shared tactile features.
+
+**Limitation (my reading).** In simulation, the no-touch row of the ablation is the multi-task π₀.₅ from Table 1 rather than a variant trained with TacInno's recipe, so its 57.5-point gap mixes touch with training differences. The real-world ablations share demonstrations: touch with the code loss reached 70.5%, touch without it 47.5%, and no touch 51.5%. [Table 2](https://arxiv.org/html/2611.26405v3#S4.T2) · [Table 4](https://arxiv.org/html/2611.26405v3#S4.T4)
 
 **Proposed check.** The tactile-off test inserts a no-contact frame in the middle of a grasp, a state never seen in training. Replaying an in-contact frame from earlier in the same episode on the same seeds would show whether TacInno-VLA uses the timing of incipient slip or only the presence of contact. [Table 3](https://arxiv.org/html/2611.26405v3#S4.T3)
 
@@ -216,6 +218,8 @@ Baseline을 각자 공개한 horizon 대신 TacInno의 execution horizon으로 �
 
 ## 추가 분석
 
-TacInno가 겨냥한 문제는 image와 명령만으로 gel의 변화를 대부분 예측할 수 있어 tactile branch가 거의 학습되지 않는 상황이다. 가져갈 아이디어는 이런 예측 변수를 미리 받은 decoder로 auxiliary target을 만들고, action token이 그 target을 직접 보지 못하게 막아 공유 tactile feature만 바뀌게 하는 설계다. **한계(글쓴이의 판단).** Simulation ablation의 touch 없는 행은 TacInno의 recipe로 학습한 변형이 아니라 Table 1의 multi-task π₀.₅여서, 57.5%p 차이에는 touch 외의 학습 조건 차이도 섞여 있다. 같은 시연으로 학습한 실물 ablation에서는 touch와 code loss를 함께 쓰면 70.5%, code loss 없이 touch만 쓰면 47.5%, touch를 빼면 51.5%였다. [Table 2](https://arxiv.org/html/2611.26405v3#S4.T2) · [Table 4](https://arxiv.org/html/2611.26405v3#S4.T4)
+TacInno가 겨냥한 문제는 image와 명령만으로 gel의 변화를 대부분 예측할 수 있어 tactile branch가 거의 학습되지 않는 상황이다. 가져갈 아이디어는 이런 예측 변수를 미리 받은 decoder로 auxiliary target을 만들고, action token이 그 target을 직접 보지 못하게 막아 공유 tactile feature만 바뀌게 하는 설계다.
+
+**한계(글쓴이의 판단).** Simulation ablation의 touch 없는 행은 TacInno의 recipe로 학습한 변형이 아니라 Table 1의 multi-task π₀.₅여서, 57.5%p 차이에는 touch 외의 학습 조건 차이도 섞여 있다. 같은 시연으로 학습한 실물 ablation에서는 touch와 code loss를 함께 쓰면 70.5%, code loss 없이 touch만 쓰면 47.5%, touch를 빼면 51.5%였다. [Table 2](https://arxiv.org/html/2611.26405v3#S4.T2) · [Table 4](https://arxiv.org/html/2611.26405v3#S4.T4)
 
 **확인 제안.** Tactile-off test는 물체를 쥔 상태에서 학습 때 본 적 없는 무접촉 frame을 넣는다. 같은 seed에서 같은 episode의 이전 접촉 frame을 대신 넣으면, TacInno-VLA가 incipient slip의 시점을 이용하는지 접촉 여부만 이용하는지 구분할 수 있다. [Table 3](https://arxiv.org/html/2611.26405v3#S4.T3)

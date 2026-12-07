@@ -134,7 +134,11 @@ Single-task results average three seeds. Fig. 2 takes the best checkpoint and th
 
 ## Further Analysis
 
-The paper asks which ingredient of a flow policy accounts for its success once the network is held fixed, and its answer gives a two-call deterministic head that can replace a 9-step sampler. It also leaves a protocol rule worth keeping: match the backbone and chunk length before crediting the objective. **Limitation (authors).** They state that no known mechanism explains the lower off-manifold error, and that RL fine-tuning, large-scale pretraining and long-horizon planning remain untested. [Section 5.1](https://arxiv.org/html/2512.01809v3#S5.SS1) · [Section 7](https://arxiv.org/html/2512.01809v3#S7) **Limitation (my reading).** The second call's contribution depends on the backbone and protocol. It is 24 points on Chi-UNet in Table 16, while a [Work Log study on this blog](/work-log/mip-second-call/) that retrained the Sudeep-DiT transformer for the paper's 300k updates measured +0.8 points on Tool-Hang and +3.8 on average over three tasks, in simulation with three seeds and without peer review.
+The paper asks which ingredient of a flow policy accounts for its success once the network is held fixed, and its answer gives a two-call deterministic head that can replace a 9-step sampler. It also leaves a protocol rule worth keeping: match the backbone and chunk length before crediting the objective.
+
+**Limitation (authors).** They state that no known mechanism explains the lower off-manifold error, and that RL fine-tuning, large-scale pretraining and long-horizon planning remain untested. [Section 5.1](https://arxiv.org/html/2512.01809v3#S5.SS1) · [Section 7](https://arxiv.org/html/2512.01809v3#S7)
+
+**Limitation (my reading).** The second call's contribution depends on the backbone and protocol. It is 24 points on Chi-UNet in Table 16, while a [Work Log study on this blog](/work-log/mip-second-call/) that retrained the Sudeep-DiT transformer for the paper's 300k updates measured +0.8 points on Tool-Hang and +3.8 on average over three tasks, in simulation with three seeds and without peer review.
 
 **Proposed check.** For each backbone in Table 8, report first-call-only and two-call success from the same checkpoints with a paired confidence interval, under both the released 1 : 81 loss weights and equal weights. [Table 8](https://arxiv.org/html/2512.01809v3#A1.T8) · [Table 16](https://arxiv.org/html/2512.01809v3#A2.T16)
 
@@ -187,6 +191,10 @@ Single-task 결과는 seed 3개의 평균이다. Fig. 2는 method마다 가장 �
 
 ## 추가 분석
 
-이 논문은 network를 고정했을 때 flow policy의 성공이 어느 요소에서 오는지 묻고, 그 답으로 9-step sampler를 대신할 수 있는 deterministic 2-call head를 제시한다. Objective의 효과를 주장하기 전에 backbone과 chunk 길이부터 맞춰야 한다는 비교 원칙도 가져갈 만하다. **한계(저자).** 저자들은 off-manifold error가 낮아지는 원인을 설명할 메커니즘이 아직 없고, RL fine-tuning, 대규모 pretraining, long-horizon planning에서는 검증하지 않았다고 밝힌다. [Section 5.1](https://arxiv.org/html/2512.01809v3#S5.SS1) · [Section 7](https://arxiv.org/html/2512.01809v3#S7) **한계(글쓴이의 판단).** Second call의 몫은 backbone과 평가 방식에 따라 달라진다. Table 16의 Chi-UNet에서는 24%p였지만, 논문과 같은 300k update로 Sudeep-DiT transformer를 다시 학습한 [이 블로그의 Work Log 연구](/work-log/mip-second-call/)에서는 Tool-Hang +0.8%p, 세 task 평균 +3.8%p였다. 이 연구는 simulation과 seed 3개에 한정되고 peer review를 거치지 않았다.
+이 논문은 network를 고정했을 때 flow policy의 성공이 어느 요소에서 오는지 묻고, 그 답으로 9-step sampler를 대신할 수 있는 deterministic 2-call head를 제시한다. Objective의 효과를 주장하기 전에 backbone과 chunk 길이부터 맞춰야 한다는 비교 원칙도 가져갈 만하다.
+
+**한계(저자).** 저자들은 off-manifold error가 낮아지는 원인을 설명할 메커니즘이 아직 없고, RL fine-tuning, 대규모 pretraining, long-horizon planning에서는 검증하지 않았다고 밝힌다. [Section 5.1](https://arxiv.org/html/2512.01809v3#S5.SS1) · [Section 7](https://arxiv.org/html/2512.01809v3#S7)
+
+**한계(글쓴이의 판단).** Second call의 몫은 backbone과 평가 방식에 따라 달라진다. Table 16의 Chi-UNet에서는 24%p였지만, 논문과 같은 300k update로 Sudeep-DiT transformer를 다시 학습한 [이 블로그의 Work Log 연구](/work-log/mip-second-call/)에서는 Tool-Hang +0.8%p, 세 task 평균 +3.8%p였다. 이 연구는 simulation과 seed 3개에 한정되고 peer review를 거치지 않았다.
 
 **확인 제안.** Table 8의 backbone마다 같은 checkpoint에서 첫 호출만 쓴 success rate와 두 호출을 쓴 success rate를 paired confidence interval과 함께 보고하고, 공개 기본값인 1 : 81 loss 가중치와 같은 가중치를 각각 비교할 수 있다. [Table 8](https://arxiv.org/html/2512.01809v3#A1.T8) · [Table 16](https://arxiv.org/html/2512.01809v3#A2.T16)

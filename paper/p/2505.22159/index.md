@@ -195,7 +195,9 @@ The other tasks were bottle pumping, board wiping and cucumber peeling. Wiping c
 
 ## Further Analysis
 
-ForceVLA adds contact feedback through late fusion. Masking force at inference reduced plug insertion success from 80% to 20%, while complete board wiping changed from 27% to 26.7%. **Limitation.** The policy receives one net wrench at the TCP, so the experiment leaves open whether knowing which finger made contact would help. [Table 6](https://papers.nips.cc/paper_files/paper/2025/file/8633b46e12cc5f2ee1f05a6ca2c65b38-Paper-Conference.pdf#page=25)
+ForceVLA adds contact feedback through late fusion. Masking force at inference reduced plug insertion success from 80% to 20%, while complete board wiping changed from 27% to 26.7%.
+
+**Limitation.** The policy receives one net wrench at the TCP, so the experiment leaves open whether knowing which finger made contact would help. [Table 6](https://papers.nips.cc/paper_files/paper/2025/file/8633b46e12cc5f2ee1f05a6ca2c65b38-Paper-Conference.pdf#page=25)
 
 **Proposed check.** On the same dexterous hand and insertion task, compare a single resultant wrench about the TCP with one token per finger, using the same fingertip readings, demonstrations, late-fusion block and parameter budget in both policies.
 
@@ -242,6 +244,8 @@ Plug가 모서리에 걸리면 카메라에 보이는 위치와 어느 방향으
 
 ## 추가 분석
 
-ForceVLA는 late fusion으로 기존 VLA에 contact feedback을 연결한다. Inference에서 force input을 가리자 plug insertion의 success rate는 80%에서 20%로 떨어졌고, 보드의 자국을 완전히 지우는 task에서는 27%에서 26.7%로 거의 같았다. **한계.** Policy가 받는 신호는 TCP의 net wrench 하나여서 어느 손가락이 접촉했는지 아는 것이 도움이 되는지는 이 실험으로 판단하기 어렵다. [Table 6](https://papers.nips.cc/paper_files/paper/2025/file/8633b46e12cc5f2ee1f05a6ca2c65b38-Paper-Conference.pdf#page=25)
+ForceVLA는 late fusion으로 기존 VLA에 contact feedback을 연결한다. Inference에서 force input을 가리자 plug insertion의 success rate는 80%에서 20%로 떨어졌고, 보드의 자국을 완전히 지우는 task에서는 27%에서 26.7%로 거의 같았다.
+
+**한계.** Policy가 받는 신호는 TCP의 net wrench 하나여서 어느 손가락이 접촉했는지 아는 것이 도움이 되는지는 이 실험으로 판단하기 어렵다. [Table 6](https://papers.nips.cc/paper_files/paper/2025/file/8633b46e12cc5f2ee1f05a6ca2c65b38-Paper-Conference.pdf#page=25)
 
 **확인 제안.** 같은 dexterous hand로 insertion을 할 때 demonstration, late-fusion block, parameter 수를 고정하고, 같은 fingertip 측정값을 TCP 기준으로 합친 wrench 하나로 넣을 때와 손가락별 token으로 넣을 때의 success rate를 비교해볼 수 있다.

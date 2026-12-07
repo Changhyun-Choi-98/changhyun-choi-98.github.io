@@ -217,7 +217,11 @@ Over the 40 disturbed trials per method, TRIP succeeded 25 times, the baseline 5
 
 ## Further Analysis
 
-TRIP targets the blind interval in which a policy keeps acting while a turn-based agent cannot look, and its reusable design separates stopping from deciding: a cheap agent-written check halts the call, the slower agent only chooses the response, and the check is rewritten after every decision. The ablation shows the rewriting matters, since a frozen first tripwire lost the safety gain and a conservative fixed rule mostly held the robot still ([Table 2](https://arxiv.org/pdf/2611.27182v3#page=7)). **Limitation (stated by the authors).** Physics pauses while the agent and the VLM compute, so the simulated gains come from watching during calls rather than from reacting faster, and the only test without pauses is 40 disturbed real trials per method, which report check and turn times but no detection-to-stop latency ([Section 5](https://arxiv.org/pdf/2611.27182v3#page=8)). **Limitation (my reading).** 132 of the 168 scenes are built on tasks from RoboCasa365's pretrain split and 36 on its target split, the policies were trained on RoboCasa365 data, and results are not reported by split; each scene also runs once from one start, so one scene moves a per-type score by 2.4 points ([Section 3.4](https://arxiv.org/pdf/2611.27182v3#page=4)).
+TRIP targets the blind interval in which a policy keeps acting while a turn-based agent cannot look, and its reusable design separates stopping from deciding: a cheap agent-written check halts the call, the slower agent only chooses the response, and the check is rewritten after every decision. The ablation shows the rewriting matters, since a frozen first tripwire lost the safety gain and a conservative fixed rule mostly held the robot still ([Table 2](https://arxiv.org/pdf/2611.27182v3#page=7)).
+
+**Limitation (stated by the authors).** Physics pauses while the agent and the VLM compute, so the simulated gains come from watching during calls rather than from reacting faster, and the only test without pauses is 40 disturbed real trials per method, which report check and turn times but no detection-to-stop latency ([Section 5](https://arxiv.org/pdf/2611.27182v3#page=8)).
+
+**Limitation (my reading).** 132 of the 168 scenes are built on tasks from RoboCasa365's pretrain split and 36 on its target split, the policies were trained on RoboCasa365 data, and results are not reported by split; each scene also runs once from one start, so one scene moves a per-type score by 2.4 points ([Section 3.4](https://arxiv.org/pdf/2611.27182v3#page=4)).
 
 **Proposed check.** Rerun the XR comparison with physics running during agent and VLM inference, with several seeds per scene and target-split scenes reported separately. That would show whether the 61.3% → 81.3% safety gain holds once check and agent latency cost robot time and once the tasks are less familiar to the policy.
 
@@ -322,6 +326,10 @@ RoboHD는 PandaOmron이 fixture 사이를 이동해야 하는 RoboCasa365 compos
 
 ## 추가 분석
 
-TRIP이 겨냥한 문제는 policy가 계속 움직이는 동안 turn-based agent가 장면을 볼 수 없는 공백이다. 가져갈 설계는 멈추는 일과 판단하는 일을 나누는 것이다. Agent가 쓴 가벼운 check가 call을 멈추고, 느린 agent는 대응만 고르며, check는 결정마다 다시 쓴다. Ablation에서 첫 tripwire를 고정하면 safety 이득이 사라지고 보수적인 고정 규칙은 대부분 로봇을 세워 두기만 해, 다시 쓰는 단계가 핵심임을 보여 준다([Table 2](https://arxiv.org/pdf/2611.27182v3#page=7)). **한계(저자가 밝힌 것).** Agent와 VLM이 계산하는 동안 physics가 멈추므로 simulation 이득은 더 빨리 반응해서가 아니라 call 중에도 감시해서 생긴 것이다. 멈춤 없는 시험은 방법마다 disturbance trial 40회뿐이며, check와 turn 시간은 보고했지만 감지부터 정지까지의 latency는 없다([Section 5](https://arxiv.org/pdf/2611.27182v3#page=8)). **한계(글쓴이의 판단).** Scene 168개 중 132개는 RoboCasa365 pretrain split, 36개는 target split의 task로 만들었고, policy들은 RoboCasa365 데이터로 학습했는데 결과는 split별로 나뉘어 있지 않다. 또 각 scene은 시작 상태 하나로 한 번만 실행해, scene 하나가 유형별 점수를 2.4 point 움직인다([Section 3.4](https://arxiv.org/pdf/2611.27182v3#page=4)).
+TRIP이 겨냥한 문제는 policy가 계속 움직이는 동안 turn-based agent가 장면을 볼 수 없는 공백이다. 가져갈 설계는 멈추는 일과 판단하는 일을 나누는 것이다. Agent가 쓴 가벼운 check가 call을 멈추고, 느린 agent는 대응만 고르며, check는 결정마다 다시 쓴다. Ablation에서 첫 tripwire를 고정하면 safety 이득이 사라지고 보수적인 고정 규칙은 대부분 로봇을 세워 두기만 해, 다시 쓰는 단계가 핵심임을 보여 준다([Table 2](https://arxiv.org/pdf/2611.27182v3#page=7)).
+
+**한계(저자가 밝힌 것).** Agent와 VLM이 계산하는 동안 physics가 멈추므로 simulation 이득은 더 빨리 반응해서가 아니라 call 중에도 감시해서 생긴 것이다. 멈춤 없는 시험은 방법마다 disturbance trial 40회뿐이며, check와 turn 시간은 보고했지만 감지부터 정지까지의 latency는 없다([Section 5](https://arxiv.org/pdf/2611.27182v3#page=8)).
+
+**한계(글쓴이의 판단).** Scene 168개 중 132개는 RoboCasa365 pretrain split, 36개는 target split의 task로 만들었고, policy들은 RoboCasa365 데이터로 학습했는데 결과는 split별로 나뉘어 있지 않다. 또 각 scene은 시작 상태 하나로 한 번만 실행해, scene 하나가 유형별 점수를 2.4 point 움직인다([Section 3.4](https://arxiv.org/pdf/2611.27182v3#page=4)).
 
 **확인 제안.** Agent와 VLM inference 중에도 physics가 흐르게 하고, scene마다 seed를 여러 개 쓰며, target split scene을 따로 보고하는 조건으로 XR 비교를 다시 돌린다. 그러면 check와 agent latency가 robot time을 잡아먹고 policy에 덜 익숙한 task일 때도 safety 61.3% → 81.3% 이득이 유지되는지 알 수 있다.

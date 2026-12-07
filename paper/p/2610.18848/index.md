@@ -106,7 +106,9 @@ A light wipe and a heavy wipe can trace the same path. CTP represents the refere
 
 ## Further Analysis
 
-CTP preserves each finger’s contact history so the policy can compare live contact with a reference demonstration. **Limitation.** In the wiping test at ±2 cm, removing live fingertip wrenches and optical maps together cost 75 percentage points of success, leaving each input’s contribution open. [Fig. 7](https://arxiv.org/pdf/2610.18848v1#page=7)
+CTP preserves each finger’s contact history so the policy can compare live contact with a reference demonstration.
+
+**Limitation.** In the wiping test at ±2 cm, removing live fingertip wrenches and optical maps together cost 75 percentage points of success, leaving each input’s contribution open. [Fig. 7](https://arxiv.org/pdf/2610.18848v1#page=7)
 
 **Proposed check.** Keep the trained policy and reference demonstration fixed. At each height, compare wiping success with wrench alone, maps alone and both to see which signal the policy relies on as contact occurs earlier or later.
 
@@ -147,6 +149,8 @@ CTP preserves each finger’s contact history so the policy can compare live con
 
 ## 추가 분석
 
-CTP는 손가락별 contact history를 유지해 policy가 지금 느끼는 접촉을 reference demonstration과 비교할 수 있게 한다. **한계.** 닦을 면의 높이를 ±2 cm 바꿨을 때 live fingertip wrench와 optical map을 함께 끄자 평균 success rate가 75%p 떨어졌다. 이 비교만으로는 각 신호가 얼마나 기여했는지 알기 어렵다. [Fig. 7](https://arxiv.org/pdf/2610.18848v1#page=7)
+CTP는 손가락별 contact history를 유지해 policy가 지금 느끼는 접촉을 reference demonstration과 비교할 수 있게 한다.
+
+**한계.** 닦을 면의 높이를 ±2 cm 바꿨을 때 live fingertip wrench와 optical map을 함께 끄자 평균 success rate가 75%p 떨어졌다. 이 비교만으로는 각 신호가 얼마나 기여했는지 알기 어렵다. [Fig. 7](https://arxiv.org/pdf/2610.18848v1#page=7)
 
 **확인 제안.** 학습한 policy와 reference demonstration을 고정하고 각 높이에서 wrench만, map만, 둘 다 쓸 때의 success rate를 비교하면 접촉 시점이 달라질 때 policy가 어느 신호에 의존하는지 확인할 수 있다.

@@ -300,7 +300,9 @@ The largest gap is USB reinsertion on GR00T, with 1 of 20 successes for WiTac-NW
 
 ## Further Analysis
 
-The design to take from WiTac is to fuse touch with wrist vision inside a pretrained encoder, where tactile tokens query wrist features, rather than leave that fusion to the action expert. The base policies and WiTac-NW already see the wrist cameras through the VLM, so the comparison tests where wrist vision meets touch, not whether it is available. **Limitation.** The authors cite one platform, four tasks and the use of only the current wrist frame. [Section 5](https://arxiv.org/html/2611.21057v3#S5) Reading Table 5, full WiTac differs from separate injection (66.3% vs 50.0%) in both fusion location and masked visual recovery. The variant that differs mainly in fusion location, WiTac without visual recovery, reached 58.8%, seven more successes out of 80 trials. [Table 5](https://arxiv.org/html/2611.21057v3#S4.T5)
+The design to take from WiTac is to fuse touch with wrist vision inside a pretrained encoder, where tactile tokens query wrist features, rather than leave that fusion to the action expert. The base policies and WiTac-NW already see the wrist cameras through the VLM, so the comparison tests where wrist vision meets touch, not whether it is available.
+
+**Limitation.** The authors cite one platform, four tasks and the use of only the current wrist frame. [Section 5](https://arxiv.org/html/2611.21057v3#S5) Reading Table 5, full WiTac differs from separate injection (66.3% vs 50.0%) in both fusion location and masked visual recovery. The variant that differs mainly in fusion location, WiTac without visual recovery, reached 58.8%, seven more successes out of 80 trials. [Table 5](https://arxiv.org/html/2611.21057v3#S4.T5)
 
 **Proposed check.** Pretrain a variant that keeps kinematics, wrist cross-attention, every pretraining objective and the gated interface but replaces the tactile maps with constants. Evaluate it alongside WiTac and WiTac-NW on the four tasks with several training seeds and report intervals for the success-rate differences. This would measure what touch adds once wrist fusion is in place.
 
@@ -375,6 +377,8 @@ Gradient는 tactile encoder와 fusion block을 update하고 DINOv3는 freeze한�
 
 ## 추가 분석
 
-WiTac에서 가져갈 설계는 touch와 wrist 영상의 fusion을 action expert에 맡기지 않고, pretrained encoder 안에서 tactile token이 wrist feature를 query하게 하는 것이다. Base policy와 WiTac-NW도 VLM을 통해 wrist camera를 이미 보므로, 이 비교는 wrist 영상이 있는지가 아니라 어디에서 touch와 결합하는지를 시험한다. **한계.** 저자들은 platform 하나, task 네 개, 현재 frame의 wrist image만 쓴 점을 한계로 든다. [Section 5](https://arxiv.org/html/2611.21057v3#S5) Table 5를 보면 full WiTac과 separate injection(66.3% 대 50.0%)은 fusion 위치와 masked visual recovery가 함께 다르다. 주로 fusion 위치만 다른 visual recovery 없는 WiTac은 58.8%로, 80회 중 7회 더 성공했다. [Table 5](https://arxiv.org/html/2611.21057v3#S4.T5)
+WiTac에서 가져갈 설계는 touch와 wrist 영상의 fusion을 action expert에 맡기지 않고, pretrained encoder 안에서 tactile token이 wrist feature를 query하게 하는 것이다. Base policy와 WiTac-NW도 VLM을 통해 wrist camera를 이미 보므로, 이 비교는 wrist 영상이 있는지가 아니라 어디에서 touch와 결합하는지를 시험한다.
+
+**한계.** 저자들은 platform 하나, task 네 개, 현재 frame의 wrist image만 쓴 점을 한계로 든다. [Section 5](https://arxiv.org/html/2611.21057v3#S5) Table 5를 보면 full WiTac과 separate injection(66.3% 대 50.0%)은 fusion 위치와 masked visual recovery가 함께 다르다. 주로 fusion 위치만 다른 visual recovery 없는 WiTac은 58.8%로, 80회 중 7회 더 성공했다. [Table 5](https://arxiv.org/html/2611.21057v3#S4.T5)
 
 **확인 제안.** Kinematics, wrist cross-attention, 모든 pretraining objective와 gated interface는 그대로 두고 tactile map만 상수로 바꾼 variant를 pretraining한다. 네 task에서 WiTac, WiTac-NW와 함께 여러 training seed로 평가하고 success rate 차이의 interval을 보고하면, wrist fusion이 있을 때 touch가 더하는 정보를 측정할 수 있다.

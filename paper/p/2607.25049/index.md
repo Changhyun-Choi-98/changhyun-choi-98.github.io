@@ -179,7 +179,9 @@ No experiment measures contact forces or wrenches. The GWS and margins come from
 
 ## Further Analysis
 
-FIRMGrasp targets the gap between the friction a grasp is planned for and the friction it meets. The transferable idea is the nesting argument: when all contacts share one coefficient, a probability statement over a scalar prior reduces to one hull at one coefficient, so any pipeline that already computes ε can adopt it by changing μ. **Limitation (my reading).** Within objects, epsilon at the 0.14 quantile (0.636) and the critical-friction score (0.622) rank as well as $$\varepsilon^{(\beta)}$$ (0.634), so the ranking gain comes from evaluating at low friction, and the tail mean adds the $$\Delta_\beta$$ reserve rather than better ranking. The authors note that light static lifts did not separate drop rates; in addition, the one slipping grasp also changed mass, and the box and nominal cup grasps with negative $$\varepsilon^{(\beta)}$$ did not slip, so the hardware data do not yet show the margin predicting slip. [Table III](https://arxiv.org/pdf/2607.25049v3#page=6) · [Table V](https://arxiv.org/pdf/2607.25049v3#page=7)
+FIRMGrasp targets the gap between the friction a grasp is planned for and the friction it meets. The transferable idea is the nesting argument: when all contacts share one coefficient, a probability statement over a scalar prior reduces to one hull at one coefficient, so any pipeline that already computes ε can adopt it by changing μ.
+
+**Limitation (my reading).** Within objects, epsilon at the 0.14 quantile (0.636) and the critical-friction score (0.622) rank as well as $$\varepsilon^{(\beta)}$$ (0.634), so the ranking gain comes from evaluating at low friction, and the tail mean adds the $$\Delta_\beta$$ reserve rather than better ranking. The authors note that light static lifts did not separate drop rates; in addition, the one slipping grasp also changed mass, and the box and nominal cup grasps with negative $$\varepsilon^{(\beta)}$$ did not slip, so the hardware data do not yet show the margin predicting slip. [Table III](https://arxiv.org/pdf/2607.25049v3#page=6) · [Table V](https://arxiv.org/pdf/2607.25049v3#page=7)
 
 **Proposed check.** Repeat the bare and PTFE trials with mass-matched specimens and several grasps on each side of $$\varepsilon^{(\beta)}$$ = 0 per object, then report slip rate by margin sign.
 
@@ -282,6 +284,8 @@ Synthesis와 실물 행을 빼면, 각 비교는 같은 grasp를 서로 다른 �
 
 ## 추가 분석
 
-FIRMGrasp가 겨냥한 문제는 grasp를 계획할 때 가정한 마찰과 실제로 만나는 마찰의 차이다. 가져갈 아이디어는 nesting 논증이다. 모든 contact가 마찰계수 하나를 공유하면 scalar prior에 대한 확률 명제가 마찰계수 하나에서의 hull 하나로 줄어들므로, 이미 ε를 계산하는 pipeline은 μ만 바꿔 적용할 수 있다. **한계(글쓴이의 판단).** 물체 내 AUC에서 0.14 quantile의 epsilon(0.636)과 critical-friction score(0.622)도 $$\varepsilon^{(\beta)}$$(0.634)만큼 순위를 잘 매긴다. 따라서 순위 개선은 낮은 마찰에서 평가한 효과이고, tail mean이 더하는 것은 더 나은 순위보다 $$\Delta_\beta$$ reserve다. 저자들은 가벼운 정적 lift로는 drop 비율이 갈리지 않았다고 밝혔다. 그에 더해 slip한 grasp 하나는 질량도 함께 바뀌었고, $$\varepsilon^{(\beta)}$$가 음수인 box와 nominal cup grasp는 slip하지 않았으므로, 실물 데이터는 아직 margin이 slip을 예측한다는 것을 보여 주지 못한다. [Table III](https://arxiv.org/pdf/2607.25049v3#page=6) · [Table V](https://arxiv.org/pdf/2607.25049v3#page=7)
+FIRMGrasp가 겨냥한 문제는 grasp를 계획할 때 가정한 마찰과 실제로 만나는 마찰의 차이다. 가져갈 아이디어는 nesting 논증이다. 모든 contact가 마찰계수 하나를 공유하면 scalar prior에 대한 확률 명제가 마찰계수 하나에서의 hull 하나로 줄어들므로, 이미 ε를 계산하는 pipeline은 μ만 바꿔 적용할 수 있다.
+
+**한계(글쓴이의 판단).** 물체 내 AUC에서 0.14 quantile의 epsilon(0.636)과 critical-friction score(0.622)도 $$\varepsilon^{(\beta)}$$(0.634)만큼 순위를 잘 매긴다. 따라서 순위 개선은 낮은 마찰에서 평가한 효과이고, tail mean이 더하는 것은 더 나은 순위보다 $$\Delta_\beta$$ reserve다. 저자들은 가벼운 정적 lift로는 drop 비율이 갈리지 않았다고 밝혔다. 그에 더해 slip한 grasp 하나는 질량도 함께 바뀌었고, $$\varepsilon^{(\beta)}$$가 음수인 box와 nominal cup grasp는 slip하지 않았으므로, 실물 데이터는 아직 margin이 slip을 예측한다는 것을 보여 주지 못한다. [Table III](https://arxiv.org/pdf/2607.25049v3#page=6) · [Table V](https://arxiv.org/pdf/2607.25049v3#page=7)
 
 **확인 제안.** 질량을 맞춘 bare·PTFE 시편으로, 물체마다 $$\varepsilon^{(\beta)}$$ = 0 양쪽에 놓인 grasp 여러 개를 다시 시험하고 margin 부호별 slip 비율을 보고하면 된다.

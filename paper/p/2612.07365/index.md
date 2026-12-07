@@ -181,7 +181,9 @@ None of the four has a defined input and output format, metric, baseline or repo
 
 ## Further Analysis
 
-MT-HOI targets a circular evaluation, in which a contact detector is scored against labels derived from the same glove. The reusable parts are the label design and the bookkeeping: onset-to-separation intervals per hand–object pair, failure intervals kept apart from contact, per-stream valid windows stored with their intersection, a synchronization check that is independent of the correction path, and task-level splits. **Limitation.** The authors state that contact-boundary analyses must allow for the sampling interval, residual synchronization error and annotation uncertainty, but none of the three is reported, so the error bar on a contact onset is unknown (my reading). With contact in a median 82% of frames, a frame-level score would also be dominated by the positive class, so onset and release timing would separate detectors better (my reading). [Section 3.1.2](https://arxiv.org/pdf/2612.07365v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
+MT-HOI targets a circular evaluation, in which a contact detector is scored against labels derived from the same glove. The reusable parts are the label design and the bookkeeping: onset-to-separation intervals per hand–object pair, failure intervals kept apart from contact, per-stream valid windows stored with their intersection, a synchronization check that is independent of the correction path, and task-level splits.
+
+**Limitation.** The authors state that contact-boundary analyses must allow for the sampling interval, residual synchronization error and annotation uncertainty, but none of the three is reported, so the error bar on a contact onset is unknown (my reading). With contact in a median 82% of frames, a frame-level score would also be dominated by the positive class, so onset and release timing would separate detectors better (my reading). [Section 3.1.2](https://arxiv.org/pdf/2612.07365v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
 
 **Proposed check.** Have two annotators label the same episodes and report the differences in their onset and release times, next to labels made by thresholding glove pressure alone. That gives the uncertainty of the reference and the size of the error the dataset is meant to remove.
 
@@ -278,6 +280,8 @@ Table 2는 저자들이 정리한 dataset 속성 비교다. Touch가 있는 data
 
 ## 추가 분석
 
-MT-HOI가 겨냥한 문제는 contact detector를 같은 glove에서 만든 label로 평가하는 circular evaluation이다. 가져갈 부분은 label 설계와 기록 방식이다. Hand–object pair마다 onset부터 separation까지를 interval로 표시하고, failure interval을 contact와 따로 두고, stream별 valid window와 그 intersection을 저장하고, 보정 경로와 독립적인 신호로 synchronization을 확인하고, task 단위로 split한다. **한계.** 저자들은 contact boundary를 분석할 때 sampling interval, residual synchronization error, annotation uncertainty를 고려해야 한다고 밝히지만 셋 중 어느 것도 보고하지 않아 contact onset의 error bar를 알 수 없다(글쓴이의 판단). Contact가 있는 frame이 median 82%이므로 frame-level score는 positive class가 지배하고, detector를 구분하는 데에는 onset과 release timing이 더 적합할 것이다(글쓴이의 판단). [Section 3.1.2](https://arxiv.org/pdf/2612.07365v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
+MT-HOI가 겨냥한 문제는 contact detector를 같은 glove에서 만든 label로 평가하는 circular evaluation이다. 가져갈 부분은 label 설계와 기록 방식이다. Hand–object pair마다 onset부터 separation까지를 interval로 표시하고, failure interval을 contact와 따로 두고, stream별 valid window와 그 intersection을 저장하고, 보정 경로와 독립적인 신호로 synchronization을 확인하고, task 단위로 split한다.
+
+**한계.** 저자들은 contact boundary를 분석할 때 sampling interval, residual synchronization error, annotation uncertainty를 고려해야 한다고 밝히지만 셋 중 어느 것도 보고하지 않아 contact onset의 error bar를 알 수 없다(글쓴이의 판단). Contact가 있는 frame이 median 82%이므로 frame-level score는 positive class가 지배하고, detector를 구분하는 데에는 onset과 release timing이 더 적합할 것이다(글쓴이의 판단). [Section 3.1.2](https://arxiv.org/pdf/2612.07365v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
 
 **확인 제안.** Annotator 두 명이 같은 episode에 label을 붙이고 onset과 release 시각의 차이를 보고한다. Glove pressure에만 threshold를 걸어 만든 label과의 차이도 나란히 제시한다. 그러면 reference의 uncertainty와 이 dataset이 없애려는 error의 크기를 함께 알 수 있다.

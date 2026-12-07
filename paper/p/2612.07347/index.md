@@ -243,7 +243,11 @@ TouchHub is above Human touch masked and the zone encoder in all six settings. I
 
 ## Further Analysis
 
-TouchHub addresses the step that motion retargeting leaves open, which is making glove touch readable by a policy whose tactile input layer is the robot's own skin. The design to reuse is the split: carry contact location by geometry on a shared hand surface and confine learned distribution matching to a 1D intensity, because matching spatial distributions across sensors moved contacts to other fingers (10 mm accuracy 0.074 for DFM and 0.115 for cross-sensor restoration). **Limitations stated by the authors.** Registration assumes a rest-pose hand, calibration matches the grasp-load distributions of two corpora and not force in Newtons, and the signal is scalar normal touch without shear. **Limitations (my reading).** Every policy, including Robot only, reads robot touch, so Table 3 measures the value of converted human touch and not of touch itself, and on the two robot hands the conversion has no paired ground truth. [Section 5.6](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 3](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 4](https://arxiv.org/pdf/2612.07347v1#page=8)
+TouchHub addresses the step that motion retargeting leaves open, which is making glove touch readable by a policy whose tactile input layer is the robot's own skin. The design to reuse is the split: carry contact location by geometry on a shared hand surface and confine learned distribution matching to a 1D intensity, because matching spatial distributions across sensors moved contacts to other fingers (10 mm accuracy 0.074 for DFM and 0.115 for cross-sensor restoration).
+
+**Limitations stated by the authors.** Registration assumes a rest-pose hand, calibration matches the grasp-load distributions of two corpora and not force in Newtons, and the signal is scalar normal touch without shear.
+
+**Limitations (my reading).** Every policy, including Robot only, reads robot touch, so Table 3 measures the value of converted human touch and not of touch itself, and on the two robot hands the conversion has no paired ground truth. [Section 5.6](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 3](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 4](https://arxiv.org/pdf/2612.07347v1#page=8)
 
 **Proposed check.** Human touch masked removes two things at once, the human tactile tokens and their auxiliary touch loss. On Sharpa bulb screwing, where the gap is largest (28 of 30 against 15 of 30), two more co-trained policies would separate them: one that takes converted human touch as input without the auxiliary loss on human episodes, and one that masks the input but keeps converted touch as the auxiliary target. [Appendix D](https://arxiv.org/pdf/2612.07347v1#page=15)
 
@@ -358,6 +362,10 @@ TouchHub는 setting 6개 모두에서 Human touch masked와 zone encoder보다 �
 
 ## 추가 분석
 
-TouchHub가 겨냥한 것은 motion retargeting이 남겨 둔 단계, 즉 tactile input layer가 robot 자신의 skin인 policy가 glove touch를 읽을 수 있게 만드는 일이다. 가져갈 설계는 contact 위치를 공통 hand surface 위의 geometry로 옮기고 학습하는 distribution matching을 1D intensity에만 쓰는 분리인데, sensor 사이에서 spatial distribution을 맞추면 contact가 다른 finger로 옮겨 갔기 때문이다(10 mm accuracy가 DFM 0.074, cross-sensor restoration 0.115). **저자가 밝힌 한계.** Registration은 rest-pose hand를 가정하고, calibration은 Newton 단위의 force가 아니라 두 corpus의 grasp-load distribution을 맞추며, signal은 shear가 없는 scalar normal touch다. **한계(글쓴이의 판단).** Robot only를 포함한 모든 policy가 robot touch를 읽으므로 Table 3은 touch 자체가 아니라 변환한 human touch의 가치를 잰 것이고, 두 robot hand에서는 변환 결과를 대조할 paired ground truth가 없다. [Section 5.6](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 3](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 4](https://arxiv.org/pdf/2612.07347v1#page=8)
+TouchHub가 겨냥한 것은 motion retargeting이 남겨 둔 단계, 즉 tactile input layer가 robot 자신의 skin인 policy가 glove touch를 읽을 수 있게 만드는 일이다. 가져갈 설계는 contact 위치를 공통 hand surface 위의 geometry로 옮기고 학습하는 distribution matching을 1D intensity에만 쓰는 분리인데, sensor 사이에서 spatial distribution을 맞추면 contact가 다른 finger로 옮겨 갔기 때문이다(10 mm accuracy가 DFM 0.074, cross-sensor restoration 0.115).
+
+**저자가 밝힌 한계.** Registration은 rest-pose hand를 가정하고, calibration은 Newton 단위의 force가 아니라 두 corpus의 grasp-load distribution을 맞추며, signal은 shear가 없는 scalar normal touch다.
+
+**한계(글쓴이의 판단).** Robot only를 포함한 모든 policy가 robot touch를 읽으므로 Table 3은 touch 자체가 아니라 변환한 human touch의 가치를 잰 것이고, 두 robot hand에서는 변환 결과를 대조할 paired ground truth가 없다. [Section 5.6](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 3](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 4](https://arxiv.org/pdf/2612.07347v1#page=8)
 
 **확인 제안.** Human touch masked는 human tactile token과 그 auxiliary touch loss를 한꺼번에 뺀다. 차이가 가장 큰 Sharpa bulb screwing(30회 중 28회와 15회)에서 co-training policy 두 개를 더 학습하면 둘을 가를 수 있다. 하나는 변환한 human touch를 input으로 받되 human episode의 auxiliary loss를 빼고, 다른 하나는 input은 mask하되 변환한 touch를 auxiliary target으로 남긴다. [Appendix D](https://arxiv.org/pdf/2612.07347v1#page=15)

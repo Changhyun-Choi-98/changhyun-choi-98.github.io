@@ -225,7 +225,11 @@ In the switching test the video does not react to the answers and the replay wai
 
 ## Further Analysis
 
-Ψ0.1 targets the case where a VLA trained on a few tasks ignores the object or destination named in the instruction once the scene changes. The reusable design is to give the policy a short-horizon future image as an input and to pretrain its VLM on targets whose length follows that horizon: in Table 1 a fixed-length target (10/20, 9/20) did no better than Ψ0's single-image VLM given the same future image (11/20, 9/20), while the variable-length target reached 14/20 and 13/20. **Limitation (authors).** Performance is bounded by future-image quality, and because the subtask predictor never checks success, a missed grasp is followed by images of an empty hand placing the object. **Limitation (my reading).** The novel-setting margins rest on 6 trials per setting against baselines that are only plotted, and without the planner's call rate and latency the timing behind the 0.8 s refresh cannot be checked. [Table 1](https://arxiv.org/pdf/2612.06431v1#page=10) · [Section 5](https://arxiv.org/pdf/2612.06431v1#page=11) · [Appendix I](https://arxiv.org/pdf/2612.06431v1#page=22)
+Ψ0.1 targets the case where a VLA trained on a few tasks ignores the object or destination named in the instruction once the scene changes. The reusable design is to give the policy a short-horizon future image as an input and to pretrain its VLM on targets whose length follows that horizon: in Table 1 a fixed-length target (10/20, 9/20) did no better than Ψ0's single-image VLM given the same future image (11/20, 9/20), while the variable-length target reached 14/20 and 13/20.
+
+**Limitation (authors).** Performance is bounded by future-image quality, and because the subtask predictor never checks success, a missed grasp is followed by images of an empty hand placing the object.
+
+**Limitation (my reading).** The novel-setting margins rest on 6 trials per setting against baselines that are only plotted, and without the planner's call rate and latency the timing behind the 0.8 s refresh cannot be checked. [Table 1](https://arxiv.org/pdf/2612.06431v1#page=10) · [Section 5](https://arxiv.org/pdf/2612.06431v1#page=11) · [Appendix I](https://arxiv.org/pdf/2612.06431v1#page=22)
 
 **Proposed check.** Logging the age of the future image behind each executed chunk and the planner's per-chunk latency, then repeating the novel PnP settings with a slower world-model refresh, would separate how much success depends on what the image shows from how recent it is. [Fig. 10](https://arxiv.org/pdf/2612.06431v1#page=20)
 
@@ -321,6 +325,10 @@ Subtask 전환 실험에서 video는 모델의 답에 반응하지 않고, 재�
 
 ## 추가 분석
 
-Ψ0.1이 겨냥한 문제는 적은 task로 학습한 VLA가 장면이 바뀌면 instruction이 지정한 물체나 목적지를 무시하는 상황이다. 가져갈 설계는 짧은 horizon의 future image를 policy 입력으로 주고, VLM을 그 horizon에 따라 길이가 달라지는 target으로 pretraining하는 것이다. Table 1에서 fixed-length target(10/20, 9/20)은 같은 future image를 받은 Ψ0의 single-image VLM(11/20, 9/20)보다 낫지 않았고, variable-length target은 14/20, 13/20이었다. **한계(저자).** 성능이 future image 품질에 묶여 있고, subtask predictor가 성공 여부를 확인하지 않아 잡기에 실패하면 빈손으로 물체를 놓는 이미지가 이어진다. **한계(글쓴이의 판단).** Novel 설정의 차이는 설정당 6회와 그림으로만 제시된 baseline에 기대고 있고, planner의 호출 주기와 latency가 없어 0.8 s 갱신 주기를 둘러싼 timing을 확인할 수 없다. [Table 1](https://arxiv.org/pdf/2612.06431v1#page=10) · [Section 5](https://arxiv.org/pdf/2612.06431v1#page=11) · [Appendix I](https://arxiv.org/pdf/2612.06431v1#page=22)
+Ψ0.1이 겨냥한 문제는 적은 task로 학습한 VLA가 장면이 바뀌면 instruction이 지정한 물체나 목적지를 무시하는 상황이다. 가져갈 설계는 짧은 horizon의 future image를 policy 입력으로 주고, VLM을 그 horizon에 따라 길이가 달라지는 target으로 pretraining하는 것이다. Table 1에서 fixed-length target(10/20, 9/20)은 같은 future image를 받은 Ψ0의 single-image VLM(11/20, 9/20)보다 낫지 않았고, variable-length target은 14/20, 13/20이었다.
+
+**한계(저자).** 성능이 future image 품질에 묶여 있고, subtask predictor가 성공 여부를 확인하지 않아 잡기에 실패하면 빈손으로 물체를 놓는 이미지가 이어진다.
+
+**한계(글쓴이의 판단).** Novel 설정의 차이는 설정당 6회와 그림으로만 제시된 baseline에 기대고 있고, planner의 호출 주기와 latency가 없어 0.8 s 갱신 주기를 둘러싼 timing을 확인할 수 없다. [Table 1](https://arxiv.org/pdf/2612.06431v1#page=10) · [Section 5](https://arxiv.org/pdf/2612.06431v1#page=11) · [Appendix I](https://arxiv.org/pdf/2612.06431v1#page=22)
 
 **확인 제안.** 실행한 chunk마다 조건으로 쓴 future image가 생성된 지 얼마나 지났는지와 planner의 chunk당 latency를 기록하고, world model 갱신 주기를 늘려 novel PnP 설정을 다시 평가하면, 성능이 이미지가 보여 주는 내용에 얼마나 의존하고 이미지가 얼마나 최근 것인지에 얼마나 의존하는지 구분할 수 있다. [Fig. 10](https://arxiv.org/pdf/2612.06431v1#page=20)

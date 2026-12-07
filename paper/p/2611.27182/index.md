@@ -297,7 +297,7 @@ RoboHD는 PandaOmron이 fixture 사이를 이동해야 하는 RoboCasa365 compos
 | PatchWAM · 124 | 18.5 / 18.5 / **24.4** | 56.5 / 66.1 / **80.6** | 39.9 / 53.0 / 56.5 |
 | XR · 150 | 20.8 / 31.0 / **38.7** | 46.0 / 61.3 / **81.3** | 61.9 / 73.8 / 73.2 |
 
-출처: [Table 1](https://arxiv.org/pdf/2611.27182v3#page=6), [Fig. 4](https://arxiv.org/pdf/2611.27182v3#page=7). GR00T에서 TRIP과 baseline의 success 차이는 scene 하나다(글쓴이 계산으로 168개 중 11개 대 10개). 168개 scene 전체에서 XR이 사람과 접촉한 episode는 단독 86개, baseline 66개, TRIP 32개였다. Disturbance 유형별 XR success는 TRIP 대 baseline이 spatial 50.0 대 33.3%, object state 26.2 대 23.8%, task state 40.5 대 28.6%, perceptual 38.1 대 38.1%였다(유형마다 scene 42개). TRIP은 robot time 1분당 tool call 19.4회로 baseline의 30.3회보다 적었고, episode당 `view`·`locate` call은 10.1회 대 28.7회였다. Tripwire는 분당 10.3회 발동했고 robot time 초당 2.2회 VLM에 질의했으며, agent는 episode당 tripwire를 4.2개 썼다. 사람이 있을 때 XR을 쓴 TRIP episode 71개(42%)는 success도 접촉도 아닌 채 끝났다. Agent가 41개를 stuck, 23개를 failure로 선언했고, 7개는 비용 상한에 닿았다. [Table 3](https://arxiv.org/pdf/2611.27182v3#page=7) · [Appendix 8](https://arxiv.org/pdf/2611.27182v3#page=13)
+출처: [Table 1](https://arxiv.org/pdf/2611.27182v3#page=6), [Fig. 4](https://arxiv.org/pdf/2611.27182v3#page=7). GR00T에서 TRIP과 baseline의 success 차이는 scene 하나다(필자 계산으로 168개 중 11개 대 10개). 168개 scene 전체에서 XR이 사람과 접촉한 episode는 단독 86개, baseline 66개, TRIP 32개였다. Disturbance 유형별 XR success는 TRIP 대 baseline이 spatial 50.0 대 33.3%, object state 26.2 대 23.8%, task state 40.5 대 28.6%, perceptual 38.1 대 38.1%였다(유형마다 scene 42개). TRIP은 robot time 1분당 tool call 19.4회로 baseline의 30.3회보다 적었고, episode당 `view`·`locate` call은 10.1회 대 28.7회였다. Tripwire는 분당 10.3회 발동했고 robot time 초당 2.2회 VLM에 질의했으며, agent는 episode당 tripwire를 4.2개 썼다. 사람이 있을 때 XR을 쓴 TRIP episode 71개(42%)는 success도 접촉도 아닌 채 끝났다. Agent가 41개를 stuck, 23개를 failure로 선언했고, 7개는 비용 상한에 닿았다. [Table 3](https://arxiv.org/pdf/2611.27182v3#page=7) · [Appendix 8](https://arxiv.org/pdf/2611.27182v3#page=13)
 
 **Simulation · XR을 쓴 다른 비교.**
 
@@ -330,6 +330,6 @@ TRIP이 겨냥한 문제는 policy가 계속 움직이는 동안 turn-based agen
 
 **한계(저자가 밝힌 것).** Agent와 VLM이 계산하는 동안 physics가 멈추므로 simulation 이득은 더 빨리 반응해서가 아니라 call 중에도 감시해서 생긴 것이다. 멈춤 없는 시험은 방법마다 disturbance trial 40회뿐이며, check와 turn 시간은 보고했지만 감지부터 정지까지의 latency는 없다([Section 5](https://arxiv.org/pdf/2611.27182v3#page=8)).
 
-**한계(글쓴이의 판단).** Scene 168개 중 132개는 RoboCasa365 pretrain split, 36개는 target split의 task로 만들었고, policy들은 RoboCasa365 데이터로 학습했는데 결과는 split별로 나뉘어 있지 않다. 또 각 scene은 시작 상태 하나로 한 번만 실행해, scene 하나가 유형별 점수를 2.4 point 움직인다([Section 3.4](https://arxiv.org/pdf/2611.27182v3#page=4)).
+**한계(필자의 판단).** Scene 168개 중 132개는 RoboCasa365 pretrain split, 36개는 target split의 task로 만들었고, policy들은 RoboCasa365 데이터로 학습했는데 결과는 split별로 나뉘어 있지 않다. 또 각 scene은 시작 상태 하나로 한 번만 실행해, scene 하나가 유형별 점수를 2.4 point 움직인다([Section 3.4](https://arxiv.org/pdf/2611.27182v3#page=4)).
 
 **확인 제안.** Agent와 VLM inference 중에도 physics가 흐르게 하고, scene마다 seed를 여러 개 쓰며, target split scene을 따로 보고하는 조건으로 XR 비교를 다시 돌린다. 그러면 check와 agent latency가 robot time을 잡아먹고 policy에 덜 익숙한 task일 때도 safety 61.3% → 81.3% 이득이 유지되는지 알 수 있다.

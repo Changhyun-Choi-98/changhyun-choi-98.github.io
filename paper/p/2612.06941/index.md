@@ -283,6 +283,6 @@ TRACE가 겨냥한 문제는 chunk 단위 flow-matching policy의 runtime failur
 
 **저자가 밝힌 한계.** 논문은 recovery를 다루지 않는다. Algorithm 1은 alarm 지점에 "monitor or halt"라고만 적어서, alarm에서 멈췄을 때 success rate가 오르거나 손상을 막는지는 어떤 실험도 보여 주지 않는다.
 
-**한계(글쓴이의 판단).** Table 1의 π₀.₅ 행에서 TRACE의 규칙은 더 촘촘한 grid에서 FPR ≤ 15% 조건으로 TWA를 최대화해 골랐고, baseline은 bACC를 최대화하는 규칙을 썼다. bACC 최대화 규칙에서 TRACE의 TWA는 seen .624, unseen .610으로 TDQC LSTM-TD0의 .694, .678보다 낮다. AUC는 규칙과 무관하다. Robometer와의 paired 비교에서 true positive alarm의 위치 중앙값은 horizon의 .505였고, 길이를 통제하면 AUC가 .598–.779로 떨어졌다. 따라서 LIBERO에서 성공과 실패가 갈리는 상당 부분은 가장 빠른 성공 rollout이 이미 끝난 뒤에 나타난다. [Table 1](https://arxiv.org/pdf/2612.06941v1#page=5) · [Appendix A](https://arxiv.org/pdf/2612.06941v1#page=10) · [Table 11](https://arxiv.org/pdf/2612.06941v1#page=9)
+**한계(필자의 판단).** Table 1의 π₀.₅ 행에서 TRACE의 규칙은 더 촘촘한 grid에서 FPR ≤ 15% 조건으로 TWA를 최대화해 골랐고, baseline은 bACC를 최대화하는 규칙을 썼다. bACC 최대화 규칙에서 TRACE의 TWA는 seen .624, unseen .610으로 TDQC LSTM-TD0의 .694, .678보다 낮다. AUC는 규칙과 무관하다. Robometer와의 paired 비교에서 true positive alarm의 위치 중앙값은 horizon의 .505였고, 길이를 통제하면 AUC가 .598–.779로 떨어졌다. 따라서 LIBERO에서 성공과 실패가 갈리는 상당 부분은 가장 빠른 성공 rollout이 이미 끝난 뒤에 나타난다. [Table 1](https://arxiv.org/pdf/2612.06941v1#page=5) · [Appendix A](https://arxiv.org/pdf/2612.06941v1#page=10) · [Table 11](https://arxiv.org/pdf/2612.06941v1#page=9)
 
 **확인 제안.** LIBERO-10 unseen task에서 각 detector가 alarm 시점에 policy를 멈추게 하고, 모든 방법의 규칙을 같은 기준으로 calibration한다. Success rate, 성공했을 rollout 중 멈춘 비율, 실패 rollout에서 아낀 step 수를 보고한다.

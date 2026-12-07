@@ -297,7 +297,7 @@ The reusable part is the design: fixing the model, prompt and task and changing 
 
 | Clock | 모델이 생각하는 동안 simulation이 하는 일 | Bolted e-bike ride |
 | --- | --- | --- |
-| Time frozen | Call 사이에 멈춰 있다. `step`을 부를 때만 움직인다. | Ride 1은 simulation 시간 14.25 s, 약 285번의 `step` call(글쓴이 계산)로 완주했고 모델은 32분을 썼다. |
+| Time frozen | Call 사이에 멈춰 있다. `step`을 부를 때만 움직인다. | Ride 1은 simulation 시간 14.25 s, 약 285번의 `step` call(필자 계산)로 완주했고 모델은 32분을 썼다. |
 | 3 s per step | `step`을 부르면 바로 50 ms 진행한다. 3 s 안에 새 `step`이 없으면 마지막 target을 유지한 채 50 ms 진행하고, 이후 3 s마다 반복한다. | 세 ride는 5.3 s(gate 하나를 지난 뒤 post에 부딪힘), 2.55 s, 4.0 s(fall)에 끝났다. |
 | Real time | 모델의 first call에서 시작해 50 ms마다 50 ms씩 진행한다. Joint는 마지막 target을 유지한다. `step`은 simulation을 진행시키지 않고 target만 설정한다. | 세 ride 모두 `step`이 도착하기 전인 2.55 s에 넘어졌다. |
 
@@ -367,7 +367,7 @@ Free pedaling은 예외다. Step마다 시간을 무제한으로 줘도 Opus는 
 {% assign score_figure = page.figures[2] %}
 {% include paper-figure.html figure=score_figure lang="ko" %}
 
-- **차이가 나온 곳.** Practice range 안에서 난 27 ride 차이(122 대 95)는 전부 free e-bike 행에서 나왔다. 나머지 두 setup은 42 대 42, 41 대 41로 같다. Free e-bike에서 PPO seed 1과 3은 넘어지지 않고 첫 gate를 지나는 것까지 배운 뒤 두 번째 gate 주위를 돌았다. 50M decision 동안 각각 training ride를 정확히 한 번 완주했고, final policy는 test ride 28개를 하나도 완주하지 못했다. Seed 2는 range 안 12/14, 밖 5/14였고, controller 3개의 range 안 결과는 12, 14, 13이었다. 즉 실패한 seed 2개가 PPO 합계마다 0을 28개씩 넣었다. 학습에 성공한 PPO policy 7개는 range 안 98 ride 중 95, 밖 98 ride 중 55를 완주했고, controller 9개는 122/126과 67/126이었다(Table 3에서 글쓴이가 계산). Free e-bike 행을 빼면 range 밖 결과는 54/84 대 50/84다(나머지 두 행을 글쓴이가 더한 값). [Section V-D](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 9](https://arxiv.org/pdf/2612.06920v1#page=19)
+- **차이가 나온 곳.** Practice range 안에서 난 27 ride 차이(122 대 95)는 전부 free e-bike 행에서 나왔다. 나머지 두 setup은 42 대 42, 41 대 41로 같다. Free e-bike에서 PPO seed 1과 3은 넘어지지 않고 첫 gate를 지나는 것까지 배운 뒤 두 번째 gate 주위를 돌았다. 50M decision 동안 각각 training ride를 정확히 한 번 완주했고, final policy는 test ride 28개를 하나도 완주하지 못했다. Seed 2는 range 안 12/14, 밖 5/14였고, controller 3개의 range 안 결과는 12, 14, 13이었다. 즉 실패한 seed 2개가 PPO 합계마다 0을 28개씩 넣었다. 학습에 성공한 PPO policy 7개는 range 안 98 ride 중 95, 밖 98 ride 중 55를 완주했고, controller 9개는 122/126과 67/126이었다(Table 3에서 필자가 계산). Free e-bike 행을 빼면 range 밖 결과는 54/84 대 50/84다(나머지 두 행을 필자가 더한 값). [Section V-D](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 9](https://arxiv.org/pdf/2612.06920v1#page=19)
 - **Free pedaling.** 41 대 41이라는 동률에는 자전거를 굴리는 방식의 차이가 드러나지 않는다. Controller 3개는 모두 crank를 완전한 원으로 돌린다. Plain ride에서 forward crank turn이 9.8, 10.3, 9.0회였고 backward는 없었다. PPO policy 3개는 모두 crank를 앞뒤로 흔든다(forward 4.0회와 backward 4.1회, 1.8회와 1.6회, hinted seed는 2.6회와 2.6회). Freewheel이 forward로 미는 힘은 바퀴에 전달하고 backward로 돌아가는 동작은 헛돌게 하므로 자전거는 그래도 나아간다. Reward가 progress에만 주어지고 완전한 원을 요구하지 않아서 가능한 방식이다. PPO 합계에는 hinted seed(range 안 14, 밖 11)가 들어 있다. [Fig. 7](https://arxiv.org/pdf/2612.06920v1#page=9)
 - **Controller가 만들어진 과정.** Session 9개는 41–75분, practice ride 19–30회(약 5,200–8,000 decision)를 썼고, PPO는 12M–100M decision을 썼다. Session 6개는 submit했고 3개는 30회를 다 썼다. Test ride 전체에서 late control step은 없었다. Controller 9개 중 5개(free pedaling 3개 전부)는 모델이 model file을 보지 않고 외워서 적은 G1 link offset으로 손과 발의 위치를 계산한다. Pedaling controller는 이를 inverse kinematics에 쓰는데, 그래도 first practice ride는 모두 실패했고 2–4번째 ride에서 처음 완주했다. [Section V-C](https://arxiv.org/pdf/2612.06920v1#page=6)
 
@@ -381,7 +381,7 @@ Free pedaling은 예외다. Step마다 시간을 무제한으로 줘도 Opus는 
 | Grip 0.6, 0.5 | 17/18 | 2/18 |
 | Combined | 8/18 | 4/18 |
 
-논문은 이 수를 setup별로 싣고 300 N과 grip의 합계를 본문에 적었다. 나머지 행은 글쓴이가 더한 값이다. 모든 controller와 policy가 task를 배운 bolted e-bike에서는 차이가 분명하다. Policy는 range 밖 shove 24회 중 22회를 버텼지만 low-grip ride 6회에서 모두 실패했고, controller는 shove 24회 중 7회 실패했지만 low-grip ride 6회를 모두 완주했다. 저자는 설명 두 가지를 제시했고 둘 다 시험하지 않았다. 학습에 성공한 e-bike policy가 더 빨리 달려서(plain ride 약 7.6 s 대 12.0–14.7 s) grip이 더 필요하다는 것, 그리고 같은 시각의 shove가 course의 다른 위치에서 들어온다는 것이다. [Section V-E](https://arxiv.org/pdf/2612.06920v1#page=9)
+논문은 이 수를 setup별로 싣고 300 N과 grip의 합계를 본문에 적었다. 나머지 행은 필자가 더한 값이다. 모든 controller와 policy가 task를 배운 bolted e-bike에서는 차이가 분명하다. Policy는 range 밖 shove 24회 중 22회를 버텼지만 low-grip ride 6회에서 모두 실패했고, controller는 shove 24회 중 7회 실패했지만 low-grip ride 6회를 모두 완주했다. 저자는 설명 두 가지를 제시했고 둘 다 시험하지 않았다. 학습에 성공한 e-bike policy가 더 빨리 달려서(plain ride 약 7.6 s 대 12.0–14.7 s) grip이 더 필요하다는 것, 그리고 같은 시각의 shove가 course의 다른 위치에서 들어온다는 것이다. [Section V-E](https://arxiv.org/pdf/2612.06920v1#page=9)
 
 **4. Cost와 side check.** Session 하나는 API list price 기준 추정 13–28달러였다(9개 합계 163달러). PPO seed 하나는 3.0–39.3시간에 cloud list price로 5–71달러였다(9개 합계 290달러). Time frozen direct control ride 하나는 18–63달러였다(9회 합계 250달러). Reward와 training setup에 쓴 사람의 시간은 포함하지 않았다. 1회짜리 side check에서 Claude Fable 5.2와 GPT 6.2 Astra는 time frozen으로 e-bike 두 setup을 모두 완주했고 free pedaling에서는 넘어졌다. Fable은 이어진 restart에서 첫 121 step을 그대로 replay하고 waist를 고정해 완주했는데, 논문은 이것이 독립된 두 번째 시도가 아니라고 밝힌다. 두 모델의 controller는 range 안에서 둘 다 14 ride 중 14, 14, 13을 완주했고, range 밖에서는 Fable이 12, 8, 10, Astra가 12, 6, 9를 완주했다. [Table 5](https://arxiv.org/pdf/2612.06920v1#page=10) · [Section V-F, V-G](https://arxiv.org/pdf/2612.06920v1#page=9)
 
@@ -391,6 +391,6 @@ Free pedaling은 예외다. Step마다 시간을 무제한으로 줘도 Opus는 
 
 **저자가 밝힌 한계.** 결론은 simulation의 로봇, 자전거, course 하나씩과 이 PPO recipe에 한정되고, 42 ride 중 한두 ride 차이는 session 간 편차 안에 있다. [Section VII](https://arxiv.org/pdf/2612.06920v1#page=11)
 
-**표에서 읽은 한계.** Range 안에서 PPO를 앞선 것은 setup 하나에서 seed 2개가 학습에 실패한 결과이고, "under a thousandth of its experience"라는 비교는 ride decision만 센 것이어서 모델이 이미 외우고 있던 G1 geometry와 session당 41–75분의 reasoning이 빠져 있다. Clock 결과도 시간 무제한과 3 s라는 두 점뿐이고, Table 7로 글쓴이가 계산하면 time frozen에서 완주한 ride는 50 ms step 하나에 모델이 대략 7–9 s를 썼으므로, 이 연구로는 시간이 얼마나 있어야 충분한지 알 수 없다. [Table 3](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 7](https://arxiv.org/pdf/2612.06920v1#page=18)
+**표에서 읽은 한계.** Range 안에서 PPO를 앞선 것은 setup 하나에서 seed 2개가 학습에 실패한 결과이고, "under a thousandth of its experience"라는 비교는 ride decision만 센 것이어서 모델이 이미 외우고 있던 G1 geometry와 session당 41–75분의 reasoning이 빠져 있다. Clock 결과도 시간 무제한과 3 s라는 두 점뿐이고, Table 7로 필자가 계산하면 time frozen에서 완주한 ride는 50 ms step 하나에 모델이 대략 7–9 s를 썼으므로, 이 연구로는 시간이 얼마나 있어야 충분한지 알 수 없다. [Table 3](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 7](https://arxiv.org/pdf/2612.06920v1#page=18)
 
 **확인 제안.** E-bike 두 setup에서 step당 deadline(예: 10 s, 30 s)과 reasoning effort를 바꿔 가며 cell당 3회씩 달려 본다. Ride가 완주하기 시작하는 deadline을 찾으면 "clock이 문제"라는 결론을 control step당 필요한 inference time으로 바꿔 말할 수 있다.

@@ -218,6 +218,6 @@ Full scan에서 25개 class 중 16개는 오류가 없었고, 가장 많은 오�
 
 이 논문은 평평한 pad라면 건너뛸 직물의 미세한 요철을 겨냥하며, 다른 active touch 연구로 옮길 만한 방식이 두 가지 있다. 분류 전에 pitch를 아는 reference surface로 sensor를 확인하는 것, 그리고 별도 split에서 threshold를 정하고 full-scan fallback을 둔 채 판정 시점 분포, 평균 observation time, accuracy를 함께 보고하는 것이다. 저자들은 내구성을 시험하지 않았고 contact geometry와 scan 속도가 신호에 영향을 준다고 밝혔다.
 
-**한계(글쓴이의 판단).** Class당 specimen이 1장이므로 96.82%는 이 25장의 반복 scan을 구분할 수 있다는 뜻이지, 같은 직물의 새 조각을 알아본다는 뜻은 아니다. GRU-only 대비 1.59%p 차이는 training run 한 번의 결과이고 글쓴이가 계산한 Wilson 95% interval도 겹치며(94.7–98.1%와 92.8–96.9%), replay로 얻은 시간 절감에는 model inference time과 실제 로봇이 멈추는 데 걸리는 시간이 빠져 있다. [Table I](https://arxiv.org/pdf/2612.07406v1#page=5) · [Section V](https://arxiv.org/pdf/2612.07406v1#page=5)
+**한계(필자의 판단).** Class당 specimen이 1장이므로 96.82%는 이 25장의 반복 scan을 구분할 수 있다는 뜻이지, 같은 직물의 새 조각을 알아본다는 뜻은 아니다. GRU-only 대비 1.59%p 차이는 training run 한 번의 결과이고 필자가 계산한 Wilson 95% interval도 겹치며(94.7–98.1%와 92.8–96.9%), replay로 얻은 시간 절감에는 model inference time과 실제 로봇이 멈추는 데 걸리는 시간이 빠져 있다. [Table I](https://arxiv.org/pdf/2612.07406v1#page=5) · [Section V](https://arxiv.org/pdf/2612.07406v1#page=5)
 
 **확인 제안.** 학습한 모델과 threshold를 고정한 채 25종 직물마다 두 번째 specimen을 scan해, accuracy와 평균 observation time을 현재 held-out set과 비교한다. 표준화가 전체 기준이고 높이가 고정되어 있으므로, scan마다 평균을 뺀 변형도 함께 평가하면 결과가 Fig. 5(d) 예시에서 서로 달랐던 신호의 static level에 얼마나 기대는지 알 수 있다. [Fig. 5](https://arxiv.org/pdf/2612.07406v1#page=4)

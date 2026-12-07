@@ -329,6 +329,6 @@ Subtask 전환 실험에서 video는 모델의 답에 반응하지 않고, 재�
 
 **한계(저자).** 성능이 future image 품질에 묶여 있고, subtask predictor가 성공 여부를 확인하지 않아 잡기에 실패하면 빈손으로 물체를 놓는 이미지가 이어진다.
 
-**한계(글쓴이의 판단).** Novel 설정의 차이는 설정당 6회와 그림으로만 제시된 baseline에 기대고 있고, planner의 호출 주기와 latency가 없어 0.8 s 갱신 주기를 둘러싼 timing을 확인할 수 없다. [Table 1](https://arxiv.org/pdf/2612.06431v1#page=10) · [Section 5](https://arxiv.org/pdf/2612.06431v1#page=11) · [Appendix I](https://arxiv.org/pdf/2612.06431v1#page=22)
+**한계(필자의 판단).** Novel 설정의 차이는 설정당 6회와 그림으로만 제시된 baseline에 기대고 있고, planner의 호출 주기와 latency가 없어 0.8 s 갱신 주기를 둘러싼 timing을 확인할 수 없다. [Table 1](https://arxiv.org/pdf/2612.06431v1#page=10) · [Section 5](https://arxiv.org/pdf/2612.06431v1#page=11) · [Appendix I](https://arxiv.org/pdf/2612.06431v1#page=22)
 
 **확인 제안.** 실행한 chunk마다 조건으로 쓴 future image가 생성된 지 얼마나 지났는지와 planner의 chunk당 latency를 기록하고, world model 갱신 주기를 늘려 novel PnP 설정을 다시 평가하면, 성능이 이미지가 보여 주는 내용에 얼마나 의존하고 이미지가 얼마나 최근 것인지에 얼마나 의존하는지 구분할 수 있다. [Fig. 10](https://arxiv.org/pdf/2612.06431v1#page=20)

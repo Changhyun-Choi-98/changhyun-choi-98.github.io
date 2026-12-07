@@ -236,7 +236,7 @@ Pipeline은 여섯 단계다. 표는 각 단계의 input과 output을 정리한 
 {% assign episode_figure = page.figures[1] %}
 {% include paper-figure.html figure=episode_figure lang="ko" %}
 
-**Coverage.** Task는 네 가지 setting(kitchen, living room, study, toy area)을 바탕으로 설계했고 grasping, placing, opening, inserting, tool use를 조합하며 한 손 또는 양손으로 수행한다. Action family의 action time 비율은 category가 겹치는 조건에서 Place 46%, Insert 15%, Open/close 9%, Transfer 7%, Tool & force 7%, Stack 6%, Press 6%, 기타 5%다. Object 219개는 blocks, containers, devices, food, stationery, play items의 여섯 group으로 나뉜다. Participant 수는 명시되지 않았다. 43M frame이 어느 stream을 센 것인지도 논문은 밝히지 않는다. 100시간을 mocap의 120 Hz로 세면 43.2M이고 Fig. 1은 길이를 "100 h of MoCap"으로 표기하므로, 이 수치는 mocap frame 수와 맞는다(글쓴이의 계산). [Section 3.2.1](https://arxiv.org/pdf/2612.07365v1#page=7) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
+**Coverage.** Task는 네 가지 setting(kitchen, living room, study, toy area)을 바탕으로 설계했고 grasping, placing, opening, inserting, tool use를 조합하며 한 손 또는 양손으로 수행한다. Action family의 action time 비율은 category가 겹치는 조건에서 Place 46%, Insert 15%, Open/close 9%, Transfer 7%, Tool & force 7%, Stack 6%, Press 6%, 기타 5%다. Object 219개는 blocks, containers, devices, food, stationery, play items의 여섯 group으로 나뉜다. Participant 수는 명시되지 않았다. 43M frame이 어느 stream을 센 것인지도 논문은 밝히지 않는다. 100시간을 mocap의 120 Hz로 세면 43.2M이고 Fig. 1은 길이를 "100 h of MoCap"으로 표기하므로, 이 수치는 mocap frame 수와 맞는다(필자의 계산). [Section 3.2.1](https://arxiv.org/pdf/2612.07365v1#page=7) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
 
 ## 검증
 
@@ -250,7 +250,7 @@ Pipeline은 여섯 단계다. 표는 각 단계의 input과 output을 정리한 
 | Occlusion 상황의 hand reference | Occlusion example 2건의 overlay. Quality flag threshold. [Fig. 5](https://arxiv.org/pdf/2612.07365v1#page=6) | Marker residual, flag가 붙은 frame의 비율, held-out 20%에서의 결과. |
 | Failure event | Interval이 0.20–0.73 s인 example 6건. [Fig. 9](https://arxiv.org/pdf/2612.07365v1#page=15) | Failure episode 수, failure type, failure를 연출한 방법. |
 
-이 표를 읽을 때 고려할 점이 세 가지 있다. Fig. 6c의 contact histogram은 막대 높이를 그림에서 읽어 더하면 200 episode에 못 미친다. 따라서 median 82%는 episode 1,800개 중 일부만 대상으로 한 값일 수 있다(글쓴이의 판단, 논문에는 설명이 없다). Fig. 9의 failure example 6건은 모두 "slip"으로 표시돼 있지만 본문은 failed grasp와 들어 올릴 때 object가 도는 경우도 함께 든다. 논문은 "simulated"를 정의하지 않는다. Fig. 9가 실제 egocentric 녹화이고 결론이 "more naturally occurring failures"를 앞으로 모을 data로 들고 있으므로, participant가 연출한 failure로 읽힌다(글쓴이의 판단).
+이 표를 읽을 때 고려할 점이 세 가지 있다. Fig. 6c의 contact histogram은 막대 높이를 그림에서 읽어 더하면 200 episode에 못 미친다. 따라서 median 82%는 episode 1,800개 중 일부만 대상으로 한 값일 수 있다(필자의 판단, 논문에는 설명이 없다). Fig. 9의 failure example 6건은 모두 "slip"으로 표시돼 있지만 본문은 failed grasp와 들어 올릴 때 object가 도는 경우도 함께 든다. 논문은 "simulated"를 정의하지 않는다. Fig. 9가 실제 egocentric 녹화이고 결론이 "more naturally occurring failures"를 앞으로 모을 data로 들고 있으므로, participant가 연출한 failure로 읽힌다(필자의 판단).
 
 Table 2는 저자들이 정리한 dataset 속성 비교다. Touch가 있는 dataset 7개 중 frame-level contact label의 출처가 사람만으로 적힌 것은 MT-HOI뿐이고, 전체 15개 행 중 failure event annotation이 있는 것도 MT-HOI뿐이다. 시간 기준 규모는 TouchScale과 ACE-Data-0보다 작다. [Table 2](https://arxiv.org/pdf/2612.07365v1#page=7)
 
@@ -282,6 +282,6 @@ Table 2는 저자들이 정리한 dataset 속성 비교다. Touch가 있는 data
 
 MT-HOI가 겨냥한 문제는 contact detector를 같은 glove에서 만든 label로 평가하는 circular evaluation이다. 가져갈 부분은 label 설계와 기록 방식이다. Hand–object pair마다 onset부터 separation까지를 interval로 표시하고, failure interval을 contact와 따로 두고, stream별 valid window와 그 intersection을 저장하고, 보정 경로와 독립적인 신호로 synchronization을 확인하고, task 단위로 split한다.
 
-**한계.** 저자들은 contact boundary를 분석할 때 sampling interval, residual synchronization error, annotation uncertainty를 고려해야 한다고 밝히지만 셋 중 어느 것도 보고하지 않아 contact onset의 error bar를 알 수 없다(글쓴이의 판단). Contact가 있는 frame이 median 82%이므로 frame-level score는 positive class가 지배하고, detector를 구분하는 데에는 onset과 release timing이 더 적합할 것이다(글쓴이의 판단). [Section 3.1.2](https://arxiv.org/pdf/2612.07365v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
+**한계.** 저자들은 contact boundary를 분석할 때 sampling interval, residual synchronization error, annotation uncertainty를 고려해야 한다고 밝히지만 셋 중 어느 것도 보고하지 않아 contact onset의 error bar를 알 수 없다(필자의 판단). Contact가 있는 frame이 median 82%이므로 frame-level score는 positive class가 지배하고, detector를 구분하는 데에는 onset과 release timing이 더 적합할 것이다(필자의 판단). [Section 3.1.2](https://arxiv.org/pdf/2612.07365v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
 
 **확인 제안.** Annotator 두 명이 같은 episode에 label을 붙이고 onset과 release 시각의 차이를 보고한다. Glove pressure에만 threshold를 걸어 만든 label과의 차이도 나란히 제시한다. 그러면 reference의 uncertainty와 이 dataset이 없애려는 error의 크기를 함께 알 수 있다.

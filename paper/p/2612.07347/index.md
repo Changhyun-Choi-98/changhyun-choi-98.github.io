@@ -366,6 +366,6 @@ TouchHub가 겨냥한 것은 motion retargeting이 남겨 둔 단계, 즉 tactil
 
 **저자가 밝힌 한계.** Registration은 rest-pose hand를 가정하고, calibration은 Newton 단위의 force가 아니라 두 corpus의 grasp-load distribution을 맞추며, signal은 shear가 없는 scalar normal touch다.
 
-**한계(글쓴이의 판단).** Robot only를 포함한 모든 policy가 robot touch를 읽으므로 Table 3은 touch 자체가 아니라 변환한 human touch의 가치를 잰 것이고, 두 robot hand에서는 변환 결과를 대조할 paired ground truth가 없다. [Section 5.6](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 3](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 4](https://arxiv.org/pdf/2612.07347v1#page=8)
+**한계(필자의 판단).** Robot only를 포함한 모든 policy가 robot touch를 읽으므로 Table 3은 touch 자체가 아니라 변환한 human touch의 가치를 잰 것이고, 두 robot hand에서는 변환 결과를 대조할 paired ground truth가 없다. [Section 5.6](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 3](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 4](https://arxiv.org/pdf/2612.07347v1#page=8)
 
 **확인 제안.** Human touch masked는 human tactile token과 그 auxiliary touch loss를 한꺼번에 뺀다. 차이가 가장 큰 Sharpa bulb screwing(30회 중 28회와 15회)에서 co-training policy 두 개를 더 학습하면 둘을 가를 수 있다. 하나는 변환한 human touch를 input으로 받되 human episode의 auxiliary loss를 빼고, 다른 하나는 input은 mask하되 변환한 touch를 auxiliary target으로 남긴다. [Appendix D](https://arxiv.org/pdf/2612.07347v1#page=15)

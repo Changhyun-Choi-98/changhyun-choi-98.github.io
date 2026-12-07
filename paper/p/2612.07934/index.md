@@ -256,8 +256,8 @@ Real-robot trial은 object 6개를 10 trial씩 평가했고, caption은 simulati
 이 결과의 범위를 정하는 점은 다섯 가지다.
 
 - Inference time metric은 episode 동안의 model inference를 합한 값이고, simulation에서 성공한 pickup만 센다. 로봇이 움직이는 시간, 실패한 trial, development cost는 들어 있지 않다.
-- Fig. 6b caption은 call당 25 ms라고 적는다. 약 0.3 s는 pickup 한 번에 call 열두 번 정도에 해당한다(글쓴이의 계산). §3.4는 real robot에서 inference당 약 45 ms라고 적는다. 논문은 이 차이를 설명하지 않는다.
-- Astra 65.7%의 trial 수는 인쇄돼 있지 않다. 그래프의 band 54.0–75.8%는 70 중 46의 Wilson interval과 같다(글쓴이의 계산).
+- Fig. 6b caption은 call당 25 ms라고 적는다. 약 0.3 s는 pickup 한 번에 call 열두 번 정도에 해당한다(필자의 계산). §3.4는 real robot에서 inference당 약 45 ms라고 적는다. 논문은 이 차이를 설명하지 않는다.
+- Astra 65.7%의 trial 수는 인쇄돼 있지 않다. 그래프의 band 54.0–75.8%는 70 중 46의 Wilson interval과 같다(필자의 계산).
 - Astra baseline에는 "ultrafast, RoboCurve harness"라는 label이 붙어 있다. §2는 RoboCurve의 GPT-6 Astra report를 end-effector command를 직접 내리는 RUA의 예로 인용한다. 이 baseline의 tool과 observation, "ultrafast"의 의미는 설명돼 있지 않다. [§2](https://arxiv.org/pdf/2612.07934v1#page=2)
 - 향상은 monotonic하지 않다. Simulation은 V5에서 88.6%에서 82.9%로 내려가고, hard object는 V3에서 40.0%에서 33.3%로 내려간다. Group당 30 trial이라 이웃한 version의 interval이 겹친다.
 
@@ -272,6 +272,6 @@ Cléo가 겨냥한 문제는 RUA가 hardware 실행을 멈추게 만든다는 �
 
 **저자가 밝힌 한계.** Rope와 paper는 정확히 simulation하기 어려워, simulation에서 동작하는 policy가 real robot으로 transfer되지 않을 수 있다. Shoelace 묶기 같은 task는 simulation에서도 video example이나 사람의 guidance가 필요하다. [§5](https://arxiv.org/pdf/2612.07934v1#page=8)
 
-**글쓴이가 읽은 한계.** RUA와의 비교는 simulation task 하나뿐이다. 그 task로 여러 round 학습한 policy와, 로봇을 직접 조작하는 general-purpose frontier model을 비교한 것이고, training이 agent의 search를 amortize한다는 서술을 뒷받침할 development cost 수치가 없다. Real-robot 곡선은 version마다 같은 object 6개를 다시 측정했는데, real loop는 real rollout을 보고 simulation을 고친다. 그 object들이 이 loop에 쓰였는지 논문은 밝히지 않는다. [§2](https://arxiv.org/pdf/2612.07934v1#page=2) · [Fig. 6](https://arxiv.org/pdf/2612.07934v1#page=5)
+**필자가 읽은 한계.** RUA와의 비교는 simulation task 하나뿐이다. 그 task로 여러 round 학습한 policy와, 로봇을 직접 조작하는 general-purpose frontier model을 비교한 것이고, training이 agent의 search를 amortize한다는 서술을 뒷받침할 development cost 수치가 없다. Real-robot 곡선은 version마다 같은 object 6개를 다시 측정했는데, real loop는 real rollout을 보고 simulation을 고친다. 그 object들이 이 loop에 쓰였는지 논문은 밝히지 않는다. [§2](https://arxiv.org/pdf/2612.07934v1#page=2) · [Fig. 6](https://arxiv.org/pdf/2612.07934v1#page=5)
 
 **확인 제안.** Development 중 어떤 real rollout에도 나오지 않은 object로 V1과 V6를 평가한다. 향상이 유지되면 이 곡선은 평가 object 6개에 맞춰진 결과가 아니라 새 object로의 generalization을 보여 준다.

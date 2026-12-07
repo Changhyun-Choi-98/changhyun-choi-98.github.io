@@ -328,6 +328,6 @@ Isaac 0.5는 모든 출력이 하나의 backbone을 읽고 action loss도 그 ba
 
 **한계(저자).** Grid는 cell마다 run이 1회이고 video subset이 중첩되며 standard error가 없다. 배율은 threshold에 따라 5.7배에서 210.3배까지 움직이고, L_sem 없는 run은 objective 외의 조건도 달라 percept loss 자체의 효과는 측정되지 않았다. [Section 4.3](https://arxiv.org/pdf/2612.07098v1#page=16) · [Table 13](https://arxiv.org/pdf/2612.07098v1#page=48)
 
-**한계(글쓴이의 판단).** 210.3배라는 끝값은 grid 상단의 2,500 h와 6,000 h rung 사이에서 interpolation한 1k video 교차점 5,884 h에 기대고 있으며, loss의 형태와 평가 task도 공개되지 않았다. LIBERO는 다른 protocol로 잰 baseline과 0.5%p 이내이고, offline loss를 task success와 연결하는 real robot success rate는 없다.
+**한계(필자의 판단).** 210.3배라는 끝값은 grid 상단의 2,500 h와 6,000 h rung 사이에서 interpolation한 1k video 교차점 5,884 h에 기대고 있으며, loss의 형태와 평가 task도 공개되지 않았다. LIBERO는 다른 protocol로 잰 baseline과 0.5%p 이내이고, offline loss를 task success와 연결하는 real robot success rate는 없다.
 
 **확인 제안.** 공개된 1M video checkpoint와 1k video grid checkpoint를 같은 teleoperation 시간으로 fine-tuning한 뒤, real task 하나에서 둘 다 closed loop로 돌려 Wilson interval과 함께 비교한다. τ = 2.50에서의 loss 차이가 success rate 차이로 이어지지 않는다면, 1k 대비 1M의 배율은 control이 아니라 offline loss에 관한 값으로 봐야 한다. [Section 4.2](https://arxiv.org/pdf/2612.07098v1#page=15)

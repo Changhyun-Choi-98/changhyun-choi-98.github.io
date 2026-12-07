@@ -195,6 +195,6 @@ Single-task 결과는 seed 3개의 평균이다. Fig. 2는 method마다 가장 �
 
 **한계(저자).** 저자들은 off-manifold error가 낮아지는 원인을 설명할 메커니즘이 아직 없고, RL fine-tuning, 대규모 pretraining, long-horizon planning에서는 검증하지 않았다고 밝힌다. [Section 5.1](https://arxiv.org/html/2512.01809v3#S5.SS1) · [Section 7](https://arxiv.org/html/2512.01809v3#S7)
 
-**한계(글쓴이의 판단).** Second call의 몫은 backbone과 평가 방식에 따라 달라진다. Table 16의 Chi-UNet에서는 24%p였지만, 논문과 같은 300k update로 Sudeep-DiT transformer를 다시 학습한 [이 블로그의 Work Log 연구](/work-log/mip-second-call/)에서는 Tool-Hang +0.8%p, 세 task 평균 +3.8%p였다. 이 연구는 simulation과 seed 3개에 한정되고 peer review를 거치지 않았다.
+**한계(필자의 판단).** Second call의 몫은 backbone과 평가 방식에 따라 달라진다. Table 16의 Chi-UNet에서는 24%p였지만, 논문과 같은 300k update로 Sudeep-DiT transformer를 다시 학습한 [이 블로그의 Work Log 연구](/work-log/mip-second-call/)에서는 Tool-Hang +0.8%p, 세 task 평균 +3.8%p였다. 이 연구는 simulation과 seed 3개에 한정되고 peer review를 거치지 않았다.
 
 **확인 제안.** Table 8의 backbone마다 같은 checkpoint에서 첫 호출만 쓴 success rate와 두 호출을 쓴 success rate를 paired confidence interval과 함께 보고하고, 공개 기본값인 1 : 81 loss 가중치와 같은 가중치를 각각 비교할 수 있다. [Table 8](https://arxiv.org/html/2512.01809v3#A1.T8) · [Table 16](https://arxiv.org/html/2512.01809v3#A2.T16)

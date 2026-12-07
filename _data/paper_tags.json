@@ -83,6 +83,10 @@
             "label": "Agentic Robotics",
             "aliases": "에이전틱 로보틱스 로봇 에이전트"
           },
+          "failure-detection": {
+            "label": "Failure Detection",
+            "aliases": ["failure detection", "failure prediction", "runtime monitoring", "execution monitoring", "failure monitor", "실패 감지", "실패 예측", "런타임 모니터링"]
+          },
           "embodied-ai": {
             "label": "Embodied AI"
           },

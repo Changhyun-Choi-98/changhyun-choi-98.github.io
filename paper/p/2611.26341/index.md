@@ -37,7 +37,7 @@ summary: Reasoning on Call trains a monitor to tell when a robot can continue an
   with history and monitoring succeeded in 17/30 trials, rising to 22/30 with agent intervention.
 summary_ko: Reasoning on Call은 로봇이 하던 동작을 계속할지 상위 판단을 요청할지 감시하는 모델을 학습한다. 실물 세 task에서 이력과 감시기를 갖춘 policy는 17/30회, agent 개입까지 허용하면 22/30회 성공했다.
 paper_format: method
-paper_tags: [domain.robotics, topic.agentic-robotics, topic.robot-manipulation, contribution.method, system.hierarchical-policy, agent.failure-recovery,
+paper_tags: [domain.robotics, topic.agentic-robotics, topic.robot-manipulation, topic.failure-detection, contribution.method, system.hierarchical-policy, agent.failure-recovery,
   agent.replanning, role.verifier, scenario.long-horizon]
 featured_tags: [execution.event-triggered-control, agent.failure-recovery, metric.real-robot-success-rate, scenario.long-horizon]
 conditions:

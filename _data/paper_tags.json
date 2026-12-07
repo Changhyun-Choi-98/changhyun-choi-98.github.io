@@ -2019,6 +2019,14 @@
           "univtac": {
             "label": "UniVTAC",
             "aliases": ["UniVTAC benchmark", "유니브이택"]
+          },
+          "robodojo": {
+            "label": "RoboDojo",
+            "aliases": ["RoboDojo-Sim", "RoboDojo benchmark", "로보도조"]
+          },
+          "calvin": {
+            "label": "CALVIN",
+            "aliases": ["CALVIN ABC→D", "CALVIN benchmark", "캘빈"]
           }
         }
       },

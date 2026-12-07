@@ -45,7 +45,7 @@ conditions:
   - label: DeepSeek Flash · verified execution on RoboDojo
     source: Tables 1–2
     tags: [methodrole.proposed-method, lineage.llm, evalenv.simulation, action.cartesian-pose, action.gripper-command, modality.rgb, modality.proprioception,
-      metric.success-rate, metric.task-score, protocol.closed-loop-rollout]
+      metric.success-rate, metric.task-score, protocol.closed-loop-rollout, bench.robodojo]
   - label: Fable 5.2 · direct-control comparison
     source: Table 2
     tags: [methodrole.baseline, evalenv.simulation, metric.success-rate, metric.task-score]

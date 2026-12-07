@@ -44,13 +44,13 @@ summary: A frozen language model chose end-effector poses for two arms. It compl
 summary_ko: 고정한 language model이 두 팔의 end-effector pose를 직접 골라 시뮬레이션 2,100회 중 472회를 완주했다. 별도의 피아노 실험에서는 생성한 프로그램을 고정한 채 악보와 템포를 바꿨다.
 paper_format: analysis
 paper_tags: [domain.robotics, topic.robot-manipulation, topic.agentic-robotics, contribution.empirical-analysis, system.rua, family.vlm, agent.tool-use]
-featured_tags: [system.rua, contribution.empirical-analysis, armcount.bimanual, metric.simulation-success-rate]
+featured_tags: [system.rua, contribution.empirical-analysis, armcount.bimanual, metric.simulation-success-rate, bench.robodojo]
 conditions:
   - label: Simulated bimanual RoboDojo · direct pose control
     source: §§3–4, Tables 1–4
     tags: [methodrole.proposed-method, lineage.vlm, armcount.bimanual, eef.parallel-gripper, evalenv.simulation, protocol.closed-loop-rollout,
       evalcoverage.multi-task-evaluation, action.cartesian-pose, action.gripper-command, frame.world-frame, modality.rgb, modality.proprioception,
-      cameraview.wrist-camera, cameraview.head-camera, trainstage.training-free, metric.task-score, metric.success-rate]
+      cameraview.wrist-camera, cameraview.head-camera, trainstage.training-free, metric.task-score, metric.success-rate, bench.robodojo]
   - label: Simulated RoboPianist · frozen code
     source: Appendix G, Tables 13–14
     tags: [evalenv.simulation, system.code-as-policy, agent.code-generation, eefmodel.shadow-dexterous-hand, armcount.bimanual, action.joint-position]

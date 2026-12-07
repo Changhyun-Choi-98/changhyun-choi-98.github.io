@@ -43,7 +43,7 @@ conditions:
       action.gripper-command]
   - label: Simulated RoboDojo and RoboCasa365 · action reprojection comparison
     source: Table 8
-    tags: [evalenv.simulation, bench.robocasa365, probe.controlled-ablation, metric.success-rate, agent.replanning]
+    tags: [evalenv.simulation, bench.robocasa365, probe.controlled-ablation, metric.success-rate, agent.replanning, bench.robodojo]
   - label: Physical Dexmal · four tabletop tasks
     source: Table 6
     tags: [methodrole.proposed-method, evalenv.real-robot, scenario.tabletop, task.pouring, task.pick-and-place, metric.task-score, metric.cycle-time,

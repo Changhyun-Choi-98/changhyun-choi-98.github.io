@@ -24,7 +24,7 @@ summary: "Sprout-and-Graft forks fresh coding-agent sessions from a stalled task
 summary_ko: "Sprout-and-Graft는 진척이 멈춘 task의 frozen controller에서 새 coding-agent session을 fork하고, round 전에 고정한 paired·interleaved gate를 통과한 변경만 합친다(sprout 147개 중 31개 통과). 그 결과인 BennuFork는 inference 때 LLM·VLM을 호출하지 않으며, RoboDojo 54개 variant의 비공식 seed-2 self-test에서 score 86.4(success rate 81.0%)를 기록했고, 논문이 비교한 최고 공식 entry Q0-Preview는 hidden seed에서 74.2 / 68.9%다."
 paper_format: method
 paper_tags: [domain.robotics, topic.robot-manipulation, topic.agentic-robotics, contribution.method, artifact.policy, artifact.evaluation-protocol, system.code-as-policy, agent.code-generation, agent.skill-library, release.open-code, release.open-weights, release.demo-video]
-featured_tags: [system.code-as-policy, agent.code-generation, statistics.paired-trials, metric.simulation-success-rate]
+featured_tags: [system.code-as-policy, agent.code-generation, statistics.paired-trials, metric.simulation-success-rate, bench.robodojo]
 conditions:
   - label: "Sprout-and-Graft development · trunk and sprout coding-agent sessions on public seed-0/1 layouts · 147 sprouts over 12 rounds, 31 grafted"
     source: "Sections 3.1–3.4, Algorithm 1 and Fig. 12"
@@ -37,7 +37,7 @@ conditions:
     tags: [evalenv.simulation, probe.re-evaluation, issue.reproducibility, auditoutcome.sensitivity, metric.task-score, task.insertion]
   - label: "BennuFork inference · RoboDojo arx_x5, EE actions · rule-based router and frozen closed-loop programs · no LLM or VLM calls"
     source: "Section 4 and Fig. 6"
-    tags: [methodrole.proposed-method, system.code-as-policy, role.router, role.state-estimator, agent.skill-library, agent.failure-recovery, execution.closed-loop, modality.rgb, modality.proprioception, modality.language, cameraview.head-camera, cameraview.wrist-camera, cameraview.multi-view, armcount.bimanual, evalenv.simulation]
+    tags: [methodrole.proposed-method, system.code-as-policy, role.router, role.state-estimator, agent.skill-library, agent.failure-recovery, execution.closed-loop, modality.rgb, modality.proprioception, modality.language, cameraview.head-camera, cameraview.wrist-camera, cameraview.multi-view, armcount.bimanual, evalenv.simulation, bench.robodojo]
     sensors:
       - [modality.rgb, cameraview.head-camera, origin.simulated, use.policy-input]
       - [modality.rgb, cameraview.wrist-camera, origin.simulated, use.policy-input]
@@ -53,13 +53,13 @@ conditions:
     tags: [methodrole.ablation, ablation.oracle-state, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate, task.insertion, object.tight-tolerance]
   - label: "RoboDojo seed-2 self-test · 54 variants, 2,100 episodes, one per layout · score 86.4, success rate 81.0% (not an official evaluation)"
     source: "Section 7.1, Table 5 and Appendix D"
-    tags: [methodrole.proposed-method, evalenv.simulation, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score, evalcoverage.multi-task-evaluation, armcount.bimanual, robust.visual-shift, object.clutter, object.deformable-object, scenario.long-horizon, task.insertion, task.folding, task.pouring, task.pick-and-place, task.button-pressing]
+    tags: [methodrole.proposed-method, evalenv.simulation, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score, evalcoverage.multi-task-evaluation, armcount.bimanual, robust.visual-shift, object.clutter, object.deformable-object, scenario.long-horizon, task.insertion, task.folding, task.pouring, task.pick-and-place, task.button-pressing, bench.robodojo]
   - label: "Official RoboDojo leaderboard entries · hidden seed, 50 layouts per task, retrieved 2026-11-03 · best Q0-Preview 74.2 / 68.9%"
     source: "Table 5 and Section 7.1"
-    tags: [methodrole.baseline, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate, metric.task-score]
+    tags: [methodrole.baseline, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate, metric.task-score, bench.robodojo]
   - label: "Released evaluation setup · RoboDojo Isaac Sim client, action_type=ee, about 27 GB policy-side GPU memory"
     source: "Repository README"
-    tags: [methodrole.proposed-method, evalenv.simulation, sim.isaac-sim, repro.evaluation-script, repro.environment-spec, metric.memory-footprint]
+    tags: [methodrole.proposed-method, evalenv.simulation, sim.isaac-sim, repro.evaluation-script, repro.environment-spec, metric.memory-footprint, bench.robodojo]
   - label: "Real2Sim2Real · ARX AC-one with two X5 arms, head D435i and two wrist D405 · three tasks run end to end, no trial counts"
     source: "Section 6, Section 7.4 and Fig. 10"
     tags: [methodrole.proposed-method, evalenv.real-robot, armcount.bimanual, transfer.real-to-sim, transfer.sim-to-real, protocol.qualitative-demo, collectionmethod.kinesthetic-teaching, task.pick-and-place, task.insertion]

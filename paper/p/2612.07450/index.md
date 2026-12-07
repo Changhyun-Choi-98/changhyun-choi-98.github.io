@@ -30,16 +30,16 @@ conditions:
   - label: "CALVIN ABC→D simulation · static and wrist RGB, no touch · 1,000 five-task chains in unseen environment D · AM-TEC Avg. Len. 4.61"
     source: "Table 1 and Section 4.1"
     base_model: modelname.pi0-5
-    tags: [methodrole.proposed-method, lineage.foundation-vla, evalenv.simulation, ablation.vision-only, cameraview.multi-view, cameraview.external-camera, cameraview.wrist-camera, scenario.long-horizon, exposure.held-out, unseen.unseen-scene, datasource.simulation-data, traincoverage.multi-task-training, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, metric.success-rate]
+    tags: [methodrole.proposed-method, lineage.foundation-vla, evalenv.simulation, ablation.vision-only, cameraview.multi-view, cameraview.external-camera, cameraview.wrist-camera, scenario.long-horizon, exposure.held-out, unseen.unseen-scene, datasource.simulation-data, traincoverage.multi-task-training, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, metric.success-rate, bench.calvin]
   - label: "CALVIN ABC→D · dense π₀.₅ post-trained with the same recipe · Avg. Len. 4.31"
     source: "Table 1"
-    tags: [methodrole.baseline, modelname.pi0-5, trainstage.post-training, evalenv.simulation, ablation.vision-only, protocol.closed-loop-rollout, metric.success-rate]
+    tags: [methodrole.baseline, modelname.pi0-5, trainstage.post-training, evalenv.simulation, ablation.vision-only, protocol.closed-loop-rollout, metric.success-rate, bench.calvin]
   - label: "CALVIN ABC→D · FFN routing variants · MoD-style 2.552/3.922, Top-2 token choice 4.368, compute-matched random-k 4.389 vs ECTR 4.540"
     source: "Table 3"
-    tags: [methodrole.ablation, evalenv.simulation, backbone.mixture-of-experts, ablation.compute-matched, probe.controlled-ablation, probe.matched-baseline, protocol.closed-loop-rollout, metric.success-rate]
+    tags: [methodrole.ablation, evalenv.simulation, backbone.mixture-of-experts, ablation.compute-matched, probe.controlled-ablation, probe.matched-baseline, protocol.closed-loop-rollout, metric.success-rate, bench.calvin]
   - label: "CALVIN ABC→D · capacity c from 0.1 to 1 and TMSG depth from 3 to 18 layers · best at c = 0.25 and the last 9 layers"
     source: "Fig. 5"
-    tags: [methodrole.ablation, evalenv.simulation, probe.controlled-ablation, protocol.closed-loop-rollout, metric.success-rate]
+    tags: [methodrole.ablation, evalenv.simulation, probe.controlled-ablation, protocol.closed-loop-rollout, metric.success-rate, bench.calvin]
   - label: "UniVTAC simulation · third-person and wrist RGB plus two gripper optical tactile sensors · eight tasks × 100 rollouts · AM-TEC 57.4%"
     source: "Table 2 and Appendix A.3"
     base_model: modelname.pi0-5

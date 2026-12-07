@@ -43,12 +43,12 @@ summary: JustRUA holds the robot planner fixed and varies the observations, acti
 summary_ko: JustRUA는 로봇 planner를 고정하고 GPT-6 Astra의 관측, 동작 길이와 계산 도구를 바꿨다. 최종 설정은 평가 세트에서 50.3점과 완전 성공률 43.3%를 기록했다.
 paper_format: analysis
 paper_tags: [domain.robotics, topic.agentic-robotics, topic.robot-manipulation, system.rua, contribution.empirical-analysis, family.vlm, agent.tool-use]
-featured_tags: [system.rua, probe.controlled-ablation, armcount.bimanual, metric.task-score]
+featured_tags: [system.rua, probe.controlled-ablation, armcount.bimanual, metric.task-score, bench.robodojo]
 conditions:
   - label: RoboDojo-Sim · fixed 111-episode set
     source: Table 1, Figs. 2 and 5
     tags: [evalenv.simulation, armcount.bimanual, protocol.closed-loop-rollout, probe.controlled-ablation, action.cartesian-pose, action.gripper-command,
-      frame.world-frame, modality.rgb, modality.proprioception, cameraview.wrist-camera, cameraview.head-camera, metric.task-score, metric.success-rate]
+      frame.world-frame, modality.rgb, modality.proprioception, cameraview.wrist-camera, cameraview.head-camera, metric.task-score, metric.success-rate, bench.robodojo]
   - label: Gripper state and estimated depth · perception comparisons
     source: Tables 5–7
     tags: [evalenv.simulation, modality.depth, probe.controlled-ablation, metric.task-score]

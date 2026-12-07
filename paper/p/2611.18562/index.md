@@ -48,7 +48,7 @@ conditions:
   - label: Qwen3.8-27B · group-relative simulation training
     source: §3 and Fig. 1
     tags: [methodrole.proposed-method, lineage.vlm, learning.online-rl, trainstage.post-training, bench.libero, datasource.simulation-data, action.cartesian-pose,
-      action.gripper-command, modality.rgb, modality.proprioception]
+      action.gripper-command, modality.rgb, modality.proprioception, bench.robodojo]
     base_model: modelname.qwen
   - label: Reasoning effort · same BF16 model on LIBERO
     source: Fig. 9 and Table 3

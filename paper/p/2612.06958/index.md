@@ -109,17 +109,17 @@ conditions:
     tags: [methodrole.baseline, modelname.openvla, modelname.pi0, evalenv.simulation, bench.libero-pro, metric.success-rate]
   - label: "RoboDojo simulation · ARX-X5 dual-arm · 42 tasks in five dimensions · agent-written task programs with policy handoff · SR 56.42%, Score 61.90"
     source: "Table 5 and Appendix A"
-    tags: [methodrole.proposed-method, system.code-as-policy, agent.code-generation, agent.self-verification, action.policy-code, action.joint-position, action.gripper-command, armcount.bimanual, evalenv.simulation, scenario.long-horizon, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score, evalcoverage.multi-task-evaluation]
+    tags: [methodrole.proposed-method, system.code-as-policy, agent.code-generation, agent.self-verification, action.policy-code, action.joint-position, action.gripper-command, armcount.bimanual, evalenv.simulation, scenario.long-horizon, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score, evalcoverage.multi-task-evaluation, bench.robodojo]
     sensors:
       - [modality.rgb, cameraview.head-camera, origin.simulated, use.policy-input]
       - [modality.rgb, cameraview.wrist-camera, origin.simulated, use.policy-input]
       - [modality.proprioception, origin.simulated, use.policy-input]
   - label: "RoboDojo development · recursive self-improvement · cover blocks 48/150 to 150/150, build tower 48/50 to 50/50"
     source: "Table A1 and Appendix A.3–A.5"
-    tags: [methodrole.proposed-method, system.code-as-policy, agent.code-generation, probe.error-analysis, statistics.multiple-seeds, evalenv.simulation, metric.success-rate]
+    tags: [methodrole.proposed-method, system.code-as-policy, agent.code-generation, probe.error-analysis, statistics.multiple-seeds, evalenv.simulation, metric.success-rate, bench.robodojo]
   - label: "RoboDojo official leaderboard · PyRUA-Lean SR 50.35%, Score 55.26"
     source: "Table 5"
-    tags: [methodrole.baseline, system.rua, evalenv.simulation, metric.success-rate, metric.task-score]
+    tags: [methodrole.baseline, system.rua, evalenv.simulation, metric.success-rate, metric.task-score, bench.robodojo]
   - label: "Real convenience store · 24-hour deployment case records · task arrivals 96 item retrieval, 65 restocking, 29 trash cleaning"
     source: "Section 4.2, Appendix D and Table H1"
     tags: [evalenv.real-robot, scenario.in-the-wild, protocol.qualitative-demo]

@@ -17,14 +17,21 @@
     }
   }
 
-  .bilingual-post .table-wrapper {
-    width: fit-content;
-    margin-right: auto;
-    margin-left: auto;
+  main:has(> .post-header) {
+    .table-wrapper:not(.highlight *) {
+      display: block;
+      width: fit-content;
+      margin-inline: auto;
 
-    > table {
-      display: table;
-      min-width: 0;
+      > table {
+        display: table;
+        width: auto;
+        min-width: 0;
+      }
+    }
+
+    figcaption {
+      text-align: center;
     }
   }
 

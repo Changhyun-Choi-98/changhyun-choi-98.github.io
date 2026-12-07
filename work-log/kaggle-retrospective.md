@@ -8,7 +8,6 @@ date: 2026-12-07
 tags:
   - Korean
   - English
-  - Kaggle
 language: en
 summary: "Across three competitions, I used an M4 Mac mini and rented compute on RunPod. I wanted to know how much of my score came from public solutions and how much my agents and I had added."
 summary_ko: "맥미니와 RunPod로 세 대회에 도전하며, 공개 풀이가 벌어 준 점수와 에이전트로 직접 더한 점수를 따져 봤다."

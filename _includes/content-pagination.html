@@ -1,0 +1,8 @@
+<nav class="content-pagination" data-content-pagination data-page-size="{{ site.content_list_page_size | default: 10 }}" aria-label="{{ include.label }}" hidden>
+  <button class="content-pagination-button" type="button" data-content-page-target="first">First</button>
+  <button class="content-pagination-button" type="button" data-content-page-target="prev">Previous</button>
+  <span class="content-pagination-pages" data-content-page-links></span>
+  <button class="content-pagination-button" type="button" data-content-page-target="next">Next</button>
+  <button class="content-pagination-button" type="button" data-content-page-target="last">Last</button>
+  <span class="content-pagination-status text-grey-dk-000" data-content-pagination-status aria-live="polite"></span>
+</nav>

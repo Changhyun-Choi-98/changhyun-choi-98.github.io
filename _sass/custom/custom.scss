@@ -800,7 +800,12 @@ button.post-scroll-button {
   word-break: normal;
 }
 
+.content-pagination[hidden] {
+  display: none;
+}
+
 .content-pagination {
+  justify-content: center;
   display: flex;
   flex-wrap: wrap;
   gap: $sp-2;
@@ -809,6 +814,7 @@ button.post-scroll-button {
 }
 
 .content-pagination-pages {
+  justify-content: center;
   display: flex;
   flex-wrap: wrap;
   gap: $sp-1;
@@ -851,6 +857,7 @@ button.post-scroll-button {
 }
 
 .content-pagination-status {
+  text-align: center;
   width: 100%;
   font-size: $font-size-2;
 }

@@ -40,7 +40,8 @@
     {%- assign list_href = list_url | relative_url -%}
     {%- if page.layout == "paper-brief" -%}
       {%- assign list_href = "/paper/" | relative_url -%}
-    {%- elsif list_page_number > 1 -%}
+    {%- endif -%}
+    {%- if list_page_number > 1 -%}
       {%- assign list_href = list_href | append: "?page=" | append: list_page_number -%}
     {%- endif -%}
 

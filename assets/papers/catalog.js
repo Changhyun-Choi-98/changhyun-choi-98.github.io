@@ -1,3 +1,5 @@
+import { createPagination } from "../content-pagination.js";
+
 (() => {
   const sections = JSON.parse(document.getElementById("paper-registry").textContent);
   const byId = id => document.getElementById(id);
@@ -72,6 +74,7 @@
   }
 
   const list = document.querySelector(".paper-cards");
+  const paginate = createPagination(document.querySelector("[data-content-pagination]"));
   const papers = Array.from(list.querySelectorAll("[data-paper-card]"), card => {
     const rows = JSON.parse(card.dataset.rows).map(row => {
       const ids = new Set(row.tags.flatMap(id => [id, ...tags.get(id).parents]));
@@ -101,7 +104,7 @@
     box.hidden = !box.children.length;
   }
 
-  function refreshResults() {
+  function refreshResults(page = 1) {
     const title = normalize(query.value);
     const titleLookup = papers.some(paper => paper.exactTitle === title);
     const {ids, words} = parseQuery(titleLookup ? "" : query.value);
@@ -117,7 +120,6 @@
     const score = row => Number(row.sensor.has("origin.measured")) * 4 +
       Number(row.sensor.has("use.policy-input") || row.sensor.has("use.controller-feedback")) * 2 +
       Number(row.ids.has("evalenv.real-robot"));
-    let count = 0;
     const ranked = papers.map(paper => {
       const matches = row => (!titleLookup || paper.exactTitle === title) && wanted.every(id => row.ids.has(id)) &&
         words.every(word => paper.title.includes(word) || row.text.some(text => text.includes(word)));
@@ -131,7 +133,6 @@
       const row = matching[0];
       const across = !row && wholePaper.checked && eligible.length > 0 && matches(paper.all);
       paper.card.hidden = !row && !across;
-      if (!paper.card.hidden) count++;
       const line = paper.card.querySelector(".paper-match");
       const context = [];
       if (row && (wanted.length || words.length) && row.label) {
@@ -144,6 +145,9 @@
     });
     ranked.sort((a, b) => b.rank - a.rank);
     if (ranked.some((item, i) => list.children[i] !== item.card)) list.append(...ranked.map(item => item.card));
+    const matches = ranked.map(item => item.card).filter(card => !card.hidden);
+    const count = matches.length;
+    paginate(matches, page);
     refinements(ids);
     byId("paper-count").textContent = count + (count === 1 ? " paper" : " papers");
     byId("paper-empty").hidden = count > 0;
@@ -151,13 +155,13 @@
 
   function syncUrl() {
     const url = new URL(location.href);
-    for (const key of ["q", "tag", "scope"]) url.searchParams.delete(key);
+    for (const key of ["q", "tag", "scope", "page"]) url.searchParams.delete(key);
     if (query.value.trim()) url.searchParams.set("q", query.value.trim());
     for (const id of selected) url.searchParams.append("tag", id);
     if (wholePaper.checked) url.searchParams.set("scope", "paper");
     history.replaceState(null, "", url);
   }
-  function updateSelection() {
+  function updateSelection(page = 1) {
     const active = byId("paper-active");
     active.replaceChildren();
     for (const id of selected) {
@@ -170,7 +174,7 @@
     document.querySelectorAll("button[data-filter-tag]").forEach(button => {
       button.setAttribute("aria-pressed", String(selected.has(button.dataset.filterTag)));
     });
-    refreshResults();
+    refreshResults(page);
   }
   function toggle(id) {
     if (selected.has(id)) selected.delete(id);
@@ -224,7 +228,7 @@
     });
   });
   showOptions();
-  updateSelection();
+  updateSelection(params.get("page"));
   showTagPanel(wholePaper.checked);
   byId("paper-filters").hidden = false;
   browseTags.hidden = false;

@@ -45,7 +45,8 @@ layout: default
     </li>
     {% endfor %}
   </ul>
+  {% include content-pagination.html label="Paper list pages" %}
   <p id="paper-empty"{% if papers.size > 0 %} hidden{% endif %}>{% if papers.size == 0 %}No papers have been added to this collection yet.{% else %}No papers match these filters.{% endif %}</p>
 </section>
 <script type="application/json" id="paper-registry">{{ site.data.paper_tag_tree | jsonify | replace: '<', '\u003c' }}</script>
-<script src="{{ '/assets/papers/catalog.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/papers/catalog.js' | relative_url }}" type="module"></script>

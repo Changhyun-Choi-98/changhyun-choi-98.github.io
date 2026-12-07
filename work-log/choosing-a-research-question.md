@@ -8,6 +8,7 @@ date: 2026-12-07
 tags:
   - Korean
   - English
+  - Work
 language: en
 summary: "Since moving from graduate school to industry, I’ve changed the first question I ask when choosing a research topic."
 summary_ko: "회사에 와서 연구 주제를 고를 때 먼저 던지는 질문이 달라졌다."

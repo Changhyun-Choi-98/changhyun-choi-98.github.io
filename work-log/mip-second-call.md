@@ -22,6 +22,7 @@ permalink: /work-log/mip-second-call/
 
 - **Paper examined:** [Much Ado About Noising: Dispelling the Myths of Generative Robotic Control](https://arxiv.org/abs/2512.01809){:target="_blank" rel="noopener noreferrer"} (Pan et al., ICLR 2026)
 - **Paper brief:** [a summary of the paper's method and evidence](/paper/p/2512.01809/) in Papers
+- **Released code:** [simchowitzlabpublic/much-ado-about-noising](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"}, the implementation released by the paper's authors
 - **Period:** 2026-12-04 to 2026-12-05. The study has been stopped, and this record has not been peer reviewed
 - **Scope:** every result is in simulation with state observations
 - **How it was done:** three AI coding agent sessions (two Codex, one Claude) ran the experiments and the analysis. The sessions cross-checked the numbers against the raw data, and no person has verified them by hand. Claude also wrote this post from the sessions' final records
@@ -56,7 +57,7 @@ Much Ado About Noising asks which part of this design actually produces the perf
 - **Second call:** the same network takes the observation together with the draft and outputs the action chunk that the robot executes.
 - **Training:** both calls are trained with a squared loss against the expert action $y$. The point to note is that the second call never sees a draft during training. It receives the expert action with Gaussian noise added and learns to recover the original expert action.
 
-The loss in the released implementation is as follows. The equation in the paper's main text interpolates between the expert action and noise, and this post follows the form in the released code.
+The loss in the [released implementation](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"} is as follows. The equation in the paper's main text interpolates between the expert action and noise, and this post follows the form in the released code.
 
 {::nomarkdown}
 \[
@@ -289,6 +290,7 @@ Three things are worth checking before using a two-call policy.
 
 - **대상 논문:** [Much Ado About Noising: Dispelling the Myths of Generative Robotic Control](https://arxiv.org/abs/2512.01809){:target="_blank" rel="noopener noreferrer"} (Pan et al., ICLR 2026)
 - **논문 요약:** 논문의 방법과 실험 근거는 Papers의 [요약 글](/paper/p/2512.01809/)에 정리했다
+- **공개 code:** [simchowitzlabpublic/much-ado-about-noising](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"}, 원 논문 저자들이 공개한 구현이다
 - **기간:** 2026-12-04 ~ 2026-12-05. 지금은 중단한 연구이고, peer review를 거치지 않은 기록이다
 - **범위:** 모든 결과는 simulation, state observation 기준이다
 - **진행 방식:** 실험과 분석은 AI coding agent 세션 세 개(Codex 둘, Claude 하나)에 맡겨 진행했다. 수치는 세션들이 원자료에서 서로 검산한 값이고, 사람이 직접 검산하지는 못했다. 이 글도 세션들의 최종 기록을 바탕으로 Claude가 정리했다
@@ -323,7 +325,7 @@ Much Ado About Noising은 이 구조에서 실제로 성능을 만드는 요소�
 - **Second call:** 같은 network가 observation과 draft를 함께 받아 robot이 실제로 실행할 action chunk를 낸다.
 - **Training:** 두 call 모두 expert action $y$를 정답으로 하는 squared loss로 학습한다. 눈여겨볼 점은 second call이 학습 중에 draft를 한 번도 보지 않는다는 것이다. Draft 대신 expert action에 Gaussian noise를 더한 값을 입력으로 받고, 거기서 원래의 expert action을 복원하도록 학습한다.
 
-공개된 구현의 loss는 다음과 같다. 원 논문 본문의 식은 expert action과 noise를 interpolation하는 형태인데, 이 글에서는 공개 code의 형태를 기준으로 한다.
+[공개된 구현](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"}의 loss는 다음과 같다. 원 논문 본문의 식은 expert action과 noise를 interpolation하는 형태인데, 이 글에서는 공개 code의 형태를 기준으로 한다.
 
 {::nomarkdown}
 \[

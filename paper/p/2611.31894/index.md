@@ -112,7 +112,9 @@ The wrong-world experiment shows how a high score can hide a bad skill. With the
 
 ## Further Analysis
 
-For cross-embodiment work, the design worth reusing is an object-level success criterion that survives a change of hand. The authors’ heavy-drawer result also shows why geometrically convincing replay leaves uncertainty about interaction forces. **Proposed check.** In a drawer test with varied pull resistance, hold the reconstructed geometry and visual criterion fixed. Compare vision-only node checks with checks that also read measured contact forces, using the same start layouts and reporting both detected stalls and completed real pulls. [Table 4](https://arxiv.org/html/2611.31894v2#S4.T4) · [Limitations](https://arxiv.org/html/2611.31894v2#S5)
+For cross-embodiment work, the design worth reusing is an object-level success criterion that survives a change of hand. The authors’ heavy-drawer result also shows why geometrically convincing replay leaves uncertainty about interaction forces.
+
+**Proposed check.** In a drawer test with varied pull resistance, hold the reconstructed geometry and visual criterion fixed. Compare vision-only node checks with checks that also read measured contact forces, using the same start layouts and reporting both detected stalls and completed real pulls. [Table 4](https://arxiv.org/html/2611.31894v2#S4.T4) · [Limitations](https://arxiv.org/html/2611.31894v2#S5)
 
 <!-- paper:ko -->
 
@@ -153,4 +155,6 @@ For cross-embodiment work, the design worth reusing is an object-level success c
 
 ## 추가 분석
 
-Cross-embodiment 연구에 가져갈 만한 설계는 손을 바꿔도 유지할 수 있는 물체 중심의 성공 조건이다. 반면 저자들의 무거운 서랍 실험은 기하적으로 그럴듯한 replay만으로 접촉력을 얼마나 알 수 있는지에 한계가 있음을 보여 준다. **확인 제안.** 서랍을 당기는 데 필요한 저항을 바꾸되 복원 기하와 시각적 성공 조건은 고정한다. 같은 초기 layout에서 영상만 읽는 node와 측정한 접촉력도 읽는 node를 비교하고, 걸림을 감지한 횟수와 실물에서 끝까지 당긴 횟수를 함께 기록할 수 있다. [Table 4](https://arxiv.org/html/2611.31894v2#S4.T4) · [저자가 밝힌 한계](https://arxiv.org/html/2611.31894v2#S5)
+Cross-embodiment 연구에 가져갈 만한 설계는 손을 바꿔도 유지할 수 있는 물체 중심의 성공 조건이다. 반면 저자들의 무거운 서랍 실험은 기하적으로 그럴듯한 replay만으로 접촉력을 얼마나 알 수 있는지에 한계가 있음을 보여 준다.
+
+**확인 제안.** 서랍을 당기는 데 필요한 저항을 바꾸되 복원 기하와 시각적 성공 조건은 고정한다. 같은 초기 layout에서 영상만 읽는 node와 측정한 접촉력도 읽는 node를 비교하고, 걸림을 감지한 횟수와 실물에서 끝까지 당긴 횟수를 함께 기록할 수 있다. [Table 4](https://arxiv.org/html/2611.31894v2#S4.T4) · [저자가 밝힌 한계](https://arxiv.org/html/2611.31894v2#S5)

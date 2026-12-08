@@ -2,9 +2,9 @@
 layout: default
 ---
 {% assign papers = site.pages | where: "layout", "paper-brief" | sort_pages_by_date %}
+<h1 id="papers-title" class="no_anchor">Papers</h1>
+{{ content }}
 <section class="papers-view paper-library" aria-labelledby="papers-title">
-  <h1 id="papers-title" class="no_anchor">Papers</h1>
-  {{ content }}
   <div class="paper-search-panel">
     <div id="paper-filters" hidden>
       <label class="paper-field" for="paper-query">Search papers</label>

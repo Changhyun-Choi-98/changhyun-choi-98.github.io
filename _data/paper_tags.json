@@ -547,6 +547,11 @@
           "mip": {
             "label": "MIP",
             "aliases": "minimum iterative policy minimal iterative policy 반복 정책"
+          },
+          "gr00t-2": {
+            "label": "GR00T 2",
+            "aliases": ["NVIDIA GR00T 2"],
+            "parent": "gr00t"
           }
         }
       },
@@ -738,6 +743,13 @@
             "parent": "reused",
             "match": {
               "backbone": ["modelname.cosmos"]
+            }
+          },
+          "gr00t-2-based": {
+            "label": "GR00T 2-based",
+            "parent": "gr00t-based",
+            "match": {
+              "backbone": ["modelname.gr00t-2"]
             }
           }
         }
@@ -1106,6 +1118,15 @@
           "sharpa-wave": {
             "label": "Sharpa Wave",
             "aliases": "Sharpa W01 W01 샤르파 웨이브 샤르파 손"
+          },
+          "wuji-hand": {
+            "label": "Wuji Hand",
+            "aliases": ["Wuji Hand 계열"]
+          },
+          "wuji-hand-2": {
+            "label": "Wuji Hand 2",
+            "aliases": ["Wuji2"],
+            "parent": "wuji-hand"
           }
         }
       },
@@ -2027,6 +2048,15 @@
           "calvin": {
             "label": "CALVIN",
             "aliases": ["CALVIN ABC→D", "CALVIN benchmark", "캘빈"]
+          },
+          "handson": {
+            "label": "HandsOn"
+          },
+          "bench2dex": {
+            "label": "Bench2Dex"
+          },
+          "openvitac": {
+            "label": "OpenViTac"
           }
         }
       },

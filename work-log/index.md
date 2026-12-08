@@ -8,6 +8,6 @@ permalink: /work-log/
 
 # Work Log
 
-Public-safe notes on engineering practices and technical progress I learn through work
+A public-safe diary of what I notice and learn through work, personal research and other experiences.
 
 {% include content-list.html section="work-log" %}

@@ -25,8 +25,8 @@ paper_url: https://arxiv.org/abs/2612.09138v1
 aliases:
 - THING
 resource_links: []
-summary: THING uses active touch to reconstruct inputs for that policy's visual-token interface. Across four occluded retrieval scenes it achieved 35/40 on familiar objects and 25/40 on held-out instances, versus 21/40 and 8/40 for FingerSLAM.
-summary_ko: 능동 접촉에서 얻은 물체 상태를 기존 시각 정책의 토큰으로 되돌린다. 네 가림 장면에서 익숙한 물체 회수 35/40, 미지 개체 25/40이었고 FingerSLAM은 21/40, 8/40이었다.
+summary: THING uses active touch to reconstruct inputs for that policy's visual-token interface. Given unlabeled object locations in four occluded retrieval scenes, THING achieved 35/40 on familiar objects and 25/40 on held-out instances, versus 21/40 and 8/40 for FingerSLAM.
+summary_ko: 능동 접촉에서 얻은 물체 상태를 기존 시각 정책의 토큰으로 되돌린다. 네 가림 장면에서 물체 위치만 알려 준 조건의 익숙한 물체 회수 35/40, 미지 개체 25/40이었고 FingerSLAM은 21/40, 8/40이었다.
 paper_format: method
 paper_tags:
 - domain.robotics
@@ -78,7 +78,7 @@ figures:
 - **Problem.** A frozen camera policy loses its object evidence under occlusion.
 - **Contribution.** THING uses active touch to reconstruct inputs for that policy's visual-token interface.
 - **Novelty.** A shape-and-pose belief guides the next contact. A renderer inserts and refines visual tokens associated with the closest training shape.
-- **Evidence.** Across four occluded retrieval scenes it achieved 35/40 on familiar objects and 25/40 on held-out instances, versus 21/40 and 8/40 for FingerSLAM.
+- **Evidence.** Given unlabeled object locations in four occluded retrieval scenes, THING achieved 35/40 on familiar objects and 25/40 on held-out instances, versus 21/40 and 8/40 for FingerSLAM.
 - **Limitation.** The experiments are simulated. Touch can merge adjacent objects or miss properties such as printed labels.
 
 {% include paper-figure.html figure=page.figures.first lang="en" %}
@@ -95,8 +95,8 @@ Across 21 frozen policies, vision denial yielded 0.2–2.8% success. Active touc
 
 | Setting | Comparison | Result | Source |
 | --- | --- | --- | --- |
-| Four scenes · familiar instances | FingerSLAM → THING | 21/40 → 35/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
-| Four scenes · held-out instances | FingerSLAM → THING | 8/40 → 25/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
+| Four scenes · familiar instances | FingerSLAM → THING (locations supplied) | 21/40 → 35/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
+| Four scenes · held-out instances | FingerSLAM → THING (locations supplied) | 8/40 → 25/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
 
 ## Further Analysis
 
@@ -109,7 +109,7 @@ A retrieval curve against contact budget would show when shape recovery pays for
 - **기존 문제.** 물체가 가려지면 이미 학습한 시각 정책이 그 물체에 관한 정보를 잃는다.
 - **기여.** 능동 접촉에서 얻은 물체 상태를 기존 시각 정책의 토큰으로 되돌린다.
 - **핵심 설계.** 물체별 형상·평면 자세 불확실성을 갱신하고 정보 이득으로 다음 접촉을 선택한 뒤 가장 유사한 학습 형상의 시각 토큰을 합성한다.
-- **검증.** 네 가림 장면에서 익숙한 물체 회수 35/40, 미지 개체 25/40이었고 FingerSLAM은 21/40, 8/40이었다.
+- **검증.** 네 가림 장면에서 물체 위치만 알려 준 조건의 익숙한 물체 회수 35/40, 미지 개체 25/40이었고 FingerSLAM은 21/40, 8/40이었다.
 - **한계.** 시뮬레이션 탐색이다. 붙어 있는 물체는 하나로 묶일 수 있으며 색·인쇄는 접촉으로 식별하기 어렵다.
 
 {% include paper-figure.html figure=page.figures.first lang="ko" %}
@@ -126,8 +126,8 @@ LIBERO 등에서 21개 고정 정책의 가림 상태 성공률은 0.2–2.8%였
 
 | 실험 | 비교 조건 | 결과 | 원문 |
 | --- | --- | --- | --- |
-| 4개 장면, 익숙한 개체 | FingerSLAM → THING | 21/40 → 35/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
-| 같은 장면, 보류 개체 | FingerSLAM → THING | 8/40 → 25/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
+| 4개 장면, 익숙한 개체 | FingerSLAM → THING (물체 위치 제공) | 21/40 → 35/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
+| 같은 장면, 보류 개체 | FingerSLAM → THING (물체 위치 제공) | 8/40 → 25/40 | [Retrieval evaluation](https://arxiv.org/pdf/2612.09138v1#page=10) |
 
 ## 추가 분석
 

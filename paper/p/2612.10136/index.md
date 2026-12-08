@@ -27,8 +27,8 @@ resource_links:
   url: https://jaylee00.github.io/Dex-FIT/
 - label: Repository
   url: https://github.com/JayLee00/Dex-FIT
-summary: An isomorphic wearable glove captures finger motion and pressure for a matching robot hand. With force-informed demonstrations, mean completion time fell from 41.86 to 26.45 seconds with adaptive force control.
-summary_ko: 로봇 손과 운동학이 같은 장갑으로 연속적인 접촉 압력과 관절 움직임을 모은다. 전구 돌리기에서 힘을 반영한 시연으로 학습한 정책은 보정 전후 모두 성공했고 평균 시간은 41.86→26.45초였다.
+summary: An isomorphic wearable glove captures finger motion and pressure for a matching robot hand. With force-informed demonstrations held fixed, adding adaptive control reduced mean completion time from 31.48 to 26.45 seconds. Both settings achieved 5/5 successes.
+summary_ko: 로봇 손과 운동학이 같은 장갑으로 연속적인 접촉 압력과 관절 움직임을 모은다. 힘을 반영한 시연을 고정하면 적응 제어 전후 평균 전구 회전 시간은 31.48→26.45초였고 두 조건 모두 5/5회 성공했다.
 paper_format: system
 paper_tags:
 - domain.robotics
@@ -71,11 +71,11 @@ conditions:
 figures:
 - image: /paper/p/2612.10136/images/comparison.webp
   alt:
-    en: DexFIT — Both bars use force-informed demonstrations. Adaptive control is the changed execution condition. Lower time is better.
-    ko: DexFIT · 두 조건 모두 힘이 포함된 시연을 썼다. 실행 시 적응 제어 유무만 다른 조건의 평균 완료 시간이며 낮을수록 빠르다.
+    en: DexFIT — The first and third bars hold adaptive control on and change demonstration type. The second and third hold force-informed demonstrations fixed and change adaptive control. All three settings succeeded 5/5 times.
+    ko: DexFIT · 첫째·셋째 막대는 적응 제어를 켜고 시연 방식을 바꾼다. 둘째·셋째는 힘 반영 시연을 고정하고 적응 제어를 바꾼다. 세 조건 모두 5/5회 성공했다.
   caption:
-    en: Both bars use force-informed demonstrations. Adaptive control is the changed execution condition. Lower time is better.
-    ko: 두 조건 모두 힘이 포함된 시연을 썼다. 실행 시 적응 제어 유무만 다른 조건의 평균 완료 시간이며 낮을수록 빠르다.
+    en: The first and third bars hold adaptive control on and change demonstration type. The second and third hold force-informed demonstrations fixed and change adaptive control. All three settings succeeded 5/5 times.
+    ko: 첫째·셋째 막대는 적응 제어를 켜고 시연 방식을 바꾼다. 둘째·셋째는 힘 반영 시연을 고정하고 적응 제어를 바꾼다. 세 조건 모두 5/5회 성공했다.
   locator: Table II (author data, redrawn)
   source: https://arxiv.org/pdf/2612.10136v1#page=7
 ---
@@ -85,7 +85,7 @@ figures:
 - **Problem.** Copying finger angles omits how the demonstrator increases grip as load rises.
 - **Contribution.** An isomorphic wearable glove captures finger motion and pressure for a matching robot hand.
 - **Novelty.** During collection pressure adds flexion to the commanded pose. Deployment adds a contact-dependent force adjustment when bulb rotation slows.
-- **Evidence.** With force-informed demonstrations, mean completion time fell from 41.86 to 26.45 seconds with adaptive force control.
+- **Evidence.** With force-informed demonstrations held fixed, adding adaptive control reduced mean completion time from 31.48 to 26.45 seconds. Both settings achieved 5/5 successes.
 - **Limitation.** The study uses one light-bulb task and few physical trials per condition.
 
 {% include paper-figure.html figure=page.figures.first lang="en" %}
@@ -98,15 +98,16 @@ An ArUco marker measures cumulative bulb rotation. The trial succeeds if 300° i
 
 ## Operating Conditions
 
-The real task required 300° of cumulative rotation. For ten force-generation demonstrations the authors report 36.8% lower mean time and 16.7% lower energy with adaptive control. A policy trained with contact-only demonstrations and no adaptive correction succeeded once in five trials. Table II separates data collection and execution conditions. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
+The real task required 300° of cumulative rotation. Each policy used ten demonstrations. With adaptive force control (AFC) enabled in both conditions, replacing contact-only with force-informed demonstrations reduced time from 41.86 to 26.45 s and energy from 576.3 to 479.9 kJ (36.8% and 16.7%). Holding force-informed demonstrations fixed and enabling AFC reduced time from 31.48 to 26.45 s. All three settings succeeded in 5/5 trials. A policy trained with contact-only demonstrations and no adaptive correction succeeded once in five trials. Table II separates data collection and execution conditions. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
 
 | Setting | Comparison | Result | Source |
 | --- | --- | --- | --- |
-| Physical · 300° rotation | force-informed demonstrations, no adaptive → adaptive | 41.86 s → 26.45 s | [Table II](https://arxiv.org/pdf/2612.10136v1#page=7) |
+| Physical · 300° rotation | force-informed demonstrations, no adaptive → adaptive | 31.48 s → 26.45 s | [Table II](https://arxiv.org/pdf/2612.10136v1#page=7) |
+| Physical · 300° rotation | adaptive control on, contact-only → force-informed demos | 41.86 s → 26.45 s | [Table II](https://arxiv.org/pdf/2612.10136v1#page=7) |
 
 ## Further Analysis
 
-The time comparison concerns two already-successful configurations. Holding initial load and demonstration count fixed, and reporting failure separately from time among successes, would clarify the useful operating range. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
+All three timed configurations achieved 5/5 successes. Holding initial load and demonstration count fixed, and reporting failure separately from time among successes, would clarify the useful operating range. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
 
 <!-- paper:ko -->
 
@@ -115,7 +116,7 @@ The time comparison concerns two already-successful configurations. Holding init
 - **기존 문제.** 사람 손의 관절각만 복사하면 물체의 저항이 커질 때 필요한 파지력이 시연에서 빠진다.
 - **기여.** 로봇 손과 운동학이 같은 장갑으로 연속적인 접촉 압력과 관절 움직임을 모은다.
 - **핵심 설계.** 수집 시 사람 손끝 압력을 로봇의 추가 굽힘 명령으로, 배포 시 회전 저하와 손의 접촉을 추가 힘 제어로 연결한다.
-- **검증.** 전구 돌리기에서 힘을 반영한 시연으로 학습한 정책은 보정 전후 모두 성공했고 평균 시간은 41.86→26.45초였다.
+- **검증.** 힘을 반영한 시연을 고정하면 적응 제어 전후 평균 전구 회전 시간은 31.48→26.45초였고 두 조건 모두 5/5회 성공했다.
 - **한계.** 전구 한 과제이고 조건당 시행 수가 작다. 일반 다지 손 도구 사용으로의 전이는 미확인이다.
 
 {% include paper-figure.html figure=page.figures.first lang="ko" %}
@@ -128,11 +129,12 @@ The time comparison concerns two already-successful configurations. Holding init
 
 ## 실행 조건과 결과
 
-실물 성공은 전구 누적 회전 300°로 정의했다. 힘 반영 시연 10개에서 AFC 사용 시 시간 36.8%, 에너지 16.7% 감소가 보고됐다. 단순 접촉 시연 10개에서 보정 없는 정책의 성공은 1/5였다. 시연 생성 방식과 실행 제어를 분리한 표 II를 함께 읽어야 한다. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
+실물 성공은 전구 누적 회전 300°로 정의했다. 조건별 시연은 10개였다. 적응 제어(AFC)를 켠 두 조건에서 접촉 시연을 힘 반영 시연으로 바꾸면 평균 시간은 41.86→26.45초, 에너지는 576.3→479.9 kJ였다(각각 36.8%, 16.7% 감소). 힘 반영 시연을 고정하고 AFC만 켜면 31.48→26.45초였다. 세 조건 모두 5/5회 성공했다. 단순 접촉 시연 10개에서 보정 없는 정책의 성공은 1/5였다. 시연 생성 방식과 실행 제어를 분리한 표 II를 함께 읽어야 한다. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
 
 | 실험 | 비교 조건 | 결과 | 원문 |
 | --- | --- | --- | --- |
-| 실물 전구 300° 회전 | 힘이 포함된 시연, 적응 제어 끔 → 켬 | 41.86 s → 26.45 s | [Table II](https://arxiv.org/pdf/2612.10136v1#page=7) |
+| 실물 전구 300° 회전 | 힘이 포함된 시연, 적응 제어 끔 → 켬 | 31.48 s → 26.45 s | [Table II](https://arxiv.org/pdf/2612.10136v1#page=7) |
+| 실물 전구 300° 회전 | 적응 제어 켬, 접촉 시연 → 힘 반영 시연 | 41.86 s → 26.45 s | [Table II](https://arxiv.org/pdf/2612.10136v1#page=7) |
 
 ## 추가 분석
 

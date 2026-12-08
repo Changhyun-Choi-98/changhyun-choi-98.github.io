@@ -101,7 +101,7 @@ In the handover test, a change at the pads can trigger another state read follow
 
 ## Evidence
 
-The main comparison used seven UniVTAC and nine OpenViTac tasks, with 20 trials per task for Astra and 14 for Fable. In a separate 20-trial occluded handover, raw tactile images yielded 0/20 successes and the tactile state yielded 17/20. Mean calls fell from 20.6 to 8.6. Only the full state reached at least 90% on each of three single-value ablation tasks. [p. 6 Table 1, p. 8 Tables 2–3, p. 10 Table 5, p. 20 Table 13](https://arxiv.org/pdf/2612.10533v1#page=6)
+Across seven UniVTAC and nine OpenViTac tasks, Astra ran 360 episodes per condition (140+220) and Fable ran 246 (98+148). Most tasks used 20 and 14 trials respectively. Insert Block v2 used three shapes and contributed 60 and 36 trials. In a separate 20-trial occluded handover, raw tactile images yielded 0/20 successes and the tactile state yielded 17/20. Mean calls fell from 20.6 to 8.6. Only the full state reached at least 90% on each of three single-value ablation tasks. [p. 6 Table 1, p. 8 Tables 2–3, p. 10 Table 5, p. 20 Table 13](https://arxiv.org/pdf/2612.10533v1#page=6)
 
 | Setting | Comparison | Result | Source |
 | --- | --- | --- | --- |
@@ -132,7 +132,7 @@ Representation and polling frequency can both change the outcome. Matching the d
 
 ## 검증 결과
 
-UniVTAC 7개와 OpenViTac 9개 과제에서 Astra는 조건별 과제당 20회, Fable은 14회 평가했다. 별도 Occluded Handover 20회에서 Astra 코드 정책은 원시 촉각 0/20에서 상태 입력 17/20으로 바뀌었고 에피소드당 VLM 호출은 20.6→8.6회였다. 세 과제에서 단일 물리량은 과제별로 성능이 달랐고 전체 상태만 모든 과제에서 90% 이상이었다. [p. 6 Table 1, p. 8 Tables 2–3, p. 10 Table 5, p. 20 Table 13](https://arxiv.org/pdf/2612.10533v1#page=6)
+UniVTAC 7개와 OpenViTac 9개 과제에서 Astra는 조건당 360회(140+220), Fable은 246회(98+148)를 평가했다. 일반 과제는 각각 20회와 14회지만 Insert Block v2는 세 형상을 합쳐 60회와 36회였다. 별도 Occluded Handover 20회에서 Astra 코드 정책은 원시 촉각 0/20에서 상태 입력 17/20으로 바뀌었고 에피소드당 VLM 호출은 20.6→8.6회였다. 세 과제에서 단일 물리량은 과제별로 성능이 달랐고 전체 상태만 모든 과제에서 90% 이상이었다. [p. 6 Table 1, p. 8 Tables 2–3, p. 10 Table 5, p. 20 Table 13](https://arxiv.org/pdf/2612.10533v1#page=6)
 
 | 실험 | 비교 조건 | 결과 | 원문 |
 | --- | --- | --- | --- |

@@ -86,7 +86,7 @@ A common contact domain gives different pads a shared coordinate system. Adaptin
 
 ## Evidence
 
-The paper tested adaptation and signal translation on UniTac, Touch2Touch and GenForce. At 256 labeled contacts ECF averaged 0.825±0.016 mm error and 64.4% frozen-classifier accuracy across four sensors. HTT averaged 1.163±0.022 mm and 52.1%. [pp. 3–5 Tables I–III, Figs. 2–3](https://arxiv.org/pdf/2612.09141v1#page=3)
+The paper tested adaptation and signal translation on UniTac, Touch2Touch and GenForce. At 256 labeled contacts ECF averaged 0.825±0.016 mm error and 64.4% frozen-classifier accuracy across four sensors. HTT averaged 1.163±0.023 mm and 52.1%. [pp. 3–5 Tables I–III, Figs. 2–3](https://arxiv.org/pdf/2612.09141v1#page=3)
 
 | Setting | Comparison | Result | Source |
 | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ A spatial field may be underdetermined by one net wrench. Comparing physically d
 
 ## 검증 결과
 
-UniTac·Touch2Touch·GenForce 오프라인 실험은 센서 적응과 신호 번역을 평가했다. UniTac 라벨 256개 조건에서 오차는 ECF 0.825±0.016 mm, HTT 1.163±0.022 mm였고 동결 분류기 정확도는 64.4%와 52.1%였다. 센서 4종 전체 평균이다. [pp. 3–5 Tables I–III, Figs. 2–3](https://arxiv.org/pdf/2612.09141v1#page=3)
+UniTac·Touch2Touch·GenForce 오프라인 실험은 센서 적응과 신호 번역을 평가했다. UniTac 라벨 256개 조건에서 오차는 ECF 0.825±0.016 mm, HTT 1.163±0.023 mm였고 동결 분류기 정확도는 64.4%와 52.1%였다. 센서 4종 전체 평균이다. [pp. 3–5 Tables I–III, Figs. 2–3](https://arxiv.org/pdf/2612.09141v1#page=3)
 
 | 실험 | 비교 조건 | 결과 | 원문 |
 | --- | --- | --- | --- |

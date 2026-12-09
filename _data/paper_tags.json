@@ -1265,6 +1265,12 @@
         "id": "sensormodel",
         "name": "Sensor model",
         "tags": {
+          "digitac": {
+            "label": "DigiTac",
+            "aliases": [
+              "디지택"
+            ]
+          },
           "digit": {
             "label": "DIGIT",
             "aliases": "디짓 디지트"
@@ -2007,6 +2013,20 @@
         "id": "bench",
         "name": "Benchmark",
         "tags": {
+          "forcebench": {
+            "label": "ForceBench",
+            "aliases": [
+              "Force Bench",
+              "포스벤치"
+            ]
+          },
+          "dexjoco": {
+            "label": "DexJoCo",
+            "aliases": [
+              "DexJoCo benchmark",
+              "덱스조코"
+            ]
+          },
           "libero": {
             "label": "LIBERO"
           },
@@ -2399,6 +2419,13 @@
         "id": "datasetname",
         "name": "Dataset name",
         "tags": {
+          "touchatlas": {
+            "label": "TouchAtlas",
+            "aliases": [
+              "Touch Atlas",
+              "터치아틀라스"
+            ]
+          },
           "open-x-embodiment": {
             "label": "Open X-Embodiment"
           },

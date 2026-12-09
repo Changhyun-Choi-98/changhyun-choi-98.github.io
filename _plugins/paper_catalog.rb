@@ -100,6 +100,7 @@ module PaperCatalog
       taxonomy = Taxonomy.new(site.data.fetch("paper_tags"))
       labels = taxonomy.labels
       identities = Set.new
+      published_figures = Set.new
       urls = site.pages.group_by(&:url)
       site.pages.select { |page| page.data["layout"] == "paper-brief" }.each do |page|
         data = page.data
@@ -164,13 +165,14 @@ module PaperCatalog
           end
           image = figure["image"]
           fail_post.call("missing local image #{image}") unless image.start_with?("/") && File.file?(site.in_source_dir(image.delete_prefix("/")))
+          published_figures << image
         end
       end
       site.data["paper_tag_tree"] = taxonomy.roots
       # Figures follow their paper into the published site or the draft preview.
       site.static_files.reject! do |file|
         article_url = file.relative_path[%r{\A(/paper/p/[^/]+/)images/}, 1]
-        article_url && !urls.key?(article_url)
+        article_url && !urls.key?(article_url) && !published_figures.include?(file.relative_path)
       end
     end
 

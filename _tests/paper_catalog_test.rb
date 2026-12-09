@@ -49,8 +49,15 @@ raise "architecture reuse implied pretrained weights" unless models[3].include?(
 
 site = Jekyll::Site.new(Jekyll.configuration("source" => File.expand_path("..", __dir__), "quiet" => true))
 site.read
+unpublished = Jekyll::StaticFile.new(site, site.source, "/paper/p/unpublished-test-paper/images", "figure.png")
+site.static_files << unpublished
 PaperCatalog::Generator.new.generate(site)
+raise "included an unpublished paper's figure" if site.static_files.include?(unpublished)
+image_paths = site.static_files.map(&:relative_path).to_set
 site.pages.select { |page| page.data["layout"] == "paper-brief" }.each do |page|
+  Array(page.data["figures"]).each do |figure|
+    raise "#{page.path}: figure excluded from build: #{figure['image']}" unless image_paths.include?(figure.fetch("image"))
+  end
   %w[Korean English].each do |label|
     id = "post-language.#{label.downcase}"
     raise "#{page.path}: missing or duplicate #{label} site tag" unless page.data["tags"].count(label) == 1

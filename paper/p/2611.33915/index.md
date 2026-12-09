@@ -23,8 +23,8 @@ resource_links:
     url: https://zeyangguan.github.io/SEEK-Agentic-Robot-Manipulation/
   - label: Code and evaluation logs
     url: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/tree/c35062c707634e43010462d944c7a03c7cd37d37
-summary: "A failed grasp can teach a robot where to grasp next time and how to verify the lift. With the same fixed model, retaining procedures and their action records raised strict success from 19.7% to 48.0% on unseen layouts across 42 RoboDojo tasks."
-summary_ko: "파지에 실패해도 어디를 다시 집고 어떻게 들어 올림을 확인할지 배울 수 있다. SEEK가 실행 절차와 그 근거를 보관하자, 같은 고정 모델로 RoboDojo 42개 과제의 새 배치에서 완전 성공률이 19.7%에서 48.0%로 올랐다."
+summary: "SEEK starts with an empty operation library and turns its own attempts, including failed grasps, into code it can use again. With the same fixed model, carrying that code and its evidence raised strict success from 19.7% to 48.0% on unseen layouts across 42 RoboDojo tasks."
+summary_ko: "SEEK는 저장된 조작 절차 없이 시작해, 실패한 파지를 포함한 실행 경험에서 다음 배치에 쓸 코드를 만든다. 같은 모델로 절차와 실행 기록을 함께 넘기자 RoboDojo 42개 과제의 새 배치에서 완전 성공률이 19.7%에서 48.0%로 올랐다."
 paper_format: method
 paper_tags: [domain.robotics, domain.physical-ai, topic.agentic-robotics, topic.robot-manipulation, topic.robot-learning, contribution.method, artifact.policy, system.rua, system.code-as-policy, agent.code-generation, agent.skill-library, agent.episodic-memory, agent.self-verification, agent.failure-recovery, agent.tool-use, trainstage.training-free]
 featured_tags: [system.code-as-policy, agent.skill-library, agent.episodic-memory, bench.robodojo, armmodel.franka-panda]
@@ -72,8 +72,8 @@ figures:
       en: "RGB and robot state enter SEPP, the executor changes the scene, and PAEB records what happened before the next decision."
       ko: "RGB와 robot state를 받은 SEPP가 동작을 결정하고 실행 후 PAEB에 남은 전이가 다음 판단으로 이어지는 구조."
     caption:
-      en: "Follow one step across the top from observation to the executed command and its measured effect. The bottom row shows which records and procedures survive a change of layout."
-      ko: "위쪽은 한 step의 관측이 실제 명령과 측정 결과로 이어지는 순서다. 아래쪽은 배치가 바뀐 뒤에도 남는 행동 기록과 절차를 보여준다."
+      en: "The upper loop follows one observation through a command to its measured effect. Read ‘Select operation’ as the path taken once a procedure exists. With an empty library the default routine calls the model. The lower row shows what carries over to the next layout."
+      ko: "위쪽은 관측에서 명령을 거쳐 실제 결과를 확인하는 순서다. 그림의 ‘Select operation’은 저장된 절차가 생긴 뒤의 경로다. 목록이 빈 첫 시도에는 기본 코드가 모델을 부른다. 아래쪽은 다음 배치로 넘기는 기록과 절차다."
     locator: "Fig. 2 · PDF p. 5"
     source: https://arxiv.org/html/2611.33915v1#S3.F2
   - image: /paper/p/2611.33915/images/seek-deposit-coin.webp
@@ -100,7 +100,7 @@ figures:
 
 - **Problem.** A robot may discover a workable grasp during one attempt and repeat the failed grasp on the next. Replaying the successful motion also breaks when the object moves.
 - **Contribution.** SEEK keeps executable procedures and the measured effects of earlier actions. A fixed multimodal model can use either when the same task starts in a new layout.
-- **Novelty.** Each procedure reads the current scene. If it stalls or needs help, the model can trace the procedure back to the observations and commands that motivated it, including failed ones, and revise it during execution.
+- **Novelty.** The first attempt starts with an empty operation library. The model can write a procedure during an attempt or in the review afterward. Once saved, the procedure reads the new scene and can act without another model call.
 - **Evidence.** With GPT-6 Astra, ten attempts per RoboDojo task raised strict success from 19.7% to 48.0% on unseen layouts. Both versions of SEEK could adapt during each of the 50 evaluation episodes per task.
 - **Limitation.** Each task has its own memory. The authors tested new layouts of those tasks and four tabletop tasks on one physical arm. Transfer of an acquired procedure to a different task remains open.
 
@@ -108,22 +108,37 @@ figures:
 
 ## Mechanism
 
-Suppose a robot closes its gripper on a coin. The command tells us what the robot tried. A subsequent image can tell us whether the coin came off the table. If the robot saves both observations with the command between them, it can later inspect the difference between a pinch that lifted the coin and one that left it behind. SEEK builds two kinds of memory from those encounters. Its **Self-Evolving Programmatic Policy (SEPP)** tells the robot what to do with the next observation. Its **Persistent Action-Effect Bank (PAEB)** lets it inspect the evidence behind that decision. [Method, §§3.1–3.4][method]
+Suppose the task is to put a coin in a piggy bank. The robot closes its fingers, lifts its gripper, and sees the coin still on the table. The command says it tried a grasp. The next image shows the grasp failed. SEEK keeps that before-and-after evidence in its **Persistent Action-Effect Bank (PAEB)**. Its **Self-Evolving Programmatic Policy (SEPP)** holds the code that acts on what the robot sees. At the start of a new task, neither contains anything learned on that task. [Method, §§3.1–3.4][method]
 
-1. **Observe and locate.** The language instruction specifies the task. In RoboDojo, the robot reads a head view, two wrist views, camera calibration, and proprioception including end-effector pose and gripper aperture. The model names a role such as “coin” and gives an image bounding box. SAM3 segments it and propagates the mask to later frames from that camera. If tracking breaks, the system matches the saved crop, checks it with optical flow and tries to segment the object again. When a procedure needs a metric target, it can triangulate corresponding points across calibrated views or intersect a single camera ray with a supplied plane height. An unrecovered track or invalid estimate stays missing, so the procedure cannot satisfy a goal using a position it merely commanded. [§3.3][sepp]
-2. **Decide and execute one step.** A main program tracks the task stage and calls named operations. Each reads the current measurements and returns an action, selects another operation or a still-valid model candidate, or asks for help. The executor checks the motion and dispatches one step. The released simulator interface takes three 640 × 480 RGB images. Its 14 action values specify a world-frame translation increment in metres, a rotation-vector increment in radians and one absolute gripper target for each arm. The shared configuration caps each step at 0.03 m and 0.15 rad. The maximum number of candidates in one model response ranges from 5 to 25 with the task’s step budget. A fresh observation precedes every dispatch and can interrupt the sequence. [§3.3][sepp] · [Released interface and defaults][code-method]
-3. **Record and revise.** PAEB appends the observation before the move, the command actually sent, the next observation, the execution context, and IDs for the attempt, procedure version and execution receipt. Retrieval can follow those IDs or search terms within a specified attempt and record type. When a procedure requests help or a fixed monitor detects sustained lack of motion, oscillation or weak response, the model can interpret the scene, propose candidates, or edit a procedure using cited records. The runtime checks the referenced records, code and commands before installing a new version. Applicable operations run locally between such calls. [§§3.3–3.4][paeb]
-4. **Finish and carry knowledge forward.** Success or the step limit ends the attempt. A review reads the terminal score and success indicator together with the trace. It can keep, replace or revert the main program and restore individual operations. Evidence accumulates even when the episode fails. The next attempt inherits the bank and procedures, then rebuilds object bindings, targets and stage from the new scene. No task demonstrations, parameter updates or training loss are involved. [§3.5][review]
+### The first move with an empty library
 
-**Deposit Coin shows why both memories matter.** In attempt 1, a center pinch left the coin flat, while a rim pinch raised it 89 mm. The attempt failed overall, but its review retained an operation that locates the rim in the current view and tests the grasp with a small lift. In attempt 3, the fingers settled against the coin. A check expecting them to close fully rejected the grasp. At step 107 the model revised the check using records from attempt 1. It now required a close command and settled fingers before the test lift. [§4.5][case]
+The authors call the starting point **K₀**. There is no task-specific main program, named operation or execution record yet. What the robot already has is a fixed multimodal model, perception tools, a motion executor and a short delegation routine called `DEFAULT_PROGRAM`. With no action waiting, that routine asks the model for help. The model receives the instruction, camera views and robot state and can propose a motion or a short sequence. The executor checks a candidate and sends one step. A proposal such as moving the gripper toward the visible coin is an **action candidate** for this scene. This is how the first move can happen before a reusable grasp exists. [Initial memory][empty-memory] · [Delegation routine][delegate]
 
-On a new layout in attempt 5, the first closure missed. The test lift showed an empty grasp, so the program called the rim operation again. A verified lift allowed transport and insertion into the piggy bank. From attempt 1 to attempt 5, steps to acquire the grasp fell from 281 to 72, model requests from 63 to 20, and retained operations generated 72% of the steps in attempt 5. These are measurements from the illustrated attempts. [Fig. 4][fig4]
+In RoboDojo, the inputs are three 640 × 480 RGB images (head and both wrists), camera calibration, end-effector poses and gripper openings. The model can mark a box around the coin in one view. SAM3 segments it and tracks it in later frames. If tracking breaks, the system looks for the saved crop, checks the match with optical flow and segments it again. A procedure can request a 3D point from two or three calibrated views, or from one camera ray and a supplied plane height. An invalid estimate stays missing. [§3.3][sepp] · [Released interface][code-method]
+
+Each command has 14 numbers. For each arm it specifies three world-frame translation increments in metres, three rotation-vector components in radians and one absolute gripper target. The shared simulator configuration limits a step to 0.03 m and 0.15 rad and allows 5 to 25 candidate actions per response, depending on the task’s step budget. The robot takes a fresh observation before dispatching each step and can interrupt a sequence. PAEB links the observation before the move, the command actually sent and the observation afterward to the attempt and the procedure that produced it. Even a coin that stayed put leaves evidence the model can retrieve by record ID or by searching past attempts. [§3.4][paeb] · [Released interface and defaults][code-method]
+
+### Who writes an operation, and who calls it?
+
+An **operation** is a named piece of executable code. For example, “move toward this point” can be used once as a numerical action candidate. “Find the rim in the current image, approach it and test the lift” is a procedure that can compute different motions when the coin has moved. In the released implementation, the model gives the operation a name, restricted Python source, a description and a list of supporting record IDs. Its `decide(ctx, state)` function reads the current measurements and the operation’s local state to choose the next step. [§3.3][sepp] · [Operation interface][operation-form]
+
+**During an attempt**, the fixed model can supply a new operation or edit one whenever it is called, including on the first call. Later calls can come from a procedure asking for help or from a progress monitor detecting a stall, oscillation or weak response. In one reply, the model can propose the next actions and write code to use on later decisions. The runtime compiles the code, checks any cited records and checks motion candidates against the limits. Accepted code gets a version. If the main program changed, the runtime asks the new program to decide on the same observation. [§3.3][sepp] · [Online revision][online-update]
+
+**Once an operation is installed**, the main program tracks the task stage and can call it by name with parameters from the current scene. An operation can send a motion, call another operation or return control to the main program. The model can also select a stored operation when asked for help. Between such calls the code can, for example, follow the rim and test the lift over several fresh observations. Each of those steps goes through the executor. [§3.3][sepp] · [Calling an operation][operation-form]
+
+**After an attempt**, success or the step limit triggers a review during the experience-gathering phase. The same model reads the outcome, executed moves, errors and versions used. It can keep, replace or revert the main program and independently add, edit or restore individual operations. A failed attempt can therefore supply a new procedure for the next one. When the scene resets, SEEK carries over the code and the evidence. It clears the old object bindings, targets, candidate motions and local state, so the code must find the coin again. The model weights stay fixed throughout, with no task demonstrations or training loss. [§3.5][review] · [Review and reset in the implementation][post-review]
+
+### Deposit Coin across three attempts
+
+1. **Attempt 1 produced a procedure after the run.** A center pinch left the coin on the table. A rim pinch lifted it **89 mm**, although the episode ended in failure. During review, the model used the two outcomes to write `rim_pinch`. The operation finds the rim in the current view, approaches with an offset for the finger pad, waits for the fingers to settle and tests the grasp with a small lift. On the next layout it will compute a new approach from the visible rim. [§4.5][case] · [Fig. 4a][fig4]
+2. **Attempt 3 changed the grasp check during execution.** The fingers settled to less than **0.001 mm** of joint movement, yet the check still expected full closure. The coin itself kept the fingers apart. At **step 107**, the model retrieved evidence from attempt 1 and revised the check. Once a close command had been sent and the fingers had settled, the robot could try lifting. Whether the coin rose would decide whether to transport it. The review kept this revision. [§4.5][case] · [Fig. 4b][fig4]
+3. **Attempt 5 used both procedures in a new layout.** The first closure missed. The test lift showed the coin still on the table, so the program called `rim_pinch` again. This time the coin rose with the gripper. Only then did the robot carry it to the piggy bank and insert it. Between attempts 1 and 5, steps to acquire the grasp fell from **281 to 72** and model requests from **63 to 20**. Retained operations generated **72%** of the executed steps in attempt 5. [§4.5][case] · [Fig. 4c][fig4]
 
 {% assign coin = page.figures[1] %}{% include paper-figure.html figure=coin lang="en" %}
 
 ## Evidence
 
-RoboDojo gives partial credit on a 0–100 task score. Strict success requires a full-score episode. For the benchmark-wide figures, the authors average within tasks, then give each capability category equal weight. Each evaluation episode starts from a fresh copy of its designated knowledge snapshot, can revise it while running, and discards the changes at the end. In the 42-task GPT-6 Astra comparison, each Generalization task uses 25 standard and 25 randomized test episodes. [§4.1][setup] · [Table 2][table2]
+RoboDojo is a simulated manipulation benchmark. Its 0–100 task score gives partial credit for progress. Strict success requires a full-score episode. For the benchmark-wide figures, the authors average within tasks, then give each capability category equal weight. K₀, K₅ and K₁₀ denote task knowledge after zero, five and ten experience-gathering attempts. Each evaluation episode starts from a fresh copy of the designated snapshot. It can revise procedures while running, then discards its changes. One test layout therefore cannot teach the next. In the 42-task GPT-6 Astra comparison, each Generalization task uses 25 standard and 25 randomized test episodes. [§4.1][setup] · [Table 2][table2]
 
 | Setting and sample per condition | Comparison | Measured outcome |
 | --- | --- | --- |
@@ -143,7 +158,7 @@ The physical setup uses one arm, a Robotiq 2F-140 gripper and two Intel RealSens
 
 ## Further Analysis
 
-Keeping a grasp rule alongside the lift that justified it gives a later revision something concrete to check. On the nine analysis tasks, retaining evidence alone already raised the score to 57.3, and keeping executable procedures as well raised it to 70.4. [Table 4][table4]
+The nine-task ablation helps explain why SEEK keeps both the code and the observations that led to it. In the coin example, carrying evidence alone would let the model look up which grasp lifted the coin, but it would have to write the procedure again on each attempt (nine-task average 57.3 points). With procedures alone, the robot can run the old check but revisits it without the original observations (47.5). Keeping both reached 70.4, compared with 30.3 from an empty start. [Table 4][table4]
 
 **Limitation (authors).** The perception tools and executor stay fixed, and each task accumulates a separate body of knowledge. [§5][limitations]
 
@@ -155,7 +170,7 @@ Keeping a grasp rule alongside the lift that justified it gives a later revision
 
 - **기존 문제.** 로봇은 한 번의 시도 안에서 동전을 집는 방법을 찾아도, 다음 시도에서 같은 실패를 반복할 수 있다. 성공했던 동작을 그대로 재생하면 동전 위치가 바뀌는 순간 빗나간다.
 - **기여.** SEEK는 실행할 수 있는 절차와 행동 전후의 측정값을 함께 보관한다. 같은 과제가 새 배치에서 시작되면 고정된 multimodal model과 절차가 이 지식을 다시 쓴다.
-- **Novelty.** 절차는 현재 장면을 읽어 동작을 결정한다. 실행이 멈추거나 도움이 필요하면 모델이 그 절차의 근거가 된 관측과 명령을 찾아, 실패 사례까지 참고해 실행 중에 고친다.
+- **Novelty.** 첫 시도에는 저장된 operation이 없다. 모델이 시도 도중이나 종료 후 검토에서 절차를 코드로 작성한다. 저장된 절차는 새 장면을 읽고 모델을 다시 부르지 않고도 동작을 정할 수 있다.
 - **검증.** GPT-6 Astra를 고정하고 RoboDojo 42개 과제에서 각각 10회 얻은 지식을 넘기자, 새 배치의 완전 성공률이 19.7%에서 48.0%로 올랐다. 두 조건 모두 과제당 50회 평가했고 각 시도 안에서 적응할 수 있었다.
 - **한계.** 기억은 과제별로 축적했다. 저자들은 같은 과제의 새 배치와 실제 단팔의 tabletop 4과제를 시험했다. 습득한 절차가 다른 과제에서도 통하는지는 열린 문제다.
 
@@ -163,22 +178,37 @@ Keeping a grasp rule alongside the lift that justified it gives a later revision
 
 ## 작동 원리
 
-로봇이 동전을 향해 그리퍼를 닫았다고 하자. 명령에서 알 수 있는 것은 로봇이 무엇을 시도했는지다. 실제로 동전이 탁자에서 떨어졌는지는 다음 영상에서 확인할 수 있다. 명령과 앞뒤 관측을 함께 저장해 두면, 나중에 동전이 들린 파지와 탁자에 남은 파지를 비교할 수 있다. SEEK의 **Self-Evolving Programmatic Policy(SEPP)**는 다음 관측에서 실행할 절차를 담고, **Persistent Action-Effect Bank(PAEB)**는 그 판단을 다시 검토할 근거를 담는다. [방법 §§3.1–3.4][method]
+로봇에게 “동전을 저금통에 넣어라”라고 지시했다고 하자. 로봇이 손가락을 닫고 그리퍼를 올렸는데 다음 영상에도 동전이 탁자 위에 있다. 닫기 명령을 보면 무엇을 시도했는지 알 수 있고, 앞뒤 영상을 보면 파지가 빗나갔음을 알 수 있다. SEEK는 이렇게 **행동과 그 결과를 짝지은 기록**을 **Persistent Action-Effect Bank(PAEB)**에 보관한다. 현재 관측을 보고 다음 행동을 정하는 코드는 **Self-Evolving Programmatic Policy(SEPP)**에 담는다. 새 과제를 처음 시작할 때는 두 곳 모두 그 과제에서 얻은 지식이 비어 있다. [방법 §§3.1–3.4][method]
 
-1. **관측에서 목표를 찾는다.** 언어 지시가 과제를 지정한다. RoboDojo에서는 head camera 1대와 양쪽 wrist camera 2대의 RGB, 카메라 보정값, end-effector pose와 그리퍼 벌어짐을 포함한 proprioception을 읽는다. 모델이 ‘동전’처럼 추적할 대상을 지정하고 영상에 bounding box를 주면 SAM3가 해당 카메라의 후속 프레임까지 mask를 추적한다. 추적이 끊기면 보관한 영상 조각과 일치하는 영역을 찾아 optical flow로 확인하고 segmentation을 다시 시도한다. 실제 거리 좌표가 필요할 때는 보정된 여러 시점의 대응점을 삼각측량하거나 한 시점의 시선과 주어진 높이의 평면을 교차시킨다. 추적을 복구하지 못하거나 추정이 유효하지 않으면 측정값을 결측으로 남긴다. 목표 위치를 명령했다는 이유로 도달했다고 처리할 수 없다. [§3.3][sepp]
-2. **한 step을 정하고 실행한다.** 주 프로그램이 과제 단계를 관리하고 이름 붙은 operation을 호출한다. Operation은 현재 측정값에서 동작을 계산하거나 다른 operation 또는 모델이 제시한 유효한 후보를 고른다. 판단하기 어려우면 도움을 요청한다. 실행기는 동작 제약을 검사한 뒤 한 step을 보낸다. 공개된 simulator interface의 입력은 640 × 480 RGB 3장이다. 양팔 명령은 총 14개 수로, 팔마다 world frame의 이동 증분 3개(m), 회전벡터 증분 3개(rad), 절대 그리퍼 목표 1개를 쓴다. 공유 설정의 step당 상한은 0.03 m와 0.15 rad다. 한 응답에 담을 수 있는 동작 후보의 상한은 과제의 step budget에 따라 5–25개다. 매 동작 전 관측을 새로 읽으므로 남은 후보의 실행을 중단할 수 있다. [§3.3][sepp] · [공개 구현의 인터페이스와 기본값][code-method]
-3. **결과를 기록하고 조건을 고친다.** PAEB에는 동작 전 관측, 실제 보낸 명령, 다음 관측, 실행 맥락, 시도·절차 버전·실행 기록의 ID가 남는다. 조회할 때는 해당 ID를 따라가거나 시도와 기록 유형을 정한 뒤 단어로 검색한다. 절차가 도움을 요청하거나 고정된 progress monitor가 정체·진동·명령에 대한 약한 응답을 감지하면, 모델이 장면을 해석하고 후보를 제안하거나 근거를 인용해 절차를 수정한다. 런타임은 참조한 기록과 코드·명령을 검사한 뒤 새 버전을 설치한다. 적용 가능한 operation은 다음 모델 호출 전까지 로컬에서 실행한다. [§§3.3–3.4][paeb]
-4. **시도를 끝내고 다음 장면을 준비한다.** 성공하거나 step limit에 도달하면 한 시도가 끝난다. 종료 후 review에서는 최종 점수·성공 여부와 실행 이력을 함께 읽는다. 주 프로그램을 유지·교체·복원하거나 개별 operation을 복원할 수 있다. 실패한 시도의 측정값도 누적된다. 다음 시도는 근거와 절차를 물려받고 물체 대응·목표·진행 단계는 새 장면에서 다시 정한다. 이 과정에서 과제 시연, 파라미터 업데이트, 별도의 학습 loss는 사용하지 않는다. [§3.5][review]
+### 저장된 operation이 없을 때 첫 동작은 누가 정하나
 
-**Deposit Coin에서 두 기억의 역할이 갈린다.** 1회차에는 동전 중앙을 집으면 동전이 탁자에 남았고 가장자리를 집으면 89 mm 들렸다. 과제 전체는 실패했지만 review는 현재 영상에서 가장자리를 찾아 집고 조금 들어 확인하는 operation을 남겼다. 3회차에는 동전을 문 상태에서 손가락이 멈췄다. 기존 grasp check는 손가락이 완전히 닫혀야 통과했기 때문에 성공한 파지를 거부했다. 107번째 step에서 모델은 1회차 기록을 찾아, 닫기 명령이 나갔고 손가락이 안정되면 test lift를 하도록 판정 조건을 고쳤다. [§4.5][case]
+저자들은 첫 시도의 출발점을 **K₀**라고 부른다. 아직 과제 전용 주 프로그램도, 이름이 붙은 operation도, 실행 기록도 없다. 처음부터 주어지는 것은 고정된 멀티모달 모델, 장면을 보는 도구, 동작을 보내는 실행기, 그리고 모델에 결정을 맡기는 기본 코드 `DEFAULT_PROGRAM`이다. 대기 중인 동작이 없으면 이 코드가 모델을 부른다. 모델은 언어 지시·영상·로봇 상태를 보고 동작 하나나 짧은 동작열을 제안하고, 실행기가 동작 제약을 확인해 한 번에 한 step을 보낸다. 예를 들어 ‘지금 보이는 동전 쪽으로 그리퍼를 조금 옮기기’는 이번 장면에 바로 쓸 **동작 후보(action candidate)**다. 이 후보만으로도 첫 시도를 시작할 수 있다. [초기 기억의 구성][empty-memory] · [모델을 호출하는 기본 코드][delegate]
 
-새 배치에서 시작한 5회차에는 첫 파지가 빗나갔다. Test lift에서 빈 파지를 감지한 프로그램은 동전 가장자리를 다시 잡았다. 동전이 함께 들린 것을 확인한 뒤에야 운반해서 저금통에 넣었다. 이 사례에서 1회차와 5회차를 비교하면 파지까지 281 → 72 steps, 모델 호출은 63 → 20회였고, 5회차에는 실행 step의 72%를 보관된 operation이 생성했다. [Fig. 4][fig4]
+RoboDojo에서 모델이 받는 입력은 머리와 양쪽 손목에서 찍은 640 × 480 RGB 영상 세 장, 카메라 보정값, 양팔 끝의 자세와 그리퍼의 벌어짐다. 모델이 한 영상에서 동전에 상자를 그어 지정하면 SAM3가 동전 영역을 분리하고 다음 프레임까지 추적한다. 추적이 끊기면 저장한 영상 조각을 다시 찾아 optical flow로 대응을 확인한 뒤 영역을 복구한다. 3차원 위치가 필요하면 보정된 두세 시점의 대응점을 삼각측량하거나 한 카메라의 시선과 주어진 높이의 평면이 만나는 점을 구한다. 유효한 위치를 얻지 못하면 결측으로 남긴다. [§3.3][sepp] · [공개 구현의 입력][code-method]
+
+양팔 명령은 총 14개 수로 표현한다. 팔마다 world frame의 이동 증분 3개(m), 회전벡터 성분 3개(rad), 절대 그리퍼 목표 1개다. 공개 구현의 시뮬레이터 공통 설정에서 한 step의 상한은 0.03 m와 0.15 rad다. 한 번에 제안할 수 있는 후보는 과제의 step 예산에 따라 최대 5–25개지만, 로봇은 매 동작 전에 관측을 새로 읽고 남은 동작을 중단할 수 있다. PAEB는 동작 직전의 관측, 실제 보낸 명령, 직후 관측을 해당 시도와 절차에 연결한다. 동전이 제자리에 남은 경우도 기록 ID나 이전 시도 검색으로 다시 찾을 수 있다. [§3.4][paeb] · [공개 구현의 출력과 기본값][code-method]
+
+### Operation은 언제 만들고 누가 선택하나
+
+**Operation은 이름을 붙여 다시 호출할 수 있는 실행 코드다.** ‘지금 이 좌표로 움직여라’는 이번에 쓸 동작 후보다. ‘지금 영상에서 가장자리를 찾아 접근하고, 집은 다음 조금 들어 확인하라’는 동전 위치가 바뀌어도 새 동작을 계산할 수 있는 절차다. 공개 구현에서 모델은 operation의 이름, 제한된 Python으로 쓴 소스 코드, 설명, 근거로 삼은 기록 ID 목록을 제출한다. 그 안의 `decide(ctx, state)` 함수는 현재 측정값과 이 호출에서 기억한 상태를 읽고 다음 step을 정한다. [§3.3][sepp] · [Operation의 코드 형식][operation-form]
+
+**시도 도중에는** 모델이 호출될 때 새 operation을 쓰거나 기존 코드를 고칠 수 있다. 첫 모델 호출부터 가능하다. 이후에는 실행 중인 절차가 도움을 요청하거나, 진행 감시기가 정체·진동·명령에 대한 약한 반응을 감지하면 모델이 다시 개입한다. 한 응답에 당장 보낼 동작 후보와 이후에 쓸 절차 코드를 함께 담을 수도 있다. 런타임은 코드를 컴파일하고, 인용한 기록이 실제로 있는지, 후보 동작이 허용 범위 안인지 검사한다. 통과한 코드에는 버전이 붙는다. 주 프로그램을 새로 썼다면 바로 같은 관측으로 다시 판단한다. [§3.3][sepp] · [실행 중 코드 갱신][online-update]
+
+**저장된 operation을 고르는 일은** 과제 단계를 관리하는 주 프로그램이 맡을 수 있다. 이름으로 호출하면서 현재 장면에서 구한 값을 인자로 넘긴다. 호출된 operation은 직접 동작을 내거나 다른 operation을 부르거나 주 프로그램으로 돌아갈 수 있다. 도움 요청을 받은 모델도 저장된 operation을 지정할 수 있다. 일단 절차에 제어권을 넘기면, 가장자리에 접근하고 시험 삼아 들어 보는 여러 step을 새 관측에 맞춰 실행하는 동안 매번 모델을 부를 필요가 없다. 각 동작은 같은 실행기를 거친다. [§3.3][sepp] · [Operation 호출 규칙][operation-form]
+
+**경험을 쌓는 시도가 끝난 뒤에도** operation을 만들 수 있다. 과제에 성공하거나 step 한도에 도달하면 같은 모델이 최종 결과, 실제 동작, 오류와 사용한 코드 버전을 검토한다. 주 프로그램을 유지·교체하거나 이전 버전으로 되돌릴 수 있고, 이 결정과 별개로 개별 operation을 추가·수정·복원할 수 있다. 과제 전체를 실패한 시도에서도 다음에 쓸 절차가 나오는 이유다. 다음 배치로 넘기는 것은 코드와 그 근거다. 물체를 찾은 위치, 목표, 남은 동작 후보와 지역 상태는 비우므로 절차가 새 영상에서 동전을 다시 찾아야 한다. 이 과정에서 모델 가중치는 고정되며 과제 시연이나 별도 학습 loss는 쓰지 않는다. [§3.5][review] · [종료 후 검토와 초기화][post-review]
+
+### 동전 넣기에서 절차가 생기고 쓰인 세 시도
+
+1. **1회차가 끝난 뒤, 어디를 집을지 코드로 남겼다.** 동전 중앙을 집었을 때는 동전이 탁자에 남았고, 가장자리를 집었을 때는 **89 mm** 들렸다. 저금통에 넣는 과제 자체는 실패했다. 종료 후 모델은 두 결과를 대조해 `rim_pinch`를 작성했다. 이 코드는 현재 영상에서 가장자리를 찾고, 손가락 패드가 걸리도록 접근 위치를 조금 옮겨 집은 뒤, 손가락이 안정되면 조금 들어 파지를 확인한다. 다음에 동전이 다른 곳에 놓여도 그때 보이는 가장자리에서 접근 위치를 다시 계산한다. [§4.5][case] · [그림 4a][fig4]
+2. **3회차 도중, 제대로 집었는지 판단하는 조건을 고쳤다.** 손가락 관절의 움직임은 **0.001 mm 미만**으로 줄었는데 코드가 계속 ‘완전히 닫힘’을 기다렸다. 손가락 사이에 낀 동전 때문에 충족할 수 없는 조건이었다. **107번째 step**에서 모델은 1회차 기록을 찾아 판정을 바꿨다. 이제 닫기 명령을 보냈고 손가락이 안정됐으면 시험 삼아 들어 본다. 운반해도 되는지는 실제로 동전이 따라 올라오는지 보고 결정한다. 이 수정은 시도가 끝난 뒤에도 보관됐다. [§4.5][case] · [그림 4b][fig4]
+3. **5회차에는 새 배치에서 두 절차를 함께 썼다.** 첫 파지는 빗나갔다. 그리퍼를 조금 올려도 동전이 탁자에 남자 프로그램은 `rim_pinch`를 다시 불렀다. 이번에는 동전도 함께 올라왔다. 이를 확인한 뒤에야 동전을 운반해 저금통에 넣었다. 1회차와 5회차를 비교하면 파지까지 **281 → 72 step**, 모델 호출은 **63 → 20회**였고, 5회차 실행 step의 **72%**는 보관된 operation이 생성했다. [§4.5][case] · [그림 4c][fig4]
 
 {% assign coin = page.figures[1] %}{% include paper-figure.html figure=coin lang="ko" %}
 
 ## 검증 결과
 
-RoboDojo의 task score는 부분 진행을 인정하는 0–100점이고, strict success는 만점에 도달한 episode만 센다. 전체 수치는 먼저 과제별로 집계한 뒤 각 평가 범주에 같은 가중치를 주어 평균한다. 평가 episode마다 지정된 기억의 새 사본에서 시작해 실행 중 수정할 수 있고, 수정분은 그 episode가 끝나면 폐기한다. GPT-6 Astra로 비교한 42개 과제 중 Generalization 범주는 과제당 standard 25회와 randomized 25회를 사용했다. [§4.1][setup] · [Table 2][table2]
+RoboDojo는 로봇 조작을 시뮬레이션에서 평가하는 벤치마크다. Task score는 부분 진행을 인정하는 0–100점이고, strict success는 만점에 도달한 episode만 센다. 전체 수치는 먼저 과제별로 집계한 뒤 각 평가 범주에 같은 가중치를 주어 평균한다. K₀·K₅·K₁₀은 각각 경험을 0·5·10회 쌓은 시점의 과제 지식이다. 평가할 때는 배치마다 지정된 시점의 사본으로 시작한다. 평가 도중 고친 절차는 그 배치에서 쓸 수 있지만 종료 시 폐기하므로 다음 평가 배치로 넘어가지 않는다. GPT-6 Astra로 비교한 42개 과제 중 Generalization 범주는 과제당 standard 25회와 randomized 25회를 사용했다. [§4.1][setup] · [Table 2][table2]
 
 | 환경과 조건당 평가 규모 | 비교 조건 | 측정 결과 |
 | --- | --- | --- |
@@ -198,7 +228,7 @@ RoboDojo의 task score는 부분 진행을 인정하는 0–100점이고, strict
 
 ## 추가 분석
 
-파지 규칙의 근거가 된 test lift를 함께 남기면, 다음 배치에서 규칙을 고칠 때 무엇을 다시 검사할지 알 수 있다. 9개 분석 과제에서는 근거만 물려줘도 57.3점이었고 실행할 절차까지 함께 물려주면 70.4점이었다. [Table 4][table4]
+9개 과제에서 기억을 하나씩 빼 본 실험은 왜 코드와 관측을 함께 보관하는지 보여준다. 동전 사례로 보면, 근거만 넘겼을 때는 어느 파지에서 동전이 들렸는지 찾을 수 있어도 시도마다 절차를 다시 써야 한다(9과제 평균 57.3점). 절차만 넘기면 기존 판정은 곧바로 실행할 수 있지만 조건을 고칠 때 당시 관측을 다시 볼 수 없다(47.5점). 둘 다 넘기면 70.4점, 빈 기억에서 시작하면 30.3점이었다. [Table 4][table4]
 
 **한계(저자).** 지각 도구와 실행기는 고정되어 있고 과제마다 별개의 기억을 축적한다. [§5][limitations]
 
@@ -219,6 +249,11 @@ RoboDojo의 task score는 부분 진행을 인정하는 0–100점이고, strict
 [fig5]: https://arxiv.org/html/2611.33915v1#S4.F5
 [physical]: https://arxiv.org/html/2611.33915v1#S4.SS6
 [limitations]: https://arxiv.org/html/2611.33915v1#S5
+[empty-memory]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/docs/METHOD.md#L28-L31
+[delegate]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/runtime/seek/policy/execution_policy.py#L242-L254
+[operation-form]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/runtime/seek/policy/operation_knowledge.py#L12-L35
+[online-update]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/docs/METHOD.md#L131-L140
+[post-review]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/docs/METHOD.md#L142-L171
 [code-method]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/docs/METHOD.md#one-control-step
 [direct-log]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/evaluation/astra-direct-seed2/results.json
 [seek-log]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/evaluation/k5-frozen-seed2/results.json

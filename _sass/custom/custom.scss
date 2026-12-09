@@ -511,6 +511,8 @@ html[data-theme="dark"] {
   .comment-list > li::before { content: none; }
   .comment-list p { margin: $sp-1 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .comment-list strong { overflow-wrap: anywhere; }
+  .comment-owner > [data-author] { color: if($color-scheme == dark, $link-color, $blue-100); font-weight: 700; }
+  [data-turnstile] { margin-bottom: $sp-3; }
   .comment-list small, .comment-list time { margin-left: $sp-2; font-size: 0.8em; }
   .comment-action {
     padding: $sp-1 0;

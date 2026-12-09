@@ -1,11 +1,38 @@
 import { createRemoteJWKSet, errors, jwtVerify } from "jose";
 
 const googleKeys = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
-const publicFields = "id, parent_id AS parentId, author, verified, body, created";
+const publicFields = "id, parent_id AS parentId, author, verified, owner, body, created";
 const pageSize = 25;
+// Names that only the owner's Google account may use, compared without case, spaces or punctuation.
+const ownerNames = ["changhyunchoi", "choichanghyun"];
 
 function problem(status, message) {
   return Response.json({ error: message }, { status });
+}
+
+function isOwnerName(name) {
+  const key = name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  return ownerNames.some((reserved) => key.includes(reserved));
+}
+
+async function checkTurnstile(request, draft, env) {
+  if (!env.TURNSTILE_SITE_KEY) return;
+  if (!env.TURNSTILE_SECRET) throw new Error("TURNSTILE_SECRET is not set");
+  const token = draft.turnstileToken;
+  if (typeof token !== "string" || !token || token.length > 2048) {
+    throw problem(400, "Wait for the bot check to finish, then post again.");
+  }
+  const form = new FormData();
+  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("response", token);
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) form.append("remoteip", ip);
+  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST", body: form, signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error("Turnstile verification is unavailable");
+  const result = await response.json();
+  if (!result.success) throw problem(403, "The bot check failed or expired. Try posting again.");
 }
 
 function isCommentId(value) {
@@ -46,15 +73,17 @@ async function readDraft(request) {
   return draft;
 }
 
-async function commentAuthor(request, draft, clientId) {
+async function commentAuthor(request, draft, env) {
+  const clientId = env.GOOGLE_CLIENT_ID;
   const auth = request.headers.get("Authorization");
-  if (!auth && draft.identity === "anonymous") return { name: "Anonymous", verified: 0 };
+  if (!auth && draft.identity === "anonymous") return { name: "Anonymous", verified: 0, owner: 0 };
   if (!auth && draft.identity === "nickname") {
     const name = typeof draft.name === "string" && draft.name.trim();
     if (!name || name.length > 60 || /[\u0000-\u001f\u007f]/u.test(name)) {
       throw problem(400, "Enter a nickname of up to 60 characters.");
     }
-    return { name, verified: 0 };
+    if (isOwnerName(name)) throw problem(400, "This name is reserved for the blog owner. Choose another nickname.");
+    return { name, verified: 0, owner: 0 };
   }
   if (draft.identity !== "google") throw problem(400, "Choose how to post.");
   if (!clientId || !auth?.startsWith("Bearer ")) throw problem(401, "Sign in with Google first.");
@@ -69,7 +98,12 @@ async function commentAuthor(request, draft, clientId) {
       throw problem(401, "Use a verified Google account.");
     }
     const name = typeof payload.name === "string" && payload.name.trim();
-    return { name: name ? name.slice(0, 100) : "Google user", verified: 1 };
+    const owner = Boolean(env.OWNER_EMAIL) && typeof payload.email === "string" &&
+      payload.email.toLowerCase() === env.OWNER_EMAIL.toLowerCase();
+    if (!owner && name && isOwnerName(name)) {
+      throw problem(400, "This Google account name is reserved for the blog owner. Post anonymously or with a nickname.");
+    }
+    return { name: name ? name.slice(0, 100) : "Google user", verified: 1, owner: owner ? 1 : 0 };
   } catch (error) {
     if (error instanceof errors.JOSEError && !(error instanceof errors.JWKSTimeout)) {
       throw problem(401, "Your Google sign-in expired or could not be verified. Sign in again.");
@@ -126,6 +160,7 @@ async function handle(request, env, ctx) {
       comments,
       before: results.length > pageSize ? comments.at(-1).id : null,
       googleClientId: env.GOOGLE_CLIENT_ID || null,
+      turnstileSiteKey: env.TURNSTILE_SITE_KEY || null,
     });
   }
   if (request.method !== "POST") return problem(405, "Method not supported.");
@@ -134,7 +169,8 @@ async function handle(request, env, ctx) {
   const draft = await readDraft(request);
   const parentId = draft.parentId ?? null;
   if (parentId !== null && !isCommentId(parentId)) return problem(400, "Invalid reply target.");
-  const author = await commentAuthor(request, draft, env.GOOGLE_CLIENT_ID);
+  const author = await commentAuthor(request, draft, env);
+  await checkTurnstile(request, draft, env);
   const registry = await fetch(new URL("/assets/comments/threads.json", env.SITE_ORIGIN), {
     cf: { cacheEverything: true, cacheTtl: 60 },
     signal: AbortSignal.timeout(8000),
@@ -145,11 +181,11 @@ async function handle(request, env, ctx) {
   const [title, path] = posts[thread];
   const body = draft.body.trim();
   const saved = await env.DB.prepare(
-    "INSERT INTO comments (thread, request_id, author, verified, body, post_title, post_path, parent_id) " +
-    "SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8 WHERE ?8 IS NULL " +
+    "INSERT INTO comments (thread, request_id, author, verified, body, post_title, post_path, parent_id, owner) " +
+    "SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9 WHERE ?8 IS NULL " +
     "OR EXISTS (SELECT 1 FROM comments WHERE thread = ?1 AND id = ?8) " +
     `ON CONFLICT (thread, request_id) DO NOTHING RETURNING ${publicFields}`
-  ).bind(thread, draft.requestId, author.name, author.verified, body, title, path, parentId).first();
+  ).bind(thread, draft.requestId, author.name, author.verified, body, title, path, parentId, author.owner).first();
   if (saved) {
     ctx.waitUntil(notify(env, saved.id));
     return Response.json(saved, { status: 201 });
@@ -159,7 +195,7 @@ async function handle(request, env, ctx) {
   ).bind(thread, draft.requestId).first();
   if (!existing) return problem(404, "The comment you are replying to is unavailable.");
   if (existing.parentId !== parentId || existing.author !== author.name ||
-      existing.verified !== author.verified || existing.body !== body) {
+      existing.verified !== author.verified || existing.owner !== author.owner || existing.body !== body) {
     return problem(409, "This submission ID was already used for another comment.");
   }
   return Response.json(existing);

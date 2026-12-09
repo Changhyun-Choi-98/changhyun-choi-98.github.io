@@ -10,6 +10,7 @@
   const list = section.querySelector(".comment-list");
   const older = section.querySelector("[data-load]");
   const googleButton = form.querySelector("[data-google-button]");
+  const turnstileBox = form.querySelector("[data-turnstile]");
   const replyContext = document.createElement("p");
   replyContext.className = "comment-reply-context";
   replyContext.hidden = true;
@@ -35,6 +36,10 @@
   let googleReady;
   let credential;
   let requestId;
+  let turnstileSiteKey;
+  let turnstileReady;
+  let turnstileWidget;
+  let turnstileToken;
 
   function selectTarget(target) {
     if (replyTarget?.id !== target?.id) requestId = null;
@@ -54,7 +59,12 @@
     const item = template.content.firstElementChild.cloneNode(true);
     item.id = id;
     item.querySelector("[data-author]").textContent = comment.author;
-    item.querySelector("[data-verified]").hidden = !comment.verified;
+    const badge = item.querySelector("[data-verified]");
+    badge.hidden = !comment.verified;
+    if (comment.owner) {
+      item.classList.add("comment-owner");
+      badge.textContent = "Blog owner";
+    }
     const date = new Date(comment.created * 1000);
     const time = item.querySelector("time");
     time.dateTime = date.toISOString();
@@ -111,6 +121,7 @@
         before = page.before;
         if (!parentId) {
           googleClientId = page.googleClientId;
+          turnstileSiteKey = page.turnstileSiteKey;
           form.querySelector("[data-google-choice]").hidden = !googleClientId;
           form.hidden = false;
         }
@@ -159,6 +170,33 @@
     return googleReady;
   }
 
+  // Load Cloudflare's bot check only once a visitor starts using the form.
+  function loadTurnstile() {
+    if (turnstileSiteKey && !turnstileReady) {
+      turnstileReady = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          reject(new Error());
+        };
+        document.head.append(script);
+      }).then(() => {
+        turnstileBox.hidden = false;
+        turnstileWidget = window.turnstile.render(turnstileBox, {
+          sitekey: turnstileSiteKey,
+          appearance: "interaction-only",
+          callback: (token) => { turnstileToken = token; },
+          "expired-callback": () => { turnstileToken = null; },
+        });
+      }).catch(() => {
+        turnstileReady = null;
+        status.textContent = "The bot check could not load. Reload the page to comment.";
+      });
+    }
+  }
+
   function chooseIdentity() {
     const useName = identity.value === "nickname";
     const useGoogle = identity.value === "google";
@@ -184,12 +222,18 @@
     button.focus();
   });
   form.addEventListener("input", () => { requestId = null; });
+  form.addEventListener("focusin", loadTurnstile);
   form.addEventListener("change", (event) => {
     if (event.target.name === "identity") chooseIdentity();
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (form.inert || submit.disabled) return;
+    if (turnstileSiteKey && !turnstileToken) {
+      loadTurnstile();
+      status.textContent = "Wait for the bot check to finish, then post again.";
+      return;
+    }
     form.inert = true;
     submit.disabled = true;
     status.textContent = "Posting…";
@@ -202,6 +246,7 @@
         headers,
         body: JSON.stringify({
           requestId, identity: identity.value, name: nickname.value, body: body.value, parentId: replyTarget?.id,
+          turnstileToken,
         }),
       });
       const result = await response.json();
@@ -222,6 +267,11 @@
     } finally {
       form.inert = false;
       submit.disabled = identity.value === "google" && !credential;
+      // A Turnstile token works once, so every attempt gets a fresh check.
+      if (turnstileWidget !== undefined) {
+        turnstileToken = null;
+        window.turnstile.reset(turnstileWidget);
+      }
     }
   });
   const loadComments = pagedComments(list, older, status);

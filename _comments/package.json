@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --local --ip 127.0.0.1 --var SITE_ORIGIN:http://127.0.0.1:4000 --var NOTIFY_TO:preview@example.test",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --var SITE_ORIGIN:http://127.0.0.1:4000 --var NOTIFY_TO:preview@example.test --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA",
     "test": "node --test"
   },
   "dependencies": { "jose": "6.3.0" },

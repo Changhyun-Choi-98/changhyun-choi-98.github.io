@@ -28,12 +28,17 @@ function setup(t, jwk) {
   const sent = [];
   const env = {
     SITE_ORIGIN: origin, GOOGLE_CLIENT_ID: clientId, NOTIFY_TO: recipient, MAIL_FROM: "blog@example.test",
+    OWNER_EMAIL: "Owner@Example.test", TURNSTILE_SITE_KEY: "turnstile-site", TURNSTILE_SECRET: "turnstile-secret",
     DB: { prepare }, POST_LIMIT: { limit: () => ({ success: true }) },
     MAIL: { send: (message) => { sent.push(message); } },
   };
-  t.mock.method(globalThis, "fetch", async (url) => {
+  t.mock.method(globalThis, "fetch", async (url, init) => {
     if (String(url) === origin + "/assets/comments/threads.json") {
       return Response.json({ article: ["Example post", "/paper/example/"], another: ["Another post", "/another/"] });
+    }
+    if (String(url) === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      assert.equal(init.body.get("secret"), "turnstile-secret");
+      return Response.json({ success: init.body.get("response") === "human" });
     }
     assert.equal(String(url), "https://www.googleapis.com/oauth2/v3/certs");
     return Response.json({ keys: [jwk] });
@@ -51,7 +56,14 @@ function setup(t, jwk) {
   return { db, env, sent, request };
 }
 
-const draft = (identity = "anonymous") => ({ identity, body: "A comment", requestId: crypto.randomUUID() });
+const draft = (identity = "anonymous") => ({
+  identity, body: "A comment", requestId: crypto.randomUUID(), turnstileToken: "human",
+});
+
+// The Worker caches Google's key set across requests, so every test signs with this one key.
+const googleKey = generateKeyPair("RS256").then(async ({ publicKey, privateKey }) => ({
+  jwk: { ...await exportJWK(publicKey), kid: "test", alg: "RS256" }, privateKey,
+}));
 
 test("guest identities, thread isolation, retrying a submission and recipient", async (t) => {
   const { request, sent } = setup(t);
@@ -73,8 +85,7 @@ test("guest identities, thread isolation, retrying a submission and recipient", 
 });
 
 test("verified names come from a signed Google credential for this blog", async (t) => {
-  const { publicKey, privateKey } = await generateKeyPair("RS256");
-  const jwk = { ...await exportJWK(publicKey), kid: "test", alg: "RS256" };
+  const { jwk, privateKey } = await googleKey;
   const { request, sent } = setup(t, jwk);
   const issue = (audience, expiration = "5m", verified = true) =>
     new SignJWT({ name: "Google reader", email_verified: verified })
@@ -94,6 +105,41 @@ test("verified names come from a signed Google credential for this blog", async 
   }
   assert.equal((await request("thread=article", draft("google"))).status, 401);
   assert.equal(sent.length, 2);
+});
+
+test("only the owner's Google account gets the owner mark and the owner's name", async (t) => {
+  const { jwk, privateKey } = await googleKey;
+  const { request } = setup(t, jwk);
+  const issue = (claims) => new SignJWT({ email_verified: true, ...claims })
+    .setProtectedHeader({ alg: "RS256", kid: jwk.kid }).setSubject("test-reader")
+    .setIssuer("https://accounts.google.com").setAudience(clientId).setExpirationTime("5m").sign(privateKey);
+  const post = async (claims) => request("thread=article", draft("google"), {
+    Authorization: "Bearer " + await issue(claims),
+  });
+  const owner = await post({ name: "Changhyun Choi", email: "owner@example.test" });
+  assert.equal(owner.status, 201);
+  const saved = await owner.json();
+  assert.deepEqual([saved.author, saved.verified, saved.owner], ["Changhyun Choi", 1, 1]);
+  const reader = await (await post({ name: "Reader", email: "reader@example.test" })).json();
+  assert.deepEqual([reader.verified, reader.owner], [1, 0]);
+  assert.equal((await post({ name: "Changhyun Choi", email: "someone@example.test" })).status, 400);
+  for (const name of ["Changhyun Choi", "changhyun_choi98", "Choi Chang-hyun", "Ｃｈａｎｇｈｙｕｎ Ｃｈｏｉ"]) {
+    assert.equal((await request("thread=article", { ...draft("nickname"), name })).status, 400, name);
+  }
+  const list = await (await request("thread=article")).json();
+  assert.deepEqual(list.comments.map((row) => [row.author, row.owner]), [["Reader", 0], ["Changhyun Choi", 1]]);
+});
+
+test("posting needs a passed bot check while one is configured", async (t) => {
+  const { env, request } = setup(t);
+  assert.equal((await (await request("thread=article")).json()).turnstileSiteKey, "turnstile-site");
+  const { turnstileToken, ...unchecked } = draft();
+  assert.equal((await request("thread=article", unchecked)).status, 400);
+  assert.equal((await request("thread=article", { ...draft(), turnstileToken: "bot" })).status, 403);
+  assert.equal((await request("thread=article", draft())).status, 201);
+  delete env.TURNSTILE_SITE_KEY;
+  assert.equal((await (await request("thread=article")).json()).turnstileSiteKey, null);
+  assert.equal((await request("thread=article", unchecked)).status, 201);
 });
 
 test("replies stay with their parent and post, including on retry", async (t) => {

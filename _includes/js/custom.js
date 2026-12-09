@@ -126,6 +126,11 @@
   }
 
   function expandClosestAncestor() {
+    var postList = document.querySelector(".post-navigation-list[href]");
+    if (postList && expandForLink(findLinkByPath(postList.href), true)) {
+      return true;
+    }
+
     var pathname = normalizePath(window.location.pathname);
     var segments = pathname.split("/").filter(Boolean);
 

@@ -3,7 +3,6 @@ layout: paper-brief
 title: "ENPIRE: Agentic Robot Policy Self-Improvement in the Real World"
 nav_exclude: true
 section: paper
-subcategory: briefs
 paper_id: "arxiv:2606.19980"
 permalink: /paper/briefs/enpire/
 comment_id: paper-enpire

@@ -9,7 +9,8 @@
   "vars": {
     "SITE_ORIGIN": "https://changhyunchoi.com",
     "MAIL_FROM": "comments@notify.changhyunchoi.com",
-    "OWNER_EMAIL": "changhyun.choi.98@gmail.com"
+    "OWNER_EMAIL": "changhyun.choi.98@gmail.com",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGm3xxuozV4ksOqz"
   },
   "d1_databases": [
     {

@@ -2077,6 +2077,10 @@
           },
           "openvitac": {
             "label": "OpenViTac"
+          },
+          "robot-daily-exam": {
+            "label": "Robot Daily Exam",
+            "aliases": ["RDE", "로봇 데일리 이그잼"]
           }
         }
       },
@@ -2443,6 +2447,14 @@
           },
           "rosetta-touch": {
             "label": "Rosetta Touch"
+          },
+          "sharpadex": {
+            "label": "SharpaDex",
+            "aliases": ["샤르파덱스", "SharpaDex v1.0"]
+          },
+          "touchscale": {
+            "label": "TouchScale",
+            "aliases": ["터치스케일"]
           }
         }
       },

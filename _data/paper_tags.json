@@ -2081,6 +2081,10 @@
           "robot-daily-exam": {
             "label": "Robot Daily Exam",
             "aliases": ["RDE", "로봇 데일리 이그잼"]
+          },
+          "phail": {
+            "label": "PhAIL",
+            "aliases": ["Physical AI Leaderboard", "피에일"]
           }
         }
       },

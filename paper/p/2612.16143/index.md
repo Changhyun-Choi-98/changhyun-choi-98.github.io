@@ -116,7 +116,7 @@ figures:
 - **Evidence.** With 24 trials per task per condition on four real tasks, a fixed GR00T N1.7 improved from 49.0% to 65.6% success with AVS. In simulation the detector reached 98.8–99.4% AUROC across four LIBERO-ID policies.
 - **Limitation.** Successful episodes also accumulated substantial stagnation under severe camera blur. An alarm signals risk, while recovery must be assessed by whether the robot completes its instruction.
 
-{% include paper-figure.html figure=page.figures[0] lang="en" %}
+{% assign display_figure = page.figures[0] %}{% include paper-figure.html figure=display_figure lang="en" %}
 
 ## Mechanism
 
@@ -132,7 +132,7 @@ AVS can influence the next action before an alarm is raised. It takes the curren
 
 At the moka-pot fork, amplification shifts attention from the stove toward the gripper and pot, and the steered branch grasps the pot by step 465. It completes the instruction at step 495. The baseline is still beside the pot at step 465 and reaches the 520-step limit. The figure’s feature overlay marks the 15% of third-person image tokens receiving the largest added-vector norms. The attention overlay instead shows where action queries assign weight, omitting background locations that have consistently high weight in both branches. Together they locate a small change that reached the action generator and show what the robot did afterward. The images illustrate one controlled branch. The rates across repeated tasks come from separate experiments. [Fig. 5](https://arxiv.org/pdf/2612.16143v1#page=8) · [§17.1](https://arxiv.org/pdf/2612.16143v1#page=24)
 
-{% include paper-figure.html figure=page.figures[1] lang="en" %}
+{% assign display_figure = page.figures[1] %}{% include paper-figure.html figure=display_figure lang="en" %}
 
 ## Evidence
 
@@ -153,7 +153,7 @@ The real robot is a six-axis UR10e with a Robotiq 2F-85 gripper. GR00T N1.7 rece
 
 The real GR00T N1.7 completed 47 of 96 attempts without steering and 63 of 96 with AVS, counting 24 attempts per task in each condition. The counts follow from the reported percentages and the trial denominator. Table 4 gives 49.0% and 65.6% as its rounded averages. StackCube accounts for six of the 16 additional completions, while PlaceFruits remains the most difficult task even after its success count doubles. The matched initial configurations support comparing completion under the two settings. To say how often a specific alarm led to recovery would require a per-rollout breakdown linking the alarms, the intervention and the final outcome. [Table 4](https://arxiv.org/pdf/2612.16143v1#page=6) · [§13.6](https://arxiv.org/pdf/2612.16143v1#page=20)
 
-{% include paper-figure.html figure=page.figures[2] lang="en" %}
+{% assign display_figure = page.figures[2] %}{% include paper-figure.html figure=display_figure lang="en" %}
 
 ## Further Analysis
 
@@ -173,7 +173,7 @@ The most transferable part of AVS is how it uses the policy’s response to set 
 - **검증.** 실물 네 과제에서 조건별로 과제당 24회씩 평가했을 때 고정한 GR00T N1.7의 평균 성공률은 49.0%에서 65.6%로 올랐다. 별도의 simulation 감지 평가에서 VSAS의 LIBERO-ID AUROC는 네 policy에 걸쳐 98.8~99.4%였다.
 - **한계.** 외부 카메라 영상을 강하게 흐리면 결국 성공한 episode에도 정체 점수가 높은 구간이 길게 나타났다. 경보는 실패 위험을 알려주며, 복구 여부는 실제 과제 완료로 확인해야 한다.
 
-{% include paper-figure.html figure=page.figures[0] lang="ko" %}
+{% assign display_figure = page.figures[0] %}{% include paper-figure.html figure=display_figure lang="ko" %}
 
 ## 작동 원리
 
@@ -189,7 +189,7 @@ AVS 개입은 누적값이 경보 임계값에 도달하기 전에도 일어날 
 
 모카포트 사례에서 AVS를 켜자 attention이 스토브에서 gripper와 포트 쪽으로 옮겨갔고, 이 분기는 step 465에 포트를 잡았다. 이 rollout은 step 495에 과제를 완료했다. 같은 시점에 baseline의 팔은 여전히 포트 곁의 비슷한 자세에 있고, 결국 520스텝 제한에 걸렸다. Fig. 5의 왼쪽 열에서 색을 입힌 곳은 외부 카메라의 시각 token 중 더해진 vector의 크기가 상위 15%인 위치다. 오른쪽 열은 action query가 어느 위치에 가중치를 주었는지 나타내며, 양쪽 분기에서 내내 attention이 높은 배경 위치는 시각화에서 제외했다. 두 열을 이어 읽으면 움직임이 작던 gripper 주변의 특징이 증폭된 위치와, 그때 action 생성에 쓰인 가중치가 옮겨간 위치를 구별할 수 있다. 여기서 관찰한 한 쌍의 궤적을 여러 과제에 걸쳐 평가한 정량 결과가 아래에 이어진다. [Fig. 5](https://arxiv.org/pdf/2612.16143v1#page=8) · [§17.1](https://arxiv.org/pdf/2612.16143v1#page=24)
 
-{% include paper-figure.html figure=page.figures[1] lang="ko" %}
+{% assign display_figure = page.figures[1] %}{% include paper-figure.html figure=display_figure lang="ko" %}
 
 ## 검증 결과
 
@@ -210,7 +210,7 @@ Steering 실험에서는 policy를 다시 실행해 지시를 끝까지 완수�
 
 실물 GR00T N1.7은 조건별로 과제당 24회씩 실행해 기본 설정에서 96회 중 47회, AVS를 켰을 때 96회 중 63회에 성공했다. 횟수는 원문의 과제별 백분율과 시행 수에서 환산했다. Table 4에 실린 반올림 평균은 49.0%와 65.6%다. 추가로 완료한 16건 중 여섯 건이 StackCube에서 나왔다. PlaceFruits에서는 성공한 횟수가 네 번에서 여덟 번으로 늘었지만 여전히 세 번 중 한 번만 성공해 네 과제 중 가장 어려웠다. 같은 초기 배치로 시험했으므로 두 조건의 완료 성과를 비교할 수 있다. 특정 경보가 실제로 몇 번의 복구로 이어졌는지 알려면 개별 시행에서 경보 시점, 개입, 마지막 성공 여부를 함께 기록한 자료가 필요하다. [Table 4](https://arxiv.org/pdf/2612.16143v1#page=6) · [§13.6](https://arxiv.org/pdf/2612.16143v1#page=20)
 
-{% include paper-figure.html figure=page.figures[2] lang="ko" %}
+{% assign display_figure = page.figures[2] %}{% include paper-figure.html figure=display_figure lang="ko" %}
 
 ## 추가 분석
 

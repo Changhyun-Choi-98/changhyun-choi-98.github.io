@@ -5,7 +5,7 @@ title_ko: "MIP의 second call은 무엇을 더하는가"
 nav_exclude: true
 section: work-log
 date: 2026-12-06
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-14
 tags:
   - Korean
   - English
@@ -26,6 +26,7 @@ permalink: /work-log/mip-second-call/
 - **Released code:** [simchowitzlabpublic/much-ado-about-noising](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"}, the implementation released by the paper's authors
 - **Period:** 2026-12-04 to 2026-12-05. The study has been stopped, and this record has not been peer reviewed
 - **Scope:** every result is in simulation with state observations
+- **Compute:** rented on RunPod, about 125 hours of single-GPU pods and about 35 hours of 32-vCPU CPU pods in total. About 85 of the GPU hours went to the 12 transformer retraining runs, on 9 NVIDIA H100 80GB pods and 3 B200 pods. The smaller experiments ran briefly on RTX 4090, RTX 5090 and H100 pods among others, and the CPU pods were used mainly for simulator rollouts
 
 </aside>
 
@@ -293,6 +294,7 @@ Three things are worth checking before using a two-call policy.
 - **공개 code:** [simchowitzlabpublic/much-ado-about-noising](https://github.com/simchowitzlabpublic/much-ado-about-noising){:target="_blank" rel="noopener noreferrer"}, 원 논문 저자들이 공개한 구현이다
 - **기간:** 2026-12-04 ~ 2026-12-05. 지금은 중단한 연구이고, peer review를 거치지 않은 기록이다
 - **범위:** 모든 결과는 simulation, state observation 기준이다
+- **사용 자원:** RunPod에서 GPU 한 장짜리 pod를 합쳐서 약 125시간, 32 vCPU CPU pod를 약 35시간 빌려 썼다. GPU 시간 중 약 85시간은 transformer 재학습 12건에 썼고, NVIDIA H100 80GB pod 9대와 B200 pod 3대에서 돌렸다. 나머지 작은 실험들은 RTX 4090, RTX 5090, H100 등에서 짧게 돌렸고, CPU pod는 주로 simulator rollout에 썼다
 
 </aside>
 

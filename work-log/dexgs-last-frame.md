@@ -22,7 +22,7 @@ permalink: /work-log/dexgs-last-frame/
 - **Paper examined**　[DexGS: Learning Dynamic Dexterous Grasping via Large-Scale Reverse Trajectory Pre-Training](https://arxiv.org/abs/2612.18062v1) (Zhao et al., 2026, arXiv v1)
 - **Paper brief**　[My write-up in Papers](/paper/p/2612.18062/) covers reverse trajectory synthesis and the experiments with DexGS pretraining and RealDex fine-tuning.
 - **Released code**　I used the authors’ [wmtlab/DexGS](https://github.com/wmtlab/DexGS/tree/2549bec13f43956063550eb6a257aa259d9b92c1) and [released trajectories](https://huggingface.co/datasets/fffffq00/DexGS/tree/fe3e53b2297b1647d52021892ea99abdaf74f01c).
-- **Period**　2026-12-14. This is a one-day personal research log. It has not been peer reviewed.
+- **Period**　Started 2026-12-14. I update this personal research log as I test each finding. It has not been peer reviewed.
 - **Scope**　I inspected public joint states, trained small linear predictors and ran my own MuJoCo contact tests. I did not retrain MotionNet or test a physical robot.
 - **Compute**　One local Mac mini M4 32GB. I limited numerical libraries to one CPU thread and ran the simulations sequentially at low priority. I used no GPU or paid cloud compute.
 
@@ -37,6 +37,8 @@ I brought the fingertips of a hand holding a model phone closer to their targets
 I came across this example while checking the last frame of a DexGS grasp in forward time. Across 53 sampled objects, **0.067% of saved states** exceeded a published joint limit by more than 5°. Counting each grasp just once put that figure at **8.94%**.
 
 I tested 515 affected grasps on 22 other objects. With the hand fixed, **67** passed my overlap and drift checks after clipping the joints, **42** after restoring fingertip positions, and **163** after adjusting contacts on individual fingers. The gain for contact adjustment over clipping shrank from **18.64 to 3.88 percentage points** when I let the joints yield under load. These counts do not measure robot grasp success.
+
+I tried a smaller correction. **53 out of 440** passed both before and after. Seven grasps dropped out and seven others took their place. I went back to the force readings on the 46 that held both times.
 
 </aside>
 
@@ -229,7 +231,34 @@ Using only contacts at zero gap or overlap, **160** passed after clipping, **108
 
 Two findings stood up to the checks here. I traced the need to **audit the endpoint once per grasp** in reversed data all the way back to the seed file. I also found a case for measuring **fingertip error, retention under load and the forces involved** separately. What surprised me most was that the adjusted predictions passed one fewer trial out of 440 yet passed 26 more trials with the 10 N criterion.
 
-A broader claim needs another trajectory dataset and hand model, predictions from a full policy and measured forces. On new objects, I would want to match object drift and ask whether contact forces still fall throughout the lift. Further tuning on the same example meshes with the same contact model cannot answer that question. This is where I ended the study.
+A broader claim needs another trajectory dataset and hand model, predictions from a full policy and measured forces. On new objects, I would want to match object drift and ask whether contact forces still fall throughout the lift. Further tuning on the same example meshes with the same contact model cannot answer that question.
+
+## **Can the same grasps survive with less force?**
+
+On December 14 I went back to the 440 predictions. With the full correction, the pass count had barely moved, from 53 to 52. Only **18 of the original 53 grasps** still passed. I wanted to know whether I could make those same fingers press less without letting the object go.
+
+I kept the predictor and the controller fixed. I applied a quarter of the calculated change to each joint target and to the translation of the base of the hand. The quarter refers to a change in pose. I gave the controller no target force.
+
+I also changed when I measured force. In the earlier table I took one reading just before removing the support. This time, every 2 ms from release through 200 ms, I summed the contact force vectors on each hand link. I took the largest magnitude across links, times and the six loading directions. A small value can simply mean the hand let go. I therefore compared peaks on matching grasp IDs that passed under both commands, and counted every loss separately.
+
+| Sample | Passes before → after | Kept / lost / gained | Lower peak among kept | Median peak among kept |
+| --- | ---: | ---: | ---: | ---: |
+| Original 440 | 53 → 53 | 46 / 7 / 7 | 39 of 46 | 17.19 → 14.58 N |
+| Additional 440 | 72 → 82 | 62 / 10 / 20 | 54 of 62 | 19.21 → 16.41 N |
+
+The second sample used the same 22 objects. I excluded every grasp ID used in the earlier physics tests and took 20 per object in hash order, all within 1° of the joint limits. I kept the quarter correction unchanged. The change in pass rate was 0.00 percentage points in the first sample and +2.27 in the second. Resampling whole objects gave descriptive 95% intervals of −1.82 to +1.82 and +0.23 to +4.55 points. I had set no equivalence margin.
+
+![Each point compares the same grasp under the baseline and the quarter correction. Green points below the diagonal had a lower peak.](/work-log/images/dexgs_paired_force.png)
+*Subtracting within each retained grasp first, the median change was −1.95 N in the original sample and −2.05 N in the additional sample. The two panels have different sampling rules.*
+{: .figure-caption}
+
+A force ceiling tells another part of the story. Counting all 440 trials in each sample, the number that held the object and stayed within 10 N for the entire load test went from **4 to 10** and **13 to 17**. With just the reading at release the counts were 12 to 18 and 25 to 28. In the first sample the largest peak among passes rose from 44.98 to 54.33 N. A lower median left a reason to look at the worst cases.
+
+### Did the thumb explain the losses?
+
+The phone suggested an obvious explanation. I went through the 17 lost grasps. In 16 the object moved more than 10 mm. In one the hand started more than 3 mm inside the surface. I counted thumb contact if at least one thumb link carried a resultant above 0.05 N at release. Only **2 of the 17** lost that contact. So did **25 of the 108** that continued to pass. This check cannot say what happened to the thumb later in the motion.
+
+In 11 of the 17 losses, the object moved **less** in the first 16 ms with the correction. That led me to ask whether the initial motion was settling or still growing. I used these 880 cases to develop the next comparison. The two paired runs and the replay of the original 18 shared passes took about six minutes on the same Mac mini. The largest of those processes used 245 MiB of resident memory.
 
 <!-- paper:ko -->
 
@@ -238,7 +267,7 @@ A broader claim needs another trajectory dataset and hand model, predictions fro
 - **대상 논문**　[DexGS: Learning Dynamic Dexterous Grasping via Large-Scale Reverse Trajectory Pre-Training](https://arxiv.org/abs/2612.18062v1) (Zhao et al., 2026, arXiv v1)
 - **논문 요약**　역방향 궤적 생성과 DexGS 사전학습 후 RealDex로 미세 조정한 실험은 [Papers에 쓴 글](/paper/p/2612.18062/)에 정리했다.
 - **공개 code**　저자들의 [wmtlab/DexGS](https://github.com/wmtlab/DexGS/tree/2549bec13f43956063550eb6a257aa259d9b92c1)와 [공개 궤적 데이터](https://huggingface.co/datasets/fffffq00/DexGS/tree/fe3e53b2297b1647d52021892ea99abdaf74f01c)를 사용했다.
-- **기간**　2026-12-14 하루 동안 진행했다. 동료 평가를 거치기 전의 개인 연구 기록이다.
+- **기간**　2026-12-14에 시작해 후속 실험을 검증할 때마다 이 글에 기록을 더한다. 동료 평가를 거치기 전의 개인 연구 기록이다.
 - **범위**　공개 관절각 분석, 소규모 선형 예측 실험, 별도로 구현한 MuJoCo 접촉 실험까지 진행했다. 원 논문의 MotionNet 재학습과 실물 로봇 검증은 진행하지 않았다.
 - **사용 자원**　로컬 Mac mini M4 32GB 한 대에서 CPU로 계산했다. 수치 연산은 한 스레드로 제한하고 시뮬레이션은 낮은 우선순위로 한 건씩 돌렸다. GPU와 유료 클라우드는 사용하지 않았다.
 
@@ -253,6 +282,8 @@ A broader claim needs another trajectory dataset and hand model, predictions fro
 이 실험은 DexGS에서 시간을 뒤집었을 때 마지막에 오는 한 프레임을 살펴보다가 시작했다. 별도로 뽑은 물체 53개에서 공개 관절 한계를 5° 넘게 벗어난 자세는 저장 상태 전체의 **0.067%**였다. 같은 파지를 한 번씩만 세면 **8.94%**였다.
 
 한계를 넘긴 파지 515개를 다른 물체 22개에서 따로 검증했다. 손을 고정한 채 관통 깊이와 물체 이동을 함께 검사하니, 관절각만 잘랐을 때 **67개**, 손끝 위치를 복원했을 때 **42개**, 손가락별 접촉을 보정했을 때 **163개**가 통과했다. 관절이 힘에 밀리도록 바꾸면 관절각 자르기 대비 접촉 보정의 이득은 **+18.64%p에서 +3.88%p로** 줄었다. 이 수치는 실물 파지 성공률로 해석할 수 없다.
+
+보정량을 줄이자 보정 전후 모두 **440개 중 53개**가 통과했다. 원래 되던 파지 7개를 잃고 다른 7개가 새로 통과했다. 두 번 다 물체를 붙든 46개를 골라 힘이 어떻게 달라졌는지 확인했다.
 
 </aside>
 
@@ -445,4 +476,31 @@ A broader claim needs another trajectory dataset and hand model, predictions fro
 
 이번에 남은 것은 두 가지다. 역방향으로 만든 데이터를 볼 때 **마지막 자세를 고유 파지 단위로 검사할 이유**를 실제 초기값까지 거슬러 확인했다. 그리고 **손끝 오차, 하중을 버티는 정도, 그때 필요한 힘**을 따로 측정해야 하는 사례를 찾았다. 내 예상과 가장 달랐던 결과는 보정한 예측이 총 440개 중 한 개를 덜 붙들면서도, 10N 조건에서는 26개를 더 통과시켰다는 점이다.
 
-독립된 연구 주장으로 발전시키려면 다른 궤적 데이터와 손 모델에서 같은 비교를 하고, 실제 정책의 예측과 실측 힘을 함께 봐야 한다. 특히 새로운 물체에서 물체 이동을 같은 수준으로 맞춘 뒤 들어 올리는 동안의 접촉력까지 줄어드는지 확인하고 싶다. 여기서 쓴 예제 메시와 같은 접촉 모델을 반복해서 조정하는 것으로는 이 질문에 답하기 어렵다. 이번 기록은 이 지점에서 마친다.
+독립된 연구 주장으로 발전시키려면 다른 궤적 데이터와 손 모델에서 같은 비교를 하고, 실제 정책의 예측과 실측 힘을 함께 봐야 한다. 특히 새로운 물체에서 물체 이동을 같은 수준으로 맞춘 뒤 들어 올리는 동안의 접촉력까지 줄어드는지 확인하고 싶다. 여기서 쓴 예제 메시와 같은 접촉 모델을 반복해서 조정하는 것으로는 이 질문에 답하기 어렵다.
+
+## **같은 파지를 더 적은 힘으로 유지할 수 있을까**
+
+12월 14일, 앞에서 쓴 예측 440개를 다시 열었다. 보정량을 전부 적용하면 통과 수는 53개에서 52개로 한 개만 줄었다. 그런데 **처음 통과했던 53개 중 다시 통과한 파지는 18개**였다. 내가 알고 싶은 건 같은 물체를 같은 자세로 쥐던 손이 힘을 조금 빼도 버틸 수 있느냐는 것이었다.
+
+예측 모델과 제어기는 그대로 뒀다. 접촉 보정으로 계산한 손가락 관절각 변화와 손 기준점 이동량을 각각 4분의 1만 적용했다. 여기서 25%는 자세를 얼마나 바꿨는지를 뜻한다. 제어기에 목표 힘을 따로 주지는 않았다.
+
+힘을 재는 시점도 바꿨다. 앞의 표에서는 물체의 지지를 풀기 직전에 한 번만 쟀다. 이번에는 지지를 푼 순간부터 200ms까지 2ms마다 손의 각 링크에 걸린 접촉력 벡터를 합했다. 여섯 하중 방향과 모든 시점, 모든 링크를 통틀어 이 합력의 크기가 가장 클 때를 찾았다. 물체를 놓쳐도 힘은 작아질 수 있다. 그래서 보정 전후 모두 통과한 같은 파지끼리 최대 힘을 비교하고, 탈락한 파지는 따로 셌다.
+
+| 표본 | 보정 전 → 후 통과 | 유지 / 탈락 / 새로 통과 | 유지한 파지 중 최대 힘 감소 | 유지한 파지의 최대 힘 중앙값 |
+| --- | ---: | ---: | ---: | ---: |
+| 기존 440개 | 53 → 53 | 46 / 7 / 7 | 46개 중 39개 | 17.19 → 14.58 N |
+| 추가 440개 | 72 → 82 | 62 / 10 / 20 | 62개 중 54개 | 19.21 → 16.41 N |
+
+추가 표본에는 같은 물체 22개를 썼다. 앞선 물리 실험에 쓰인 파지 번호를 모두 제외하고, 관절 한계 초과가 1° 이내인 파지 중 물체마다 해시 순서로 20개씩 골랐다. 보정 비율은 25%로 유지했다. 통과율 변화는 기존 표본에서 0.00%p, 추가 표본에서 +2.27%p였다. 물체 단위로 복원 추출한 95% 구간은 각각 −1.82~+1.82%p, +0.23~+4.55%p였다. 동등하다고 볼 허용 폭을 미리 정하지 않았으므로 두 구간은 참고치로 남긴다.
+
+![같은 파지의 보정 전후 최대 접촉력을 비교한 산점도. 대각선 아래 초록색 점은 최대 힘이 줄어든 파지다.](/work-log/images/dexgs_paired_force.png)
+*유지한 파지마다 보정 후 최대 힘에서 보정 전 값을 먼저 빼고 중앙값을 구하면 기존 표본은 −1.95 N, 추가 표본은 −2.05 N이다. 두 표본은 파지를 고른 조건이 다르다.*
+{: .figure-caption}
+
+이번에는 각 표본 440개 전부를 분모에 넣었다. 물체를 붙들면서 하중 시험 내내 10N을 넘지 않은 파지는 각각 **4개에서 10개**, **13개에서 17개**로 늘었다. 지지를 풀기 직전 한 번만 쟀을 때는 12개에서 18개, 25개에서 28개였다. 기존 표본에서 통과한 파지 중 가장 큰 힘은 오히려 44.98N에서 54.33N으로 올랐다. 중앙값이 내려가도 가장 세게 누르는 사례를 따로 봐야 하는 이유다.
+
+### 엄지 접촉을 잃어서 놓쳤을까
+
+휴대전화가 미끄러졌던 장면이 떠올랐다. 보정 후 탈락한 파지 17개를 열어 보니 16개는 물체가 10mm 넘게 이동했고 한 개는 처음부터 관통 깊이가 3mm를 넘었다. 지지를 풀 때 엄지 링크 하나라도 합력이 0.05N을 넘으면 엄지가 닿아 있다고 봤다. 탈락한 17개 중 보정 후 이 접촉을 잃은 경우는 **2개**였다. 계속 통과한 108개 중에서도 **25개**가 같은 변화를 보였다. 이 판정으로는 이후 엄지가 언제 떨어졌는지까지 알 수 없다.
+
+탈락한 17개 중 11개는 처음 16ms 동안 오히려 보정 후에 **덜 움직였다**. 처음에 조금 밀리다 멈추는 경우와 계속 미끄러지는 경우를 어떻게 나눌지 궁금해졌다. 이 880개는 다음 비교 방법을 개발하는 데 썼다. 두 표본의 보정 전후 실험과 앞서 공통으로 통과한 18쌍의 재측정에는 같은 맥미니에서 약 6분이 걸렸다. 이때 단일 프로세스의 최대 상주 메모리는 약 245MiB였다.

@@ -1,0 +1,448 @@
+---
+layout: bilingual-post
+title: "DexGS and the Last Frame of a Grasp"
+title_ko: "DexGS에서 물체를 쥐는 마지막 한 프레임"
+nav_exclude: true
+section: work-log
+date: 2026-12-14
+tags:
+  - Korean
+  - English
+  - Personal Research
+language: en
+summary: "I checked where joint limits were exceeded in DexGS and why bringing a fingertip closer to its target could make a phone slip."
+summary_ko: "DexGS에서 관절 한계를 넘긴 순간을 추적하고, 손끝을 목표에 더 가깝게 옮겼을 때 휴대전화가 미끄러진 이유를 살펴봤다."
+comments: true
+comment_id: "work-log-dexgs-last-frame"
+permalink: /work-log/dexgs-last-frame/
+---
+
+<aside class="series-preface" markdown="1">
+
+- **Paper examined**　[DexGS: Learning Dynamic Dexterous Grasping via Large-Scale Reverse Trajectory Pre-Training](https://arxiv.org/abs/2612.18062v1) (Zhao et al., 2026, arXiv v1)
+- **Paper brief**　[My write-up in Papers](/paper/p/2612.18062/) covers reverse trajectory synthesis and the experiments with DexGS pretraining and RealDex fine-tuning.
+- **Released code**　I used the authors’ [wmtlab/DexGS](https://github.com/wmtlab/DexGS/tree/2549bec13f43956063550eb6a257aa259d9b92c1) and [released trajectories](https://huggingface.co/datasets/fffffq00/DexGS/tree/fe3e53b2297b1647d52021892ea99abdaf74f01c).
+- **Period**　2026-12-14. This is a one-day personal research log. It has not been peer reviewed.
+- **Scope**　I inspected public joint states, trained small linear predictors and ran my own MuJoCo contact tests. I did not retrain MotionNet or test a physical robot.
+- **Compute**　One local Mac mini M4 32GB. I limited numerical libraries to one CPU thread and ran the simulations sequentially at low priority. I used no GPU or paid cloud compute.
+
+</aside>
+
+## **Key Takeaways**
+
+<aside class="content-summary" markdown="1">
+
+I brought the fingertips of a hand holding a model phone closer to their targets. The error fell from **3.44 mm to 0.01 mm**. The middle link of the thumb lost contact, and the phone drifted **121.10 mm** instead of **0.38 mm**.
+
+I came across this example while checking the last frame of a DexGS grasp in forward time. Across 53 sampled objects, **0.067% of saved states** exceeded a published joint limit by more than 5°. Counting each grasp just once put that figure at **8.94%**.
+
+I tested 515 affected grasps on 22 other objects. With the hand fixed, **67** passed my overlap and drift checks after clipping the joints, **42** after restoring fingertip positions, and **163** after adjusting contacts on individual fingers. The gain for contact adjustment over clipping shrank from **18.64 to 3.88 percentage points** when I let the joints yield under load. These counts do not measure robot grasp success.
+
+</aside>
+
+## **Why check the last pose separately?**
+
+Start with a hand already holding an object. Open the fingers and move the hand away several times along different paths. Play those motions backward and the hand approaches from several directions, ending in the same grasp every time. That is the idea behind the Reverse Trajectory Strategy in DexGS. It gives the hand many ways to approach an object. It also reuses the same grasp.
+
+One result in the [discussion of Table III on page 5](https://arxiv.org/pdf/2612.18062v1#page=5) caught my attention. For retained trajectories on unseen RealDex objects, the authors measured the fraction of joints within 5% of their limits in each frame, then averaged over frames. They called this the Extreme Joint Proximity Rate (EJPR). It was 67.9% for the forward policy and 23.3% for the reverse policy.
+
+I wanted to know what happened at the instant the hand closed. Suppose a joint stayed in range for 130 frames and crossed its limit only in the last one. How visible would that be in a trajectory average? On [page 7](https://arxiv.org/pdf/2612.18062v1#page=7), the authors describe repeating the final pose to teach the model to stop. That gives this one frame a distinct role in training.
+
+I checked whether **any of 24 joints was more than 5° outside its published range**. I chose five degrees as an absolute tolerance. The 5% in EJPR measures proximity relative to a joint’s range. My sample also comes from the released DexGS trajectories, while the paper uses RealDex evaluation objects for Table III. My test cannot establish which policy would win that comparison.
+
+## **How many times should one grasp count?**
+
+### Getting the order right
+
+In the [released file format](https://huggingface.co/datasets/fffffq00/DexGS/blob/fe3e53b2297b1647d52021892ea99abdaf74f01c/README.md), the first row of `qpos` is the last grasp pose in forward time. The separate `final_qpos` is at the far end of the retreat. I counted both arrays. For each joint, I measured the angular distance outside its allowed interval, assigning zero inside the interval. I took the largest distance in each state and converted it to degrees.
+
+My first three objects were a bottle, a bowl and a phone. Of 658 grasps, 88 crossed the 5° threshold. I left all three objects out of the next two sets.
+
+- **53 objects for the joint audit.** I took one object from each of the 53 compressed archives. After excluding the demo meshes and two categories selected in advance, I chose the file with the smallest SHA-256 hash of its path in each archive. Objects in the full release did not have equal sampling probabilities.
+- **30 objects for contact tests.** For these I could match the released trajectories to both collision meshes and seed grasps in the authors’ repository. I sorted them by path hash. I used the first eight to develop the method and recorded the comparisons and code hashes before evaluating the other 22.
+
+![Across 53 objects all exceedances occurred at the grasp endpoint. The percentages change when counting states, paths and unique grasps.](/work-log/images/dexgs_endpoint.png)
+*The plot shows the last seven steps. I checked every earlier state as well. On the right, the second line counts each approach once. The third counts each grasp once within its object.*
+{: .figure-caption}
+
+I checked 6,877,026 states from 51,792 paths on those 53 objects. **All 4,574 exceedances occurred at the grasp endpoint.** Collapsing paths with the same object and `grasp_idx` left 1,167 affected grasps out of 13,058. The count was 2,327 above 1° and 523 above 10°.
+
+| Objects | Paths | Unique grasps | Grasps exceeding 5° | Earlier states exceeding 5° |
+|---|---:|---:|---:|---:|
+| 53 for the audit | 51,792 | 13,058 | 1,167 (8.94%) | 0 |
+| 8 for development | 7,573 | 1,915 | 166 (8.67%) | 0 |
+| 22 held out | 22,171 | 5,574 | 515 (9.24%) | 0 |
+
+### The values were there before the reverse policy moved
+
+I reordered the joints in the [released seed file](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/demo/dexgraspnet_shadow_demo.pt) using the authors’ [initialization code](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/src/tasks/reverse_grasp.py#L87-L102) and looked up the limits by name in the [URDF](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/assets/shadowhand/shadowhand.urdf). For **all 7,489 unique grasps** on those 30 objects, all 24 angles matched the first saved row exactly. This included all 681 grasps over the threshold. In 393 of them, the largest excess was below the lower limit of `rh_THJ1`, the thumb’s distal joint.
+
+[Pages 3 and 4](https://arxiv.org/pdf/2612.18062v1#page=3) describe a penalty for exceeding joint limits and a force filter. The timing matters. The [recorder](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/src/rollout/env.py#L152-L168) saves joint angles **before** the action and contact forces **after** it in the same row. The first force entry alone cannot tell us the load in the initial pose.
+
+This traces the values to the released seeds. I cannot separate a possible effect of the original [DexGraspNet](https://arxiv.org/abs/2210.02697) optimization from conversion between hand models. The authors also clip commands to the joint limits in their hardware controller, as shown in [Equation 4 on page 6](https://arxiv.org/pdf/2612.18062v1#page=6).
+
+## **What happens when a model learns the last pose repeatedly?**
+
+I expected repetition to amplify the effect of a single out-of-range target. To test that cheaply, I took the last 16 observations before each grasp on every path in the 53-object set. I trained a linear predictor of the change in the 22 finger joints eight steps ahead. Its inputs were the current angles and their change over the previous step. I clipped the observed angles to the joint limits in every condition. The model saw neither the object nor the wrist pose.
+
+Suppose the hand will finish its grasp one step from now. What should the eighth prediction target be? I could keep repeating the last pose, or mask out that example for the eighth prediction because I had only one step of future observations. I tried each option with both raw and clipped targets, giving four models.
+
+![Predictions exceeding joint limits and fingertip error after clipping, by time to grasp for 5,574 held-out grasps.](/work-log/images/dexgs_student.png)
+*Left, the number of predictions more than 5° out of range before clipping the output, for the two models trained with repetition. Right, the median error after clipping the output, for the two models trained on clipped targets. I used the largest of the five fingertip distances to the clipped endpoint for each grasp.*
+{: .figure-caption}
+
+I had selected **eight steps to go** as the primary comparison. With repetition, clipping the training targets reduced the count of out-of-range predictions from 25 to 19 out of 5,574. Median fingertip error was almost unchanged at 16.51 and 16.50 mm. I expected a bigger effect.
+
+With **one step to go**, the same change brought the count down from 739 to 347. Yet after clipping the outputs, the errors were 10.02 and 9.95 mm. The raw predictions could change substantially in how often they crossed the limit while the usable fingertip positions barely changed.
+
+Removing the repeated targets had its own cost. With clipped supervision, masking improved the error eight steps out from 16.50 to 12.72 mm. One step out, it got worse, from 9.95 to 45.84 mm. The masked model never saw those late inputs during training and had fewer examples overall. This diagnostic cannot tell us what happens to MotionNet or the original stopping rule.
+
+## **Does bringing the fingertips back restore the grasp?**
+
+### Choosing what to restore
+
+If a joint would have to move past its limit to reach the target, I can stop it at the limit and move the other joints to put the fingertips back. This inverse kinematics (IK) correction looked promising on the first three objects. I wanted a second measurement of what the hand could hold.
+
+I scaled the [authors’ convex object parts](https://github.com/wmtlab/DexGS/tree/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/demo/meshdata) using the scale of each grasp. I built the hand from the published Shadow Hand collision shapes. In MuJoCo 4.1.0 I fixed the hand and let the object move freely. I started the object from rest six times, applying gravity along each positive and negative coordinate axis in turn. I counted a pass only when both conditions held.
+
+1. The deepest initial overlap of any hand and object collision shapes was **at most 3 mm**.
+2. In all six runs, the object frame origin was **within 10 mm** of its starting point **after 0.2 seconds**.
+
+The first test penalizes grasps that drive the fingers deep into the object. The second catches apparent contact that slips under load. I chose both thresholds for this study. The [SAPIEN evaluation on pages 5 and 6](https://arxiv.org/pdf/2612.18062v1#page=5) uses different physics, hand control and penetration criteria.
+
+### A surprise on 166 development grasps
+
+Clipping alone gave a median fingertip error of 5.64 mm and 20 passes. Fingertip IK reduced the error to 1.13 mm and the pass count fell to 10. Adding tip orientation brought it back to 19. Letting the object settle for 24 milliseconds with gravity off, then moving the hand to match the resulting relative pose, gave 22.
+
+I changed what the solver tried to match. For each finger I looked within 10 mm of the object for the closest point or the deepest overlap. A middle link could qualify just as well as the fingertip. I adjusted the joints and translated the hand to move each selected surface slightly into the object while relieving excessive overlap elsewhere.
+
+In this soft contact model, a little overlap can generate a reaction force. With target overlaps of 0, 1 and 2 mm, the counts were 2, 41 and 40. I chose **1 mm** for the held-out comparison. This is a simulation parameter. It provides no calibrated distance or force target for a physical hand.
+
+### How the thumb lost a phone
+
+![The same cross-section through a thumb middle link and the phone. Clipping leaves 0.40 mm overlap, fingertip IK opens a 0.93 mm gap, and contact adjustment restores a 1.00 mm overlap.](/work-log/images/dexgs_thumb.png)
+*I chose this example after seeing the results. The slices cut through the thumb’s middle collision shape and the phone edge in the same plane for grasp 37 of `core-cellphone-30ef…`. The numbers give the nearest surface gap or overlap measured in 3D.*
+{: .figure-caption}
+
+The distal thumb joint was bent to about −22.2°. Stopping it at the published lower bound of −15° left a fingertip error of 3.44 mm and about 0.40 mm of overlap between the middle link and the phone edge. Moving other thumb joints to put the fingertip within 0.01 mm of its target opened a 0.93 mm gap at that edge. Four fingers in contact became three. The worst final displacement across the six directions went from 0.38 to 121.10 mm.
+
+Adjusting contacts gave the largest fingertip error of the three, 4.64 mm, but only 1.01 mm of drift. All three poses failed a separate check on reaching them within 50 milliseconds of the previous pose. The cross-section illustrates what happens at the target itself.
+
+## **Results on 22 held-out objects**
+
+I tested the same corrections on the 515 grasps over the threshold out of 5,574 unique grasps. When several paths reached one grasp, I used the lowest surviving rollout ID. Here the reference is the fingertip positions in the **raw grasp**, whereas the linear prediction experiment used the clipped grasp. Every pass count is out of 515.
+
+| Target pose | Median tip error | Overlap pass | Drift pass | Both |
+|---|---:|---:|---:|---:|
+| Stop one frame early | 15.12 mm | 317 | 29 | 8 |
+| Joint clipping | 5.82 mm | 283 | 116 | 67 |
+| Fingertip IK | 1.18 mm | 309 | 83 | 42 |
+| Tip position and orientation IK | 3.05 mm | 293 | 109 | 59 |
+| Add 0.04 rad of flexion | 7.44 mm | 13 | 137 | 4 |
+| Target 0 mm of overlap | 7.50 mm | 390 | 55 | 28 |
+| Target 1 mm, hand base fixed | 8.34 mm | 348 | 175 | 136 |
+| **Target 1 mm** | **7.94 mm** | **390** | **198** | **163** |
+| Target 2 mm | 8.82 mm | 383 | 208 | 169 |
+
+Fingertip IK reduced the fingertip error in **508 of 515** cases. Yet it lost thumb contact in 143 cases where clipping had kept it, and gained it in none. Of the 30 grasps that passed after clipping and failed after IK, 26 lost thumb contact. Other contacts could change too, so this does not isolate the thumb as the sole cause.
+
+The 1 mm correction **gained 97 passes and lost one**. The pass rate rose from 13.01% to 31.65%, a gain of **18.64 percentage points**. I resampled the 22 objects with replacement 10,000 times, keeping methods paired on the same grasps. The 95% percentile interval for the gain was +14.35 to +23.14 points. Giving each object equal weight gave a mean gain of 17.46 points. Twenty objects improved and two tied. These intervals reflect variation among the selected objects.
+
+The largest count in this table is 169 at 2 mm. Tightening the overlap limit to 2 mm reverses the order, with 151 passes for the 1 mm target and 84 for the 2 mm target. I kept the original 1 mm choice. It beat clipping under all nine combinations of overlap limits of 2, 3 and 5 mm and drift limits of 5, 10 and 20 mm.
+
+## **Where does the result hold up?**
+
+### The ranking changes when the fingers yield
+
+A perfectly fixed hand can support an object with a small overlap. I built a second model in which 22 finger joints could yield under load. The hand base and the wrist joints stayed fixed. I reset the object pose and velocity at each step while ramping from the previous finger angles to the target over 50 milliseconds, then waited another 150 milliseconds. I released the object and applied its mass times gravitational acceleration in six directions, one run per direction. I measured overlap just before release and drift 0.2 seconds later.
+
+| Method | Fixed hand | Joint servos | Servos with a per-link force limit |
+|---|---:|---:|---:|
+| Joint clipping | 67 | 24 | 19 |
+| Fingertip IK | 42 | 14 | 11 |
+| Curl by 0.04 rad | 4 | 55 | 22 |
+| Curl by 0.08 rad | 2 | 51 | 6 |
+| **Target 1 mm** | **163** | **44** | **38** |
+| Target 2 mm | 169 | 80 | 53 |
+| Velocity extrapolation | 0 | 40 | 0 |
+
+The gain over clipping for the 1 mm adjustment fell from 18.64 to **3.88 percentage points**. The object-level 95% interval was +1.67 to +6.12 points. Simply curling the fingers by another 0.04 rad gave 55 passes, beating the 44 for the 1 mm adjustment. The ranking reversed when I also required the magnitude of the summed contact force on each link to stay at or below 10 N just before release. The counts were then 22 and 38. This checks a single instant. The authors screen forces across the trajectory.
+
+![Pass counts for the same grasps with a fixed hand, joint servos and an additional force limit.](/work-log/images/dexgs_load.png)
+*A grasp that holds with fixed links can loosen when the joints yield. Curling all the fingers further can help retention at the cost of greater contact forces.*
+{: .figure-caption}
+
+For extrapolation, I adapted [Equations 2–4 on page 6](https://arxiv.org/pdf/2612.18062v1#page=6). I took five increments preceding the endpoint, multiplied the mean absolute increment of each joint by its majority sign and by eight, added that to the clipped target, and clipped again. The released sequence runs at 20 Hz. The authors command their hardware at 5 Hz and use a detected plateau and the preceding model prediction chunk. Applying this formula directly to recorded states changes the inputs and the timing. In their [hardware experiment](https://arxiv.org/pdf/2612.18062v1#page=7), the authors report 2 successes in 15 attempts with extrapolation off and 11 in 15 with a horizon of eight.
+
+### The improvement was larger on grasps already close to the allowed range
+
+The most informative control was a second group of 515 grasps with an excess of 1° or less. I drew as many of these at random on each object as it had grasps over the 5° threshold. With the hand fixed, **226** passed after clipping and **352** after the 1 mm adjustment. The gain of 24.47 points exceeded the gain in the group over 5°.
+
+That changed my interpretation. The correction also helped grasps that barely crossed a limit or stayed within range. **The presence of out-of-range seeds and the benefit of adjusting contacts need separate explanations.** I matched counts per object but did not match grasp direction or object scale. The difference in baseline pass rates cannot isolate the causal effect of crossing a joint limit either.
+
+### Lower friction and time to reach the last pose
+
+When I reduced friction from 0.8 to 0.4, the fixed-hand pass counts for the affected grasps fell to 30 for clipping, 21 for fingertip IK and 82 for contact adjustment. The gain over clipping was 10.10 points.
+
+I also divided the required travel of each joint by its URDF speed limit and took the longest time. Requiring this lower bound to fit within 50 milliseconds, along with both contact checks, left 64 passes for clipping, 36 for IK and 139 for contact adjustment. This leaves out base motion and acceleration. The authors’ [simulator settings](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/src/robots/config.py#L68-L93) define different speed limits. This check is relevant when transferring targets to another controller.
+
+## **Does it help on predicted poses?**
+
+So far I had known the joint angles the hand was meant to reach. In use, a model predicts them. I added two experiments after the primary evaluation. Both are exploratory and were designed with the earlier results in view.
+
+First I fed the linear predictions to the hand with joint servos. I chose the one-step-to-go setting, where the label effect had been largest. On each of the 22 objects I took ten grasps over by more than 5° and ten within 1° of the allowed interval. The former were a subset of the earlier cases. The latter were separate from the earlier contact control. I predicted only finger angles and supplied the true target base position and orientation. The object shape and scale were known. This leaves approach planning and perception outside the test.
+
+| Source of finger angles | More than 5°, 220 | ≤1° group, 220 | Both groups, 440 | Also within 10 N |
+|---|---:|---:|---:|---:|
+| Keep previous angles | 2 | 0 | 2 | 2 |
+| Raw training targets, clip output | 18 | 32 | 50 | 10 |
+| Clipped training targets, clip output | 19 | 34 | **53** | **12** |
+| Add 0.04 rad of flexion to that prediction | 18 | 28 | 46 | 6 |
+| Add the 1 mm contact adjustment to that prediction | 25 | 27 | **52** | **38** |
+
+Counting only overlap and drift gave **53 passes before adjustment and 52 after**. There were 34 gains and 35 losses, a change of −0.23 percentage points with an object-level 95% interval of −4.55 to +4.32. The improvement I saw on known targets did not carry over to the predictions on this measure.
+
+Adding a 10 N limit per link gave **12 passes before and 38 after**. There were 34 gains and eight losses, a change of +5.91 points with a 95% interval of +3.18 to +9.09. The gap narrowed to 35 versus 46 at 20 N. At 50 N the counts were 53 and 49.
+
+![Counts of predicted poses passing both tests and a range of per-link force limits, with and without contact adjustment.](/work-log/images/dexgs_predictions.png)
+*I rescored the same predictions. I had chosen 10 N earlier with the authors’ filter in mind. These runs cannot establish a safe force limit for a particular object or a physical hand.*
+{: .figure-caption}
+
+This was the comparison that changed what I would measure next. The same adjustment looks different when the aim is to hold the object with limited force. On a physical hand I would record **how much force each finger carries throughout the lift** alongside whether the lift succeeds.
+
+### Can the contacts balance the load without simulating motion?
+
+For the second exploratory check I returned to the 515 known grasp targets. I used linear programming to ask whether the contacts could supply forces that balance the object’s weight in each of the six directions while producing zero net torque about its center of mass. I approximated each friction cone with eight rays at friction 0.8 and limited the sum of normal forces on each link to 10 N. That constraint differs from the net force check above.
+
+Using only contacts at zero gap or overlap, **160** passed after clipping, **108** after fingertip IK and **237** after the 1 mm adjustment. Optimistically including points up to 1 mm away gave 259, 197 and 291. I applied no penetration cutoff in this calculation. The ordering survived a different force solver, but both tests share the same collision geometry. Finding a possible distribution of forces says little about whether the controller will produce it.
+
+## **Details for interpreting the experiments**
+
+- **Learning and sampling**　I fit only the eighth output using ridge regression on angles in radians, with a penalty of 0.0001 on the weights and an unpenalized intercept. On the 53 training objects, both conditions saw inputs 8 to 16 steps before the end. Only repetition included inputs 1 to 7 steps before the end. For the predicted-pose experiment I took the ten smallest hashes of object ID and grasp number in each group on each object.
+- **Position and contact corrections**　Fingertip IK held the hand base fixed and made eight damped least-squares updates. For the contact adjustment I linearized distance changes along surface normals and solved six times. I added a term to relieve overlaps above 1.8 mm at other points. Each joint stayed within 0.15 rad of the clipped angle. Base translation was limited to 4 mm, with a median of 1.08 mm over the 515 grasps.
+- **Simulation**　I used a 2 ms time step, an assumed density of 800 kg/m³ for each convex object part, a default friction coefficient of 0.8, an elliptic friction cone and MuJoCo `solref="0.008 1"`. The second hand used a position gain of 8 N·m/rad, damping of 0.16 N·m·s/rad and actuator torque limits of ±0.8 N·m. These parameters were not calibrated to hardware. I omitted hand self-collisions, tendon coupling, the arm, the table and tactile feedback. The pass criteria omit object rotation, peak excursion and peak force over the motion.
+- **Uncertainty**　I used seed `261218062` for the object bootstrap and froze the primary comparisons and code at 16:02 Korea time on 2026-12-14. This was a local record without public preregistration. I chose the example after evaluation, and intervals from the additional experiments are descriptive. The 83 HDF5 files totaled about 1.10 GB. The largest peak resident set among the main evaluation processes was about 262 MiB.
+
+## **What can I claim?**
+
+[GraspADMM](https://arxiv.org/abs/2603.13832) addresses geometric constraints and force stability in grasp synthesis. [Unified Grasp Planning](https://arxiv.org/abs/2612.14616) refines grasps around an object for execution by a mounted manipulator. Contact adjustment alone is a weak basis for claiming a new grasp algorithm.
+
+Two findings stood up to the checks here. I traced the need to **audit the endpoint once per grasp** in reversed data all the way back to the seed file. I also found a case for measuring **fingertip error, retention under load and the forces involved** separately. What surprised me most was that the adjusted predictions passed one fewer trial out of 440 yet passed 26 more trials with the 10 N criterion.
+
+A broader claim needs another trajectory dataset and hand model, predictions from a full policy and measured forces. On new objects, I would want to match object drift and ask whether contact forces still fall throughout the lift. Further tuning on the same example meshes with the same contact model cannot answer that question. This is where I ended the study.
+
+<!-- paper:ko -->
+
+<aside class="series-preface" markdown="1">
+
+- **대상 논문**　[DexGS: Learning Dynamic Dexterous Grasping via Large-Scale Reverse Trajectory Pre-Training](https://arxiv.org/abs/2612.18062v1) (Zhao et al., 2026, arXiv v1)
+- **논문 요약**　역방향 궤적 생성과 DexGS 사전학습 후 RealDex로 미세 조정한 실험은 [Papers에 쓴 글](/paper/p/2612.18062/)에 정리했다.
+- **공개 code**　저자들의 [wmtlab/DexGS](https://github.com/wmtlab/DexGS/tree/2549bec13f43956063550eb6a257aa259d9b92c1)와 [공개 궤적 데이터](https://huggingface.co/datasets/fffffq00/DexGS/tree/fe3e53b2297b1647d52021892ea99abdaf74f01c)를 사용했다.
+- **기간**　2026-12-14 하루 동안 진행했다. 동료 평가를 거치기 전의 개인 연구 기록이다.
+- **범위**　공개 관절각 분석, 소규모 선형 예측 실험, 별도로 구현한 MuJoCo 접촉 실험까지 진행했다. 원 논문의 MotionNet 재학습과 실물 로봇 검증은 진행하지 않았다.
+- **사용 자원**　로컬 Mac mini M4 32GB 한 대에서 CPU로 계산했다. 수치 연산은 한 스레드로 제한하고 시뮬레이션은 낮은 우선순위로 한 건씩 돌렸다. GPU와 유료 클라우드는 사용하지 않았다.
+
+</aside>
+
+## **핵심 요약**
+
+<aside class="content-summary" markdown="1">
+
+휴대전화 모형을 쥔 손의 손끝 오차를 **3.44mm에서 0.01mm로** 줄였다. 그러자 엄지 중간 마디가 떨어졌고, 물체가 밀려난 거리는 **0.38mm에서 121.10mm로** 늘었다.
+
+이 실험은 DexGS에서 시간을 뒤집었을 때 마지막에 오는 한 프레임을 살펴보다가 시작했다. 별도로 뽑은 물체 53개에서 공개 관절 한계를 5° 넘게 벗어난 자세는 저장 상태 전체의 **0.067%**였다. 같은 파지를 한 번씩만 세면 **8.94%**였다.
+
+한계를 넘긴 파지 515개를 다른 물체 22개에서 따로 검증했다. 손을 고정한 채 관통 깊이와 물체 이동을 함께 검사하니, 관절각만 잘랐을 때 **67개**, 손끝 위치를 복원했을 때 **42개**, 손가락별 접촉을 보정했을 때 **163개**가 통과했다. 관절이 힘에 밀리도록 바꾸면 관절각 자르기 대비 접촉 보정의 이득은 **+18.64%p에서 +3.88%p로** 줄었다. 이 수치는 실물 파지 성공률로 해석할 수 없다.
+
+</aside>
+
+## **왜 마지막 자세를 따로 봤나**
+
+물체를 성공적으로 잡은 손을 하나 준비한다. 손가락을 펴면서 물체에서 멀어지는 동작을 여러 번 만든다. 이 동작을 거꾸로 재생하면 서로 다른 방향에서 접근해 같은 자세로 물체를 쥐는 궤적이 생긴다. DexGS의 Reverse Trajectory Strategy가 이용하는 아이디어다. 이 방식으로 접근 동작을 다양하게 만들 수 있다. 출발점으로 쓴 파지 자세도 여러 번 재사용된다.
+
+[논문 5쪽의 Table III 설명](https://arxiv.org/pdf/2612.18062v1#page=5)에서 눈에 들어온 수치가 있었다. 저자들은 보지 못한 RealDex 물체에서 필터를 통과한 궤적을 대상으로, 관절 가동 한계에서 5% 이내에 있는 관절의 비율을 프레임마다 구한 뒤 평균했다. 이 지표를 Extreme Joint Proximity Rate(EJPR)라고 부른다. 정방향 정책에서 67.9%, 역방향 정책에서 23.3%였다.
+
+내가 궁금한 것은 한 동작에서 물체를 쥐는 순간이었다. 130프레임 내내 문제가 없다가 마지막 프레임에서만 관절 하나가 한계를 넘으면 전체 평균에는 얼마나 드러날까. [논문 7쪽](https://arxiv.org/pdf/2612.18062v1#page=7)을 보면 물체를 잡고 멈추는 동작을 가르치기 위해 마지막 자세를 반복해서 학습에 쓴다. 이 한 프레임의 쓰임새가 다른 프레임과 달랐다.
+
+그래서 24개 관절 중 하나라도 공개 손 모델의 가동 범위를 **5°보다 많이 벗어났는지**를 쟀다. 여기서 5°는 내가 정한 각도다. EJPR의 5%는 각 관절의 가동 범위에 대한 비율이다. 표본도 원 논문은 RealDex 평가 물체, 이 글은 공개된 DexGS 데이터다. 이 둘을 같은 수치로 비교하거나 Table III의 우열을 뒤집는 근거로 삼을 수 없다.
+
+## **한 번의 파지를 몇 번 세어야 할까**
+
+### 순서를 먼저 확인했다
+
+[데이터 형식](https://huggingface.co/datasets/fffffq00/DexGS/blob/fe3e53b2297b1647d52021892ea99abdaf74f01c/README.md)에 따르면 파일의 첫 행은 손이 이미 물체를 쥔 상태다. `qpos`의 첫 행이 정방향 파지의 마지막 자세이고, `final_qpos`는 손이 물체에서 멀어진 쪽 끝이다. 두 배열을 모두 포함해 상태 수를 셌다. 각 상태에서 관절의 하한보다 작은 양과 상한보다 큰 양 중 가장 큰 값을 도 단위로 바꿨다. 범위 안에 있으면 0이다.
+
+처음에는 병, 그릇, 휴대전화 모형 하나씩을 봤다. 파지 658개 중 88개가 5°를 넘었다. 세 물체를 이후 실험에서 빼고 두 집합을 새로 만들었다.
+
+- **각도 검사에 쓴 53개**는 압축파일 53개에서 하나씩 골랐다. 공개 예제 메시와 겹치거나 사전에 제외한 두 범주에 속하는 파일을 빼고 파일 경로의 SHA-256이 가장 작은 파일을 골랐다. 전체 데이터의 모든 물체가 같은 확률로 뽑힌 표본은 아니다.
+- **접촉 검사에 쓴 30개**는 저자 저장소에 물체의 충돌 형상과 초기 파지 파일이 함께 있는 사례다. 파일 경로 해시 순서로 앞 8개는 방법을 고르는 데 썼다. 뒤 22개는 비교 조건과 코드 해시를 기록한 다음에 열었다.
+
+![53개 물체에서 관절 한계를 5도 넘게 벗어난 상태가 모두 마지막에 몰렸고, 상태와 궤적과 파지의 분모가 달라진다.](/work-log/images/dexgs_endpoint.png)
+*마지막 일곱 시점만 그렸다. 더 앞선 모든 시점도 검사했다. 오른쪽 두 번째 줄은 접근 경로를 각각 한 번, 세 번째 줄은 같은 물체의 같은 파지를 한 번만 세었다.*
+{: .figure-caption}
+
+물체 53개에서 51,792개 경로를 따라 저장된 상태 6,877,026개를 검사했다. 5°를 넘은 4,574개는 **전부 마지막 자세**였다. 접근 경로가 여럿이어도 같은 물체 안에서 `grasp_idx`가 같으면 한 번으로 셌다. 그러면 13,058개 중 1,167개다. 기준을 1°로 낮추면 2,327개, 10°로 올리면 523개였다.
+
+| 표본 | 궤적 수 | 고유 파지 수 | 5° 초과 파지 | 마지막 이외의 5° 초과 상태 |
+|---|---:|---:|---:|---:|
+| 각도 검사 53개 | 51,792 | 13,058 | 1,167 (8.94%) | 0 |
+| 개발 8개 | 7,573 | 1,915 | 166 (8.67%) | 0 |
+| 검증 22개 | 22,171 | 5,574 | 515 (9.24%) | 0 |
+
+### 역방향 정책이 손을 움직이기 전의 값이었다
+
+[저자들의 초기화 코드](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/src/tasks/reverse_grasp.py#L87-L102)가 쓰는 순서대로 [공개 초기 파지 파일](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/demo/dexgraspnet_shadow_demo.pt)의 관절을 재배열했다. [URDF](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/assets/shadowhand/shadowhand.urdf)에서 관절 이름으로 한계를 찾아 연결했다. 30개 물체의 고유 파지 **7,489개 모두**에서 초기 파일의 관절각 24개가 첫 행과 정확히 일치했다. 5°를 넘은 681개도 마찬가지였다. 그중 393개에서 가장 많이 벗어난 관절은 엄지 끝마디 `rh_THJ1`의 하한이었다.
+
+[논문 3~4쪽](https://arxiv.org/pdf/2612.18062v1#page=3)에는 관절 한계를 넘으면 주는 벌점과 힘에 기반한 필터가 있다. 여기서 중요한 것은 저장 시점이다. [기록 코드](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/src/rollout/env.py#L152-L168)는 행동하기 **전**의 관절각과 행동한 **후**의 접촉력을 같은 행에 쓴다. 첫 행의 힘만 읽어서는 최초 파지 자세의 힘을 알 수 없다.
+
+이 대조로 이상이 공개 초기값에 이미 들어 있었다는 데까지는 확인했다. [DexGraspNet](https://arxiv.org/abs/2210.02697)에서 파지를 최적화할 때 생겼는지, 두 손 모델 사이에서 값을 옮길 때 생겼는지는 분리하지 못했다. 실물 배포 단계에서 저자들은 명령을 관절 한계 안으로 자르는 절차도 쓴다. [논문 6쪽 식 (4)](https://arxiv.org/pdf/2612.18062v1#page=6)에 그 과정이 있다.
+
+## **마지막 자세를 반복해 가르치면 어떤 차이가 생길까**
+
+목표가 한 번 잘못 저장되면 반복 학습으로 그 영향이 커질 것 같았다. 이 가설부터 작게 시험했다. 53개 물체의 모든 경로에서 파지 직전 16개 시점을 골라 현재 손가락 관절 22개의 각도와 직전 한 스텝 동안의 각도 변화량을 입력했다. 여덟 스텝 뒤까지 얼마나 움직여야 하는지 선형 회귀로 예측했다. 입력은 항상 관절 한계 안으로 잘랐다. 물체 정보나 손목 자세는 모델에 주지 않았다.
+
+지금부터 한 스텝 뒤에 파지가 끝난다고 해 보자. 여덟 스텝 뒤의 정답을 만드는 방법은 두 가지다. 끝 자세를 계속 반복해 채울 수도 있고, 관측한 미래가 짧으니 이 입력은 여덟 번째 예측의 학습에서 뺄 수도 있다. 두 경우에 각각 원본 정답과 관절 한계 안으로 자른 정답을 써서 모델 네 개를 학습했다.
+
+![검증 파지 5,574개에서 한계 초과 예측 수와 보정 후 손끝 오차를 남은 시간에 따라 비교했다.](/work-log/images/dexgs_student.png)
+*왼쪽은 마지막 자세를 반복한 두 모델에서 출력값을 자르기 전에 센 초과 건수다. 오른쪽은 보정한 정답으로 학습한 두 모델에서 출력을 자른 뒤의 오차다. 기준은 한계 안으로 자른 마지막 자세이며 다섯 손끝 중 가장 멀리 빗나간 거리를 구해 중앙값을 냈다.*
+{: .figure-caption}
+
+미리 주 지표로 정한 **여덟 스텝 전**부터 보면, 마지막 자세를 반복한 모델에서 학습 정답을 보정해도 5,574개 중 한계 초과 예측은 25개에서 19개로만 줄었다. 손끝 오차는 16.51mm와 16.50mm로 거의 같았다. 기대한 만큼 큰 차이는 없었다.
+
+**한 스텝 전**에는 같은 비교에서 한계 초과 예측이 739개에서 347개로 줄었다. 그래도 출력을 자르고 난 손끝 오차는 10.02mm와 9.95mm였다. 정답을 고치면 출력이 한계 밖으로 튀는 빈도는 바뀌어도 실제로 쓸 수 있는 위치는 거의 달라지지 않을 수 있다.
+
+반복 구간을 무조건 빼는 것도 대가가 있었다. 정답을 보정한 조건에서, 여덟 스텝 전 손끝 오차는 16.50mm에서 12.72mm로 줄었지만 한 스텝 전에는 9.95mm에서 45.84mm로 커졌다. 반복 구간을 빼면 종점 직전의 입력 자체를 학습에서 보지 못한다. 두 조건은 유효 표본 수도 다르다. 이 작은 실험으로 원 논문의 MotionNet이나 정지 판정에 같은 효과가 난다고 결론 내릴 수 없다.
+
+## **손끝을 원래 위치로 돌려놓으면 파지도 돌아올까**
+
+### 먼저 정확히 무엇을 복원할지 정했다
+
+관절 한계를 넘어야만 원래 자세를 만들 수 있다면, 관절을 한계에서 멈추고 나머지 관절을 조금 움직여 손끝을 원래 위치에 맞출 수 있다. 이 역기구학(Inverse Kinematics, IK) 보정은 첫 세 물체에서 꽤 좋아 보였다. 그래서 다음에는 손끝 오차와 별개로 물체를 얼마나 잘 붙드는지 보기로 했다.
+
+[저자들이 제공한 물체별 볼록 분해 메시](https://github.com/wmtlab/DexGS/tree/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/demo/meshdata)에 각 파지의 크기 배율을 적용했다. 손은 공개 Shadow Hand의 충돌 형상으로 만들었다. MuJoCo 4.1.0에서 손을 고정하고 물체는 자유롭게 움직이도록 뒀다. 물체를 매번 원위치에 정지시킨 다음 위아래, 좌우, 앞뒤로 중력을 한 방향씩 걸었다. 다음 두 조건을 모두 만족해야 통과로 셌다.
+
+1. 시작할 때 손과 물체의 충돌 형상이 가장 깊이 겹친 곳이 **3mm 이하**여야 한다.
+2. 여섯 번 모두 **0.2초 뒤** 물체 좌표계 원점이 처음 위치에서 **10mm 이내**에 있어야 한다.
+
+첫 조건은 손을 물체 속까지 밀어 넣어 얻은 결과를 걸러낸다. 두 번째는 닿아 있는 것처럼 보여도 하중을 받으면 미끄러지는 경우를 가려낸다. 두 수치는 이 실험에서 정했다. [논문 5~6쪽의 SAPIEN 평가](https://arxiv.org/pdf/2612.18062v1#page=5)와는 물리 엔진, 손 제어 및 관통 기준이 다르다.
+
+### 개발용 166개에서 예상이 빗나갔다
+
+한계에 걸린 관절만 자른 경우 손끝 오차 중앙값이 5.64mm였고 두 검사를 통과한 파지는 20개였다. 손끝 IK로 오차가 1.13mm까지 줄었지만 통과 수는 10개가 됐다. 손끝 방향까지 맞추자 19개로 돌아왔다. 중력 없이 24밀리초 동안 물체가 밀려난 만큼 손의 상대 위치와 방향을 바꾼 경우도 22개에 그쳤다.
+
+그래서 위치를 맞추는 대상을 바꿨다. 각 손가락에서 물체까지 거리가 10mm 이내인 후보 중 가장 가깝거나 가장 깊게 겹치는 한 곳을 찾았다. 손끝 외에 손가락 중간 마디도 후보가 된다. 이 부위의 표면을 물체 쪽으로 조금 밀어 넣고, 다른 부위가 지나치게 파고들면 그 깊이를 줄이는 방향으로 관절과 손 전체의 위치를 함께 조정했다.
+
+시뮬레이터의 부드러운 접촉 모델에서는 두 형상이 조금 겹칠 때 반력이 생긴다. 그 겹침의 목표를 0mm, 1mm, 2mm로 바꾸자 각각 2개, 41개, 40개가 통과했다. 검증에는 **1mm**를 선택했다. 이 값이 실물 손을 움직일 거리나 안전한 힘을 뜻하지는 않는다.
+
+### 휴대전화 모형을 쥔 엄지에서 무슨 일이 일어났나
+
+![휴대전화 모형과 엄지 중간 마디의 같은 단면이다. 관절을 자르면 0.40mm 겹치고 손끝을 맞추면 0.93mm 떨어지며 접촉을 보정하면 1.00mm 겹친다.](/work-log/images/dexgs_thumb.png)
+*검증 결과를 본 뒤 고른 예시다. `core-cellphone-30ef…`의 37번 파지에서 엄지 중간 마디의 충돌 형상과 전화기 모서리를 같은 평면으로 잘랐다. 수치는 3차원에서 구한 두 표면 사이의 최단 거리 또는 겹침 깊이다.*
+{: .figure-caption}
+
+엄지 끝 관절이 약 −22.2°까지 꺾여 있었다. 공개 모델의 하한인 −15°에서 멈추면 손끝이 3.44mm 빗나가는 대신 엄지 중간 마디와 전화기 모서리가 약 0.40mm 겹쳤다. 다른 엄지 관절까지 움직여 손끝을 0.01mm 차이로 맞추자 중간 마디와 모서리 사이에 0.93mm 틈이 생겼다. 접촉하는 손가락 수가 네 개에서 세 개로 줄었다. 여섯 방향 중 물체가 가장 많이 이동한 거리는 0.38mm에서 121.10mm로 커졌다.
+
+손가락별 접촉을 보정했을 때 손끝 오차는 4.64mm로 세 경우 중 가장 컸지만 물체가 움직인 거리는 1.01mm였다. 이 파지는 직전 자세에서 50밀리초 만에 갈 수 있는지 따지는 추가 검사에서는 세 방법 모두 탈락했다. 단면이 보여주는 것은 목표 자세에서의 접촉 차이다.
+
+## **검증용으로 남긴 22개 물체의 결과**
+
+물체 22개의 고유 파지 5,574개 중 5°를 넘긴 515개에 같은 방법들을 적용했다. 한 파지로 향하는 경로가 여러 개면 필터를 통과한 경로 중 번호가 가장 작은 하나를 택했다. 아래 손끝 오차는 학습 실험과 달리 **원본 파지의 손끝**에 대한 거리다. 각 검사 열은 515개 전체를 분모로 한다.
+
+| 목표 자세를 만드는 방법 | 손끝 오차 중앙값 | 관통 통과 | 이동 통과 | 둘 다 통과 |
+|---|---:|---:|---:|---:|
+| 마지막 자세를 빼고 직전 자세 사용 | 15.12mm | 317 | 29 | 8 |
+| 관절각만 자르기 | 5.82mm | 283 | 116 | 67 |
+| 손끝 위치 IK | 1.18mm | 309 | 83 | 42 |
+| 손끝 위치와 방향 IK | 3.05mm | 293 | 109 | 59 |
+| 굽힘 관절에 0.04rad 더하기 | 7.44mm | 13 | 137 | 4 |
+| 접촉 목표 0mm | 7.50mm | 390 | 55 | 28 |
+| 접촉 목표 1mm, 손의 기준점 고정 | 8.34mm | 348 | 175 | 136 |
+| **접촉 목표 1mm** | **7.94mm** | **390** | **198** | **163** |
+| 접촉 목표 2mm | 8.82mm | 383 | 208 | 169 |
+
+손끝 위치 IK는 515개 중 **508개**에서 손끝 오차를 줄였다. 그런데 관절각만 잘랐을 때 닿아 있던 엄지가 143개에서 떨어졌고, 새로 닿은 경우는 하나도 없었다. 원래 두 검사를 통과했다가 IK 보정 후 탈락한 30개 중 26개에서 엄지 접촉도 사라졌다. 다른 접촉도 함께 변할 수 있으므로 이 숫자만으로 엄지가 유일한 원인이라고 말할 수는 없다.
+
+1mm 접촉 보정으로 **97개가 새로 통과하고 1개가 탈락**했다. 13.01%에서 31.65%로 **18.64%p** 올랐다. 물체 22개를 복원 추출해 같은 파지의 두 결과를 짝지은 채 10,000회 다시 계산한 95% 구간은 +14.35~+23.14%p였다. 물체별 변화량을 같은 비중으로 평균하면 +17.46%p였다. 20개 물체에서 올랐고 2개에서 같았다. 이 구간은 선택한 물체들 사이의 변동만 보여준다.
+
+검증 표에서 가장 높은 수치는 2mm의 169개다. 하지만 관통 기준을 2mm로 좁히면 1mm가 151개, 2mm가 84개로 순서가 바뀐다. 처음 정한 1mm를 유지했다. 관통 기준 2·3·5mm와 이동 기준 5·10·20mm를 조합한 아홉 조건 모두에서 1mm 보정은 관절각만 잘랐을 때보다 통과 수가 많았다.
+
+## **결과가 어디까지 유지됐나**
+
+### 관절이 밀리면 통과 순위가 바뀐다
+
+손을 완전히 고정하면 작은 겹침으로도 물체를 버틸 수 있다. 이 조건을 완화하려고 관절 22개가 접촉력에 밀릴 수 있는 두 번째 손 모델을 만들었다. 손의 기준점과 손목 관절은 고정했다. 물체의 자세와 속도를 매 스텝 원래대로 되돌리면서 직전 손가락 각도에서 목표 각도까지 50밀리초 동안 명령을 바꾸고, 150밀리초 더 기다렸다. 그다음 물체를 놓고 여섯 방향으로 물체 질량에 중력가속도를 곱한 힘을 걸었다. 관통은 놓기 직전, 이동은 놓고 0.2초 뒤에 쟀다.
+
+| 방법 | 고정한 손 | 힘에 밀리는 손 | 힘에 밀리는 손에 링크별 힘 조건 추가 |
+|---|---:|---:|---:|
+| 관절각만 자르기 | 67 | 24 | 19 |
+| 손끝 위치 IK | 42 | 14 | 11 |
+| 일괄 굽힘 0.04rad | 4 | 55 | 22 |
+| 일괄 굽힘 0.08rad | 2 | 51 | 6 |
+| **접촉 목표 1mm** | **163** | **44** | **38** |
+| 접촉 목표 2mm | 169 | 80 | 53 |
+| 직전 속도로 외삽 | 0 | 40 | 0 |
+
+관절각만 자르는 방법과 비교한 1mm 보정의 이득은 +18.64%p에서 **+3.88%p**로 줄었다. 물체 단위 95% 구간은 +1.67~+6.12%p였다. 손가락을 일괄적으로 0.04rad 더 굽히면 55개가 통과해 1mm 보정의 44개보다 많았다. 그런데 물체를 놓기 직전 각 링크에서 접촉력 벡터를 합한 크기가 10N 이하여야 한다는 조건까지 걸면 22개와 38개로 순서가 바뀌었다. 이 한 시점의 힘은 저자들이 경로 전체에 적용한 힘 검사와 다르다.
+
+![같은 파지에서 손을 고정했을 때와 힘에 밀리도록 했을 때, 그리고 힘 조건까지 추가했을 때의 통과 수 비교.](/work-log/images/dexgs_load.png)
+*고정한 손에서 잘 버티던 자세가 관절이 밀리면 풀릴 수 있다. 반대로 관절각을 일괄적으로 더 굽히면 물체를 붙드는 데 도움이 되더라도 큰 접촉력이 생길 수 있다.*
+{: .figure-caption}
+
+외삽은 [논문 6쪽 식 (2)~(4)](https://arxiv.org/pdf/2612.18062v1#page=6)를 참고해 정방향 종점에 도달하기 전 다섯 증분으로 각 관절의 평균 변화량과 다수 방향을 구하고, 여덟 배를 더한 뒤 각도를 잘랐다. 공개 궤적은 20Hz이고 논문의 실물 제어는 5Hz다. 저자들은 모델의 정지 판정과 직전 예측 묶음을 사용한다. 이 표의 외삽은 저장된 각도에 공식을 그대로 적용해 본 비교다. [원 논문의 실물 실험](https://arxiv.org/pdf/2612.18062v1#page=7)에서는 외삽을 끄면 15회 중 2회, 켜고 길이를 8로 두면 11회 성공했다.
+
+### 한계 초과가 작은 파지에서도 좋아졌다
+
+가장 중요한 대조군은 같은 물체에서 한계 초과가 1° 이하인 파지였다. 물체별로 5°를 넘은 파지와 같은 수를 무작위로 뽑아 515개를 만들었다. 손을 고정한 조건에서 관절각만 잘랐을 때 **226개**, 접촉을 1mm로 보정했을 때 **352개**가 통과했다. 차이가 +24.47%p로 5° 초과 집단보다 더 컸다.
+
+이 결과 때문에 처음의 해석을 고쳤다. 접촉 보정은 한계 초과가 거의 없는 파지에도 유용했다. **초기 관절각이 한계를 벗어난 사실과 접촉 보정이 유용한 이유는 따로 설명해야 한다.** 물체별 표본 수는 맞췄지만 파지 방향이나 물체 배율까지 맞추지 않았으므로, 두 집단의 원래 통과율 차이를 관절 한계 초과의 인과 효과로 볼 수도 없다.
+
+### 마찰과 마지막 한 스텝의 시간
+
+마찰계수를 0.8에서 0.4로 낮추자 고정한 손에서 5° 초과 파지의 통과 수가 관절각 자르기 30개, 손끝 IK 21개, 접촉 보정 82개로 줄었다. 접촉 보정과 관절각 자르기의 차이는 +10.10%p였다.
+
+직전 자세에서 50밀리초 이내에 목표 관절각까지 이동할 수 있는지도 따로 봤다. 각 관절이 움직일 각도를 URDF의 속도 상한으로 나눈 값 중 가장 큰 값을 썼다. 두 접촉 검사와 이 조건을 모두 통과한 파지는 관절각 자르기 64개, 손끝 IK 36개, 접촉 보정 139개였다. 손 전체의 이동과 가속도를 빼고 계산한 최소 시간이다. [저자들의 시뮬레이터 설정](https://github.com/wmtlab/DexGS/blob/2549bec13f43956063550eb6a257aa259d9b92c1/reverse-trajectory/src/robots/config.py#L68-L93)은 URDF와 다른 속도 한계를 정의한다. 이 검사는 다른 제어기에 옮길 때 무엇을 점검할지 보여준다.
+
+## **예측한 자세에도 도움이 될까**
+
+여기까지는 손이 도달해야 할 정답 각도를 알고 있었다. 실제로는 모델이 각도를 예측한다. 그래서 주 검증이 끝난 뒤 두 가지 실험을 추가했다. 여기부터는 결과를 보고 설계한 탐색 실험이다.
+
+먼저 앞에서 학습한 선형 모델의 예측을 관절이 힘에 밀리는 손에 넣었다. 차이가 컸던 파지 한 스텝 전을 골랐다. 물체 22개에서 각각 5° 초과 10개와 1° 이하 10개를 뽑았다. 전자는 앞서 검사한 파지의 일부이고, 후자는 앞선 접촉 대조군에 쓰지 않은 파지다. 손가락 각도만 예측하고 손의 기준 위치와 방향은 정답을 줬다. 물체의 모양과 크기도 알고 있다. 이 구성에서 접근이나 시각 인식 성능을 평가할 수는 없다.
+
+| 손가락 각도를 정한 방법 | 5° 초과 220개 | 1° 이하 220개 | 합계 440개 | 10N 조건까지 통과 |
+|---|---:|---:|---:|---:|
+| 직전 관절각 유지 | 2 | 0 | 2 | 2 |
+| 원본 정답으로 학습하고 출력 자르기 | 18 | 32 | 50 | 10 |
+| 자른 정답으로 학습하고 출력 자르기 | 19 | 34 | **53** | **12** |
+| 위 출력에 일괄 굽힘 0.04rad 추가 | 18 | 28 | 46 | 6 |
+| 위 출력에 1mm 접촉 보정 추가 | 25 | 27 | **52** | **38** |
+
+힘을 따지지 않고 처음 두 조건만 적용하면 **53개에서 52개**가 됐다. 새로 34개가 통과하고 35개가 탈락했다. 변화량은 −0.23%p였고 물체 단위 95% 구간은 −4.55~+4.32%p였다. 정답 자세를 보정했을 때 보인 이득이 예측한 자세에서는 그대로 이어지지 않았다.
+
+링크별 접촉력 조건을 10N으로 두면 **12개에서 38개**가 됐다. 새로 통과한 경우 34개, 탈락한 경우 8개로 +5.91%p였다. 같은 방식의 95% 구간은 +3.18~+9.09%p였다. 다만 20N으로 완화하면 35개와 46개로 차이가 줄고, 50N에서는 53개와 49개였다.
+
+![예측한 자세에서 링크별 허용 힘을 바꿀 때 보정 전후 통과 수가 어떻게 달라지는지를 그렸다.](/work-log/images/dexgs_predictions.png)
+*같은 예측을 다시 채점했다. 10N은 저자의 필터를 참고해 앞 단계에서 정한 값이다. 이 실험에서 특정 물체나 실제 손의 안전 한계를 찾아낸 것은 아니다.*
+{: .figure-caption}
+
+내게 가장 의미 있었던 결과는 힘 조건을 추가했을 때의 차이다. 단순히 붙들 수 있는 파지를 더 많이 만들려는 경우와, 큰 힘을 쓰지 않고 붙들 수 있는 파지를 찾는 경우에는 같은 보정 방법이 다르게 평가된다. 다음에 실물 손에서 보고 싶은 값도 한 번 들어 올렸는지와 함께 **들어 올리는 동안 어느 손가락에 힘이 얼마나 걸렸는지**다.
+
+### 물체를 움직이지 않고도 하중을 버틸 수 있을까
+
+두 번째 탐색 실험은 정답 자세를 알고 있는 515개로 돌아가서 했다. 여섯 방향의 중력 각각에 대해 접촉점에서 힘을 적절히 나눠 주면 물체 무게를 지탱하면서 질량중심에 대한 회전 모멘트도 0으로 만들 수 있는지 선형계획법으로 풀었다. 마찰계수 0.8의 마찰 원뿔을 여덟 방향으로 근사하고, 링크별로 법선 방향 힘의 합을 10N 이하로 제한했다. 앞에서 잰 합력과는 다른 제약이다.
+
+표면이 맞닿거나 겹친 곳만 사용하면 관절각 자르기 **160개**, 손끝 IK **108개**, 1mm 접촉 보정 **237개**가 통과했다. 표면이 1mm까지 떨어져 있어도 힘을 전달할 수 있다고 낙관적으로 가정하면 259개, 197개, 291개였다. 이 계산에는 관통 깊이 필터를 넣지 않았다. 힘을 계산하는 방법을 바꿔도 순서는 유지됐지만, 충돌 형상은 같은 것을 썼다. 가능한 힘의 분포를 찾았다고 해서 제어기가 실제로 그 힘을 낸다는 보장은 없다.
+
+## **실험을 다시 읽을 때 필요한 조건**
+
+- **학습과 표본**　여덟 번째 출력만 릿지 회귀로 학습했다. 라디안 단위 입력에 상수항을 더하고 상수항을 제외한 가중치에 0.0001의 L2 규제를 적용했다. 53개 물체에서 파지 8~16스텝 전 입력은 두 학습 조건에 공통으로 들어갔다. 반복 조건만 1~7스텝 전 입력을 더 썼다. 예측한 자세로 실험할 때는 물체별로 두 집단 안에서 물체 ID와 파지 번호를 합친 문자열의 해시 순서로 열 개씩 골랐다.
+- **위치와 접촉 보정**　손끝 IK는 손의 기준점을 고정하고 감쇠 최소제곱법으로 여덟 번 갱신했다. 접촉 보정은 표면의 법선 방향으로 거리가 얼마나 변할지 선형 근사해 여섯 번 풀었다. 선택하지 않은 곳의 겹침이 1.8mm를 넘으면 줄이는 항을 넣었다. 관절마다 처음 자른 값에서 0.15rad 이내, 손 전체의 이동은 4mm 이내로 제한했다. 515개에서 실제 이동 거리 중앙값은 1.08mm였다.
+- **시뮬레이션**　시간 간격은 2밀리초, 물체의 각 볼록 부품에 가정한 밀도는 800kg/m³, 기본 마찰계수는 0.8이었다. 접촉에는 MuJoCo의 타원형 마찰 원뿔과 `solref="0.008 1"`을 썼다. 두 번째 손의 관절은 위치 이득 8N·m/rad, 감쇠 0.16N·m·s/rad, 구동 토크 제한 ±0.8N·m로 설정했다. 실물에 맞춰 보정한 값은 없다. 손 자체의 링크 간 충돌, 힘줄 연동, 팔, 탁자와 촉각 피드백은 생략했다. 물체 회전, 순간 최대 이동량과 전체 구간의 최대 힘도 통과 조건에 넣지 않았다.
+- **불확실성**　물체를 복원 추출할 때 난수 시드는 `261218062`를 사용했다. 코드와 주 비교를 확정한 시점은 2026-12-14 16시 2분(한국 시각)이다. 이 기록은 공개 사전등록이 아니다. 검증 결과를 본 뒤 고른 사례와 추가 실험의 구간은 서술적인 참고치다. 계산에 쓴 83개 HDF5 파일의 합계는 약 1.10GB였다. 주요 검증 프로세스별 최대 상주 메모리는 가장 큰 것이 약 262MiB였다.
+
+## **어디까지 주장할 수 있을까**
+
+[GraspADMM](https://arxiv.org/abs/2603.13832)은 물체를 잡을 때의 기하학적 제약과 힘의 안정성을 함께 다룬다. [Unified Grasp Planning](https://arxiv.org/abs/2612.14616)은 물체 주변에서 만든 파지를 실제 팔로 실행할 수 있도록 다듬는다. 접촉을 조정하는 아이디어만으로 새로운 파지 알고리즘을 제안했다고 보기는 어렵다.
+
+이번에 남은 것은 두 가지다. 역방향으로 만든 데이터를 볼 때 **마지막 자세를 고유 파지 단위로 검사할 이유**를 실제 초기값까지 거슬러 확인했다. 그리고 **손끝 오차, 하중을 버티는 정도, 그때 필요한 힘**을 따로 측정해야 하는 사례를 찾았다. 내 예상과 가장 달랐던 결과는 보정한 예측이 총 440개 중 한 개를 덜 붙들면서도, 10N 조건에서는 26개를 더 통과시켰다는 점이다.
+
+독립된 연구 주장으로 발전시키려면 다른 궤적 데이터와 손 모델에서 같은 비교를 하고, 실제 정책의 예측과 실측 힘을 함께 봐야 한다. 특히 새로운 물체에서 물체 이동을 같은 수준으로 맞춘 뒤 들어 올리는 동안의 접촉력까지 줄어드는지 확인하고 싶다. 여기서 쓴 예제 메시와 같은 접촉 모델을 반복해서 조정하는 것으로는 이 질문에 답하기 어렵다. 이번 기록은 이 지점에서 마친다.

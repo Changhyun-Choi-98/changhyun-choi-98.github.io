@@ -40,6 +40,8 @@ I tested 515 affected grasps on 22 other objects. With the hand fixed, **67** pa
 
 I tried a smaller correction. **53 out of 440** passed both before and after. Seven grasps dropped out and seven others took their place. I went back to the force readings on the 46 that held both times.
 
+In a [second test on 36 new objects](#force-budget-en), even choosing with the benefit of hindsight left me six grasps short. I needed 45 of the original passes to survive with at least a 20% drop in peak force. Only 39 had that option among the three commands I had tested.
+
 </aside>
 
 ## **Why check the last pose separately?**
@@ -260,6 +262,79 @@ The phone suggested an obvious explanation. I went through the 17 lost grasps. I
 
 In 11 of the 17 losses, the object moved **less** in the first 16 ms with the correction. That led me to ask whether the initial motion was settling or still growing. I used these 880 cases to develop the next comparison. The two paired runs and the replay of the original 18 shared passes took about six minutes on the same Mac mini. The largest of those processes used 245 MiB of resident memory.
 
+## **Could a perfect choice have been enough?**
+{: #force-budget-en }
+
+I thought I needed a better way to decide when to ease the grip. The next test gave me a way to check that assumption. Before trying to improve the decision, I could count how often the hand had **any command worth choosing**.
+
+### A fresh set of objects
+
+I picked three objects from each of 12 everyday categories, including bowls, mugs, books and remotes. I excluded the object IDs in the earlier training, development and evaluation sets. I read the collision meshes for these objects from the [DexGraspNet](https://github.com/PKU-EPIC/DexGraspNet) archive distributed with [DexGrasp Anything](https://huggingface.co/datasets/GaussionZhong/DexGrasp-Anything/tree/b9277b4ea0051a9f969c6fc7fac6f44cf57185b2). For all 30 objects in the earlier example set, the mesh sizes and CRC checksums agreed across the two releases. All 66 meshes used across the two stages had distinct file hashes.
+
+I took 20 grasps per new object in hash order, without looking at how far the reference exceeded a joint limit. This gave **720 grasps on 36 new objects**. The same linear model predicted the last finger command. As before, I supplied the object mesh, scale and target hand base pose. The test starts with the hand already around the object. It leaves approach, lifting and real hardware open.
+
+I set three goals for this round before running the new panel. Keep the total number of passes at least as high, retain at least **95% of the original passes** and reduce peak force by a median of at least **20%** on those retained grasps. For each pair I divided the drop in peak force by its own baseline peak. A positive percentage in the table means less force. These are research targets I chose for this test.
+
+### What could I tell in 40 ms?
+
+For each grasp I gave the selector three commands. It could keep the original prediction, take a quarter of the correction or take all of it. For the cheapest comparison I picked the lowest force at support removal among poses within the 3 mm overlap limit.
+
+For the other three rules I simulated all three commands under six load directions for 40 ms each. I kept the same overlap limit, then tried three ways of deciding whether motion would stay within 10 mm.
+
+- **Position at 40 ms** used the largest displacement at that instant.
+- **Linear projection** took the displacement vector at 40 ms and added eight times the change from 20 to 40 ms. Eight such intervals remained. I used the largest projected distance over the six directions.
+- **Opposite loads** compared that last 20 ms of motion under opposite loads. If the object moved the same way in both runs, the difference canceled that part. I took half the largest difference in motion vectors over the three pairs, multiplied it by eight and added the largest 40 ms displacement.
+
+Each rule picked the eligible command with the lowest peak force so far. If no command qualified, I kept the baseline. I saved every choice before running a separate 200 ms evaluation. The preview and the first 40 ms of this evaluation share the same simulator and parameters. A real hand would have to estimate those conditions.
+
+| Rule | Passes / 720 | Kept / 93 | Lost / gained | Median reduction on kept | Also within 10 N |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 93 | 93 | 0 / 0 | — | 17 |
+| Quarter correction | 99 | 85 | 8 / 14 | 14.0% | 24 |
+| Full correction | 61 | 31 | 62 / 30 | 59.9% | 41 |
+| Force at release | 70 | 45 | 48 / 25 | 27.3% | 42 |
+| Position at 40 ms | 73 | 45 | 48 / 28 | 27.3% | 46 |
+| Linear projection | **111** | **87** | 6 / 24 | 0.0% | 49 |
+| Opposite loads | 107 | 80 | 13 / 27 | 13.2% | **54** |
+
+The projection kept the original command on 644 of 720 trials. Among its 87 retained passes, force fell in 42, stayed the same in 44 and rose in one. That explains how **111 passes** could coexist with a **zero median reduction**. The opposite-load rule found the most passes under 10 N but gave up 13 of the original 93. The largest peak on a passing grasp was 106.85 N for the baseline and 57.46 N for both of these rules.
+
+On this panel the difference in pass rate from baseline was +2.50 percentage points for linear projection and +1.94 for opposite loads. Their respective 95% intervals were +1.39 to +3.61 and +0.83 to +3.06 points. I resampled the three whole objects within each category 10,000 times, keeping all methods paired. These are small groups. With an additional limit of 15° on final rotation in every direction, the counts were 90 for the baseline, 108 for projection and 102 for opposite loads.
+
+### What changes if the surface is more slippery?
+
+I kept the choices I had saved at a friction coefficient of 0.8 and lowered the simulated coefficient to 0.55. The baseline now passed **60** of the 720 trials. The quarter correction also passed 60 but traded nine previous passes for nine new ones. Linear projection passed **64**, keeping 51. Opposite loads passed **56**, keeping 42. The difference from baseline for opposite loads went from +1.94 points to −0.56 points, with a 95% interval of −1.81 to +0.56 at the lower friction. The direction of the point estimate reversed, and the interval spans zero.
+
+If the peak also had to stay within 10 N, the baseline passed 13, projection 32 and opposite loads **34**. Changing the scoring question changed the ranking. In particular, I could not use the 34 low-force passes as evidence that the original grasps had survived.
+
+![Baseline passes retained, new passes gained and earlier passes lost at two friction coefficients on the same set of 720 grasps.](/work-log/images/dexgs_retention.png)
+*The blue part counts original passes still held. Green counts new passes. Each panel uses the baseline measured at its own friction. The commands selected at 0.8 were unchanged at 0.55.*
+{: .figure-caption}
+
+### How far could the three commands possibly go?
+
+After scoring, I let myself look at the answers. For every original pass, I discarded alternatives that failed and took the lowest peak force left. This gives an upper bound on what any selector could do with these three commands on these particular grasps.
+
+To retain 95% of 93, I needed to keep at least **89**. For the median reduction on 89 grasps to reach 20%, at least **45** needed a passing option with that reduction. I counted **39**. Even if I could give up the four least promising grasps, the best possible median was **17.68%**. Choosing another threshold for the same three commands could not close that gap.
+
+I then tried three more commands on the original passes only. Two used 50% and 75% of the same correction. For the third I left the base of the hand alone. I measured where the finger joints settled against the supported object in the original simulation and moved each joint target a quarter of the way back toward that angle.
+
+The intermediate poses alone raised the number with a qualifying option from **39 to 55**. Adding the last command raised it to **62 of 93**. With at least 89 retained, the best attainable median rose from 17.68% to 33.12%. The lower-friction test had 60 baseline passes. Among those, the number with a qualifying option rose from 21 to 42.
+
+I tried one stricter check. The baseline held **58 of the same grasps at both friction settings**. I required a single command for each grasp to keep it and reduce its peak by at least 20% at both settings. Of those 58, the number with such a command grew from **16 to 33 to 36**. For each command I took the smaller of its two reductions. Keeping at least 56 grasps, the best median of these reductions rose from 9.65% with three commands to 31.04% with six.
+
+![Counts of grasps for which the tested commands could preserve the grasp and reduce peak force by 20 percent, at one friction or simultaneously at both.](/work-log/images/dexgs_options.png)
+*I used the outcomes to choose a different command for each grasp. The additional candidates were evaluated only on the original passes at each friction. This test tells me which choices were available. It cannot tell me the pass rate of a six-command controller over all 720 grasps.*
+{: .figure-caption}
+
+None of the rules I tested before seeing the answers met all three goals. The next test is to pick one command without knowing which surface the hand will encounter, on objects I have kept out of this analysis. I will compare how often that rule keeps the original grasp and how often it uses an available lower-force option.
+
+### What remains open
+
+[Real-Time Force Regulation](https://arxiv.org/abs/2609.30082) repeatedly redistributes forces across the hand as contacts change. [CoorGrasp](https://arxiv.org/abs/2607.03557) coordinates contact forces during execution using tactile feedback. Here I chose a final command once, with an object model. The more useful question for this experiment was how to separate a poor choice from an inadequate set of choices.
+
+I used one low-priority CPU process at a time on the same Mac mini M4 32GB. Previewing all 720 grasps took 2 min 35 s. Scoring all candidates took 4 min 26 s at the original friction and 4 min 17 s at the lower setting. The largest of the three processes used about 279 MiB of resident memory. The extra commands on the previously successful grasps took another 89 seconds. These are wall times for whole batches, including loading objects and taking short breaks. Forty milliseconds of simulated motion says nothing about whether this can run at a 40 ms control interval.
+
 <!-- paper:ko -->
 
 <aside class="series-preface" markdown="1">
@@ -284,6 +359,8 @@ In 11 of the 17 losses, the object moved **less** in the first 16 ms with the co
 한계를 넘긴 파지 515개를 다른 물체 22개에서 따로 검증했다. 손을 고정한 채 관통 깊이와 물체 이동을 함께 검사하니, 관절각만 잘랐을 때 **67개**, 손끝 위치를 복원했을 때 **42개**, 손가락별 접촉을 보정했을 때 **163개**가 통과했다. 관절이 힘에 밀리도록 바꾸면 관절각 자르기 대비 접촉 보정의 이득은 **+18.64%p에서 +3.88%p로** 줄었다. 이 수치는 실물 파지 성공률로 해석할 수 없다.
 
 보정량을 줄이자 보정 전후 모두 **440개 중 53개**가 통과했다. 원래 되던 파지 7개를 잃고 다른 7개가 새로 통과했다. 두 번 다 물체를 붙든 46개를 골라 힘이 어떻게 달라졌는지 확인했다.
+
+[새 물체 36개로 다시 시험](#force-budget-ko)하니 세 가지 명령 중 결과를 미리 알고 골라도 여섯 개가 부족했다. 목표를 달성하려면 기존에 되던 파지 중 45개에서 물체를 붙든 채 최대 힘을 20% 이상 줄일 수 있어야 했다. 그런 명령이 있는 파지는 39개였다.
 
 </aside>
 
@@ -504,3 +581,76 @@ In 11 of the 17 losses, the object moved **less** in the first 16 ms with the co
 휴대전화가 미끄러졌던 장면이 떠올랐다. 보정 후 탈락한 파지 17개를 열어 보니 16개는 물체가 10mm 넘게 이동했고 한 개는 처음부터 관통 깊이가 3mm를 넘었다. 지지를 풀 때 엄지 링크 하나라도 합력이 0.05N을 넘으면 엄지가 닿아 있다고 봤다. 탈락한 17개 중 보정 후 이 접촉을 잃은 경우는 **2개**였다. 계속 통과한 108개 중에서도 **25개**가 같은 변화를 보였다. 이 판정으로는 이후 엄지가 언제 떨어졌는지까지 알 수 없다.
 
 탈락한 17개 중 11개는 처음 16ms 동안 오히려 보정 후에 **덜 움직였다**. 처음에 조금 밀리다 멈추는 경우와 계속 미끄러지는 경우를 어떻게 나눌지 궁금해졌다. 이 880개는 다음 비교 방법을 개발하는 데 썼다. 두 표본의 보정 전후 실험과 앞서 공통으로 통과한 18쌍의 재측정에는 같은 맥미니에서 약 6분이 걸렸다. 이때 단일 프로세스의 최대 상주 메모리는 약 245MiB였다.
+
+## **답을 다 알고 골라도 충분했을까**
+{: #force-budget-ko }
+
+처음에는 어느 파지에서 힘을 빼도 되는지 잘 고르면 된다고 생각했다. 다음 실험에서 그 전제부터 확인할 방법이 생겼다. 선택 방법을 고치기 전에 **애초에 고를 만한 명령이 몇 개나 있었는지** 세어 볼 수 있었다.
+
+### 새 물체 36개를 골랐다
+
+그릇, 머그컵, 책, 리모컨 등 생활용품 12종에서 세 개씩 골랐다. 앞서 학습과 개발, 평가에 쓴 물체 ID는 모두 제외했다. 충돌 판정용 형상은 [DexGrasp Anything 공개 자료](https://huggingface.co/datasets/GaussionZhong/DexGrasp-Anything/tree/b9277b4ea0051a9f969c6fc7fac6f44cf57185b2)에 들어 있는 [DexGraspNet](https://github.com/PKU-EPIC/DexGraspNet) 압축 파일에서 읽었다. 기존 예제 물체 30개를 두 배포본에서 대조하니 모두 파일 크기와 CRC 체크섬이 일치했다. 기존 물체와 새 물체를 합친 형상 파일 66개의 해시는 서로 달랐다.
+
+이번에는 정답 자세가 관절 한계를 얼마나 넘었는지 따지지 않고 물체마다 해시 순서로 20개씩 골랐다. 이렇게 **새 물체 36개에서 파지 720개**를 뽑았다. 같은 선형 모델로 마지막 손가락 명령을 예측하고 물체 형상과 크기, 손 기준점의 목표 자세는 그대로 제공했다. 이미 물체를 손으로 감싼 상태에서 시작하므로 접근 과정과 들어 올리기, 실물 성능은 여전히 확인해야 한다.
+
+실험 전에 이번 목표를 세 가지로 정했다. 전체 통과 수가 줄지 않고, **원래 통과하던 파지를 95% 이상 유지**하면서, 유지한 파지에서 **최대 힘 감소율의 중앙값이 20% 이상**이어야 했다. 각 파지에서 줄어든 힘을 그 파지의 원래 최대 힘으로 나눴다. 표에서 감소율이 양수면 힘이 줄었다는 뜻이다. 두 수치는 이번 연구에서 정한 목표다.
+
+### 처음 40ms로 어디까지 판단할 수 있을까
+
+각 파지에서 원래 예측을 그대로 쓰거나 보정량의 25% 또는 100%를 적용할 수 있게 했다. 가장 간단한 비교 방법은 처음 관통 깊이가 3mm 이하인 후보 중 지지를 풀 때 힘이 가장 작은 것을 고르는 것이었다.
+
+나머지 세 방법은 후보 세 개에 각각 여섯 방향으로 하중을 가한 뒤 처음 40ms를 시뮬레이션했다. 같은 관통 깊이 조건을 적용하고 물체가 10mm 안에 머물지 세 가지 방식으로 가늠했다.
+
+- **40ms 위치**는 그 순간까지 물체가 처음 위치에서 가장 멀어진 방향의 이동 거리를 썼다.
+- **직선 예측**은 40ms의 변위 벡터에 20~40ms 사이에 더 움직인 벡터의 여덟 배를 더했다. 남은 160ms 동안 같은 움직임이 여덟 번 반복된다고 본 것이다. 여섯 방향에서 예측한 거리 중 가장 큰 값을 썼다.
+- **반대 하중 비교**는 서로 반대 방향으로 힘을 가했을 때 마지막 20ms에 각각 얼마나 움직였는지 비교했다. 두 경우 모두 같은 방향으로 같은 만큼 밀린 부분은 벡터를 빼면 사라진다. 세 쌍 중 차이가 가장 큰 벡터의 길이를 절반으로 나누고 여덟 배 한 뒤, 40ms 시점의 최대 이동 거리에 더했다.
+
+세 방법 모두 이 기준을 통과한 후보 중 처음 40ms 동안 최대 힘이 가장 작았던 것을 골랐다. 후보가 없으면 원래 명령을 썼다. 모든 선택을 먼저 저장한 뒤 별도 실행으로 200ms 결과를 채점했다. 이때 미리 본 40ms와 채점 구간의 첫 40ms는 같은 시뮬레이터와 물리 설정을 공유한다. 실제 손에서 쓰려면 이런 물리 조건을 추정해야 한다.
+
+| 방법 | 720개 중 통과 | 기존 93개 중 유지 | 탈락 / 새로 통과 | 유지한 파지의 힘 감소율 중앙값 | 10N도 만족 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 원래 예측 | 93 | 93 | 0 / 0 | — | 17 |
+| 25% 보정 | 99 | 85 | 8 / 14 | 14.0% | 24 |
+| 100% 보정 | 61 | 31 | 62 / 30 | 59.9% | 41 |
+| 지지를 풀 때의 힘 | 70 | 45 | 48 / 25 | 27.3% | 42 |
+| 40ms 위치 | 73 | 45 | 48 / 28 | 27.3% | 46 |
+| 직선 예측 | **111** | **87** | 6 / 24 | 0.0% | 49 |
+| 반대 하중 비교 | 107 | 80 | 13 / 27 | 13.2% | **54** |
+
+직선 예측은 720개 중 644개에서 원래 명령을 그대로 썼다. 기존 파지 중 유지한 87개를 보면 42개에서 힘이 줄고, 44개는 같았고, 한 개는 늘었다. **111개**가 통과했는데도 **힘 감소율의 중앙값이 0%**인 이유다. 반대 하중 비교는 10N 이하로 버틴 파지가 가장 많았지만 기존 93개 중 13개를 잃었다. 통과한 파지 중 가장 큰 힘은 원래 예측에서 106.85N, 직선 예측과 반대 하중 비교에서 각각 57.46N이었다.
+
+원래 예측과 비교한 통과율 변화는 직선 예측이 +2.50%p, 반대 하중 비교가 +1.94%p였다. 95% 구간은 각각 +1.39~+3.61%p와 +0.83~+3.06%p였다. 종류별로 물체 세 개를 복원 추출하되 한 물체의 파지와 방법을 함께 묶어서 1만 번 반복했다. 종류마다 물체가 세 개뿐이라는 한계가 있다. 여섯 방향 모두 마지막 회전이 15° 이하여야 한다는 조건을 더하면 원래 예측 90개, 직선 예측 108개, 반대 하중 비교 102개가 통과했다.
+
+### 표면이 더 미끄러워져도 같은 선택이 통할까
+
+마찰계수 0.8에서 고른 명령을 그대로 두고 시뮬레이션의 마찰계수를 0.55로 낮췄다. 이제 원래 예측은 720개 중 **60개**가 통과했다. 25% 보정도 60개였지만 기존 성공 9개를 잃고 새로 9개를 얻었다. 직선 예측은 **64개**가 통과했고 그중 51개가 기존 파지였다. 반대 하중 비교는 **56개**가 통과했고 그중 42개가 기존 파지였다. 반대 하중 비교의 통과율 차이는 +1.94%p에서 −0.56%p로 방향이 바뀌었다. 낮은 마찰에서의 95% 구간은 −1.81~+0.56%p로 0을 포함했다.
+
+최대 힘까지 10N 이하여야 한다고 정하면 원래 예측 13개, 직선 예측 32개, 반대 하중 비교 **34개**가 통과했다. 무엇을 성공으로 보느냐에 따라 순위가 달라졌다. 힘을 줄여서 버틴 34개만 보고 원래 되던 파지까지 지켰다고 결론 내릴 수는 없었다.
+
+![같은 720개 파지에 두 마찰계수를 적용하고, 방식마다 원래 되던 파지를 지킨 수와 새로 통과한 수, 잃은 수를 나눠 그렸다.](/work-log/images/dexgs_retention.png)
+*파란색은 유지한 파지, 초록색은 새로 통과한 파지다. 각 그래프에서 같은 마찰계수의 원래 예측과 비교했다. 마찰계수를 0.8에서 0.55로 낮추면서 명령을 다시 고르지 않았다.*
+{: .figure-caption}
+
+### 명령 세 개로 가능한 최선은 어디까지였을까
+
+채점이 끝난 뒤에는 일부러 답을 보고 골라 봤다. 원래 통과한 파지마다 물체를 놓치거나 관통 조건을 어긴 후보를 빼고, 남은 것 중 최대 힘이 가장 작은 명령을 골랐다. 이렇게 하면 이 표본에서 세 가지 명령으로 도달할 수 있는 상한을 알 수 있다.
+
+93개 중 95%를 유지하려면 최소 **89개**를 지켜야 한다. 89개의 감소율 중앙값이 20%에 닿으려면 적어도 **45개**에 물체를 붙든 채 힘을 그만큼 줄이는 후보가 있어야 한다. 세어 보니 **39개**였다. 줄일 여지가 가장 작은 파지 네 개를 마음대로 빼도 가능한 중앙값은 **17.68%**였다. 같은 세 가지 명령을 두고 선택 기준만 바꿔서는 그 차이를 메울 수 없었다.
+
+그래서 원래 통과한 파지에만 세 가지 명령을 더 시험했다. 두 가지는 기존 보정량의 50%와 75%를 적용했다. 나머지 하나는 손 기준점을 그대로 뒀다. 원래 시뮬레이션에서 지지된 물체에 손가락이 닿아 멈춘 관절각을 재고, 각 관절의 목표를 그 각도 쪽으로 4분의 1만큼 되돌렸다.
+
+중간 자세 두 개만 더해도 조건을 만족하는 명령이 있는 파지가 **39개에서 55개**로 늘었다. 마지막 명령까지 넣으니 **93개 중 62개**가 됐다. 최소 89개를 유지할 때 가능한 감소율 중앙값의 상한은 17.68%에서 33.12%로 올랐다. 마찰이 낮을 때 원래 통과한 60개에서도 조건을 만족하는 명령이 있는 파지가 21개에서 42개로 늘었다.
+
+조건을 한 번 더 좁혔다. 원래 예측으로 **두 마찰 조건에서 모두 붙든 같은 파지는 58개**였다. 각 파지에서 명령 하나로 두 조건 모두 물체를 붙들고, 양쪽 모두 최대 힘을 20% 이상 줄여야 한다고 정했다. 그럴 수 있는 파지는 58개 중 **16개, 33개, 36개** 순으로 늘었다. 각 명령에 대해 두 감소율 중 작은 값을 택했다. 최소 56개를 유지할 때 이 값의 중앙값은 후보 세 개로 최대 9.65%, 여섯 개로 최대 31.04%까지 가능했다.
+
+![기준 마찰에서, 또 두 마찰에서 동시에 파지를 유지하고 최대 힘을 20% 이상 낮출 수 있는 명령이 존재한 파지 수.](/work-log/images/dexgs_options.png)
+*결과를 보고 파지별로 명령을 골랐다. 추가 후보는 각 마찰에서 원래 통과한 파지에만 시험했다. 어떤 선택지가 있었는지까지 확인했다. 후보 여섯 개를 쓰는 제어기가 720개 중 몇 개를 통과할지는 아직 알 수 없다.*
+{: .figure-caption}
+
+결과를 보기 전에 정한 방법 중 세 가지 목표를 모두 달성한 것은 없었다. 다음에는 이 분석에 쓰지 않은 물체에서 표면이 얼마나 미끄러운지 모르는 채로 명령 하나를 골라 보려고 한다. 원래 되던 파지를 얼마나 지키는지, 힘을 줄일 수 있는 선택지가 있을 때 그 기회를 얼마나 살리는지 함께 볼 계획이다.
+
+### 어떤 질문이 남았나
+
+[Real-Time Force Regulation](https://arxiv.org/abs/2609.30082)은 접촉이 달라질 때마다 손 전체의 힘 배분을 다시 계산한다. [CoorGrasp](https://arxiv.org/abs/2607.03557)는 실행 중 촉각 피드백으로 접촉력을 조율한다. 여기서는 물체 형상을 주고 마지막 명령을 한 번 골랐다. 이 조건에서 가장 유용했던 질문은 고르는 방법이 틀린 경우와 후보 자체가 부족한 경우를 어떻게 구분할 수 있느냐였다.
+
+같은 Mac mini M4 32GB에서 낮은 우선순위의 CPU 실험을 한 번에 하나씩 돌렸다. 720개 파지를 미리 보는 데 2분 35초, 모든 후보를 채점하는 데 원래 마찰에서 4분 26초, 낮은 마찰에서 4분 17초가 걸렸다. 세 프로세스 중 최대 상주 메모리는 약 279MiB였다. 기존 성공 파지에 명령을 추가로 시험하는 데 89초가 더 걸렸다. 물체를 불러오고 잠시 쉬는 시간까지 포함한 전체 실행 시간이다. 시뮬레이션 안에서 40ms를 미리 봤다는 사실만으로 실제 제어 주기 40ms 안에 계산할 수 있는지는 알 수 없다.

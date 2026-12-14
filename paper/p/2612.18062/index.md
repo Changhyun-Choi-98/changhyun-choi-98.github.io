@@ -223,8 +223,6 @@ Each object in the main handover test had three moving attempts and nine static 
 
 The useful idea in DexGS is to reuse a verified endpoint while varying how the fingers reach it. The same separation suggests evaluating the path into contact and the ability to support a load independently.
 
-In a separate MuJoCo test of one phone grasp from the released data, I reduced the fingertip error from 3.44 mm to 0.01 mm and lost contact at the middle link of the thumb. A cross-section in my Work Log shows [why the phone slipped as the fingertips moved closer to their targets](/work-log/dexgs-last-frame/).
-
 **Limitation (authors).** Near-contact deceleration and compliance remain open problems, and the controller still needs a known mesh and open-loop finger extrapolation. [§IV](https://arxiv.org/pdf/2612.18062v1#page=7)
 
 **Proposed check.** With the same approach up to the plateau, compare no extra motion, E = 8 and a tactile force stop, recording stable lifts, slip and peak force per finger to see what the additional closure costs.
@@ -328,8 +326,6 @@ Table V는 목표 파지 자세를 받는 MotionNet의 구조를 고정한다. �
 ## 추가 분석
 
 DexGS에서 가져올 만한 설계는 검증한 파지 자세를 재사용하면서 손가락이 그곳까지 다가가는 경로를 다양하게 만드는 것이다. 평가에서도 접촉까지의 경로와 접촉 후 하중을 버티는 능력을 나눠 보면 실패가 어느 단계에서 생겼는지 알기 쉽다.
-
-공개 데이터에서 휴대전화 모형을 쥐는 자세 하나를 골라 MuJoCo에서 따로 시험해 보니, 손끝 오차를 3.44 mm에서 0.01 mm로 줄였을 때 오히려 엄지 중간 마디가 모형에서 떨어졌다. [손끝이 목표에 더 가까워졌는데도 휴대전화가 미끄러진 이유](/work-log/dexgs-last-frame/)를 Work Log에 접촉 부위의 단면 그림과 함께 정리했다.
 
 **한계(저자).** 접촉 직전의 감속과 힘에 맞춰 유연하게 반응하는 동작은 여전히 과제이며, 현재 제어기는 알려진 mesh와 손가락의 open-loop 외삽에 의존한다. [§IV](https://arxiv.org/pdf/2612.18062v1#page=7)
 

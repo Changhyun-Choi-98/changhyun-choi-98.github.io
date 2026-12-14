@@ -42,6 +42,8 @@ I tried a smaller correction. **53 out of 440** passed both before and after. Se
 
 In a [second test on 36 new objects](#force-budget-en), even choosing with the benefit of hindsight left me six grasps short. I needed 45 of the original passes to survive with at least a 20% drop in peak force. Only 39 had that option among the three commands I had tested.
 
+[With the same number of choices](#equal-budget-en), the first rule to meet all three targets at the original friction used **0%, 50% and 75%** correction. It kept 79 of the 81 original passes out of 480 attempts. The median paired reduction in peak force on those 79 was **21.7%**. On the more slippery surface, retention fell below 95%.
+
 </aside>
 
 ## **Why check the last pose separately?**
@@ -327,7 +329,55 @@ I tried one stricter check. The baseline held **58 of the same grasps at both fr
 *I used the outcomes to choose a different command for each grasp. The additional candidates were evaluated only on the original passes at each friction. This test tells me which choices were available. It cannot tell me the pass rate of a six-command controller over all 720 grasps.*
 {: .figure-caption}
 
-None of the rules I tested before seeing the answers met all three goals. The next test is to pick one command without knowing which surface the hand will encounter, on objects I have kept out of this analysis. I will compare how often that rule keeps the original grasp and how often it uses an available lower-force option.
+None of the rules I fixed before scoring met all three goals on these 720 grasps.
+
+## **If I could try only three commands**
+{: #equal-budget-en }
+
+Doubling the number of choices makes it easier to find a good command in hindsight. Would the spacing matter if I could try only three?
+
+I picked two new objects in each of 12 household categories and 20 grasps per object, giving **480 grasps on 24 objects**. I called the full correction toward the 1 mm contact target 100%. Set A contained the original pose and corrections of 25% and 100%. Set B contained the original and corrections of 50% and 75%. A 50% correction put both the finger targets and the hand base halfway between the original and corrected poses.
+
+### One command for both surfaces
+
+The original passed at friction coefficients of 0.8 and 0.55 on **48 of the same grasps**. I checked whether a single command could keep each grasp and cut its peak force by at least 20% at each friction. This calculation uses the final outcomes.
+
+Fourteen grasps had such a command in both sets, one only in A and eleven only in B. With the same number of choices, the count rose from **15 to 25**. The difference was 20.8 percentage points. A 95% interval ran from 10.8 to 31.3 points across 10,000 paired bootstrap samples. I drew two objects with replacement within each category and kept all grasps on each object together. Only 20 objects contributed to those 48 passes, so the size of the effect on new categories remains uncertain.
+
+Keeping **all 48**, the best median of the smaller saving across surfaces was 10.81% in A and 22.18% in B. If I could freely omit the two least promising cases and retain at least 46, the upper bounds rose to 11.94% and 23.81%.
+
+### Choosing before seeing the outcome
+
+At friction 0.8 I projected the first 40 ms of motion in a straight line and picked the eligible command with the smallest peak force in that window. I saved all choices and hashed the files before starting the 200 ms tests. I kept the same commands at lower friction.
+
+I added one more comparison while scoring A and B, before opening their results. Set C kept the pose fixed and offered position gains of 8, 6 or 4. A lower gain makes the actuator respond more softly to a given joint error. C offered a qualifying command for 17 grasps across both surfaces. All three sets used three previews each. C was an additional test on the same objects.
+
+| Friction | Set | Pass / 480 | Retained | Lost / New | Median reduction | Pass at ≤10 N |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0.80 | A | 89 | 77 / 81 | 4 / 12 | 0.0% | 36 |
+| 0.80 | B | 90 | 79 / 81 | 2 / 11 | 21.7% | 39 |
+| 0.80 | C | 80 | 80 / 81 | 1 / 0 | 0.0% | 19 |
+| 0.55 | A | 55 | 41 / 48 | 7 / 14 | 9.7% | 33 |
+| 0.55 | B | 61 | 44 / 48 | 4 / 17 | 27.2% | 43 |
+| 0.55 | C | 49 | 45 / 48 | 3 / 4 | 0.0% | 20 |
+
+Set B kept **79 of 81** original passes at the original friction and gained 11. The number passing with a peak at or below 10 N rose from 13 to 39. At lower friction the corresponding count rose from 16 to 43, but the rule lost four of the original 48 grasps. It could afford to lose only two to retain 95%.
+
+The median saving exceeded 20% on each surface separately. What happens when I follow the same grasps across both? Among the 44 that still passed on both, the median of the smaller saving dropped to **14.54%**. The rule captured 21 of the 25 opportunities to save at least 20% on each surface.
+
+![Of the 48 original passes on both surfaces, the projected rule reached the 20 percent target for 14 with A, 21 with B and 10 with C.](/work-log/images/dexgs_three_choices.png)
+*Green marks grasps where the chosen command saved at least 20% on both surfaces. Orange marks an available option that the rule missed. Grey means no command qualified. The right column counts original passes retained on both surfaces, regardless of the saving.*
+{: .figure-caption}
+
+### How much confidence should I put in 21.7%?
+
+I left out each object in turn. At the original friction the rule met all three goals in **16 of 24** recalculations. The median saving varied from 7.59% to 24.55%. Its 95% object bootstrap interval was **0 to 25.57%**. Crossing 20% on this sample gives me little confidence that the next set will do the same. The advantage in available commands was more consistent. Leaving out a whole category at a time, B still offered a qualifying command on both surfaces for 18.2 to 23.3 percentage points more of the original passes than A.
+
+One failure produced a very large peak. With the original command unchanged on a jar at lower friction, the link resultant reached 669.55 N. The hand already overlapped the object by about 11.5 mm at release. Among the 61 passes with B at lower friction, the largest peak was 37.05 N. These simulated forces cannot establish a safe load or predict damage to a physical object.
+
+### What if I assume the more slippery surface?
+
+After seeing the results, I used the same records to change only the preview friction to 0.55. With B the projected rule retained all 48 original passes on both surfaces. The median saving on those 48 was zero. Staying closer to the original command preserved grasps but left more opportunities unused. My next test checks whether that trade-off repeats on new objects.
 
 ### What remains open
 
@@ -361,6 +411,8 @@ I used one low-priority CPU process at a time on the same Mac mini M4 32GB. Prev
 보정량을 줄이자 보정 전후 모두 **440개 중 53개**가 통과했다. 원래 되던 파지 7개를 잃고 다른 7개가 새로 통과했다. 두 번 다 물체를 붙든 46개를 골라 힘이 어떻게 달라졌는지 확인했다.
 
 [새 물체 36개로 다시 시험](#force-budget-ko)하니 세 가지 명령 중 결과를 미리 알고 골라도 여섯 개가 부족했다. 목표를 달성하려면 기존에 되던 파지 중 45개에서 물체를 붙든 채 최대 힘을 20% 이상 줄일 수 있어야 했다. 그런 명령이 있는 파지는 39개였다.
+
+[같은 수의 후보로 다시 비교](#equal-budget-ko)하니 보정량을 **0%, 50%, 75%**로 잡았을 때 기준 마찰에서 처음으로 세 목표를 모두 넘었다. 480개 중 81개가 통과하던 검사에서 원래 되던 79개를 지켰고, 이 79개에서 최대 힘의 감소율 중앙값은 **21.7%**였다. 표면을 더 미끄럽게 바꾸자 원래 성공의 95%를 지키지 못했다.
 
 </aside>
 
@@ -647,7 +699,55 @@ I used one low-priority CPU process at a time on the same Mac mini M4 32GB. Prev
 *결과를 보고 파지별로 명령을 골랐다. 추가 후보는 각 마찰에서 원래 통과한 파지에만 시험했다. 어떤 선택지가 있었는지까지 확인했다. 후보 여섯 개를 쓰는 제어기가 720개 중 몇 개를 통과할지는 아직 알 수 없다.*
 {: .figure-caption}
 
-결과를 보기 전에 정한 방법 중 세 가지 목표를 모두 달성한 것은 없었다. 다음에는 이 분석에 쓰지 않은 물체에서 표면이 얼마나 미끄러운지 모르는 채로 명령 하나를 골라 보려고 한다. 원래 되던 파지를 얼마나 지키는지, 힘을 줄일 수 있는 선택지가 있을 때 그 기회를 얼마나 살리는지 함께 볼 계획이다.
+결과를 보기 전에 정한 방법 중 이 720개에서 세 가지 목표를 모두 달성한 것은 없었다.
+
+## **명령을 세 개만 시험할 수 있다면**
+{: #equal-budget-ko }
+
+후보를 세 개에서 여섯 개로 늘리면 정답을 보고 고를 때 유리한 게 당연하다. 그렇다면 세 개를 고를 기회만 주고 보정량을 바꿔도 차이가 날까?
+
+이전 실험에 쓰지 않은 생활용품 12종에서 두 물체씩 골랐다. 각 물체에서 20개씩, 모두 **24개 물체와 480개 파지**다. 1mm 접촉 보정을 끝까지 한 자세를 100%로 두었다. A는 원래 자세와 25%, 100% 보정, B는 원래 자세와 50%, 75% 보정을 시험했다. 50% 보정은 관절 목표와 손 기준 위치를 보정 전후의 중간에 놓는다는 뜻이다.
+
+### 두 표면에서 같은 명령이 통하는 경우
+
+원래 자세로 마찰계수 0.8과 0.55에서 모두 통과한 파지는 **48개**였다. 이 중 같은 명령 하나로 양쪽에서 모두 통과하고 두 곳에서 각각 최대 힘을 20% 이상 줄일 수 있는 파지를 셌다. 결과를 다 보고 세는 숫자다.
+
+A와 B에서 모두 가능했던 파지가 14개, A에서만 가능했던 파지가 1개, B에서만 가능했던 파지가 11개였다. 후보 수가 같아도 **15개에서 25개**로 늘었다. 차이는 20.8%p였다. 종류별로 물체 두 개를 복원추출하고 같은 물체의 모든 파지를 묶어 1만 번 다시 계산한 95% 구간은 10.8~31.3%p였다. 48개가 나온 물체는 20개뿐이라 새 종류에서도 같은 크기의 차이가 날지는 모른다.
+
+48개를 **하나도 빼지 않고** 결과를 보고 고르면 양쪽 감소율 중 작은 값의 중앙값은 A에서 10.81%, B에서 22.18%까지 올라갔다. 적어도 46개를 유지하되 가장 불리한 두 개는 마음대로 뺄 수 있다고 가정하면 상한이 11.94%, 23.81%다.
+
+### 결과를 보기 전에 고르면
+
+마찰계수 0.8에서 처음 40ms의 움직임을 직선으로 연장해 보고, 조건에 맞는 명령 중 그동안 최대 힘이 가장 작았던 것을 골랐다. 이 선택을 전부 저장하고 파일의 해시를 고정한 뒤 200ms 검사를 시작했다. 마찰을 낮춰도 다시 고르지 않았다.
+
+비교를 하나 더 했다. A와 B를 채점하는 중에 결과를 열기 전, 자세를 고정한 채 손가락 위치 제어 이득만 기존 8에서 6이나 4로 낮추는 후보 C를 추가했다. 이득을 낮추면 관절이 목표에서 같은 만큼 밀려도 구동기가 더 약하게 반응한다. C에서 같은 명령으로 두 표면 모두에서 20% 이상 줄일 수 있는 파지는 17개였다. 세 방법 모두 세 후보를 살펴봤고, C는 같은 물체를 다시 쓴 추가 비교다.
+
+| 마찰 | 후보 | 통과 / 480 | 기존 유지 | 탈락 / 신규 | 힘 감소율 중앙값 | 10N 이하 통과 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0.80 | A | 89 | 77 / 81 | 4 / 12 | 0.0% | 36 |
+| 0.80 | B | 90 | 79 / 81 | 2 / 11 | 21.7% | 39 |
+| 0.80 | C | 80 | 80 / 81 | 1 / 0 | 0.0% | 19 |
+| 0.55 | A | 55 | 41 / 48 | 7 / 14 | 9.7% | 33 |
+| 0.55 | B | 61 | 44 / 48 | 4 / 17 | 27.2% | 43 |
+| 0.55 | C | 49 | 45 / 48 | 3 / 4 | 0.0% | 20 |
+
+B에서 기준 마찰의 기존 성공 **79/81개**를 지키고, 11개를 새로 얻었다. 최대 힘 10N 이하까지 요구하면 13개에서 39개로 늘었다. 마찰을 낮춰도 16개에서 43개로 늘었지만 기존 파지 48개 중 4개를 놓쳤다. 95%를 지키려면 두 개까지만 놓쳐야 한다.
+
+마찰마다 따로 보면 감소율 중앙값이 20%를 넘었는데 같은 파지를 양쪽에 걸쳐 보면 어떻게 될까? 두 곳에서 함께 살아남은 44개에서 더 작은 감소율을 택하면 중앙값은 **14.54%**로 내려간다. 20%를 넘길 수 있었던 25개 중 실제로 그렇게 고른 것은 21개였다.
+
+![두 표면에서 모두 통과한 원래 파지 48개를 세 후보 집합별로 나눴다. A, B, C 순으로 20% 절감에 성공한 파지는 14개, 21개, 10개였다.](/work-log/images/dexgs_three_choices.png)
+*초록색은 실제로 골라서 두 표면에서 모두 20% 이상 줄인 파지다. 주황색은 그런 명령이 있었지만 고르지 못한 경우, 회색은 그런 후보가 없던 경우다. 오른쪽은 절감량에 관계없이 두 곳에서 원래 성공을 지킨 수다.*
+{: .figure-caption}
+
+### 21.7%라는 수치를 얼마나 믿을 수 있을까
+
+물체를 하나씩 빼고 계산하니 기준 마찰에서 세 목표를 모두 넘긴 경우는 24번 중 **16번**이었다. 최대 힘 감소율 중앙값은 7.59%에서 24.55%까지 달라졌다. 물체 단위로 다시 뽑은 95% 구간도 **0~25.57%**였다. 이 표본에서 20%를 넘겼다는 것과 다음 물체에서도 그만큼 줄일 수 있다는 주장은 구분해야 한다. 반면 종류를 하나씩 통째로 빼도 B에서 두 표면에 공통으로 쓸 수 있는 명령이 있는 비율은 A보다 18.2~23.3%p 높았다.
+
+힘이 큰 실패 사례도 있었다. 낮은 마찰에서 단지 모형 한 개에 원래 명령이 그대로 선택됐을 때 최대 합력이 669.55N까지 튀었다. 지지를 뗄 때 이미 약 11.5mm가 겹쳐 있던 실패 사례다. 낮은 마찰에서 B가 통과한 61개만 보면 가장 큰 값은 37.05N이었다. 이 값으로 실물의 안전이나 손상 여부를 판단할 수 없다.
+
+### 더 미끄러운 표면을 가정하고 고르면
+
+결과를 본 뒤 같은 기록에서 미리보기의 마찰계수만 0.55로 바꿔 계산했다. B의 직선 예측은 두 표면 모두에서 원래 성공 48개를 전부 지켰다. 반면 그 48개의 최대 힘 감소율 중앙값은 0%였다. 원래 명령을 유지하는 쪽으로 기울면 놓치는 파지도 줄고 힘을 덜 쓸 기회도 줄었다. 다음 검증에서는 새 물체에서 이 교환 관계가 다시 나타나는지 확인한다.
 
 ### 어떤 질문이 남았나
 

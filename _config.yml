@@ -9,6 +9,12 @@ plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
 
+defaults:
+  - scope:
+      path: "**/*.pdf"
+    values:
+      sitemap: false
+
 search_enabled: true
 heading_anchors: true
 color_scheme: light

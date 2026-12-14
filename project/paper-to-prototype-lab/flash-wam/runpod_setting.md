@@ -5,6 +5,7 @@ nav_exclude: true
 section: project
 subcategory: realtime-vla-flash
 date: 2026-06-15
+last_modified_at: 2026-06-16
 tags:
   - English
 language: en

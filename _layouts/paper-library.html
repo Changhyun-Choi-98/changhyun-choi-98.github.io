@@ -32,9 +32,9 @@ layout: default
     <p id="paper-count" role="status">{{ papers.size }} {% if papers.size == 1 %}paper{% else %}papers{% endif %}</p>
     {% include paper-language.html %}
   </div>
-  <ul class="paper-cards">
+  <ul class="paper-cards" data-catalog="{{ '/assets/papers/catalog.json' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% for article in papers %}
-    <li data-paper-card data-title="{{ article.title | escape }}" data-aliases="{{ article.aliases | join: ' ' | escape }}" data-id="{{ article.paper_id | escape }}" data-rows="{{ article.catalog_rows | jsonify | escape }}">
+    <li data-paper-card data-title="{{ article.title | escape }}" data-aliases="{{ article.aliases | join: ' ' | escape }}" data-id="{{ article.paper_id | escape }}">
       {% if article.figures.first %}<a class="paper-thumb" href="{{ article.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ article.figures.first.image | relative_url | escape }}" alt="" loading="lazy"></a>{% endif %}
       <div class="paper-card-copy">
         <h2 class="no_anchor"><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
@@ -49,5 +49,4 @@ layout: default
   {% include content-pagination.html label="Paper list pages" %}
   <p id="paper-empty"{% if papers.size > 0 %} hidden{% endif %}>{% if papers.size == 0 %}No papers have been added to this collection yet.{% else %}No papers match these filters.{% endif %}</p>
 </section>
-<script type="application/json" id="paper-registry">{{ site.data.paper_tag_tree | jsonify | replace: '<', '\u003c' }}</script>
-<script src="{{ '/assets/papers/catalog.js' | relative_url }}" type="module"></script>
+<script src="{{ '/assets/papers/catalog.js' | relative_url }}?v={{ site.time | date: '%s' }}" type="module"></script>

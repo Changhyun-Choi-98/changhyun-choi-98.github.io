@@ -7,6 +7,7 @@ paper_id: "arxiv:2606.19980"
 permalink: /paper/briefs/enpire/
 comment_id: paper-enpire
 date: 2026-06-22
+last_modified_at: 2026-12-09
 published_on: 2026-06-18
 language: en
 comments: true

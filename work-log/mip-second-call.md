@@ -5,6 +5,7 @@ title_ko: "MIP의 second call은 무엇을 더하는가"
 nav_exclude: true
 section: work-log
 date: 2026-12-06
+last_modified_at: 2026-12-07
 tags:
   - Korean
   - English

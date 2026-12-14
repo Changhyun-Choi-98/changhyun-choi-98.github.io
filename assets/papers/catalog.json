@@ -1,0 +1,13 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "sections": {{ site.data.paper_tag_tree | jsonify }},
+  "rowsById": {
+    {%- assign papers = site.pages | where: "layout", "paper-brief" -%}
+    {% for article in papers %}
+    {{ article.paper_id | jsonify }}: {{ article.catalog_rows | jsonify }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  }
+}

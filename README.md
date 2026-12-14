@@ -15,6 +15,8 @@ It is a Jekyll site based on the [Just the Docs] theme and is deployed with GitH
 
 The site is page-based. Public articles are Markdown pages with `section`, `subcategory`, `date`, `tags`, `summary`, and a stable `comment_id`. The shared post layout adds one comment thread per article, including bilingual posts. Keep its ID when moving a post. Older `comments` flags belonged to Disqus.
 
+The sitemap uses the article's publication `date` by default. Set `last_modified_at` to the date of a significant revision to the content or links. Keep the original `date` so the article stays in its publication order.
+
 `/profile/` contains the imported legacy public academic homepage. The imported profile assets are scoped under `profile/`; do not move `profile/stylesheet.css` into the global Just the Docs theme stylesheet.
 
 Before publishing profile updates, manually review future dates, affiliation text, and company or project-related text.

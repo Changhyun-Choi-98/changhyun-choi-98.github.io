@@ -1,7 +1,6 @@
 import { createPagination } from "../content-pagination.js";
 
-(() => {
-  const sections = JSON.parse(document.getElementById("paper-registry").textContent);
+(async () => {
   const byId = id => document.getElementById(id);
   const category = byId("paper-category");
   const query = byId("paper-query");
@@ -10,6 +9,21 @@ import { createPagination } from "../content-pagination.js";
   const tagPanel = byId("paper-tag-panel");
   const wholePaper = document.querySelector('input[name="paper-scope"][value="paper"]');
   const params = new URLSearchParams(location.search);
+  const list = document.querySelector(".paper-cards");
+  const cards = Array.from(list.querySelectorAll("[data-paper-card]"));
+  const paginate = createPagination(document.querySelector("[data-content-pagination]"));
+  paginate(cards, params.get("page"));
+
+  let catalog;
+  try {
+    const response = await fetch(list.dataset.catalog);
+    if (!response.ok) throw new Error(response.statusText);
+    catalog = await response.json();
+  } catch {
+    byId("paper-count").append(" · Search and filters unavailable");
+    return;
+  }
+  const { sections, rowsById } = catalog;
   const tags = new Map();
   const phrases = new Map();
   const qualified = [];
@@ -73,10 +87,8 @@ import { createPagination } from "../content-pagination.js";
     return {ids, words};
   }
 
-  const list = document.querySelector(".paper-cards");
-  const paginate = createPagination(document.querySelector("[data-content-pagination]"));
-  const papers = Array.from(list.querySelectorAll("[data-paper-card]"), card => {
-    const rows = JSON.parse(card.dataset.rows).map(row => {
+  const papers = cards.map(card => {
+    const rows = rowsById[card.dataset.id].map(row => {
       const ids = new Set(row.tags.flatMap(id => [id, ...tags.get(id).parents]));
       const text = [normalize(row.label || ""), ...Array.from(ids).flatMap(id => tags.get(id).text)];
       return {...row, ids, sensor: new Set(row.sensor), text};
@@ -228,7 +240,7 @@ import { createPagination } from "../content-pagination.js";
     });
   });
   showOptions();
-  updateSelection(params.get("page"));
+  updateSelection(new URLSearchParams(location.search).get("page"));
   showTagPanel(wholePaper.checked);
   byId("paper-filters").hidden = false;
   browseTags.hidden = false;

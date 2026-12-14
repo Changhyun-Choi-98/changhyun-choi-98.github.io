@@ -5,6 +5,7 @@ nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-05
+last_modified_at: 2026-06-12
 tags:
   - Korean
   - WAM

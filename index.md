@@ -32,10 +32,7 @@ Notes on <strong>dexterous manipulation</strong>, <strong>tactile sensing</stron
 ## New Posts
 
 {% assign recent_pages = site.pages | where_exp: "item", "item.date" | sort_pages_for_home %}
-{% assign recent_count = 0 %}
-
-{% for recent_page in recent_pages %}
-  {% assign recent_count = recent_count | plus: 1 %}
+{% for recent_page in recent_pages limit:5 %}
   {% if recent_page.tags contains "Writing" %}
     {% assign recent_status = "Writing" %}
     {% assign recent_status_class = "label-yellow" %}
@@ -44,13 +41,20 @@ Notes on <strong>dexterous manipulation</strong>, <strong>tactile sensing</stron
     {% assign recent_status_class = "label-green" %}
   {% endif %}
 - [{{ recent_page.title }}]({{ recent_page.url | relative_url }}) <span class="home-post-meta">{% if recent_page.tags contains "Korean" %}<span class="label label-blue home-post-label">Korean</span>{% endif %}{% if recent_page.tags contains "English" %} <span class="label label-purple home-post-label">English</span>{% endif %} <span class="label {{ recent_status_class }} home-post-label">{{ recent_status }}</span> <span class="text-grey-dk-000 home-post-date">{{ recent_page.date | date: "%Y-%m-%d" }}</span></span>{% if recent_page.summary %}<br>{{ recent_page.summary }}{% endif %}
-  {% if recent_count == 5 %}
-    {% break %}
-  {% endif %}
+{% else %}
+No posts yet.
 {% endfor %}
 
-{% if recent_count == 0 %}
-No posts yet.
+{% assign more_posts = recent_pages | slice: 5, 45 %}
+{% if more_posts.size > 0 %}
+<details>
+  <summary>More recent posts ({{ more_posts.size }})</summary>
+  <ul>
+    {% for post in more_posts %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="text-grey-dk-000 home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span></li>
+    {% endfor %}
+  </ul>
+</details>
 {% endif %}
 
 ---

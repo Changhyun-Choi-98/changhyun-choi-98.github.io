@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models"
+description: "AM-TEC uses future prediction to route selected visual and tactile tokens through an extra expert. A humanoid completed 50 of 80 real trials versus 30 with dense fusion."
 paper_id: arxiv:2612.07450
 permalink: /paper/p/2612.07450/
 comment_id: paper-2612.07450

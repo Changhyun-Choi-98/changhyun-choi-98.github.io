@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'InteractVLA: Turning VLAs into Interactive Tools for Agentic Robotic Manipulation'
+description: "InteractVLA lets an agent specify a target pose and see projected robot actions in camera images. Feedback raised RoboDojo success from 40.3% to 48.6%."
 paper_id: arxiv:2611.22584
 permalink: /paper/p/2611.22584/
 comment_id: paper-2611.22584

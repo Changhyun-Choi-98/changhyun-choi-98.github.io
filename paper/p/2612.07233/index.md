@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Compositional Embodied World Models via Implicit Coupling"
+description: "Coupling humanoid and payload models through a 6D wrench cut 32-step prediction MSE by 63.9–77.1% in MuJoCo, even as global position error grew."
 paper_id: arxiv:2612.07233
 permalink: /paper/p/2612.07233/
 comment_id: paper-2612.07233

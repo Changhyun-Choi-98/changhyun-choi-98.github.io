@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation"
+description: "REUSE teaches a robot hand when to flip a pencil for writing or erasing. With expert motion policies, adding a wrist view raised simulated success from 42.8% to 89.7%."
 paper_id: "arxiv:2612.16579"
 permalink: /paper/p/2612.16579/
 comment_id: paper-2612.16579

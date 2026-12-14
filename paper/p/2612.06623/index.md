@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "FAR-1: a robotics-native omni-model"
+description: "FAR-1 combines perception and reasoning in a 62B model with discrete visual tokens. Offline tests cover segmentation and 3D geometry. Robot control remains untested."
 paper_id: arxiv:2612.06623
 permalink: /paper/p/2612.06623/
 comment_id: paper-2612.06623

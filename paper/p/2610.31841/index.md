@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'FORCA: A Force-Aware Coding Agent for Contact-Rich Robot Manipulation'
+description: "FORCA writes robot code between trials and runs force feedback at 100 Hz. On a moving vase, it wiped off 93% of the markings versus 21% with vision alone."
 paper_id: arxiv:2610.31841
 permalink: /paper/p/2610.31841/
 comment_id: paper-2610.31841

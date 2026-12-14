@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL"
+description: "FlashRUA queues robot motions and monitors them locally. In simulated Tower of Hanoi, planner calls fell from 82 to 5 and total time from 1,708.7 to 304.9 seconds."
 paper_id: "arxiv:2612.13580"
 permalink: /paper/p/2612.13580/
 comment_id: "paper-2612.13580"

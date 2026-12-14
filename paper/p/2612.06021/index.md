@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Fast-RUA: Post-Training a Real-Time Robot-Use Agent'
+description: "Fast-RUA trains a 27B robot agent to issue tool calls in under a second. A Franka arm completed 35 of 50 new trials versus 9 with the base model."
 paper_id: arxiv:2612.06021
 permalink: /paper/p/2612.06021/
 comment_id: paper-2612.06021

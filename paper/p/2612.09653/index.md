@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models'
+description: "TouchWAM aligns hand motion and touch across 8,048 hours of human and robot data. It averaged 60.1% on ten real tasks versus 45.8% for OpenWAM."
 paper_id: arxiv:2612.09653
 permalink: /paper/p/2612.09653/
 comment_id: paper-2612.09653

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "MorphMPC: Morphology-Aware Dexterity Transfer Across Embodiments via Differentiable Contact Model Predictive Control"
+description: "MorphMPC uses contact-aware planning to map human demonstrations to robot hands with fewer fingers. A real LEAP Hand succeeded in 33 of 40 trials versus 19 for SPIDER."
 paper_id: arxiv:2612.07741
 permalink: /paper/p/2612.07741/
 comment_id: paper-2612.07741

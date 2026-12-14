@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'StateWAM: Persistent World State for World Action Models'
+description: "StateWAM combines a persistent 3D map with a memory of past actions. A robot lifted the same cube twice in 36 of 50 physical trials versus 9 with X-WAM."
 paper_id: arxiv:2612.11841
 permalink: /paper/p/2612.11841/
 comment_id: paper-2612.11841

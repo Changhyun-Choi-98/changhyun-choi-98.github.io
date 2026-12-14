@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'LIBERO-Dynamic: Benchmarking Robotic Manipulation in Dynamic Environments'
+description: "LIBERO-Dynamic keeps objects moving during robot inference. With a 147 ms delay, queuing actions raised π₀.₅ success from 43.1% to 48.4% in simulation."
 paper_id: arxiv:2610.24579
 permalink: /paper/p/2610.24579/
 comment_id: paper-2610.24579

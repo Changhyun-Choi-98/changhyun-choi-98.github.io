@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work"
+description: "Robot Daily Exam tracks agents over ten simulated workdays. Saving notes and code improved task scores, but users accepted work the simulator could not verify."
 paper_id: arxiv:2612.15352
 permalink: /paper/p/2612.15352/
 comment_id: paper-2612.15352

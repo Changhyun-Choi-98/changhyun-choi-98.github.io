@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use"
+description: "Phycoder trains a 27B robot agent to plan and verify gripper motions. It reached 75% on LIBERO with about a tenth of PEAR’s estimated online training compute."
 paper_id: "arxiv:2612.15470"
 permalink: /paper/p/2612.15470/
 comment_id: paper-2612.15470

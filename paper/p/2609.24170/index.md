@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond'
+description: "GPT-6 Astra chose gripper poses for two robot arms while a geometric planner computed joint paths. It completed 472 of 2,100 RoboDojo simulation episodes."
 paper_id: arxiv:2609.24170
 permalink: /paper/p/2609.24170/
 comment_id: paper-2609.24170

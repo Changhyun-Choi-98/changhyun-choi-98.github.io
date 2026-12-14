@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "FTP-1: A Generalist Foundation Tactile Policy Across Tactile Sensors for Contact-Rich Manipulation"
+description: "FTP-1 maps touch from 21 sensor models to hand regions. After fine-tuning on two new sensors, it succeeded in 28 of 60 robot trials versus 9 without pretraining."
 paper_id: arxiv:2606.13102
 permalink: /paper/p/2606.13102/
 comment_id: paper-2606.13102

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "MT-HOI: An Egocentric Motion-Tactile Benchmark for Hand-Object Interaction"
+description: "MT-HOI aligns about 100 hours of first-person video and motion capture with 783 pressure sensors per glove to label when each hand makes and breaks contact with objects."
 paper_id: arxiv:2612.07365
 permalink: /paper/p/2612.07365/
 comment_id: paper-2612.07365

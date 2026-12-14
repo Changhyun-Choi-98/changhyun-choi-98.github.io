@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations"
+description: "Apexio forecasts robot motion to decide when to replan. It completed 19 of 20 tea-room trials while using 18,294 input tokens per minute versus 71,585 for polling."
 paper_id: "arxiv:2612.13810"
 permalink: /paper/p/2612.13810/
 comment_id: paper-2612.13810

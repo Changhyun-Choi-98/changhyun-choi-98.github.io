@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: Awomo-0.5 Technical Report
+description: "Awomo-0.5I represents robot actions as image patches. After training on single goals, a Piper robot followed five of six new compound instructions versus none for π₀.₅."
 paper_id: arxiv:2612.11741
 permalink: /paper/p/2612.11741/
 comment_id: paper-2612.11741

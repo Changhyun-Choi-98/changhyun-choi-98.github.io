@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation'
+description: "CaAP preserves program state during robot control handoffs and reuses repairs. LIBERO-PRO ever-success rose from 53.9% to 73.1% after adaptation and program selection."
 paper_id: arxiv:2611.40563
 permalink: /paper/p/2611.40563/
 comment_id: paper-2611.40563

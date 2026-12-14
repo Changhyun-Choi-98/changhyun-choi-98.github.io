@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Large Language Models Can Edit Robot Policies in Weight Space"
+description: "A language model edits robot policy weights during locomotion without backpropagation. In MuJoCo, Opus 5.5 restored sustained performance in 30 of 32 fault cases."
 paper_id: arxiv:2612.14417
 permalink: /paper/p/2612.14417/
 comment_id: paper-2612.14417

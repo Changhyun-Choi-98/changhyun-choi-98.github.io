@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "PhAIL: Real-Robot Policy Benchmarking from First Principles"
+description: "PhAIL adjusts for task difficulty and uneven trial counts. Across 266 real robot tasks, estimated four-minute completion was 95.6% for humans and 81.1% for GPT-6.2 Astra."
 paper_id: "arxiv:2612.16633"
 permalink: /paper/p/2612.16633/
 comment_id: paper-2612.16633

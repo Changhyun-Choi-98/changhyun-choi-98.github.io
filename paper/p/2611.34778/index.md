@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents'
+description: "When should a robot agent write feedback code, delegate a task or intervene after an error? Eight simulation benchmarks show how the answer depends on the initial policy."
 paper_id: arxiv:2611.34778
 permalink: /paper/p/2611.34778/
 comment_id: paper-2611.34778

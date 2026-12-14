@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data'
+description: "Atom-0.5 learns dynamics from human video and control from robot demonstrations. It averaged 53.1% success on 18 physical tasks with changed scenes or instructions."
 paper_id: arxiv:2612.15177
 permalink: /paper/p/2612.15177/
 comment_id: paper-2612.15177

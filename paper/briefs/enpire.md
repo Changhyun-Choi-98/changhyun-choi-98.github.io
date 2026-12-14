@@ -1,6 +1,7 @@
 ---
 layout: paper-brief
 title: "ENPIRE: Agentic Robot Policy Self-Improvement in the Real World"
+description: "ENPIRE automates robot training with fixed resets and scoring. Eight coding agents and robots reached near-perfect pin insertion in about 40 minutes versus over 90 for one pair."
 nav_exclude: true
 section: paper
 paper_id: "arxiv:2606.19980"

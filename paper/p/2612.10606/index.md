@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'AgentDexSpan: Spanning Dexterous Manipulation via Agent-Explored Skill Bases'
+description: "AgentDexSpan builds reusable robot skills in object coordinates. Combining skills solved 277 of 450 Dex-LIBERO-90 trials versus 30 with code generated in one attempt."
 paper_id: arxiv:2612.10606
 permalink: /paper/p/2612.10606/
 comment_id: paper-2612.10606

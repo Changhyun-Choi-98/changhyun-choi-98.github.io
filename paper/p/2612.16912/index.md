@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies"
+description: "CodeScaff turns imperfect robot programs into simulated recovery demonstrations. On six real mobile bimanual tasks, mean success rose from 37.2% to 70.6%."
 paper_id: "arxiv:2612.16912"
 permalink: /paper/p/2612.16912/
 comment_id: paper-2612.16912

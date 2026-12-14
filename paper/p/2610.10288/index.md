@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "TouchScale: 500 Hours of Human Vision and Touch for Visual-Tactile Learning"
+description: "TouchScale uses 500 hours of human video and hand pressure data to learn how contact changes. Across four real robot tasks, success rose from 22.5% to 57.5%."
 paper_id: arxiv:2610.10288
 permalink: /paper/p/2610.10288/
 comment_id: paper-2610.10288

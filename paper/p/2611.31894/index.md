@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments"
+description: "RESET builds and checks a MuJoCo simulation from one demonstration per task. Programs refined in simulation completed 223 of 280 physical trials across four robots."
 paper_id: arxiv:2611.31894
 permalink: /paper/p/2611.31894/
 comment_id: paper-2611.31894

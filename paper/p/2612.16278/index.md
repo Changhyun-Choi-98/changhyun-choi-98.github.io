@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery"
+description: "SAVER learns to spot errors and resume tasks from successful robot demonstrations. On LIBERO-10, π₀ success rose from 85.46% to 92.24% with 3.18 extra seconds per run."
 paper_id: "arxiv:2612.16278"
 permalink: /paper/p/2612.16278/
 comment_id: paper-2612.16278

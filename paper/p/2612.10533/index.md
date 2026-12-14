@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'ToaSt: Touch as a State for Agentic Robot Manipulation'
+description: "ToaSt converts fingertip images into physical measurements that robot code can query. Across 16 simulated tasks, success with Astra rose from 73.6% to 85.3%."
 paper_id: arxiv:2612.10533
 permalink: /paper/p/2612.10533/
 comment_id: paper-2612.10533

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Code as Policies: Language Model Programs for Embodied Control'
+description: "Code as Policies turns instructions into Python robot programs. In simulation it achieved 80% long-horizon success with unseen attributes and instructions."
 paper_id: arxiv:2209.07753
 permalink: /paper/p/2209.07753/
 comment_id: paper-2209.07753

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Kinex: One Self-Improving Agent for Every Robot'
+description: "Kinex refines robot programs in simulation. Frozen code stacked bowls in all three real layouts and cut mean time from 217 to 69.3 seconds versus interactive control."
 paper_id: arxiv:2612.12448
 permalink: /paper/p/2612.12448/
 comment_id: paper-2612.12448

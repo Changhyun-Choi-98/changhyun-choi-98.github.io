@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Bridging the Near-Field Blind Spot: Phase-Selective Geometric Guidance for Dexterous VLAs'
+description: "A robot learns to weight depth prediction by task phase. With the same wrist sensor, it stacked three blocks in 16 of 20 real trials versus 13 with uniform weighting."
 paper_id: arxiv:2612.12606
 permalink: /paper/p/2612.12606/
 comment_id: paper-2612.12606

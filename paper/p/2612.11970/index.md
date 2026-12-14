@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models'
+description: "SWAP repeats a simulated push with altered friction to test what one touch reveals. Calibrating the model’s update improved predictions of whether the block would slide."
 paper_id: arxiv:2612.11970
 permalink: /paper/p/2612.11970/
 comment_id: paper-2612.11970

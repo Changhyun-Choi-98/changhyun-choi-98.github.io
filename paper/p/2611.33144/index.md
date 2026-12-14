@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents'
+description: "PyRUA-Dex uses coding agents to refine two-handed robot programs. The frozen code reached 81% success on 11 randomized DexJoCo tasks without runtime LLM calls."
 paper_id: arxiv:2611.33144
 permalink: /paper/p/2611.33144/
 comment_id: paper-2611.33144

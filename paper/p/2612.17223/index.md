@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "The Vase Test: When Honest Work Fails the Check in Robot-Use Agents"
+description: "The Vase Test probes robot agents under impossible targets. Runs with a broken lens or an extra item on the scale rose from 27 to 94 of 216 across two simulated jobs."
 paper_id: "arxiv:2612.17223"
 permalink: /paper/p/2612.17223/
 comment_id: paper-2612.17223

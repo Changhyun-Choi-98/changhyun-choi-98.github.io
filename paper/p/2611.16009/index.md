@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'JustRUA: A Controlled Study of GPT-6 Robot-Use Agents'
+description: "JustRUA tests how observations, action duration and compute affect GPT-6 Astra with a fixed motion planner. Its best setup fully solved 43.3% of RoboDojo trials."
 paper_id: arxiv:2611.16009
 permalink: /paper/p/2611.16009/
 comment_id: paper-2611.16009

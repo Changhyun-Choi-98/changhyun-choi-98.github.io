@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Agentic Progress Estimation for Robotic Tasks"
+description: "APE tracks objects, fingers and arm motion to detect failed robot actions. With one chance to intervene, simulated pick-and-place success rose from 17 to 29 of 70 trials."
 paper_id: "arxiv:2612.13848"
 permalink: /paper/p/2612.13848/
 comment_id: paper-2612.13848

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Feasibility Over Force: A Friction-Cone Wrench Representation for Tactile Dexterous Manipulation'
+description: "A friction-cone model rewards grasps that can exert force in a task’s direction. In simulation, ten-waypoint completion rose from 21 to 36 of 144 trials."
 paper_id: arxiv:2612.10615
 permalink: /paper/p/2612.10615/
 comment_id: paper-2612.10615

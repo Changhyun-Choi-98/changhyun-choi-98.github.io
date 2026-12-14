@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Same Look, Different Physics: Active Online Physical Identification for Precise Manipulation'
+description: "AP-SysID estimates friction and center of mass from object motion. With hidden weights in simulation, overlap improved but only 1 of 15 pushes met the strict goal."
 paper_id: arxiv:2612.07122
 permalink: /paper/p/2612.07122/
 comment_id: paper-2612.07122

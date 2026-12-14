@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Steer-S1: Scaling World-Action Models via Steerability Pretraining"
+description: "Steer-S1 learns visual guidance by predicting how much motion remains. Marking progress in training videos raised success from 71% to 80% on eight RoboTwin tasks."
 paper_id: "arxiv:2612.15277"
 permalink: /paper/p/2612.15277/
 comment_id: paper-2612.15277

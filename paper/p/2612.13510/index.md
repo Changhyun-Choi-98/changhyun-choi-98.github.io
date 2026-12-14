@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Contact-Informed Visuomotor Interface: Learning Force-Vision Fusion in Image Space for Contact-Rich Manipulation'
+description: "CIVI renders forces as changes in camera pixels for visual robot policies. In simulated weight sorting, π₀ success rose from 44.5% to 79% across 200 scenes."
 paper_id: arxiv:2612.13510
 permalink: /paper/p/2612.13510/
 comment_id: paper-2612.13510

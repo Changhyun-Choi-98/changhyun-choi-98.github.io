@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Live Imitation: Robot Learning in Minutes"
+description: "Live Imitation trains a robot during human coaching. It poured wine in 16 of 16 trials after 22 minutes versus 12 of 16 after 44 minutes with alternating updates."
 paper_id: "arxiv:2612.16126"
 permalink: /paper/p/2612.16126/
 comment_id: paper-2612.16126

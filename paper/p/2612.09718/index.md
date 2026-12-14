@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data'
+description: "DexWAM learns video and robot actions from over 50,000 hours of first-person data. Real-time chunking raised flower-spraying success with two Wuji2 hands from 65% to 90%."
 paper_id: arxiv:2612.09718
 permalink: /paper/p/2612.09718/
 comment_id: paper-2612.09718

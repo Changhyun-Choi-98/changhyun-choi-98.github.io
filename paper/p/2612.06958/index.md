@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Genie Master-Harness: An Embodied Continual Harness for Persistent Multi-Robot Work"
+description: "Genie Master-Harness lets coding agents guide robot policies with images and language. Reference images raised unseen product retrieval from 5 to 23 of 25 trials."
 paper_id: arxiv:2612.06958
 permalink: /paper/p/2612.06958/
 comment_id: paper-2612.06958

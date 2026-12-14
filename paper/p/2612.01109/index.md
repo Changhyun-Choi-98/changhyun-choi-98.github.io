@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'TouchMem: Improving Embodied Coding Agents with Tactile Memory'
+description: "TouchMem links tactile readings to reusable robot code. With matched skill libraries, a robot tightened a bulb in 16 of 20 trials using touch versus 2 with vision."
 paper_id: arxiv:2612.01109
 permalink: /paper/p/2612.01109/
 comment_id: paper-2612.01109

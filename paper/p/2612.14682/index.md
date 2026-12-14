@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners"
+description: "PACE targets replay at the stages where a robot forgets a skill. In LIBERO simulation it solved more new trials than uniform replay but retained fewer prior successes."
 paper_id: "arxiv:2612.14682"
 permalink: /paper/p/2612.14682/
 comment_id: paper-2612.14682

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos'
+description: "ConAct learns finger contact cues from human video. With 10% of the teleoperation data, success on three real tasks reached 41.7% versus 17.2% for VITRA."
 paper_id: arxiv:2612.09925
 permalink: /paper/p/2612.09925/
 comment_id: paper-2612.09925

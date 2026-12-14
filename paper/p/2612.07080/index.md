@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies"
+description: "BennuFork tests parallel code revisions before freezing robot controllers. It achieved 81% success in an unofficial RoboDojo self-test with no runtime language model."
 paper_id: arxiv:2612.07080
 permalink: /paper/p/2612.07080/
 comment_id: paper-2612.07080

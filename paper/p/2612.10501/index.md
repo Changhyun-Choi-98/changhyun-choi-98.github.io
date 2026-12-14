@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents'
+description: "e2RUA pairs visual questions with robot actions in the same scene. GPT-6.1 Sol scored 71.4 out of 100 on the questions but completed only 23.3% of in-distribution tasks."
 paper_id: arxiv:2612.10501
 permalink: /paper/p/2612.10501/
 comment_id: paper-2612.10501

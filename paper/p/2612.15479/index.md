@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "RobotArena∞ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring"
+description: "RobotArena∞ 360 scores partial robot progress from simulator state. Its scoring programs matched human preferences on 76.8% of 2,551 pairs from the earlier benchmark."
 paper_id: arxiv:2612.15479
 permalink: /paper/p/2612.15479/
 comment_id: paper-2612.15479

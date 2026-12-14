@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands"
+description: "TACT adjusts a robot hand’s grip mid-motion by steering a flow policy’s noise with touch. It held or moved cups in 65 of 80 trials versus 41 for force-conditioned flow."
 paper_id: "arxiv:2612.14276"
 permalink: /paper/p/2612.14276/
 comment_id: paper-2612.14276

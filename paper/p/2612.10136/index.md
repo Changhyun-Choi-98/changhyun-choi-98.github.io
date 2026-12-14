@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'DexFIT: Force Informed Transfer for Dexterous Manipulation using Kinematically Isomorphic Tactile Glove'
+description: "DexFIT transfers motion and pressure from a glove to a matching robot hand. Adaptive force control cut the mean time to rotate a bulb from 31.48 to 26.45 seconds."
 paper_id: arxiv:2612.10136
 permalink: /paper/p/2612.10136/
 comment_id: paper-2612.10136

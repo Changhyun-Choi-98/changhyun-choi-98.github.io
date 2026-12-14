@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "TRACE: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection"
+description: "TRACE tracks attention across robot action chunks to detect failures. With π₀ it reached 0.975 AUC on unseen LIBERO-10 tasks. Recovery remains untested."
 paper_id: arxiv:2612.06941
 permalink: /paper/p/2612.06941/
 comment_id: paper-2612.06941

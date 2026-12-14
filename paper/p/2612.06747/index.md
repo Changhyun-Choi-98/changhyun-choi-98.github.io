@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "DrillMem: Progressive Retrieval over Hierarchical Memory for Long-Horizon Robotic Manipulation"
+description: "DrillMem retrieves event summaries, keyframes or video as a robot plans. In RoboMemArena simulation it reached 45.4% success versus 33.8–36.2% with full history."
 paper_id: arxiv:2612.06747
 permalink: /paper/p/2612.06747/
 comment_id: paper-2612.06747

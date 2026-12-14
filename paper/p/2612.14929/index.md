@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "SpecRUA: Speculative Robot-Use Agents"
+description: "SpecRUA anticipates visual queries while a robot moves and answers them afterward. Estimated episode time fell 19% on LIBERO-Pro and 17.8% on RoboTwin."
 paper_id: "arxiv:2612.14929"
 permalink: /paper/p/2612.14929/
 comment_id: paper-2612.14929

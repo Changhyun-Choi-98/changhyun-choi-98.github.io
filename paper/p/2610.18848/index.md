@@ -1,6 +1,7 @@
 ---
 layout: paper-brief
 title: "Contact Trajectory Prompting: In-Context Transfer of Contact-Rich Behaviors from a Single Demonstration"
+description: "Contact Trajectory Prompting matches live fingertip forces and deformation to one demonstration. A frozen robot policy achieved 78.7% success on nine unseen objects."
 permalink: /paper/p/2610.18848/
 nav_exclude: true
 section: paper

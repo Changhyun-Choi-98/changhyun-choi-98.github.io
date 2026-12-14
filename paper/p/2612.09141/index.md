@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Explicit Contact Fields: Cross-Sensor Tactile Representation without a Shared Latent Space'
+description: "Explicit Contact Fields map tactile sensors to shared physical coordinates. With 64 labeled contacts per new sensor, mean localization error was 0.991 mm on UniTac."
 paper_id: arxiv:2612.09141
 permalink: /paper/p/2612.09141/
 comment_id: paper-2612.09141

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation"
+description: "SEEK turns robot attempts, including failed grasps, into reusable code. With the same model, strict success on unseen RoboDojo layouts rose from 19.7% to 48%."
 paper_id: "arxiv:2611.33915"
 permalink: /paper/p/2611.33915/
 comment_id: paper-2611.33915

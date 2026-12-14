@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "T-Rex: Tactile-Reactive Dexterous Manipulation"
+description: "T-Rex revises a robot hand’s action plan every four commands using fingertip feedback. On six real tasks, mean progress reached 65% versus 42% without touch."
 paper_id: arxiv:2606.17055
 permalink: /paper/p/2606.17055/
 comment_id: paper-2606.17055

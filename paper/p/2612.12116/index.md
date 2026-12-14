@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'WrenchVLA: Learning Direct Wrench Control from Motion Demonstrations'
+description: "WrenchVLA learns force and torque commands from motion demonstrations with a dynamics loss. In simulated pressing, π₀.₅ success rose from 34.2% to 96.7%."
 paper_id: arxiv:2612.12116
 permalink: /paper/p/2612.12116/
 comment_id: paper-2612.12116

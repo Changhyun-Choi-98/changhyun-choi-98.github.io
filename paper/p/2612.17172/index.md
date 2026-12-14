@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent"
+description: "PyRUA-Coder keeps robot action context in Python comments. Training with comments raised success by 6.6 and 12.1 percentage points on two unseen simulation benchmarks."
 paper_id: arxiv:2612.17172
 permalink: /paper/p/2612.17172/
 comment_id: paper-2612.17172

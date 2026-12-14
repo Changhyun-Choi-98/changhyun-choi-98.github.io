@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'ACAP: Asynchronous Coding Agents for Efficient Robot Control'
+description: "ACAP runs coding agents in parallel for different robot body parts. Across 25 physical test settings, mean task time fell 28.2% with a 30-minute cap."
 paper_id: arxiv:2611.31205
 permalink: /paper/p/2611.31205/
 comment_id: paper-2611.31205

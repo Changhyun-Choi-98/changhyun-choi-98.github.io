@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation'
+description: "ViTacDex uses touch when a wrist camera loses track of a rotating object. A robot hand reached 2.81 cube orientations in 20 seconds on average versus 1.69 without touch."
 paper_id: arxiv:2612.12760
 permalink: /paper/p/2612.12760/
 comment_id: paper-2612.12760

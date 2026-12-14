@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "MobileRUA: An Agent Framework for Household Mobile Manipulation"
+description: "MobileRUA shows a language model each robot arm’s reach and lets it switch between goals and small corrections. It completed 42 of 100 simulated household tasks."
 paper_id: arxiv:2612.14377
 permalink: /paper/p/2612.14377/
 comment_id: paper-2612.14377

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove'
+description: "Dex-DAgger lets an operator correct a robot hand through a compliant glove. On six real Sharpa Wave tasks, mean completion reached 0.69 versus 0.48 with full takeover."
 paper_id: arxiv:2612.10550
 permalink: /paper/p/2612.10550/
 comment_id: paper-2612.10550

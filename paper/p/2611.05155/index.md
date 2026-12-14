@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: Asynchronous Reasoning and Control for Efficient Robot Manipulation
+description: "ARP separates fast visual control from slower task planning. A fourfold planner delay cut RoboLab-120 success from 43.9% to 35.5% despite fresh camera input."
 paper_id: arxiv:2611.05155
 permalink: /paper/p/2611.05155/
 comment_id: paper-2611.05155

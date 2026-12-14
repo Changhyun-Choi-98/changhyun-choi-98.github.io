@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies'
+description: "OpenRUA gives a coding agent a ROS 2 interface for zero-shot robot control. With physics paused during reasoning, Opus 5 scored 99% on CaP-Bench and 39.4% on RoboCasa365."
 paper_id: arxiv:2610.02459
 permalink: /paper/p/2610.02459/
 comment_id: paper-2610.02459

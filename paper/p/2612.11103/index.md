@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'RUAcc-3D: Toward Practical Robot-Use Agents via Chip and Harness Co-Design'
+description: "RUAcc-3D reduces repeated robot tool calls and models a chip for faster decoding. On LIBERO-Pro, projected compute time per success fell from 32.6 to 28.6 seconds."
 paper_id: arxiv:2612.11103
 permalink: /paper/p/2612.11103/
 comment_id: paper-2612.11103

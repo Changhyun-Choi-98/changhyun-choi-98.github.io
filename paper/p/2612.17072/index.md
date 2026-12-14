@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills"
+description: "OpenSauce transfers task rules and code between robots. On a real NERO arm, mean success across four task groups rose from 30% to 89.4% with skills learned in simulation."
 paper_id: "arxiv:2612.17072"
 permalink: /paper/p/2612.17072/
 comment_id: paper-2612.17072

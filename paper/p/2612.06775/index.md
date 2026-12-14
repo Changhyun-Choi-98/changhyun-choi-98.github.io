@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show'
+description: "Can robots improve how they learn? A survey of 48 studies finds little direct evidence that robots can improve the process that designs their next learning experiment."
 paper_id: arxiv:2612.06775
 permalink: /paper/p/2612.06775/
 comment_id: paper-2612.06775

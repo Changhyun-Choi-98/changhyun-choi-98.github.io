@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "HARP: Hindsight Reflection Autonomously Improves Robot Policies"
+description: "HARP learns driving commands from past runs. On 16 Fail2Drive routes in simulation, scores fell with HARP alone but rose from 63.53 to 74.65 with FLUTE path checks."
 paper_id: "arxiv:2612.13865"
 permalink: /paper/p/2612.13865/
 comment_id: paper-2612.13865

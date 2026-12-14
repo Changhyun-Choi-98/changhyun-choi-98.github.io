@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Robotic Texture Recognition via Active Sliding with a Cilia-Inspired Magnetic Tactile Sensor"
+description: "A magnetic tactile sensor slides a silicone whisker over fabric. CERA-Net classified 96.82% of held-out scans correctly across 25 specimens, one per class."
 paper_id: arxiv:2612.07406
 permalink: /paper/p/2612.07406/
 comment_id: paper-2612.07406

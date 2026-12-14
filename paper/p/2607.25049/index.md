@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "FIRMGrasp: A Friction-Informed Risk Margin for Robust Grasp Synthesis"
+description: "FIRMGrasp tests force closure under uncertain friction. In simulated low-friction lifts, 70% of its grasps held versus 25% of those passing only the nominal test."
 paper_id: arxiv:2607.25049
 permalink: /paper/p/2607.25049/
 comment_id: paper-2607.25049

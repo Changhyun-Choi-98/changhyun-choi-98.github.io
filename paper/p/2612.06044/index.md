@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation"
+description: "SeeingTouch shows fingertip contact on a gripper LED display for robot cameras. Predictive training raised success from 63 to 82 of 120 trials across six real tasks."
 paper_id: arxiv:2612.06044
 permalink: /paper/p/2612.06044/
 comment_id: paper-2612.06044

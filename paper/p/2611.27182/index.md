@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance"
+description: "Tripwire lets robot agents write code to interrupt motion when people intervene. An xArm 7 completed 25 of 40 disturbed trials versus 5 without tripwires."
 paper_id: arxiv:2611.27182
 permalink: /paper/p/2611.27182/
 comment_id: paper-2611.27182

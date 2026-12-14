@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents'
+description: "Robota-RSI refines robot instructions and tools from execution feedback while keeping model weights fixed. Opus 5.5 solved 49.4% of 340 RoboDojo development episodes."
 paper_id: arxiv:2612.13193
 permalink: /paper/p/2612.13193/
 comment_id: paper-2612.13193

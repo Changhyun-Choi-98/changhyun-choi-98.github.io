@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'ASPIRE: Agentic /Skills Discovery for Robotics'
+description: "ASPIRE saves verified robot code fixes as reusable skills. Learning from 90 short tasks raised success on unseen long tasks from 4.7% to 30.5% without further debugging."
 paper_id: arxiv:2607.00272
 permalink: /paper/p/2607.00272/
 comment_id: paper-2607.00272

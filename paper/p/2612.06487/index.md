@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Bayesian In-Situ Joint-Torque Sensor Calibration for Robotic Hands via Self-Consistency under Contact Constraints"
+description: "A Bayesian method calibrates joint torque sensors using fingertip contact. On a DLR Hand II, 50 contacts and one force reading cut mean force error from 0.87 to 0.39 N."
 paper_id: arxiv:2612.06487
 permalink: /paper/p/2612.06487/
 comment_id: paper-2612.06487

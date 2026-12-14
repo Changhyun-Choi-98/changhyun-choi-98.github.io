@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'EvoTac-VLA: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation'
+description: "EvoTac-VLA combines tactile history with predictions of future contact to guide robot actions. It averaged 77.3% success on five real tasks versus 52% for FTP-1."
 paper_id: arxiv:2612.09116
 permalink: /paper/p/2612.09116/
 comment_id: paper-2612.09116

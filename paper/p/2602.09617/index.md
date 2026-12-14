@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "AnyTouch 2: General Optical Tactile Representation Learning For Dynamic Tactile Perception"
+description: "AnyTouch 2 learns force and deformation changes from four tactile frames. A robot using its frozen encoder moved a fragile chip intact in 17 of 20 trials."
 paper_id: arxiv:2602.09617
 permalink: /paper/p/2602.09617/
 comment_id: paper-2602.09617

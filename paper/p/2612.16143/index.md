@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Visual State-Attention Stagnation for Detecting and Escaping VLA Failures"
+description: "VSAS detects stalls in a robot policy’s visual features and attention. Amplifying small visual changes raised GR00T N1.7 success from 49% to 65.6% on a real UR10e."
 paper_id: "arxiv:2612.16143"
 permalink: /paper/p/2612.16143/
 comment_id: paper-2612.16143

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining"
+description: "TouchHub maps glove readings to robot touch through a shared hand model. Training with human and robot data yielded 90–100% success in six real settings."
 paper_id: arxiv:2612.07347
 permalink: /paper/p/2612.07347/
 comment_id: paper-2612.07347

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy"
+description: "BodyHarness lets a vision-language model preview and edit humanoid motions. In simulated tabletop grasping, small motor-token edits raised success from 35% to 85%."
 paper_id: "arxiv:2612.16041"
 permalink: /paper/p/2612.16041/
 comment_id: paper-2612.16041

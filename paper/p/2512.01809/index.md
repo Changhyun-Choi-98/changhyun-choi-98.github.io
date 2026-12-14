@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Much Ado About Noising: Dispelling the Myths of Generative Robotic Control"
+description: "The Minimal Iterative Policy learns from noisy actions. In seven hard simulations, two network calls gave similar average success to nine calls with flow matching."
 paper_id: arxiv:2512.01809
 permalink: /paper/p/2512.01809/
 comment_id: paper-2512.01809

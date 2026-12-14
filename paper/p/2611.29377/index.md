@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation'
+description: "Contact Harness pairs a frozen vision-language model with compliant robot control. It inserted 136 of 150 pre-grasped connectors, averaging 378 seconds per success."
 paper_id: arxiv:2611.29377
 permalink: /paper/p/2611.29377/
 comment_id: paper-2611.29377

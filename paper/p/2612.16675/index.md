@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "SHEAR: Shaping Contact-Rich Assembly Policies with 1-DOF Compressive Force Feedback at Demonstration Time"
+description: "SHEAR adds force feedback to robot demonstrations. With equal demo counts, a KUKA arm completed 83 of 120 high-friction insertions versus 53 without feedback."
 paper_id: "arxiv:2612.16675"
 permalink: /paper/p/2612.16675/
 comment_id: paper-2612.16675

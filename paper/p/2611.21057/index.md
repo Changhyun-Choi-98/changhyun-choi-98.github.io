@@ -4,6 +4,7 @@ nav_exclude: true
 section: paper
 paper_id: arxiv:2611.21057
 title: 'WiTac: Wrist-Informed Tactile Representations for Contact-Rich Manipulation'
+description: "WiTac combines wrist images with each finger’s tactile history. On four real bimanual tasks, GR00T N1.7 reached 66.3% success versus 47.5% without wrist fusion."
 permalink: /paper/p/2611.21057/
 date: 2026-12-06
 language: en

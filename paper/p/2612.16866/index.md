@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "REVEAL: Agentic In-Hand Manipulation for Visual Exploration"
+description: "REVEAL combines visual planning and fast finger control to turn an object, find a requested mark and present it. It completed 70 of 80 trials on four physical objects."
 paper_id: "arxiv:2612.16866"
 permalink: /paper/p/2612.16866/
 comment_id: paper-2612.16866

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Diagnose Before You Distill: Few-Step World-Action Models Without Training"
+description: "Adjusting noise in LingBot-VA’s predicted video enabled 88.6% success on randomized RoboTwin trials without retraining. The fix raised Flash-WAM from 84% to 88.2%."
 paper_id: "arxiv:2612.17052"
 permalink: /paper/p/2612.17052/
 comment_id: paper-2612.17052

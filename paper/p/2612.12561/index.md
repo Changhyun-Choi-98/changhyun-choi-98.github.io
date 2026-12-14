@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'HanToken: Compact Visuomotor Policies for Bimanual Dexterous Imitation'
+description: "HanToken shares hand mappings and predicts short finger trajectories for bimanual control. On four DexJoCo tasks, success rose from 49% to 68.3% with the same data."
 paper_id: arxiv:2612.12561
 permalink: /paper/p/2612.12561/
 comment_id: paper-2612.12561

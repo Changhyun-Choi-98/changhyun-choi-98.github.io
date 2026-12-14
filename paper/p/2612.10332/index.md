@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Code as DAgger: Teaching Robot Policies to Recover through Agentic Coding'
+description: "Code as DAgger generates recovery demonstrations by simulating robot mistakes. Adding these examples raised mean success on two real dual-arm tasks from 52% to 70%."
 paper_id: arxiv:2612.10332
 permalink: /paper/p/2612.10332/
 comment_id: paper-2612.10332

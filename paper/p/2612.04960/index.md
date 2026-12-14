@@ -4,6 +4,7 @@ nav_exclude: true
 section: paper
 paper_id: arxiv:2612.04960
 title: 'FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback'
+description: "FINEST tests force feedback for precision insertion. With exploratory demonstrations, wrist sensing raised Type-C success from 13 to 16 of 20 real trials."
 permalink: /paper/p/2612.04960/
 date: 2026-12-06
 language: en

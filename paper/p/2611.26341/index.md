@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon Robot Manipulation'
+description: "Reasoning on Call monitors robot progress and asks an agent for help at critical moments. Intervention raised success from 17 to 22 of 30 real trials across three tasks."
 paper_id: arxiv:2611.26341
 permalink: /paper/p/2611.26341/
 comment_id: paper-2611.26341

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "A Simple World Action Model"
+description: "FAR predicts robot action chunks in one pass from frozen visual features and a task ID. On familiar tasks it reached 98.5% on LIBERO and 93% on RoboTwin 2.0."
 paper_id: arxiv:2612.07966
 permalink: /paper/p/2612.07966/
 comment_id: paper-2612.07966

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Isaac 0.5: Percepts Scale Control"
+description: "Isaac 0.5 learns from video and robot actions. Scaling video to a million hours cut the teleoperation needed to reach a fixed offline action loss from 5,884 to 28 hours."
 paper_id: arxiv:2612.07098
 permalink: /paper/p/2612.07098/
 comment_id: paper-2612.07098

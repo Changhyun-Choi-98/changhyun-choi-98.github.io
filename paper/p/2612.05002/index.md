@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents'
+description: "ManipISA shows a robot agent the gap between target and actual poses. On RoboDojo, DeepSeek Flash achieved 32.65% success at a token cost of $0.4592 per success."
 paper_id: arxiv:2612.05002
 permalink: /paper/p/2612.05002/
 comment_id: paper-2612.05002

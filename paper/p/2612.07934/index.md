@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Cléo: From Robot-Use To Robot-Dev Agents'
+description: "Cléo uses a coding agent to recreate real scenes in simulation and train π₀.₅ on generated demonstrations. Real pickup success rose from 18.3% to 88.3% between V1 and V6."
 paper_id: arxiv:2612.07934
 permalink: /paper/p/2612.07934/
 comment_id: paper-2612.07934

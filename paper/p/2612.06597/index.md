@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution"
+description: "A Qwen3-8B model uses robot state and history to choose whether to repair, replan or stop. It chose the right response to 28 of 30 execution failures on a real robot."
 paper_id: arxiv:2612.06597
 permalink: /paper/p/2612.06597/
 comment_id: paper-2612.06597

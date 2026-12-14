@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Beyond Success Rate: Phase-Conditioned Diagnosis of Behavior Cloning Policies for Robotic Manipulation'
+description: "PhaseDiag restarts robot policies at specific task stages to locate failures. A policy that never completed Lift from approach succeeded 72.6% of the time from pre-grasp."
 paper_id: arxiv:2612.08042
 permalink: /paper/p/2612.08042/
 comment_id: paper-2612.08042

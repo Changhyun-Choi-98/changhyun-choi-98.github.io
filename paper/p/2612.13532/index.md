@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation'
+description: "TouchCompass uses touch to adjust current and upcoming motions. TouchAtlas pretraining raised its score on eight real robot tasks from 73.75 to 79.75 out of 100."
 paper_id: arxiv:2612.13532
 permalink: /paper/p/2612.13532/
 comment_id: paper-2612.13532

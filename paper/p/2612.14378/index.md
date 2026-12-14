@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Dataset as Policy: Generalizing Dexterity through Agentic Composition"
+description: "Dataset as Policy adapts recorded finger motions with stereo vision and touch. It completed 40 of 50 real robot trials versus 9 for an agent coding every motion."
 paper_id: "arxiv:2612.14378"
 permalink: /paper/p/2612.14378/
 comment_id: paper-2612.14378

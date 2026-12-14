@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Task-Level Compute Energy of Asynchronous VLA Execution: A Preregistered Real-Robot Study'
+description: "Overlapping π₀.₅ inference with SO101 motion cut Jetson energy by 20% on paired first-pass successes. Across all trials, timeouts left the overall savings uncertain."
 paper_id: arxiv:2612.12567
 permalink: /paper/p/2612.12567/
 comment_id: paper-2612.12567

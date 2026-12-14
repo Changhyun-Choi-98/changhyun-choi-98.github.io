@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies"
+description: "How Far Next uses action disagreement and gripper feedback to decide when a robot should look again. It solved 48 of 60 real trials versus 39 for the original policy."
 paper_id: "arxiv:2612.16123"
 permalink: /paper/p/2612.16123/
 comment_id: paper-2612.16123

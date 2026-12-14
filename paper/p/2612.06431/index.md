@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Ψ₀.₁: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation'
+description: "Ψ₀.₁ steers a Unitree G1 with a predicted camera view 2.4 seconds ahead. The humanoid averaged 84.8% progress on a household routine and finished 3 of 10 runs unaided."
 paper_id: arxiv:2612.06431
 permalink: /paper/p/2612.06431/
 comment_id: paper-2612.06431

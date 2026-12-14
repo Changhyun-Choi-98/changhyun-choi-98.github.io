@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: Training Reasoning Models in Simulation to Natively Use Real Robots
+description: "PEAR trains reasoning models to control robots using success rewards in simulation. On an unseen dual-arm YAM, it completed 18 of 30 trials versus 0 for the base model."
 paper_id: arxiv:2611.18562
 permalink: /paper/p/2611.18562/
 comment_id: paper-2611.18562

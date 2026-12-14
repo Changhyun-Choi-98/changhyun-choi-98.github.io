@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics'
+description: "Can an LLM steer a cycling humanoid? In simulation it failed nine real-time rides, yet its Python controllers finished 122 of 126 rides within the practice range."
 paper_id: arxiv:2612.06920
 permalink: /paper/p/2612.06920/
 comment_id: paper-2612.06920

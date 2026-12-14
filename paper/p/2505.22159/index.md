@@ -1,6 +1,7 @@
 ---
 layout: paper-brief
 title: "ForceVLA: Enhancing VLA Models with a Force-aware MoE for Contact-rich Manipulation"
+description: "ForceVLA routes 6D force and torque readings through a mixture of experts. It inserted a plug in 16 of 20 trials versus 12 for π₀ with force added to its state."
 permalink: /paper/p/2505.22159/
 nav_exclude: true
 section: paper

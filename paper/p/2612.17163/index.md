@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events"
+description: "TouchMeter scores robot progress from contact events. In two recorded grasps with little visible motion, optical touch more than tripled the predicted progress gain."
 paper_id: "arxiv:2612.17163"
 permalink: /paper/p/2612.17163/
 comment_id: paper-2612.17163

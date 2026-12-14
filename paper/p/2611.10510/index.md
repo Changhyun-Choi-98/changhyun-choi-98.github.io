@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "ReSkill: Selective Self-Improvement for Robot Manipulation"
+description: "ReSkill repairs individual robot skills and tests each change on the full task. Its frozen programs completed 62 of 80 real trials without runtime LLM calls."
 paper_id: arxiv:2611.10510
 permalink: /paper/p/2611.10510/
 comment_id: paper-2611.10510

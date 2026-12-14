@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates'
+description: "Agentic Data Curation uses robot failures to revise demonstrations and training. Across eleven tasks, success on held-out simulator scenes rose from 31.4% to 98%."
 paper_id: arxiv:2612.06252
 permalink: /paper/p/2612.06252/
 comment_id: paper-2612.06252

@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: 'THING: Driving Frozen Vision-Based Robot Policies by Active Touch'
+description: "THING turns touch into visual tokens for a frozen robot policy. In simulation it retrieved occluded, unseen objects in 25 of 40 trials versus 8 for FingerSLAM."
 paper_id: arxiv:2612.09138
 permalink: /paper/p/2612.09138/
 comment_id: paper-2612.09138

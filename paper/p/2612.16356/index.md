@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent"
+description: "Unified-RUA uses a single 4B model for dialogue and robot motion. In simulation it confirmed requests and placed objects within 15 seconds in 36 of 42 trials."
 paper_id: "arxiv:2612.16356"
 permalink: /paper/p/2612.16356/
 comment_id: paper-2612.16356

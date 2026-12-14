@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "TacInno: Teaching Vision-Language-Action Models the Contact Dynamics Beyond Vision and Action"
+description: "TacInno encodes contact changes that cameras and actions miss in 16 bits. A VLA trained to predict this code scored 70.5% on four real tasks versus 61.5% for SimpleTouch."
 paper_id: arxiv:2611.26405
 permalink: /paper/p/2611.26405/
 comment_id: paper-2611.26405

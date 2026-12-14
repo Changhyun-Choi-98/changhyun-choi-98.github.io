@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment"
+description: "DRIVE bounds the gap between a robot policy and the best candidate. Certifying a 10-point tolerance took 742 TriFinger trials versus 1,037 for the closest alternative."
 paper_id: "arxiv:2612.13815"
 permalink: /paper/p/2612.13815/
 comment_id: paper-2612.13815

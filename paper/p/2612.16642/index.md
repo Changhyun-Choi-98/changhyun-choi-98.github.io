@@ -3,6 +3,7 @@ layout: paper-brief
 nav_exclude: true
 section: paper
 title: "LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints"
+description: "LoopROS turns robot failures into revised rules and reusable motion tools while keeping model weights fixed. It averaged 80.33% success across five RoboDojo categories."
 paper_id: "arxiv:2612.16642"
 permalink: /paper/p/2612.16642/
 comment_id: paper-2612.16642

@@ -9,7 +9,7 @@ tags:
   - Korean
   - English
   - Work
-  - Personal-Research
+  - Personal Research
 language: en
 summary: "A connector can go in correctly and still take six minutes. Twenty papers helped me separate time spent thinking, feedback that a program can use immediately, and failures that really need a new plan."
 summary_ko: "Contact Harness가 커넥터를 끝까지 꽂는 데는 평균 6분 넘게 걸렸다. 로봇이 센서 피드백으로 바로잡을 수 있는 동작은 무엇이고, 언제 에이전트를 다시 불러야 할까? 논문 20편의 실험에서 그 답을 찾아봤다."

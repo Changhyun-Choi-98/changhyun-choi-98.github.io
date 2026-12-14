@@ -9,7 +9,7 @@ last_modified_at: 2026-12-14
 tags:
   - Korean
   - English
-  - Personal-Research
+  - Personal Research
 language: en
 summary: "A record of measuring how much the second call of the Minimal Iterative Policy (MIP) raises success rate, and where that effect comes from"
 summary_ko: "Minimal Iterative Policy(MIP)의 second call이 success rate를 얼마나 올리는지, 그 효과가 어디서 오는지 직접 측정해 본 기록"

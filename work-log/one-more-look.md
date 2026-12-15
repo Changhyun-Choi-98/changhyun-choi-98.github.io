@@ -5,6 +5,7 @@ title_ko: "첫 동작을 바꾸면 얼마나 만회할 수 있을까"
 nav_exclude: true
 section: work-log
 date: 2026-12-15
+last_modified_at: 2026-12-16
 tags:
   - Korean
   - English
@@ -19,9 +20,12 @@ permalink: /work-log/one-more-look/
 
 <aside class="series-preface" markdown="1">
 
-- **Paper** · Ruotong Wang, [One More Look and It'll Explode](https://arxiv.org/abs/2612.18240v2){:target="_blank" rel="noopener noreferrer"} (arXiv, v2). My [Papers brief](/paper/p/2612.18240/) covers v1.
-- **Starting point** · [The author's simulator and audit code at commit 108aed3](https://github.com/mikamikasuki/One-More-Look-and-It-ll-Explode/tree/108aed30df08fefbc199a97bd9abf807b4ddcaa4){:target="_blank" rel="noopener noreferrer"}
-- **Scope** · A personal experiment on December 15, 2026. All results below come from simulation on a Mac mini. I made no new LLM calls and ran no hardware trials. This work has not been peer reviewed.
+- **Paper examined** · [One More Look and It'll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look Again](https://arxiv.org/abs/2612.18240v2){:target="_blank" rel="noopener noreferrer"} (Ruotong Wang, arXiv v2)
+- **Paper brief** · My [summary in Papers](/paper/p/2612.18240/) covers the method and experiments in v1. This follow-up starts with the four-lane task added in v2.
+- **Released code** · [mikamikasuki/One-More-Look-and-It-ll-Explode](https://github.com/mikamikasuki/One-More-Look-and-It-ll-Explode/tree/108aed30df08fefbc199a97bd9abf807b4ddcaa4){:target="_blank" rel="noopener noreferrer"}. I used the author's simulator and audit code at commit `108aed3`.
+- **Period** · 2026-12-15. I stopped testing the sample mean rule after this pilot. This record has not been peer reviewed.
+- **Scope** · I used simulated state observations in two MuJoCo tasks, four-lane pushing and planar pushing. I made no new LLM calls and ran no hardware trials.
+- **Compute** · I used the CPU of an M4 Mac mini with 32 GB of memory, running up to three processes at a time. Reproducing the two original layouts in one process took 3 minutes 27 seconds and peaked at 107 MiB of resident memory.
 
 </aside>
 
@@ -218,9 +222,12 @@ If I revisit this, I'd let the robot interrupt a push to read the state. I'd cha
 
 <aside class="series-preface" markdown="1">
 
-- **논문** · Ruotong Wang의 [One More Look and It'll Explode](https://arxiv.org/abs/2612.18240v2){:target="_blank" rel="noopener noreferrer"} (arXiv, v2). 앞서 [Papers에 쓴 소개 글](/paper/p/2612.18240/)은 v1을 다뤘다.
-- **사용한 코드** · [저자가 공개한 시뮬레이터와 검증 코드, 커밋 108aed3](https://github.com/mikamikasuki/One-More-Look-and-It-ll-Explode/tree/108aed30df08fefbc199a97bd9abf807b4ddcaa4){:target="_blank" rel="noopener noreferrer"}
-- **실험 범위** · 2026년 12월 15일, Mac mini에서 시뮬레이션으로 진행한 개인 실험이다. LLM을 새로 호출하거나 실물 로봇을 구동하지 않았다. 동료 심사를 거치지 않은 기록이다.
+- **대상 논문** · [One More Look and It'll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look Again](https://arxiv.org/abs/2612.18240v2){:target="_blank" rel="noopener noreferrer"} (Ruotong Wang, arXiv v2)
+- **논문 요약** · v1의 방법과 실험 근거는 Papers의 [요약 글](/paper/p/2612.18240/)에 정리했다. 이번 후속 실험은 v2에 추가된 네 레인 과제에서 시작했다.
+- **공개 code** · [mikamikasuki/One-More-Look-and-It-ll-Explode](https://github.com/mikamikasuki/One-More-Look-and-It-ll-Explode/tree/108aed30df08fefbc199a97bd9abf807b4ddcaa4){:target="_blank" rel="noopener noreferrer"}. 원 논문 저자가 공개한 시뮬레이터와 검증 코드의 `108aed3` 커밋을 사용했다.
+- **기간** · 2026-12-15. 표본 평균으로 첫 명령을 고르는 실험은 이번 파일럿에서 멈췄다. 동료 심사를 거치지 않은 기록이다.
+- **범위** · MuJoCo에서 네 레인 밀기와 평면 밀기 두 과제를 시뮬레이션하고 퍽의 상태를 관측값으로 썼다. LLM을 새로 호출하거나 실물 로봇을 구동하지 않았다.
+- **사용 자원** · 메모리 32 GB인 M4 Mac mini의 CPU에서 최대 세 프로세스를 동시에 돌렸다. 원 논문의 두 배치를 한 프로세스로 재현하는 데 3분 27초가 걸렸고, 최대 상주 메모리는 107 MiB였다.
 
 </aside>
 

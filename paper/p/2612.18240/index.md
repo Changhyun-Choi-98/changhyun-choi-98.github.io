@@ -8,6 +8,7 @@ paper_id: arxiv:2612.18240
 permalink: /paper/p/2612.18240/
 comment_id: paper-2612.18240
 date: 2026-12-14
+last_modified_at: 2026-12-15
 published_on: 2026-12-11
 language: en
 comments: true
@@ -20,7 +21,7 @@ aliases: ["One More Look", "iKUN", "Intervene to Keep goals reachable Until the 
 resource_links:
   - label: PDF
     url: https://arxiv.org/pdf/2612.18240v1
-  - label: "Author’s repository (empty on 2026-12-14)"
+  - label: "Author’s repository"
     url: https://github.com/mikamikasuki/One-More-Look-and-It-ll-Explode
 summary: "A robot can push toward the correct slot and still leave no way to finish in one more move. In four simulated tasks, iKUN checked first moves against earlier runs and raised success across three LLMs from 106 to 134 of 216 episodes."
 summary_ko: "로봇이 홈이 있는 쪽으로 밀어도 남은 한 번의 동작으로는 삽입을 끝낼 수 없는 경우가 있다. 네 가지 시뮬레이션 과제에서 iKUN이 이전 실행 결과를 근거로 첫 명령을 선별해 바꾸자 세 LLM의 성공 횟수가 216회 중 106회에서 134회로 늘었다."
@@ -236,6 +237,8 @@ The most useful record for debugging a failed correction is the set of correctio
 
 **Limitation (author).** Sampling 16 continuations per prefix misplaced the decisive step in 37–44% of failed, initially reachable episodes, a warning for audits that cannot enumerate the menu. [§B.7](https://arxiv.org/pdf/2612.18240v1#page=17)
 
+**Follow-up experiment.** This brief covers v1. I reproduced two of the four-lane layouts added in [v2, Appendix J.1](https://arxiv.org/pdf/2612.18240v2#page=30) and varied the physics. On C-F1, waiting cost the robot every chance to finish. With 50% heavier pucks, it could wait, learn the world and finish in a single push in all four worlds. In [How Much Can a Better First Move Recover?](/work-log/one-more-look/) I measured how much of the loss on new layouts I could recover by choosing a different opening.
+
 **Proposed check.** Give the LLM exactly the support counts used by iKUN and compare advice alone with enforced replacement on matched layouts, tracking lost first moves and final wins separately. [§E.7](https://arxiv.org/pdf/2612.18240v1#page=26)
 
 <!-- paper:ko -->
@@ -335,5 +338,7 @@ ins11에서 Claude가 I20 뒤에 I19를 실행했을 때는 실패했다. I20 �
 마지막 보정이 실패했을 때 필자가 먼저 보고 싶은 기록은 같은 checkpoint에서 성공할 수 있었던 보정 명령의 목록이다. 그 목록으로 첫 동작부터 잘못 골랐는지, 마지막에 남은 기회를 놓쳤는지 나눠 볼 수 있다.
 
 **한계(저자).** 각 단계에서 후속 동작을 16개씩만 표본으로 뽑으면 원래 도달 가능했던 실패 사례의 37~44%에서 결정적인 실패 시점을 잘못 짚었다. [§B.7](https://arxiv.org/pdf/2612.18240v1#page=17)
+
+**후속 실험.** 이 소개 글은 v1을 다룬다. 이후 [v2 부록 J.1](https://arxiv.org/pdf/2612.18240v2#page=30)에 추가된 네 레인 실험 중 두 배치를 재현하고 물리 조건을 바꿔 봤다. C-F1에서 첫 명령으로 기다리면 네 세계 모두에서 실패했다. 퍽을 1.5배 무겁게 하자 기다린 뒤 어느 세계인지 알려 주는 조건에서 네 세계 모두 한 번에 끝낼 수 있었다. 새 배치에서 첫 명령을 바꿔 되찾을 수 있는 기회가 얼마나 되는지 Work Log의 [첫 동작을 바꾸면 얼마나 만회할 수 있을까](/work-log/one-more-look/)에 정리했다.
 
 **확인 제안.** 같은 배치에서 iKUN이 쓰는 명령별 득표수를 LLM에 알려 주기만 할 때와 교체를 강제할 때의 첫 단계 손실과 최종 성공을 각각 비교해 보자. [§E.7](https://arxiv.org/pdf/2612.18240v1#page=26)

@@ -203,8 +203,6 @@ For a new lifting policy I would start with the same initial states under Clean,
 
 **Limitation (authors).** A single strong setting per fault gives no estimate of the failure rate on deployed hardware. [§5](https://arxiv.org/pdf/2612.24575v1#page=11)
 
-**Follow-up experiment.** I reanalyzed Table S4 to see which three faults I would pick on a new task. When I held out Lift Bottle, I picked saturation and found FTP-1's low of 24%. When I held out FTP-1 instead, the lowest score I found on that same lift was 89%. I traced the difference in [What Did a Third Tactile Fault Test Catch?](/work-log/robotouch/)
-
 **Proposed check.** To learn when the bottle lift first goes wrong, replay the same pre-contact state with several saturation thresholds and record the first changed joint command, the bottle’s distance from the wall and the final lift outcome for each seed.
 
 <!-- paper:ko -->
@@ -290,7 +288,5 @@ Lift Bottle에서 촉각 누락을 포화로 바꾸자 100회당 성공 횟수�
 새로 학습한 병 들기 policy를 평가할 때는 같은 초기 상태에서 정상, 촉각 누락, 포화의 세 조건을 우선 비교해 볼 만하다. 이렇게 하면 촉각이 끊겼을 때의 손실과 왜곡된 신호에 계속 반응할 때의 손실을 구분할 수 있다.
 
 **한계(저자).** 오류마다 강한 설정 하나만 시험해 실물에서 오류가 발생하는 빈도를 추정할 수 없다. [§5](https://arxiv.org/pdf/2612.24575v1#page=11)
-
-**후속 실험.** 표 S4에서 새 과제에 쓸 촉각 오류 세 가지를 골라 봤다. 병 들기 결과를 가리고 고르면 포화가 포함돼 FTP-1의 최저 성공률 24%를 찾았다. FTP-1의 결과를 통째로 가리고 고르면 같은 병 들기에서 89%까지만 보였다. 두 결과가 갈린 이유를 Work Log의 [세 번째 촉각 오류 검사로 무엇을 더 찾았을까](/work-log/robotouch/)에 정리했다.
 
 **확인 제안.** 병을 드는 동작이 언제부터 어긋나는지 알아보려면 접촉 직전 상태를 동일하게 맞추고 포화 임곗값을 여러 수준으로 바꿔 가며 seed별로 최초로 달라진 관절 명령, 병과 벽 사이 거리, 최종 성공 여부를 기록해 보자.

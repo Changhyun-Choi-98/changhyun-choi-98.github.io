@@ -8,6 +8,7 @@ paper_id: arxiv:2612.05002
 permalink: /paper/p/2612.05002/
 comment_id: paper-2612.05002
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -110,7 +111,14 @@ In the paper’s sweeping example the attempted handoff finishes with 38.7 mm of
 
 Measured arrival is especially valuable when the planner would otherwise build its next move on a false premise. Fable’s small gain and higher cost show that a runtime’s economic value depends on the planner paired with it. The experiments establish that interaction in simulation. [p. 4](https://arxiv.org/pdf/2612.05002v1#page=4) · [p. 7](https://arxiv.org/pdf/2612.05002v1#page=7) · [p. 8](https://arxiv.org/pdf/2612.05002v1#page=8)
 
+### Related Papers
+
+- [Where Astra’s gripper targets meet geometric motion planning](/paper/p/2609.24170/)
+- [How InteractVLA previews a target pose before execution](/paper/p/2611.22584/)
+- [How WorldRUA checks the path of a grasped object](/paper/p/2612.29099/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -147,3 +155,9 @@ RoboDojo와 RoboCasa365에서는 RGB·카메라 보정값·로봇 상태로 위�
 ## 추가 분석
 
 도달 결과 검증은 잘못된 전제 위에 다음 동작을 쌓을 가능성이 클 때 가치가 크다. Fable의 작은 성공률 증가와 비용 상승은 runtime의 경제성이 어떤 planner와 조합하는지에 달렸음을 보여준다. 검증 환경은 시뮬레이션이다. [p. 4](https://arxiv.org/pdf/2612.05002v1#page=4) · [p. 7](https://arxiv.org/pdf/2612.05002v1#page=7) · [p. 8](https://arxiv.org/pdf/2612.05002v1#page=8)
+
+### 관련 논문
+
+- [Astra가 고른 그리퍼 자세와 기하 경로 계획의 역할 분담](/paper/p/2609.24170/)
+- [InteractVLA가 실행 전 목표 자세를 영상에 투영하는 방법](/paper/p/2611.22584/)
+- [WorldRUA가 손에 쥔 물체의 이동 경로를 확인하는 방법](/paper/p/2612.29099/)

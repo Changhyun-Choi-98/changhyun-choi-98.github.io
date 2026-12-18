@@ -8,6 +8,7 @@ paper_id: arxiv:2610.10288
 permalink: /paper/p/2610.10288/
 comment_id: paper-2610.10288
 date: 2026-12-10
+last_modified_at: 2026-12-18
 published_on: 2026-10-07
 language: en
 comments: true
@@ -157,7 +158,14 @@ Predicting the change between two measured contact maps gives a human demonstrat
 
 **Proposed check.** Train aligned-touch and time-shuffled-touch variants on the same human sequences with the same update budget, then give each the same robot demonstrations and compare sorting and wiping separately across repeated runs. [Table 4](https://arxiv.org/pdf/2610.10288v4#page=9)
 
+### Related Papers
+
+- [How TouchHub transfers glove signals to robot fingertips](/paper/p/2612.07347/)
+- [How MT-HOI aligns human motion, touch and first-person video](/paper/p/2612.07365/)
+- [How DexFIT transfers motion and pressure from a glove](/paper/p/2612.10136/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -213,3 +221,9 @@ Pressure map의 한 지점에 해당하는 작은 감지 소자를 *taxel*이라
 서로 다른 두 시점의 contact map에서 변화를 예측하게 하면 로봇의 action space를 정하기 전에도 사람 시연에서 학습 target을 얻을 수 있다. 같은 glove를 로봇 손에 씌운 비교는 손과 행동 주체가 바뀔 때의 전이를 보여주고, 12개 해부학적 영역을 쓰는 EgoTactile 평가는 다른 센서에서 접촉을 얼마나 잘 예측하는지 보여준다. [Section 4](https://arxiv.org/pdf/2610.10288v4#page=7) · [Appendix E.2](https://arxiv.org/pdf/2610.10288v4#page=22)
 
 **확인 제안.** 같은 사람 sequence와 update 예산에서 영상과 촉각의 시점을 맞춘 조건과 촉각 시점만 섞은 조건을 학습한 뒤, 두 조건에 동일한 로봇 시연을 주고 여러 번 반복해 재료 분류와 화이트보드 닦기 각각의 성공률을 비교할 수 있다. [Table 4](https://arxiv.org/pdf/2610.10288v4#page=9)
+
+### 관련 논문
+
+- [TouchHub가 장갑에서 받은 촉각 신호를 로봇 손끝에 옮기는 과정](/paper/p/2612.07347/)
+- [MT-HOI가 사람 동작과 촉각, 1인칭 영상의 시점을 맞추는 방법](/paper/p/2612.07365/)
+- [DexFIT이 장갑의 움직임과 압력을 로봇 손으로 전달하는 원리](/paper/p/2612.10136/)

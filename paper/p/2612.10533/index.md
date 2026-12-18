@@ -8,6 +8,7 @@ paper_id: arxiv:2612.10533
 permalink: /paper/p/2612.10533/
 comment_id: paper-2612.10533
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -113,7 +114,14 @@ Across seven UniVTAC and nine OpenViTac tasks, Astra ran 360 episodes per condit
 
 Representation and polling frequency can both change the outcome. Matching the decision-time budget and logging contact-to-response latency would help attribute the handover benefit. [p. 6 Table 1, p. 8 Tables 2–3, p. 10 Table 5, p. 20 Table 13](https://arxiv.org/pdf/2612.10533v1#page=10)
 
+### Related Papers
+
+- [How FORCA keeps force feedback running at 100 Hz between code edits](/paper/p/2610.31841/)
+- [How Contact Harness pairs a frozen model with compliant motion](/paper/p/2611.29377/)
+- [How Auto-Insert handles abort limits that were never measured](/paper/p/2612.22108/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -143,3 +151,9 @@ UniVTAC 7개와 OpenViTac 9개 과제에서 Astra는 조건당 360회(140+220), 
 ## 추가 분석
 
 상위 호출 빈도와 접촉 상태 표현을 함께 바꾸면 개선 원인이 섞인다. 동일한 시간 예산으로 원시 입력과 명시 상태를 비교하고 접촉 사건부터 반응까지의 지연을 함께 보면 어느 부분이 인계를 살렸는지 더 잘 판단할 수 있다. [p. 6 Table 1, p. 8 Tables 2–3, p. 10 Table 5, p. 20 Table 13](https://arxiv.org/pdf/2612.10533v1#page=10)
+
+### 관련 논문
+
+- [FORCA가 코드 수정 사이에도 100Hz 힘 제어를 유지하는 방법](/paper/p/2610.31841/)
+- [Contact Harness가 고정된 모델에 유연한 접촉 제어를 결합하는 과정](/paper/p/2611.29377/)
+- [Auto-Insert가 실측하지 않은 중단 조건을 다루는 방식](/paper/p/2612.22108/)

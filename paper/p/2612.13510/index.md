@@ -8,6 +8,7 @@ paper_id: arxiv:2612.13510
 permalink: /paper/p/2612.13510/
 comment_id: paper-2612.13510
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -191,7 +192,13 @@ The paired-history construction gives a concrete test for a contact representati
 
 **Proposed check.** Train two renderers for Peel Cucumber from the same initialization with the paired-means and response-matching objectives, then train the same downstream policy with matched update counts and evaluate both on the same working heights. Measuring both held-out feature response and the fraction of trials exceeding 8 cm would test whether the offline advantage carries through to peeling.
 
+### Related Papers
+
+- [How SeeingTouch makes fingertip contact visible to a camera](/paper/p/2612.06044/)
+- [How THING encodes touch as visual tokens for a frozen policy](/paper/p/2612.09138/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -268,3 +275,8 @@ Weight Sort에서 어느 두 이력을 넣어도 feature가 전혀 변하지 않
 하중 이력을 짝짓는 절차는 접촉 표현을 검증하는 방법으로 다른 연구에도 가져갈 만하다. 보이는 장면과 접촉 여부를 고정한 채 하중만 바꿨을 때, 시연 행동으로 학습한 teacher가 예측한 방향으로 visual feature가 움직이는지 검사할 수 있다. 과제와 로봇을 넘는 재사용, 토크 추정 정확도와 접촉 단계 예측이 성능에 미치는 영향은 저자들이 후속 질문으로 남겼다. [§5, p. 8](https://arxiv.org/pdf/2612.13510v1#page=8)
 
 **확인 제안.** Peel Cucumber에서 초기값이 같은 renderer 두 개를 각각 Paired means와 Response matching으로 학습한 뒤, 같은 downstream policy를 같은 step 수로 학습시키고 동일한 작업 높이에서 실행해 볼 수 있다. 검증 구간의 feature 반응 오차와 8 cm를 넘게 껍질을 벗긴 시도의 비율을 함께 재면, 오프라인 차이가 실제 껍질 벗기기까지 이어지는지 판단할 수 있다.
+
+### 관련 논문
+
+- [SeeingTouch가 손끝 접촉을 카메라로 볼 수 있게 만드는 방법](/paper/p/2612.06044/)
+- [THING이 고정된 정책에 전달할 시각 토큰으로 촉각을 바꾸는 방식](/paper/p/2612.09138/)

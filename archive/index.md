@@ -1,4 +1,5 @@
 ---
+description: "Browse Changhyun Choi’s earlier robotics research notes, from inference optimization to paper reviews on manipulation and real-time control."
 layout: default
 title: Archive
 nav_order: 6

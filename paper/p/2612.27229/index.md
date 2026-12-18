@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.27229"
 permalink: /paper/p/2612.27229/
 comment_id: paper-2612.27229
 date: '2026-12-17'
+last_modified_at: 2026-12-18
 published_on: '2026-12-16'
 language: en
 comments: true
@@ -233,7 +234,13 @@ Holding the forecast fixed while changing how much a policy reads from it makes 
 
 **Proposed check.** To isolate the two adjacent moves in [Figure 7](https://arxiv.org/pdf/2612.27229v1#page=7), replay matched simulator states and model noise, changing γ for just the placement or the reach, then compare both handle grasps and completed lifts.
 
+### Related Papers
+
+- [How Ψ₀.₁ steers a humanoid using a predicted camera view](/paper/p/2612.06431/)
+- [How WAMology isolates the effect of video prediction on action](/paper/p/2612.29375/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -344,3 +351,8 @@ Adapter Packing에서는 RGB 사진을 보고 coding agent가 RealMan 양팔 로
 **한계(저자).** Gate 학습에는 온라인 rollout이 필요하고, gate 값이 작아도 inference 비용은 미래 영상과 action을 함께 생성하는 방식과 비슷하다. [§6, p. 8](https://arxiv.org/pdf/2612.27229v1#page=8)
 
 **확인 제안.** [그림 7](https://arxiv.org/pdf/2612.27229v1#page=7)의 이웃한 두 동작을 구분하려면 시뮬레이터 상태와 모델 noise를 맞춘 다음 캔을 놓거나 손잡이로 향하는 한 구간의 γ만 바꿔 손잡이 파지와 바구니 들어 올리기의 성패를 각각 비교하면 된다.
+
+### 관련 논문
+
+- [Ψ₀.₁이 예측한 카메라 영상으로 휴머노이드의 이동을 제어하는 방법](/paper/p/2612.06431/)
+- [WAMology가 영상 예측이 행동에 주는 효과를 분리한 실험](/paper/p/2612.29375/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2611.29377
 permalink: /paper/p/2611.29377/
 comment_id: paper-2611.29377
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-22
 language: en
 comments: true
@@ -105,7 +106,14 @@ The Franka uses a different external-force estimate. Its observations should not
 
 This study makes two places to use force experimentally distinguishable. A controller can regulate the current contact while a slower agent uses force to decide whether another approach is needed. Reporting both decision time and physical success is essential if a connector must be inserted by a deadline. [p. 4](https://arxiv.org/pdf/2611.29377v1#page=4) · [p. 6](https://arxiv.org/pdf/2611.29377v1#page=6) · [p. 9](https://arxiv.org/pdf/2611.29377v1#page=9)
 
+### Related Papers
+
+- [How FORCA keeps force feedback running at 100 Hz between code edits](/paper/p/2610.31841/)
+- [How ToaSt exposes physical measurements to robot programs](/paper/p/2612.10533/)
+- [How Auto-Insert handles abort limits that were never measured](/paper/p/2612.22108/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -139,3 +147,9 @@ Franka는 다른 방식으로 외력을 추정하므로 Rokae의 손끝 촉각 �
 ## 추가 분석
 
 힘을 사용할 위치가 두 곳이라는 점을 실험으로 구분할 수 있다. 제어기는 현재 접촉을 조절하고 느린 agent는 힘을 이용해 접근을 바꿀지 판단한다. 삽입에 마감시간이 있다면 완전 성공과 함께 의사결정 시간도 보고해야 한다. [p. 4](https://arxiv.org/pdf/2611.29377v1#page=4) · [p. 6](https://arxiv.org/pdf/2611.29377v1#page=6) · [p. 9](https://arxiv.org/pdf/2611.29377v1#page=9)
+
+### 관련 논문
+
+- [FORCA가 코드 수정 사이에도 100Hz 힘 제어를 유지하는 방법](/paper/p/2610.31841/)
+- [ToaSt가 손끝 영상에서 로봇 코드가 읽을 물리량을 구하는 과정](/paper/p/2612.10533/)
+- [Auto-Insert가 실측하지 않은 중단 조건을 다루는 방식](/paper/p/2612.22108/)

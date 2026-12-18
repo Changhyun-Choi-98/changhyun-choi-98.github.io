@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06021
 permalink: /paper/p/2612.06021/
 comment_id: paper-2612.06021
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -113,7 +114,14 @@ During online RL the student generates its own calls on LIBERO. Eight attempts s
 
 Giving metric geometry a dedicated implementation shortens the work required from the model on every turn. It also puts camera calibration and depth quality on the critical path. A measured contact-to-correction time would be needed to establish responsiveness in a physical contact task. [p. 4](https://arxiv.org/pdf/2612.06021v1#page=4) · [p. 6](https://arxiv.org/pdf/2612.06021v1#page=6) · [p. 8](https://arxiv.org/pdf/2612.06021v1#page=8)
 
+### Related Papers
+
+- [What Lento 1.0 measures as time per action](/paper/p/2612.18627/)
+- [What SPAR-9B includes in its JSON action latency](/paper/p/2612.22941/)
+- [How RUAcc-3D reduces repeated robot tool calls](/paper/p/2612.11103/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -147,3 +155,9 @@ Giving metric geometry a dedicated implementation shortens the work required fro
 ## 추가 분석
 
 기하 측정을 별도 도구로 옮기면 매 턴 모델이 해야 할 계산이 줄어든다. 그만큼 카메라 보정과 depth 품질이 중요해진다. 실물 접촉 과제의 반응성을 보려면 접촉 변화부터 첫 보정까지 재야 한다. [p. 4](https://arxiv.org/pdf/2612.06021v1#page=4) · [p. 6](https://arxiv.org/pdf/2612.06021v1#page=6) · [p. 8](https://arxiv.org/pdf/2612.06021v1#page=8)
+
+### 관련 논문
+
+- [Lento 1.0의 동작당 시간에 포함되는 처리 단계](/paper/p/2612.18627/)
+- [SPAR-9B가 JSON 명령을 내릴 때 측정한 지연의 범위](/paper/p/2612.22941/)
+- [RUAcc-3D가 반복되는 로봇 도구 호출을 줄이는 원리](/paper/p/2612.11103/)

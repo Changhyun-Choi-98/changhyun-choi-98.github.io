@@ -8,6 +8,7 @@ paper_id: arxiv:2612.13193
 permalink: /paper/p/2612.13193/
 comment_id: paper-2612.13193
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -184,7 +185,15 @@ A reusable part of the reed insertion procedure is the question each layer can a
 
 **Proposed check.** Give both controllers the same primitives, observations, checks and retries on new matched layouts. Expose the procedure as a native tool in one condition and have the controller generate the sequence in the other. Report total model cost and wall time including timeouts, alongside successes and failed stages.
 
+### Related Papers
+
+- [How BennuFork compares parallel revisions of robot code](/paper/p/2612.07080/)
+- [What changes when Thinker-RSI revises its own checks](/paper/p/2612.18668/)
+- [Why XR-Harness rejected a correct plan revision](/paper/p/2612.26417/)
+- [When HARP’s reflections on driving failures improve the next run](/paper/p/2612.13865/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -248,3 +257,10 @@ RoboWild에서 진척도와 완료 횟수가 크게 달라질 수 있는 이유�
 **한계(필자의 판단).** Consolidation에서는 호출 형식과 skill 안에서 확인·복구할 수 있는 동작이 함께 바뀐다. 공통 성공 배치의 비용에는 이 두 변화의 효과가 함께 들어 있다. 2026년 12월 9일 기준 저자 저장소에는 전체 코드가 공개 예정으로 안내되어 있다. [§4.2와 표 2, 10쪽](https://arxiv.org/pdf/2612.13193v1#page=10) · [저자 저장소](https://github.com/robota-ai/robota)
 
 **확인 제안.** 새 배치를 짝지어 두 controller에 같은 기본 동작, 관측, 검사, 재시도 기회를 주자. 한 조건에서는 절차를 native tool로 제공하고 다른 조건에서는 controller가 그 순서를 프로그램으로 작성하게 한다. 성공 횟수와 실패한 단계에 더해 시간초과까지 합산한 모델 비용과 경과 시간을 비교할 수 있다.
+
+### 관련 논문
+
+- [BennuFork가 병렬로 수정한 로봇 프로그램을 비교하는 방법](/paper/p/2612.07080/)
+- [Thinker-RSI가 스스로 검증 방식을 바꿀 때의 효과](/paper/p/2612.18668/)
+- [XR-Harness가 올바른 계획 수정을 거부한 이유](/paper/p/2612.26417/)
+- [HARP가 이전 주행 실패에서 얻은 교훈이 다음 실행에 도움이 되는 조건](/paper/p/2612.13865/)

@@ -1,4 +1,5 @@
 ---
+description: "Shallow-π에서 유효한 카메라 영상들을 한 배치로 묶어 임베딩한 뒤 시점별로 분리했다. 각 영상을 따로 처리할 때와 추론 비용을 비교한다."
 layout: post
 title: "5. Valid Image Embedding Batching"
 nav_exclude: true

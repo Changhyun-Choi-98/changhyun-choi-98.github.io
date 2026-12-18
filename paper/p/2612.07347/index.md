@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07347
 permalink: /paper/p/2612.07347/
 comment_id: paper-2612.07347
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -252,7 +253,14 @@ TouchHub addresses the step that motion retargeting leaves open, which is making
 
 **Proposed check.** Human touch masked removes two things at once, the human tactile tokens and their auxiliary touch loss. On Sharpa bulb screwing, where the gap is largest (28 of 30 against 15 of 30), two more co-trained policies would separate them: one that takes converted human touch as input without the auxiliary loss on human episodes, and one that masks the input but keeps converted touch as the auxiliary target. [Appendix D](https://arxiv.org/pdf/2612.07347v1#page=15)
 
+### Related Papers
+
+- [What TouchScale learns from human hand pressure and video](/paper/p/2610.10288/)
+- [How MT-HOI aligns human motion, touch and first-person video](/paper/p/2612.07365/)
+- [How DexFIT transfers motion and pressure from a glove](/paper/p/2612.10136/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -370,3 +378,9 @@ TouchHub가 겨냥한 것은 motion retargeting이 남겨 둔 단계, 즉 tactil
 **한계(필자의 판단).** Robot only를 포함한 모든 policy가 robot touch를 읽으므로 Table 3은 touch 자체가 아니라 변환한 human touch의 가치를 잰 것이고, 두 robot hand에서는 변환 결과를 대조할 paired ground truth가 없다. [Section 5.6](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 3](https://arxiv.org/pdf/2612.07347v1#page=8) · [Table 4](https://arxiv.org/pdf/2612.07347v1#page=8)
 
 **확인 제안.** Human touch masked는 human tactile token과 그 auxiliary touch loss를 한꺼번에 뺀다. 차이가 가장 큰 Sharpa bulb screwing(30회 중 28회와 15회)에서 co-training policy 두 개를 더 학습하면 둘을 가를 수 있다. 하나는 변환한 human touch를 input으로 받되 human episode의 auxiliary loss를 빼고, 다른 하나는 input은 mask하되 변환한 touch를 auxiliary target으로 남긴다. [Appendix D](https://arxiv.org/pdf/2612.07347v1#page=15)
+
+### 관련 논문
+
+- [TouchScale이 사람 손의 압력과 영상에서 학습한 정보](/paper/p/2610.10288/)
+- [MT-HOI가 사람 동작과 촉각, 1인칭 영상의 시점을 맞추는 방법](/paper/p/2612.07365/)
+- [DexFIT이 장갑의 움직임과 압력을 로봇 손으로 전달하는 원리](/paper/p/2612.10136/)

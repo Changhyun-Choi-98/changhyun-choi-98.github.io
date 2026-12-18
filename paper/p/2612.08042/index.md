@@ -8,6 +8,7 @@ paper_id: arxiv:2612.08042
 permalink: /paper/p/2612.08042/
 comment_id: paper-2612.08042
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-10-23'
 language: en
 comments: true
@@ -104,7 +105,14 @@ For Lift at 400 steps over seven training seeds, pre-grasp continuation was 72.6
 
 Matching policy-visited and expert states within a phase would connect continuation success to the states actually responsible for fresh-reset failures. [pp. 7–10 Tables 2–7](https://arxiv.org/pdf/2612.08042v1#page=8)
 
+### Related Papers
+
+- [How PACE directs replay toward forgotten task stages](/paper/p/2612.14682/)
+- [When CoGrow splits a skill or retrains its controller](/paper/p/2612.18192/)
+- [How ReSkill checks a repaired skill on the whole task](/paper/p/2611.10510/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -134,3 +142,9 @@ expert action의 prefix를 재생해 controller와 gripper 이력을 맞추고, 
 ## 추가 분석
 
 단계별 프로필은 어려운 구간을 찾는 도구다. 정책 자체가 만든 상태와 전문가가 만든 같은 단계 상태를 짝지어 비교해야 도달 실패와 그 이후의 회복 가능성을 함께 해석할 수 있다. [pp. 7–10 Tables 2–7](https://arxiv.org/pdf/2612.08042v1#page=8)
+
+### 관련 논문
+
+- [PACE가 망각이 일어난 과제 단계에 재학습을 집중하는 방식](/paper/p/2612.14682/)
+- [CoGrow가 기술을 분리하거나 제어기를 재학습하는 기준](/paper/p/2612.18192/)
+- [ReSkill이 고친 동작을 전체 과제에서 재검증하는 과정](/paper/p/2611.10510/)

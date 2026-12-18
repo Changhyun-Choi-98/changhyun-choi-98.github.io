@@ -8,6 +8,7 @@ paper_id: arxiv:2602.09617
 permalink: /paper/p/2602.09617/
 comment_id: paper-2602.09617
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-02-10
 language: en
 comments: true
@@ -176,7 +177,13 @@ Predicting both force and its increment gives the same tactile history a target 
 
 **Proposed check.** On matched initial chip poses, compare the full encoder with a shear-label ablation and record both peak force and intact transfers, to test whether better shear supervision changes how the gripper loads the chip.
 
+### Related Papers
+
+- [How Explicit Contact Fields align sensors in physical coordinates](/paper/p/2612.09141/)
+- [Why GelSlim uses two exposures to estimate depth](/paper/p/2610.31334/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -222,3 +229,8 @@ Force와 그 증가량을 함께 예측하게 하면 같은 손끝 이력에 *�
 **한계(저자).** Force 수집 장치는 정해진 indenter 동작을 다루고 encoder는 optical tactile sensor를 대상으로 한다. USB 삽입에서 policy를 고정한 채 센서를 바꾸면 DIGIT로 학습한 경우 35%에서 15%, Mini로 학습한 경우 30%에서 15%로 떨어졌다. [표 15](https://arxiv.org/html/2602.09617v1#S17.T15) · [저자의 한계 논의](https://arxiv.org/pdf/2602.09617v1#page=36)
 
 **확인 제안.** 같은 칩 초기 자세에서 전체 encoder와 shear label을 제외한 encoder를 비교하고 peak force와 손상 없는 이송 성공을 함께 기록하면, shear supervision이 실제로 칩에 가하는 힘을 바꾸는지 확인할 수 있다.
+
+### 관련 논문
+
+- [Explicit Contact Fields가 물리 좌표에서 센서 간 차이를 줄이는 방법](/paper/p/2612.09141/)
+- [GelSlim이 깊이를 추정할 때 노출이 다른 사진 두 장을 쓰는 이유](/paper/p/2610.31334/)

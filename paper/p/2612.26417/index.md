@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.26417"
 permalink: /paper/p/2612.26417/
 comment_id: paper-2612.26417
 date: "2026-12-17"
+last_modified_at: 2026-12-18
 published_on: "2026-12-16"
 language: en
 comments: true
@@ -226,7 +227,13 @@ I would keep two checks separate in a robot controller. The execution record tel
 
 **Proposed check.** To test the value of the history missing from the [keyframe comparison](https://arxiv.org/pdf/2612.26417v1#page=15), give the same planner the initial and current views when the cup step starts, with or without intervening summaries, and compare timely, correct revisions and total tokens.
 
+### Related Papers
+
+- [How BennuFork compares parallel revisions of robot code](/paper/p/2612.07080/)
+- [How Robota-RSI revises instructions and tools using execution feedback](/paper/p/2612.13193/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -324,3 +331,8 @@ Astra를 쓰면 XR-Harness의 success rate가 uni-robot-agent보다 26.1%p 높�
 필자라면 로봇 제어기에 두 가지 검사를 따로 두겠다. 실행 기록으로는 지금 이 단계를 바꿔도 되는지 확인하고, 새 관측으로는 물체가 의도대로 움직였는지 확인한다. [SEEK에서 동전을 살짝 들어 보는 검사](/paper/p/2611.33915/)는 두 번째 확인이 다음 시도에 쓸 파지 절차까지 어떻게 바꿀 수 있는지 보여 준다.
 
 **확인 제안.** 컵 단계가 시작될 때 같은 planner에 [처음과 현재의 영상 두 장](https://arxiv.org/pdf/2612.26417v1#page=15)을 주고, 중간 요약을 추가한 경우와 생략한 경우에 계획을 제때 올바르게 수정한 비율과 전체 token 사용량을 비교해 보자.
+
+### 관련 논문
+
+- [BennuFork가 병렬로 수정한 로봇 프로그램을 비교하는 방법](/paper/p/2612.07080/)
+- [Robota-RSI가 실행 결과를 바탕으로 지시와 도구를 수정하는 과정](/paper/p/2612.13193/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.15177
 permalink: /paper/p/2612.15177/
 comment_id: paper-2612.15177
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -161,7 +162,14 @@ A reusable design choice is to save the evidence for a completed subtask at the 
 
 **Proposed check.** On a physical task with a hidden intermediate result, keep the current image, initial view, and instruction fixed and substitute an event record from a different stage. Comparing the planner's next subtask and the robot's completion rate would reveal whether the recorded event changes the physical decision. [Physical task examples, Fig. 6](https://arxiv.org/html/2612.15177v1#S6.F6)
 
+### Related Papers
+
+- [What scaling human video changes for Isaac 0.5](/paper/p/2612.07098/)
+- [How DexWAM learns from first-person video and robot actions](/paper/p/2612.09718/)
+- [How HWM-0 learns robot actions from human video](/paper/p/2612.24933/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -227,3 +235,9 @@ RoboMemArena는 전체 과제를 완전히 마친 비율(TSR)과 각 시행에�
 다른 순차 조작 과제에도 가져갈 수 있는 선택은 이전 subtask의 설명이 새 지시로 교체되는 바로 그때 완료 근거를 보관하는 것이다. Fill Pen Holder에서는 첫 장면과 누적 event 기록을 하나씩 뺀 덕분에, 어느 쪽이 다음 동작에 더 기여했는지 같은 과제 안에서 비교할 수 있다. [식 1](https://arxiv.org/html/2612.15177v1#S5.E1) · [표 5](https://arxiv.org/html/2612.15177v1#S6.T5)
 
 **확인 제안.** 중간 결과가 가려지는 실물 과제에서 현재 영상, 첫 장면, 전체 지시는 같게 두고 다른 단계의 event 기록을 주입해 볼 수 있다. 그때 선택한 다음 subtask와 최종 완료율을 함께 비교하면, 보관한 기록이 실제 로봇의 결정까지 바꿨는지 확인할 수 있다. [실물 과제, 그림 6](https://arxiv.org/html/2612.15177v1#S6.F6)
+
+### 관련 논문
+
+- [Isaac 0.5에서 사람 영상의 규모를 늘렸을 때의 변화](/paper/p/2612.07098/)
+- [DexWAM이 1인칭 영상과 로봇 행동에서 배우는 방법](/paper/p/2612.09718/)
+- [HWM-0가 사람 영상에서 로봇 동작을 학습하는 과정](/paper/p/2612.24933/)

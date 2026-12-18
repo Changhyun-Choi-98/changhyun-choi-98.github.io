@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.13865"
 permalink: /paper/p/2612.13865/
 comment_id: paper-2612.13865
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -172,7 +173,13 @@ The reusable part of HARP is the training pair it constructs. A later event supp
 
 **Proposed check.** To distinguish useful proposal coverage from accurate selection on a held-out route, save all four candidate paths from identical starting states, replay each in simulation and compare the best realized outcome with the outcome chosen by FLUTE. [Appendix B][critic] · [Appendix D.2][transfer]
 
+### Related Papers
+
+- [How Robota-RSI revises instructions and tools using execution feedback](/paper/p/2612.13193/)
+- [How LoopROS turns failures into rules and motion tools](/paper/p/2612.16642/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -262,3 +269,8 @@ HARP 단독의 효과는 기반 policy를 바꾸면 방향까지 달라졌다. B
 [transfer]: https://arxiv.org/html/2612.13865v1#A4.SS2
 [conclusion]: https://arxiv.org/html/2612.13865v1#S5
 [latency]: https://arxiv.org/html/2612.13865v1#A2.T5
+
+### 관련 논문
+
+- [Robota-RSI가 실행 결과를 바탕으로 지시와 도구를 수정하는 과정](/paper/p/2612.13193/)
+- [LoopROS가 실패 기록을 규칙과 동작 도구로 바꾸는 과정](/paper/p/2612.16642/)

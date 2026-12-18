@@ -8,6 +8,7 @@ paper_id: arxiv:2612.10136
 permalink: /paper/p/2612.10136/
 comment_id: paper-2612.10136
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -110,7 +111,14 @@ The real task required 300° of cumulative rotation. Each policy used ten demons
 
 All three timed configurations achieved 5/5 successes. Holding initial load and demonstration count fixed, and reporting failure separately from time among successes, would clarify the useful operating range. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
 
+### Related Papers
+
+- [What TouchScale learns from human hand pressure and video](/paper/p/2610.10288/)
+- [How TouchHub transfers glove signals to robot fingertips](/paper/p/2612.07347/)
+- [How MT-HOI aligns human motion, touch and first-person video](/paper/p/2612.07365/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -140,3 +148,9 @@ All three timed configurations achieved 5/5 successes. Holding initial load and 
 ## 추가 분석
 
 시간 절감에는 이미 성공하는 정책을 더 빠르게 만든 효과가 있다. 같은 초기 부하와 같은 시연 수에서 실패율과 성공 시행의 시간을 따로 비교하는 것이 적절하다. [pp. 6–7 Tables I–II](https://arxiv.org/pdf/2612.10136v1#page=7)
+
+### 관련 논문
+
+- [TouchScale이 사람 손의 압력과 영상에서 학습한 정보](/paper/p/2610.10288/)
+- [TouchHub가 장갑에서 받은 촉각 신호를 로봇 손끝에 옮기는 과정](/paper/p/2612.07347/)
+- [MT-HOI가 사람 동작과 촉각, 1인칭 영상의 시점을 맞추는 방법](/paper/p/2612.07365/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.17163"
 permalink: /paper/p/2612.17163/
 comment_id: paper-2612.17163
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -185,7 +186,14 @@ The design separates supervision for *when contact happened* from supervision fo
 
 **Proposed check.** Pair successful and empty closures with similar RGB and gripper trajectories, withhold or supply the synchronized optical stream to the same model, and test whether the progress scores predict which objects remain in the jaws after the lift. This would connect the change visible in the two grasp recordings to an independently measured outcome. [Fig. 7][grasps]
 
+### Related Papers
+
+- [How APE tracks objects and fingers to catch failed actions](/paper/p/2612.13848/)
+- [How a VLA’s internal features signal when to stop](/paper/p/2612.19947/)
+- [How Steer-S1 uses remaining motion to guide a policy](/paper/p/2612.15277/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -266,3 +274,9 @@ Policy 실험에서는 별도의 학습기가 TouchMeter의 점수를 reward로 
 [localization]: https://arxiv.org/html/2612.17163v1#S5.F8
 [limits]: https://arxiv.org/html/2612.17163v1#S7
 [project]: https://zijian-wu.github.io/TouchMeter/
+
+### 관련 논문
+
+- [APE가 물체와 손가락 움직임을 추적해 실패를 감지하는 방법](/paper/p/2612.13848/)
+- [VLA 내부 특징에서 과제를 멈출 시점을 읽는 방법](/paper/p/2612.19947/)
+- [Steer-S1이 남은 움직임을 예측해 정책에 방향을 제시하는 방식](/paper/p/2612.15277/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.15352
 permalink: /paper/p/2612.15352/
 comment_id: paper-2612.15352
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -125,7 +126,14 @@ RDE makes it possible to trace a correction across a night, from a person’s co
 
 **Proposed check.** Repeat the two-workplace comparison with identical initial scenes and separate conditions retaining only notes, only executable scripts, both or neither, then inspect which individual grading units change. [Fig. 5](https://arxiv.org/pdf/2612.15352v1#page=9)
 
+### Related Papers
+
+- [What 48 studies establish about recursive self-improvement](/paper/p/2612.06775/)
+- [How RoboRSIBench tests whether practice transfers to a new task](/paper/p/2612.25122/)
+- [What changes when Thinker-RSI revises its own checks](/paper/p/2612.18668/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -180,3 +188,9 @@ RDE에서는 사람이 어제 지적한 일이 오늘 코드의 어느 행동을
 **한계(저자).** 실험은 MuJoCo와 범용 코딩 harness에서 이루어졌으며, 로봇 전용 harness의 효과와 실물 로봇에서의 성능은 후속 평가에 남아 있다. [§7](https://arxiv.org/pdf/2612.15352v1#page=12)
 
 **확인 제안.** 두 작업장의 초기 장면을 맞추고 메모만 보존, 실행 코드만 보존, 둘 다 보존, 모두 초기화하는 조건을 비교한 뒤 어느 채점 항목이 바뀌는지 추적할 수 있다. [그림 5](https://arxiv.org/pdf/2612.15352v1#page=9)
+
+### 관련 논문
+
+- [로봇의 재귀적 자기 개선을 다룬 48개 연구가 입증한 범위](/paper/p/2612.06775/)
+- [RoboRSIBench가 연습의 효과를 다른 과제에서 검증하는 방법](/paper/p/2612.25122/)
+- [Thinker-RSI가 스스로 검증 방식을 바꿀 때의 효과](/paper/p/2612.18668/)

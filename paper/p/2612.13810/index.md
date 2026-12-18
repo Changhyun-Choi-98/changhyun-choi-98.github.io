@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.13810"
 permalink: /paper/p/2612.13810/
 comment_id: paper-2612.13810
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -158,7 +159,13 @@ The reusable design is the interface between a physical discrepancy and a semant
 
 **Proposed check.** Keep the G2 skill executor fixed, compare event-driven and periodic calls at a matched planner budget, and score missed visits, unnecessary inspections and time from a standardized disturbance to a hold.
 
+### Related Papers
+
+- [How Far Next uses action disagreement and gripper feedback to replan](/paper/p/2612.16123/)
+- [How WM-Horizon uses attention to choose when to look again](/paper/p/2612.24268/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -217,3 +224,8 @@ RoboTwin 2.0에서는 Aloha-AgileX 양팔의 50개 task마다 깨끗한 장면�
 **한계(저자).** 한 장소에서 자연스럽게 일어난 이상만 관측했고, trigger threshold는 수작업으로 정했다. 급한 접촉에 현장에서 바로 반응하는 native reflex controller는 후속 과제다. [§6](https://arxiv.org/html/2612.13810v1#S6)
 
 **확인 제안.** G2 skill 실행 정책과 planner 호출 예산을 고정하고 사건 기반 호출과 주기 호출을 비교해, 놓친 방문·불필요한 점검·표준화한 외란 이후 정지까지의 시간을 함께 측정할 수 있다.
+
+### 관련 논문
+
+- [How Far Next가 행동 예측의 차이와 그리퍼 피드백으로 재계획하는 방법](/paper/p/2612.16123/)
+- [WM-Horizon이 주의 패턴으로 다음 관측 시점을 정하는 방법](/paper/p/2612.24268/)

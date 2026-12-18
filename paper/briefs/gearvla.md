@@ -1,10 +1,12 @@
 ---
+description: "GEAR-VLA는 VGGT의 3D 정보와 상대적인 말단 동작을 이용한다. 물체와 배경이 바뀌거나 사전학습에서 보지 못한 로봇을 쓸 때의 일반화 실험을 살펴본다."
 layout: post
 title: "GEAR-VLA: Learning Geometry-Aware Action Representations for Generalizable Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-09
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -51,3 +53,8 @@ permalink: /paper/briefs/gear-vla/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [3DThinkVLA가 학습할 때만 3D 교사를 쓰는 방법](/paper/briefs/3dthinkvla/)
+- [GAM이 기하 모델로 미래 장면과 행동을 함께 예측하는 방법](/paper/briefs/gam/)

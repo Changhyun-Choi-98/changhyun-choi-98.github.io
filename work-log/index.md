@@ -1,4 +1,6 @@
 ---
+last_modified_at: 2026-12-18
+description: "Essays on robot learning research, engineering decisions and lessons from experiments, including code walkthroughs and competition retrospectives."
 layout: default
 title: Work Log
 nav_order: 5

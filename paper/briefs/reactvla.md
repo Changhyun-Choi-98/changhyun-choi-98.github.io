@@ -1,10 +1,12 @@
 ---
+description: "ReactVLA는 improved Mean Flow와 Attention Residuals로 적은 추론 단계에서 연속 동작을 생성한다. 짧은 지연이 필요한 조작 과제에서 속도와 성능을 비교한다."
 layout: post
 title: "ReactVLA: Fast and Lightweight Reactive Robot Manipulation via Improved Mean Flow Action Generation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-15
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -82,3 +84,8 @@ permalink: /paper/briefs/react-vla/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Realtime-VLA FLASH가 경량 모델의 예측을 검증하는 과정](/paper/inference/realtime-vla-flash/)
+- [OxyGen이 행동과 언어 과제의 관측 KV 캐시를 공유하는 방법](/paper/inference/oxygen/)

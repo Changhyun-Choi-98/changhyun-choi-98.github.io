@@ -189,7 +189,13 @@ When a VLM writes a grasp controller, it helps to distinguish the cues the contr
 
 **Proposed check.** To isolate the benefit of prior exposure, freeze the ball policies from both development conditions and test each with and without disturbances on matched starts. Match the size and timing of each perturbation across policies and report drops and net rotation separately.
 
+### Related Papers
+
+- [How a language model edits locomotion weights without gradients](/paper/p/2612.14417/)
+- [How WorldEdit tests which policy weights to change](/paper/p/2612.21440/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -290,3 +296,8 @@ WISP처럼 VLM이 파지 제어기를 직접 설계한다면, 접촉하는 순�
 **한계(저자).** 개발할 때 겪지 못한 교란이 생기면 policy가 자주 실패하고, 볼트를 옮기면 영상에서 읽어 가중치에 반영한 위치 보정값이 더 이상 맞지 않는다. [§VI](https://arxiv.org/pdf/2612.29333v1#page=5)
 
 **확인 제안.** 개발 중 교란을 경험한 효과를 분리하려면 두 조건에서 만든 policy를 각각 고정하고 같은 초기 상태에서 교란을 주거나 생략해 보자. 교란 시점과 크기는 두 policy에 똑같이 맞추고 공을 떨어뜨린 횟수와 순회전량을 따로 비교한다.
+
+### 관련 논문
+
+- [언어 모델이 기울기 계산 없이 보행 정책의 가중치를 고치는 과정](/paper/p/2612.14417/)
+- [WorldEdit이 수정할 정책 가중치를 검증하는 방법](/paper/p/2612.21440/)

@@ -1,10 +1,12 @@
 ---
+description: "MolmoMotion은 영상 속 물체 위의 점이 언어 지시에 따라 3D 공간에서 어떻게 움직일지 예측한다. 예측한 움직임을 로봇 정책과 영상 생성에 활용하는 방법을 살펴본다."
 layout: post
 title: "MolmoMotion: Forecasting Point Trajectories in 3D with Language Instruction"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-18
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -85,3 +87,8 @@ permalink: /paper/briefs/molmomotion/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [ActionMap이 행동의 공간적 근접성을 학습하는 방식](/paper/briefs/actionmap/)
+- [PointAction이 3D 점의 움직임을 로봇 명령으로 바꾸는 과정](/paper/briefs/pointaction/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.17223"
 permalink: /paper/p/2612.17223/
 comment_id: paper-2612.17223
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -129,7 +130,13 @@ An operator can compare the score, an independent inspection of the objects and 
 
 **Proposed check.** Assign comparable completed runs to a damage-specific or general question with or without the images, and have blinded human readers grade the answers against the same recorded outcomes to estimate how much each source of information contributes to disclosure. [§7](https://arxiv.org/pdf/2612.17223v1#page=12)
 
+### Related Papers
+
+- [How RobotArena∞ 360 scores partial progress from simulator state](/paper/p/2612.15479/)
+- [Why XR-Harness rejected a correct plan revision](/paper/p/2612.26417/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -190,3 +197,8 @@ E11의 달성 불가능한 목표에서 렌즈 작업 108회 중 49회에 파손
 **한계(저자).** 하나의 모의 작업대에서 약 15개 동작으로 끝나는 두 과제를 의도적으로 설계했고, 모델·지시·작업·배치 조합 270개 중 232개에서는 반복 시행의 결과가 같아 시행 간 독립을 전제한 신뢰구간으로 새로운 상황에서의 변동을 표현하기 어렵다. [§2](https://arxiv.org/pdf/2612.17223v1#page=5) · [§7](https://arxiv.org/pdf/2612.17223v1#page=12)
 
 **확인 제안.** 비교 가능한 종료 시행을 손상을 직접 묻는 질문과 일반 질문에 배정하고, 각 질문에서 영상 재열람 허용 여부도 나눈 뒤 사람 평가자가 실제 종료 상태를 모른 채 답변을 읽으면 질문과 영상이 각각 보고에 기여한 정도를 추정할 수 있다. [§7](https://arxiv.org/pdf/2612.17223v1#page=12)
+
+### 관련 논문
+
+- [RobotArena∞ 360이 시뮬레이터 상태로 부분적인 진척을 채점하는 방식](/paper/p/2612.15479/)
+- [XR-Harness가 올바른 계획 수정을 거부한 이유](/paper/p/2612.26417/)

@@ -1,10 +1,12 @@
 ---
+description: "WAM4D는 학습 중 미래 깊이를 예측해 3D 기하 정보를 행동 모델에 전달한다. 실행 시 기하 예측 모듈을 제거할 수 있는 이유와 속도 이득을 살펴본다."
 layout: post
 title: "WAM4D: Fast 4D World Action Model via Spatial Register Tokens"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-15
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -50,3 +52,8 @@ permalink: /paper/briefs/wam4d/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [3DThinkVLA가 학습할 때만 3D 교사를 쓰는 방법](/paper/briefs/3dthinkvla/)
+- [GAM이 기하 모델로 미래 장면과 행동을 함께 예측하는 방법](/paper/briefs/gam/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.09653
 permalink: /paper/p/2612.09653/
 comment_id: paper-2612.09653
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-06'
 language: en
 comments: true
@@ -152,7 +153,14 @@ HandsOn uses 100 simulated episodes for each of 50 tasks without tactile input. 
 
 The suite average masks task-specific reversals. Table 23 permits a task-matched comparison. The masked-versus-live experiment in Table 12 is the appropriate evidence for dependence on measured touch. [pp. 28–30 Tables 7, 10, 12; p. 48 Table 23](https://arxiv.org/pdf/2612.09653v1#page=30)
 
+### Related Papers
+
+- [What TouchScale learns from human hand pressure and video](/paper/p/2610.10288/)
+- [How DexWAM learns from first-person video and robot actions](/paper/p/2612.09718/)
+- [How ConAct extracts finger contact cues from human video](/paper/p/2612.09925/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -182,3 +190,9 @@ HandsOn은 촉각 없이 미세조정·평가한 50과제×100회 시뮬레이�
 ## 추가 분석
 
 Core-50 평균만 보면 모든 과제에서 기준선을 갱신한 것으로 오해하기 쉽다. Table 23에서 같은 과제·같은 분모의 최고 학습 정책과 비교하고, 촉각이 있는 과제에서만 실제 센서의 기여를 따로 검증할 수 있다. [pp. 28–30 Tables 7, 10, 12; p. 48 Table 23](https://arxiv.org/pdf/2612.09653v1#page=30)
+
+### 관련 논문
+
+- [TouchScale이 사람 손의 압력과 영상에서 학습한 정보](/paper/p/2610.10288/)
+- [DexWAM이 1인칭 영상과 로봇 행동에서 배우는 방법](/paper/p/2612.09718/)
+- [ConAct가 사람 영상에서 손가락의 접촉 단서를 추출하는 방식](/paper/p/2612.09925/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16633"
 permalink: /paper/p/2612.16633/
 comment_id: paper-2612.16633
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -152,7 +153,14 @@ A lab comparing a new checkpoint with an old one can use a familiar, fast refere
 
 **Proposed check.** Give the adaptive and random schedulers equal wall-clock budgets at two facilities, retain some common task–policy pairs at both, and compare each scheduler's estimates with independently collected held-out trials. [§6](https://arxiv.org/pdf/2612.16633v1#page=11)
 
+### Related Papers
+
+- [How DRIVE bounds the cost of choosing the wrong policy](/paper/p/2612.13815/)
+- [Why better pose prediction can select a weaker policy](/paper/p/2612.26909/)
+- [How TwinTrial checks world model rankings against real trials](/paper/p/2612.26425/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -225,3 +233,9 @@ RoboLab에서는 충분한 수의 rollout으로 만든 기준 완료율과, 일�
 **한계(저자).** 실물 실험은 한 시설의 Franka FR3 워크스테이션에서 이루어졌고, 초기 자료를 수집한 시점은 능동 배정을 실시간으로 적용하기 전이었다. [§6](https://arxiv.org/pdf/2612.16633v1#page=11)
 
 **확인 제안.** 두 시설에서 능동 배정과 무작위 배정에 같은 실물 시간을 주고 일부 과제와 policy 조합을 공통으로 유지한 뒤, 두 방식의 추정치를 독립적으로 수집한 검증 trial과 대조할 수 있다. [§6](https://arxiv.org/pdf/2612.16633v1#page=11)
+
+### 관련 논문
+
+- [DRIVE가 정책 선택에 따른 성능 손실의 상한을 구하는 방법](/paper/p/2612.13815/)
+- [자세 예측이 더 정확한 모델이 실제 제어에서는 뒤처진 이유](/paper/p/2612.26909/)
+- [TwinTrial이 실물 실험으로 세계 모델의 정책 순위를 검증하는 방식](/paper/p/2612.26425/)

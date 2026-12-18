@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07098
 permalink: /paper/p/2612.07098/
 comment_id: paper-2612.07098
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -217,7 +218,14 @@ Isaac 0.5 targets the cost of action-labeled data by making every output read on
 
 **Proposed check.** Fine-tune the released 1M-video checkpoint and a 1k-video grid checkpoint on the same teleoperation hours and run both closed loop on one real task with Wilson intervals. If the loss gap at τ = 2.50 does not become a success-rate gap, the 1k-to-1M ratio describes offline loss rather than control. [Section 4.2](https://arxiv.org/pdf/2612.07098v1#page=15)
 
+### Related Papers
+
+- [How DexWAM learns from first-person video and robot actions](/paper/p/2612.09718/)
+- [How Atom-0.5 separates human video from robot control data](/paper/p/2612.15177/)
+- [How HWM-0 learns robot actions from human video](/paper/p/2612.24933/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -332,3 +340,9 @@ Isaac 0.5는 모든 출력이 하나의 backbone을 읽고 action loss도 그 ba
 **한계(필자의 판단).** 210.3배라는 끝값은 grid 상단의 2,500 h와 6,000 h rung 사이에서 interpolation한 1k video 교차점 5,884 h에 기대고 있으며, loss의 형태와 평가 task도 공개되지 않았다. LIBERO는 다른 protocol로 잰 baseline과 0.5%p 이내이고, offline loss를 task success와 연결하는 real robot success rate는 없다.
 
 **확인 제안.** 공개된 1M video checkpoint와 1k video grid checkpoint를 같은 teleoperation 시간으로 fine-tuning한 뒤, real task 하나에서 둘 다 closed loop로 돌려 Wilson interval과 함께 비교한다. τ = 2.50에서의 loss 차이가 success rate 차이로 이어지지 않는다면, 1k 대비 1M의 배율은 control이 아니라 offline loss에 관한 값으로 봐야 한다. [Section 4.2](https://arxiv.org/pdf/2612.07098v1#page=15)
+
+### 관련 논문
+
+- [DexWAM이 1인칭 영상과 로봇 행동에서 배우는 방법](/paper/p/2612.09718/)
+- [Atom-0.5가 사람 영상과 로봇 시연에서 각각 배우는 정보](/paper/p/2612.15177/)
+- [HWM-0가 사람 영상에서 로봇 동작을 학습하는 과정](/paper/p/2612.24933/)

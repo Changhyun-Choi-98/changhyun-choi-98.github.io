@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07233
 permalink: /paper/p/2612.07233/
 comment_id: paper-2612.07233
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -230,7 +231,14 @@ The paper targets the within-step loop that appears when two separately trained 
 
 **Proposed check.** Recomputation moves the local graph construction into the backward pass, but only forward time is reported. Timing forward plus backward per step on the same RTX 5090 setup, against the unoptimized implementation and Relaxed, would show whether the 45.1× gain holds for the gradient-based policy optimization the authors plan. [Fig. 6](https://arxiv.org/pdf/2612.07233v1#page=11)
 
+### Related Papers
+
+- [How AP-SysID infers friction and center of mass from motion](/paper/p/2612.07122/)
+- [How SWAP changes friction to test what one push reveals](/paper/p/2612.11970/)
+- [How Metamorphysics checks simulated grasps on real hardware](/paper/p/2612.29337/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -379,3 +387,9 @@ Swinging yoke prior에 학습한 residual을 더하자 test episode 8개에서 p
 **한계(필자의 판단).** 기록한 native wrench를 받는 OracleW도 out-of-distribution pendulum에서 0.780이므로, 남은 오차는 풀어 낸 wrench가 아니라 robot 쪽 model에서 온다. Table III의 모든 행에서 root 오차가 커졌고 Actor imagination에서는 개선이 유의하지 않았으므로(Table V), 근거가 뒷받침하는 것은 관절·자세 좌표의 open-loop prediction 개선이며 제어 성능 개선은 아직 아니다. [Table III](https://arxiv.org/pdf/2612.07233v1#page=8) · [Table V](https://arxiv.org/pdf/2612.07233v1#page=11)
 
 **확인 제안.** Recomputation은 국소 graph를 만드는 일을 backward pass로 옮기지만 보고된 것은 forward 시간뿐이다. 같은 RTX 5090 설정에서 step당 forward와 backward를 합친 시간을 최적화하지 않은 구현, Relaxed와 비교하면, 저자들이 계획한 gradient 기반 policy optimization에서도 45.1배 차이가 유지되는지 알 수 있다. [Fig. 6](https://arxiv.org/pdf/2612.07233v1#page=11)
+
+### 관련 논문
+
+- [AP-SysID가 물체의 움직임에서 마찰과 질량중심을 추정하는 방법](/paper/p/2612.07122/)
+- [SWAP이 마찰을 바꿔 한 번의 밀기에서 얻는 정보를 검증하는 법](/paper/p/2612.11970/)
+- [Metamorphysics에서 예측한 파지를 실물로 검증한 결과](/paper/p/2612.29337/)

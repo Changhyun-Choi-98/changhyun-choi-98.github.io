@@ -1,4 +1,5 @@
 ---
+description: "Codex가 OpenPI의 배경과 저장소 구조, 공통 데이터 흐름을 설명한다. 모델과 데이터 변환 코드가 어떻게 연결되는지 살펴본다."
 layout: default
 title: "[Codex] OpenPI Korean Deep Dive"
 nav_exclude: true

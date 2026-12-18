@@ -8,6 +8,7 @@ paper_id: arxiv:2610.31841
 permalink: /paper/p/2610.31841/
 comment_id: paper-2610.31841
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-10-22
 language: en
 comments: true
@@ -107,7 +108,14 @@ In the held-vase test, the force-aware and vision-only programs had already been
 
 The moving vase tests a frozen controller’s ability to correct an observable contact error. The changed striking task tests how quickly a programmer can adapt a controller. These results motivate reporting code edits and repeated executions separately whenever a paper claims physical transfer. [p. 4](https://arxiv.org/pdf/2610.31841v1#page=4) · [p. 5](https://arxiv.org/pdf/2610.31841v1#page=5) · [p. 7](https://arxiv.org/pdf/2610.31841v1#page=7)
 
+### Related Papers
+
+- [How Contact Harness pairs a frozen model with compliant motion](/paper/p/2611.29377/)
+- [How ToaSt exposes physical measurements to robot programs](/paper/p/2612.10533/)
+- [How Auto-Insert handles abort limits that were never measured](/paper/p/2612.22108/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -144,3 +152,9 @@ The moving vase tests a frozen controller’s ability to correct an observable c
 ## 추가 분석
 
 움직이는 꽃병은 고정한 제어기가 관측 가능한 접촉 오차를 보정하는 시험이다. 타격 과제는 프로그램을 새 조건에 맞게 얼마나 빨리 수정하는지 시험한다. 물리 전이를 평가할 때는 코드 수정 횟수와 고정 코드의 반복 실행을 따로 기록할 이유가 있다. [p. 4](https://arxiv.org/pdf/2610.31841v1#page=4) · [p. 5](https://arxiv.org/pdf/2610.31841v1#page=5) · [p. 7](https://arxiv.org/pdf/2610.31841v1#page=7)
+
+### 관련 논문
+
+- [Contact Harness가 고정된 모델에 유연한 접촉 제어를 결합하는 과정](/paper/p/2611.29377/)
+- [ToaSt가 손끝 영상에서 로봇 코드가 읽을 물리량을 구하는 과정](/paper/p/2612.10533/)
+- [Auto-Insert가 실측하지 않은 중단 조건을 다루는 방식](/paper/p/2612.22108/)

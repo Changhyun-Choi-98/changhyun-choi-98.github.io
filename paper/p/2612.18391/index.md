@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.18391"
 permalink: /paper/p/2612.18391/
 comment_id: "paper-2612.18391"
 date: '2026-12-14'
+last_modified_at: 2026-12-18
 published_on: '2026-12-11'
 language: en
 comments: true
@@ -253,7 +254,13 @@ The design worth carrying over is to record the object after release and score b
 
 **Proposed check.** Give both adaptation methods the same number of mug trials, then use a synchronized high-speed side view hidden from the controller to count recontacts. Compare acoustic and physical decisions on either side of the 120 ms cutoff.
 
+### Related Papers
+
+- [How FINEST tests the value of force feedback during insertion](/paper/p/2612.04960/)
+- [How TouchMeter measures progress through contact events](/paper/p/2612.17163/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -347,3 +354,8 @@ Figure 6을 보면 학습 순서와 보상 항목의 효과를 나눠 볼 수 �
 **한계(필자의 판단).** 120 ms 이내의 두 충격이 하나로 합쳐질 수 있고, 실물 평가에도 음향 보상과 같은 규칙을 쓴다. [Eqs. 3–8](https://arxiv.org/pdf/2612.18391v1#page=3) · [Table 5](https://arxiv.org/pdf/2612.18391v1#page=7)
 
 **확인 제안.** 머그컵으로 음향 보상과 시각 보상 조건의 실물 적응 횟수를 맞춘 뒤, 제어에 사용하지 않는 측면 고속 카메라를 마이크와 동기화해 재접촉 횟수를 세어 보자. 두 충격 사이의 간격이 120 ms보다 짧은 경우와 긴 경우에 영상 판정과 음향 판정이 얼마나 자주 일치하는지 비교할 수 있다.
+
+### 관련 논문
+
+- [FINEST가 정밀 삽입에서 힘 피드백의 효과를 검증하는 방법](/paper/p/2612.04960/)
+- [TouchMeter가 접촉 사건을 근거로 진행도를 측정하는 방식](/paper/p/2612.17163/)

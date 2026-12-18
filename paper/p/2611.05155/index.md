@@ -8,6 +8,7 @@ paper_id: arxiv:2611.05155
 permalink: /paper/p/2611.05155/
 comment_id: paper-2611.05155
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-03
 language: en
 comments: true
@@ -111,7 +112,14 @@ For a pick-and-place sequence the Qwen3-VL planner takes a snapshot containing t
 
 Fresh motor observations and fresh task plans solve different problems. A controller can still track an object after the meaning of the requested action has changed. Sweeping planner delay inside the asynchronous condition measures this failure more directly than comparing two schedulers with different prompts. [p. 3](https://arxiv.org/pdf/2611.05155v2#page=3) · [p. 6](https://arxiv.org/pdf/2611.05155v2#page=6) · [p. 8](https://arxiv.org/pdf/2611.05155v2#page=8)
 
+### Related Papers
+
+- [How FlashRUA queues motions and monitors them locally](/paper/p/2612.13580/)
+- [How SpecRUA prepares visual queries while the robot moves](/paper/p/2612.14929/)
+- [How Explicit Intelligence combines a complete plan with wrist feedback](/paper/p/2612.26639/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -149,3 +157,9 @@ Fresh motor observations and fresh task plans solve different problems. A contro
 ## 추가 분석
 
 최신 동작 관측과 최신 task 계획은 서로 다른 문제를 푼다. 제어기가 물체를 잘 따라가도 변경된 목표에는 이전 계획이 맞지 않을 수 있다. 같은 비동기 조건 안에서 지연만 늘린 실험이 이 효과를 구체적으로 보여준다. [p. 3](https://arxiv.org/pdf/2611.05155v2#page=3) · [p. 6](https://arxiv.org/pdf/2611.05155v2#page=6) · [p. 8](https://arxiv.org/pdf/2611.05155v2#page=8)
+
+### 관련 논문
+
+- [FlashRUA가 동작을 미리 쌓고 로봇에서 실행을 감시하는 방식](/paper/p/2612.13580/)
+- [SpecRUA가 로봇이 움직이는 동안 시각 질의를 준비하는 방법](/paper/p/2612.14929/)
+- [Explicit Intelligence가 전체 계획과 손목 피드백을 결합하는 방법](/paper/p/2612.26639/)

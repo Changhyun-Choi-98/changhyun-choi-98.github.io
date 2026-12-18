@@ -8,6 +8,7 @@ paper_id: arxiv:2612.19550
 permalink: /paper/p/2612.19550/
 comment_id: paper-2612.19550
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-12
 language: en
 comments: true
@@ -250,7 +251,12 @@ The order of debugging is the part to borrow. Repair the motion while poses are 
 
 **Proposed check.** Evolve the letter program with and without the demonstration from the same exact state, motion primitives and token budget, several times each. Plotting held-out success against tokens spent would show whether the demonstration leads to a better program or gets to a similar one sooner.
 
+### Related Papers
+
+- [How RehearseBot tests code in a reconstructed scene](/paper/p/2612.24939/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -382,3 +388,7 @@ Skill 문서를 받은 Opus 5.5는 episode당 동작 명령이 평균 312개에�
 [p6]: https://arxiv.org/pdf/2612.19550v1#page=6
 [p7]: https://arxiv.org/pdf/2612.19550v1#page=7
 [p8]: https://arxiv.org/pdf/2612.19550v1#page=8
+
+### 관련 논문
+
+- [RehearseBot이 재구성한 장면에서 코드를 점검하는 방식](/paper/p/2612.24939/)

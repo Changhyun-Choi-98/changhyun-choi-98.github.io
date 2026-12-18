@@ -1,4 +1,5 @@
 ---
+description: "Explore Changhyun Choi’s robot learning projects, from reproducing published policy results to profiling inference on GPU hardware."
 layout: default
 title: Project
 parent: Archive

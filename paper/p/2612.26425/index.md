@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.26425"
 permalink: /paper/p/2612.26425/
 comment_id: paper-2612.26425
 date: '2026-12-17'
+last_modified_at: 2026-12-18
 published_on: '2026-12-16'
 language: en
 comments: true
@@ -217,7 +218,13 @@ I would keep TwinTrial’s real-video control beside every replay result. It giv
 
 **Proposed check.** Have blind reviewers mark the first visible closure in Ego-100k replays and their paired real recordings, then count missing closures separately from visible ones the judge rejected.
 
+### Related Papers
+
+- [How DRIVE bounds the cost of choosing the wrong policy](/paper/p/2612.13815/)
+- [How PhAIL accounts for task difficulty and unequal trial counts](/paper/p/2612.16633/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -304,3 +311,8 @@ Judge가 지나치게 엄격해서 생긴 오류는 얼마나 될까? 사람 평
 **한계(저자).** 모든 모델이 공유하는 adapter가 gripper 개방 폭을 명령에서 근사하므로 closed loop에서는 영상 생성 전에도 오류가 생길 수 있다. [§S3](https://arxiv.org/pdf/2612.26425v1#page=14)
 
 **확인 제안.** Ego-100k의 replay와 그에 대응하는 실물 영상의 출처를 가리고 사람에게 뚜껑이 처음 닫힌 시각을 표시하게 하면, 생성 영상에 뚜껑이 닫히는 장면이 빠진 경우와 장면이 보이는데도 judge가 실패로 판정한 경우를 따로 셀 수 있다.
+
+### 관련 논문
+
+- [DRIVE가 정책 선택에 따른 성능 손실의 상한을 구하는 방법](/paper/p/2612.13815/)
+- [PhAIL이 과제 난이도와 시행 횟수 차이를 반영하는 방법](/paper/p/2612.16633/)

@@ -1,10 +1,12 @@
 ---
+description: "WAM-RL은 실제로 관측한 미래와 모델이 상상한 미래의 일치도를 보상으로 쓴다. 성공 궤적으로 영상 모델을 갱신하면서 행동 정책을 강화학습하는 방법이다."
 layout: post
 title: "WAM-RL: World-Action Model Reinforcement Learning with Reconstruction Rewards and Online Video SFT"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-17
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -43,3 +45,8 @@ permalink: /paper/briefs/wam-rl/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [SARM2가 긴 작업에 단계별 보상을 부여하는 원리](/paper/briefs/sarm2/)
+- [World Value Models가 진행도로 시연을 선별하는 원리](/paper/briefs/wvm/)

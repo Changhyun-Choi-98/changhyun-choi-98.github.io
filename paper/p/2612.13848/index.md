@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.13848"
 permalink: /paper/p/2612.13848/
 comment_id: paper-2612.13848
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -186,7 +187,14 @@ APE assigns different questions to motion, object state and visible engagement. 
 
 **Proposed check.** Hold the recovery code and trial placements fixed on the physical robot, then measure alarm delay, false alarms and final success for the direct judge and APE.
 
+### Related Papers
+
+- [How TRACE reads action attention to detect robot failure](/paper/p/2612.06941/)
+- [How VSAS finds stalls in visual features and attention](/paper/p/2612.16143/)
+- [What Glancer counts as a missed failure or a false alarm](/paper/p/2612.24607/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -287,3 +295,9 @@ APE는 동작, 물체 상태, 손가락 사이의 접촉을 각기 다른 질문
 [weights]: https://arxiv.org/html/2612.13848v1#S4a
 [hardware]: https://arxiv.org/html/2612.13848v1#S4.SS0.SSS0.Px4
 [real-video]: https://mlnha.github.io/agentic-progress-estimation/#offline-rl
+
+### 관련 논문
+
+- [TRACE가 행동 생성 중의 주의 패턴으로 실패를 감지하는 원리](/paper/p/2612.06941/)
+- [VSAS가 시각 특징과 주의 패턴으로 동작 정체를 찾는 방법](/paper/p/2612.16143/)
+- [Glancer의 실패 감지에서 누락과 오경보가 발생한 조건](/paper/p/2612.24607/)

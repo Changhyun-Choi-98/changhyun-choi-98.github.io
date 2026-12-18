@@ -8,6 +8,7 @@ paper_id: arxiv:2612.09138
 permalink: /paper/p/2612.09138/
 comment_id: paper-2612.09138
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-05'
 language: en
 comments: true
@@ -103,7 +104,13 @@ Across 21 frozen policies, vision denial yielded 0.2–2.8% success. Active touc
 
 A retrieval curve against contact budget would show when shape recovery pays for its exploration time. The authors suggest that mixed contacts in the crowded drawer can merge two objects, an explanation they did not test. [pp. 7–10 Tables I–VI](https://arxiv.org/pdf/2612.09138v1#page=10)
 
+### Related Papers
+
+- [How SeeingTouch makes fingertip contact visible to a camera](/paper/p/2612.06044/)
+- [How CIVI renders force measurements as image changes](/paper/p/2612.13510/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -133,3 +140,8 @@ LIBERO 등에서 21개 고정 정책의 가림 상태 성공률은 0.2–2.8%였
 ## 추가 분석
 
 새 물체 회수율과 탐색 비용을 함께 보면 제한된 접촉 예산에서 형상 복원이 유용한지 판단할 수 있다. 밀집 서랍의 실패는 별개 물체의 접촉을 한 물체로 묶었을 가능성이 있지만 저자가 검증하지 않았다. [pp. 7–10 Tables I–VI](https://arxiv.org/pdf/2612.09138v1#page=10)
+
+### 관련 논문
+
+- [SeeingTouch가 손끝 접촉을 카메라로 볼 수 있게 만드는 방법](/paper/p/2612.06044/)
+- [CIVI가 힘 측정값을 카메라 영상의 변화로 표현하는 방법](/paper/p/2612.13510/)

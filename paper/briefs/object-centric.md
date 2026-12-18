@@ -1,10 +1,12 @@
 ---
+description: "Object-Centric Residual RL은 물체 자세와 기본 정책의 명령을 보고 보정량을 구한다. 시뮬레이션에서 학습한 보정 정책을 FR3에 적용하자 실물 5개 과제 평균 성공률이 42%에서 76%로 올랐다."
 layout: post
 title: "Object-Centric Residual RL for Zero-Shot Sim-to-Real VLA Enhancement"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-18
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -48,3 +50,8 @@ permalink: /paper/briefs/object-centric/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [FlowDPG가 전체 ODE 역전파 없이 정책을 갱신하는 방법](/paper/briefs/flowdpg/)
+- [Q-VGM이 Q 함수의 기울기를 속도 학습 신호로 바꾸는 과정](/paper/briefs/q-vgm/)

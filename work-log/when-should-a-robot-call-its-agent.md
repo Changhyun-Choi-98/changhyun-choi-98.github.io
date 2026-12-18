@@ -1,4 +1,5 @@
 ---
+description: "When should a robot call a reasoning agent? Twenty papers reveal which failures need a new plan and which can be handled by fast local feedback."
 layout: bilingual-post
 title: "Robot-Use Agents: When Should a Robot Call Its Agent?"
 title_ko: "로봇은 언제 에이전트를 다시 호출해야 할까?"

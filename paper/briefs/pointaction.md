@@ -1,10 +1,12 @@
 ---
+description: "PointAction은 RGB 영상과 함께 시간에 따라 일관된 3D 좌표 지도를 생성한다. 점의 움직임을 로봇별 디코더가 실제 행동 묶음으로 바꾸는 과정을 설명한다."
 layout: post
 title: "PointAction: 3D Points as Universal Action Representations for Robot Control"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-03
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - WAM
@@ -41,3 +43,8 @@ permalink: /paper/briefs/pointaction/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [ActionMap이 행동의 공간적 근접성을 학습하는 방식](/paper/briefs/actionmap/)
+- [MolmoMotion이 물체 위 점의 3D 궤적을 예측하는 과정](/paper/briefs/molmomotion/)

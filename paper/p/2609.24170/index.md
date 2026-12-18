@@ -8,6 +8,7 @@ paper_id: arxiv:2609.24170
 permalink: /paper/p/2609.24170/
 comment_id: paper-2609.24170
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-09-21
 language: en
 comments: true
@@ -103,7 +104,14 @@ Each of the 42 simulated tasks gets 50 episodes for Astra. RoboDojo records both
 
 The piano test makes “transfer” tangible. The same program tolerates a faster clock better than one particular change of notes. One performance per condition leaves the variability unknown. [p. 5](https://arxiv.org/pdf/2609.24170v2#page=5) · [p. 9](https://arxiv.org/pdf/2609.24170v2#page=9) · [p. 23](https://arxiv.org/pdf/2609.24170v2#page=23)
 
+### Related Papers
+
+- [How InteractVLA previews a target pose before execution](/paper/p/2611.22584/)
+- [How ManipISA exposes the gap between planned and actual poses](/paper/p/2612.05002/)
+- [How WorldRUA checks the path of a grasped object](/paper/p/2612.29099/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -137,3 +145,9 @@ Astra는 시뮬레이션 과제 42개를 각각 50회 수행했다. 중간 단�
 ## 추가 분석
 
 피아노 실험에서는 전이 대상이 분명하다. 같은 프로그램이 더 빠른 박자에서는 원곡에 가까운 F1을 유지했지만 특정 음계 변화에서는 크게 떨어졌다. 조건별 반복이 없어 변동 폭은 알 수 없다. [p. 5](https://arxiv.org/pdf/2609.24170v2#page=5) · [p. 9](https://arxiv.org/pdf/2609.24170v2#page=9) · [p. 23](https://arxiv.org/pdf/2609.24170v2#page=23)
+
+### 관련 논문
+
+- [InteractVLA가 실행 전 목표 자세를 영상에 투영하는 방법](/paper/p/2611.22584/)
+- [ManipISA가 계획한 자세와 실제 자세의 오차를 보여주는 방식](/paper/p/2612.05002/)
+- [WorldRUA가 손에 쥔 물체의 이동 경로를 확인하는 방법](/paper/p/2612.29099/)

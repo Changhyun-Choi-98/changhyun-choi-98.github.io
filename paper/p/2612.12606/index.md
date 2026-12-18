@@ -8,6 +8,7 @@ paper_id: arxiv:2612.12606
 permalink: /paper/p/2612.12606/
 comment_id: paper-2612.12606
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -168,7 +169,14 @@ The held block gives a concrete reason to distinguish surface proximity from the
 
 **Proposed check.** With the future branch off, hold the depth encoder, injection point, training data and trial layouts fixed and compare the learned fusion gate with a constant gate of one. Counting placements and time-limited completions would isolate whether selective injection improves control with the same sensor.
 
+### Related Papers
+
+- [How Uni-MapX uses a shared 3D map to track a plug tip](/paper/p/2612.22483/)
+- [When Bayesian-RUA moves a wrist camera after a failed grasp](/paper/p/2612.22791/)
+- [How InteractVLA previews a target pose before execution](/paper/p/2611.22584/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -238,3 +246,9 @@ Gate가 배울 표적으로 영상의 평균 거리를 생각할 수 있다. 하
 **한계(저자).** 42 × 54 격자는 미세 구조를 놓칠 수 있고 반사면과 투명면에서는 거리 측정이 저하된다. 접촉력도 직접 측정하지 않는다. 슬롯 삽입, 용기를 열어 물체 꺼내기, 익숙하지 않은 물체 크기와 탁자 높이를 쓰는 검증은 저자들이 다음 단계로 제시했다. [§V](https://arxiv.org/html/2612.12606v1#S5.p1) · [후속 실험 계획](https://arxiv.org/html/2612.12606v1#S4.p6)
 
 **확인 제안.** 미래 예측을 양쪽 모두 끄고 같은 depth encoder·주입 위치·시연·실물 배치에서 학습한 gate와 상수 1을 곱하는 gate를 비교할 수 있다. 각 배치의 성공과 제한 시간 안에 완성한 횟수를 세면 동일한 센서를 사용하면서 선택적 융합이 제어에 주는 효과를 검증할 수 있다.
+
+### 관련 논문
+
+- [Uni-MapX가 공유 3D 지도로 플러그 끝을 추적하는 원리](/paper/p/2612.22483/)
+- [Bayesian-RUA가 파지에 실패한 뒤 손목 카메라를 움직이는 기준](/paper/p/2612.22791/)
+- [InteractVLA가 실행 전 목표 자세를 영상에 투영하는 방법](/paper/p/2611.22584/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07365
 permalink: /paper/p/2612.07365/
 comment_id: paper-2612.07365
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -188,7 +189,14 @@ MT-HOI targets a circular evaluation, in which a contact detector is scored agai
 
 **Proposed check.** Have two annotators label the same episodes and report the differences in their onset and release times, next to labels made by thresholding glove pressure alone. That gives the uncertainty of the reference and the size of the error the dataset is meant to remove.
 
+### Related Papers
+
+- [What TouchScale learns from human hand pressure and video](/paper/p/2610.10288/)
+- [How TouchHub transfers glove signals to robot fingertips](/paper/p/2612.07347/)
+- [How DexFIT transfers motion and pressure from a glove](/paper/p/2612.10136/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -286,3 +294,9 @@ MT-HOI가 겨냥한 문제는 contact detector를 같은 glove에서 만든 labe
 **한계.** 저자들은 contact boundary를 분석할 때 sampling interval, residual synchronization error, annotation uncertainty를 고려해야 한다고 밝히지만 셋 중 어느 것도 보고하지 않아 contact onset의 error bar를 알 수 없다(필자의 판단). Contact가 있는 frame이 median 82%이므로 frame-level score는 positive class가 지배하고, detector를 구분하는 데에는 onset과 release timing이 더 적합할 것이다(필자의 판단). [Section 3.1.2](https://arxiv.org/pdf/2612.07365v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07365v1#page=7)
 
 **확인 제안.** Annotator 두 명이 같은 episode에 label을 붙이고 onset과 release 시각의 차이를 보고한다. Glove pressure에만 threshold를 걸어 만든 label과의 차이도 나란히 제시한다. 그러면 reference의 uncertainty와 이 dataset이 없애려는 error의 크기를 함께 알 수 있다.
+
+### 관련 논문
+
+- [TouchScale이 사람 손의 압력과 영상에서 학습한 정보](/paper/p/2610.10288/)
+- [TouchHub가 장갑에서 받은 촉각 신호를 로봇 손끝에 옮기는 과정](/paper/p/2612.07347/)
+- [DexFIT이 장갑의 움직임과 압력을 로봇 손으로 전달하는 원리](/paper/p/2612.10136/)

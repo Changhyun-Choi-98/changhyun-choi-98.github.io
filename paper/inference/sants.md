@@ -1,10 +1,12 @@
 ---
+description: "SANTS는 현재 로봇 상태에 따라 미래 영상의 잡음 제거를 일찍 끝내거나 중간 단계를 건너뛴다. 모든 단계를 실행할 때와 비교해 성공률과 지연을 살펴본다."
 layout: post
 title: "SANTS: A State-Adaptive Scheduler for World Action Models"
 nav_exclude: true
 section: paper
 subcategory: inference
 date: 2026-05-28
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - WAM
@@ -450,3 +452,8 @@ Raw action MSE reward는 latency는 더 낮지만 success가 크게 떨어진다
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Efficient-WAM이 저해상도 미래 예측으로 줄인 비용](/paper/briefs/efficient-wam/)
+- [Flash-WAM이 영상과 행동의 잡음을 따로 증류하는 이유](/paper/briefs/flash-wam/)

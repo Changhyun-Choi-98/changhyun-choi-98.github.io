@@ -1,10 +1,12 @@
 ---
+description: "Do as I Do는 단안 영상에서 손과 물체의 움직임을 복원한다. MuJoCo Warp에서 물리 제약을 반영해 22자유도 Sharpa Wave 손이 실행할 궤적으로 바꾸는 과정을 설명한다."
 layout: post
 title: "Do as I Do: Dexterous Manipulation Data from Everyday Human Videos"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-18
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -62,3 +64,8 @@ permalink: /paper/briefs/do-as-i-do/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [ACE-Ego-0의 사람 영상과 로봇 행동 정렬](/paper/briefs/ace-ego/)
+- [EgoEngine이 디지털 트윈에서 로봇 시연을 만드는 방법](/paper/briefs/egoengine/)

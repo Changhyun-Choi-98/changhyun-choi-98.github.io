@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.18062"
 permalink: /paper/p/2612.18062/
 comment_id: paper-2612.18062
 date: '2026-12-14'
+last_modified_at: 2026-12-18
 published_on: '2026-12-11'
 language: en
 comments: true
@@ -227,7 +228,13 @@ The useful idea in DexGS is to reuse a verified endpoint while varying how the f
 
 **Proposed check.** With the same approach up to the plateau, compare no extra motion, E = 8 and a tactile force stop, recording stable lifts, slip and peak force per finger to see what the additional closure costs.
 
+### Related Papers
+
+- [Why the direction of a task force matters for grasp selection](/paper/p/2612.10615/)
+- [How FiLM separates harmless slip from an impending grasp failure](/paper/p/2612.25707/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -330,3 +337,8 @@ DexGS에서 가져올 만한 설계는 검증한 파지 자세를 재사용하�
 **한계(저자).** 접촉 직전의 감속과 힘에 맞춰 유연하게 반응하는 동작은 여전히 과제이며, 현재 제어기는 알려진 mesh와 손가락의 open-loop 외삽에 의존한다. [§IV](https://arxiv.org/pdf/2612.18062v1#page=7)
 
 **확인 제안.** 관절 각도 예측이 일정해질 때까지 같은 경로를 쓴 뒤, 그대로 멈출 때와 E = 8로 더 닫을 때, 촉각으로 힘을 읽어 멈출 때의 들기 성공률·미끄러짐·손가락별 최대 힘을 비교해 보자.
+
+### 관련 논문
+
+- [파지를 고를 때 과제에 필요한 힘의 방향이 중요한 이유](/paper/p/2612.10615/)
+- [FiLM이 안전한 미끄러짐과 파지 실패의 징후를 구분하는 방법](/paper/p/2612.25707/)

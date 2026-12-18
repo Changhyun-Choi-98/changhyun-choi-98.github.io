@@ -8,6 +8,7 @@ paper_id: arxiv:2606.13102
 permalink: /paper/p/2606.13102/
 comment_id: paper-2606.13102
 date: 2026-12-06
+last_modified_at: 2026-12-18
 published_on: 2026-06-11
 language: en
 comments: true
@@ -164,7 +165,13 @@ For a new gripper, the reusable design is the shared expert behind a small senso
 
 **Proposed check.** At matched USB misalignments, hold the checkpoint, vision, proprioception and noise fixed, substitute a delayed tactile frame, then measure the first lateral correction and eventual insertion success. [Table 10](https://arxiv.org/html/2606.13102v4#A5.T10) · [Authors' scope for low-level control](https://arxiv.org/html/2606.13102v4#S6) · [Related paper on within-chunk feedback · T-Rex](/paper/p/2606.17055/)
 
+### Related Papers
+
+- [How RoboTouch tests policies under 14 tactile sensor faults](/paper/p/2612.24575/)
+- [How DextraVerse compares fingertip force and deformation](/paper/p/2612.25982/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -211,3 +218,8 @@ Xense는 과제별 시연 100개, Contactile은 50개로 fine-tuning했다. 세 
 새 gripper에 가져갈 설계는 센서별 encoder 뒤에서 공유하는 tactile expert다. NTP-1은 같은 pretraining 궤적을 touch 없이 본 뒤 fine-tuning 때 tactile branch를 추가했다. UniVTAC의 NTP-1 50.0%와 FTP-1 66.7% 차이는 tactile pretraining으로 얻은 초기값의 가치를 보여주며, 실제 insertion 명령이 현재 touch frame에 얼마나 반응하는지는 별도로 측정할 수 있다.
 
 **확인 제안.** USB가 같은 방향으로 어긋난 상태에서 checkpoint·vision·proprioception·noise를 고정하고 현재 touch를 지연된 frame으로 바꿔, 첫 측면 보정량과 최종 삽입 성공 여부를 함께 측정한다. [Table 10](https://arxiv.org/html/2606.13102v4#A5.T10) · [저자들이 제시한 low-level control의 범위](https://arxiv.org/html/2606.13102v4#S6) · [Chunk 안에서 접촉을 다시 읽는 T-Rex](/paper/p/2606.17055/)
+
+### 관련 논문
+
+- [RoboTouch가 14가지 촉각 센서 오류에서 정책을 평가하는 방식](/paper/p/2612.24575/)
+- [DextraVerse가 손끝의 힘과 변형 신호를 비교한 실험](/paper/p/2612.25982/)

@@ -3,7 +3,8 @@ layout: post
 ---
 <aside class="series-preface">
   <ul>
-    <li><strong>Authors:</strong> {{ page.authors | join: ", " | escape }}</li>
+    <li><strong>Notes by</strong> <a href="{{ page.author.url | escape }}">{{ page.author.name | escape }}</a></li>
+    <li><strong>Paper authors:</strong> {{ page.authors | join: ", " | escape }}</li>
     {% if page.affiliations %}<li><strong>Affiliations:</strong> {{ page.affiliations | join: " · " | escape }}</li>{% endif %}
     <li><strong>Links:</strong> <a href="{{ page.paper_url | escape }}">{% if page.paper_id contains "arxiv:" %}arXiv{% else %}Paper{% endif %}{% if page.paper_version %} {{ page.paper_version | escape }}{% endif %}</a>{% for link in page.resource_links %}, <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}</li>
     {% if page.published_on %}<li><strong>{% if page.paper_id contains "arxiv:" %}arXiv Submitted{% else %}Published{% endif %}:</strong> <time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: "%Y-%m-%d" }}</time></li>{% endif %}

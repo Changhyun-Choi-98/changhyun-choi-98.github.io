@@ -8,6 +8,7 @@ paper_id: arxiv:2612.24820
 permalink: /paper/p/2612.24820/
 comment_id: paper-2612.24820
 date: 2026-12-16
+last_modified_at: 2026-12-18
 published_on: 2026-12-15
 language: en
 comments: true
@@ -240,7 +241,13 @@ ReSET gives a robot a specific moment to reconsider its next move, and the paire
 
 **Proposed check.** Run the same agent with ReSET and Hide-and-Seek on matched initial scenes, set both thresholds on development tasks, and count gains and losses across every start, including silent episodes, with door closing reported separately.
 
+### Related Papers
+
+- [How Tripwire interrupts motion when a person intervenes](/paper/p/2611.27182/)
+- [How FMSA detects moments that need human intervention](/paper/p/2612.26338/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -356,3 +363,8 @@ ReSET은 로봇이 다음 동작을 재검토할 시점을 정하고, 그때의 
 **한계(필자의 판단).** [표 3](https://arxiv.org/pdf/2612.24820v1#page=7)은 ReSET이 경보를 낸 상태에서 시작하므로 전체 시도에서 다른 감지기를 쓸 때보다 성공률이 높아지는지 알 수 없다.
 
 **확인 제안.** 개발용 과제에서 ReSET과 Hide-and-Seek의 문턱값을 정한 뒤 같은 에이전트와 같은 초기 장면에서 각각 실행해, 경보가 없었던 시도까지 포함한 전체에서 얻고 잃은 성공 건수를 세고 문 닫기 결과를 별도로 보고하면 된다.
+
+### 관련 논문
+
+- [Tripwire가 사람의 개입에 맞춰 로봇 동작을 멈추는 방식](/paper/p/2611.27182/)
+- [FMSA가 사람의 개입이 필요한 순간을 감지하는 방법](/paper/p/2612.26338/)

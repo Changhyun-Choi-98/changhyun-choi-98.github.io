@@ -230,7 +230,13 @@ For a robot that drops a bottle, saving the motion separately from the rendering
 
 **Proposed check.** Render the same accepted trajectories twice, with calibrated and randomized appearance, then compare the two π₀.₅ policies under identical moving lights and track missed grasps separately from drops after lift.
 
+### Related Papers
+
+- [When AOE changes a simulator and when it changes robot code](/paper/p/2612.28265/)
+- [How RehearseBot tests code in a reconstructed scene](/paper/p/2612.24939/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -314,3 +320,8 @@ Isaac Sim의 환경 OOD는 표면 무늬와 조명을 함께 바꾼다. 기본 �
 **한계(저자).** 접촉 강성과 관절의 기계적 유격은 식별하지 못했고, 작업대 한 곳에서 물체 하나를 옮기는 과제만 시험했다. [§5.1](https://arxiv.org/pdf/2612.21930v1#page=13)
 
 **확인 제안.** 검사를 통과한 동일한 궤적을 보정한 외관과 무작위 외관으로 각각 렌더링해 π₀.₅ 두 개를 학습한 뒤, 같은 회전 조명 아래에서 처음부터 병을 잡지 못한 횟수와 들어 올린 뒤 떨어뜨린 횟수를 나눠 비교하자.
+
+### 관련 논문
+
+- [AOE가 시뮬레이터와 로봇 코드 중 수정 대상을 결정하는 기준](/paper/p/2612.28265/)
+- [RehearseBot이 재구성한 장면에서 코드를 점검하는 방식](/paper/p/2612.24939/)

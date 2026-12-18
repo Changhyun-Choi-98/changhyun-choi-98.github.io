@@ -8,6 +8,7 @@ paper_id: arxiv:2611.16009
 permalink: /paper/p/2611.16009/
 comment_id: paper-2611.16009
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-11
 language: en
 comments: true
@@ -115,7 +116,14 @@ Twenty-three tasks with variable layouts get four fixed layouts each. Nineteen o
 
 A commanded gripper opening can look equally good after a successful or an empty grasp. Logging the achieved opening makes that distinction visible and gives the model something it can act on. The final 50.3-point score still includes the extra decision budget. [p. 7](https://arxiv.org/pdf/2611.16009v1#page=7) · [p. 12](https://arxiv.org/pdf/2611.16009v1#page=12) · [p. 15](https://arxiv.org/pdf/2611.16009v1#page=15)
 
+### Related Papers
+
+- [Why tabletop scores do not settle the ranking on CurrentDojo](/paper/p/2612.19531/)
+- [How RUABench weighs reasoning time against a moving target](/paper/p/2612.25287/)
+- [Where Astra’s gripper targets meet geometric motion planning](/paper/p/2609.24170/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -152,3 +160,9 @@ A commanded gripper opening can look equally good after a successful or an empty
 ## 추가 분석
 
 명령한 gripper 간격은 물체를 잡았을 때와 허공을 잡았을 때 같을 수 있다. 실제 간격을 기록하면 모델이 다음 행동을 고를 근거가 생긴다. 최종 50.3점에는 늘어난 판단 예산의 효과도 들어 있다. [p. 7](https://arxiv.org/pdf/2611.16009v1#page=7) · [p. 12](https://arxiv.org/pdf/2611.16009v1#page=12) · [p. 15](https://arxiv.org/pdf/2611.16009v1#page=15)
+
+### 관련 논문
+
+- [탁상 과제 순위가 CurrentDojo의 다른 로봇에서도 유지되는지 살펴본 실험](/paper/p/2612.19531/)
+- [RUABench에서 추론 시간과 물체의 움직임이 성공에 미치는 영향](/paper/p/2612.25287/)
+- [Astra가 고른 그리퍼 자세와 기하 경로 계획의 역할 분담](/paper/p/2609.24170/)

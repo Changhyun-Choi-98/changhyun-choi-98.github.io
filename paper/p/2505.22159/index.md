@@ -6,6 +6,7 @@ permalink: /paper/p/2505.22159/
 nav_exclude: true
 section: paper
 date: 2026-12-06
+last_modified_at: 2026-12-18
 published_on: 2025-05-28
 language: en
 comments: false
@@ -202,7 +203,14 @@ ForceVLA adds contact feedback through late fusion. Masking force at inference r
 
 **Proposed check.** On the same dexterous hand and insertion task, compare a single resultant wrench about the TCP with one token per finger, using the same fingertip readings, demonstrations, late-fusion block and parameter budget in both policies.
 
+### Related Papers
+
+- [When wrist force history helps in ForceLab](/paper/p/2612.28978/)
+- [How CoFD pairs wrist force with measured displacement](/paper/p/2612.21396/)
+- [How WrenchVLA derives force commands from motion demonstrations](/paper/p/2612.12116/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -250,3 +258,9 @@ ForceVLA는 late fusion으로 기존 VLA에 contact feedback을 연결한다. In
 **한계.** Policy가 받는 신호는 TCP의 net wrench 하나여서 어느 손가락이 접촉했는지 아는 것이 도움이 되는지는 이 실험으로 판단하기 어렵다. [Table 6](https://papers.nips.cc/paper_files/paper/2025/file/8633b46e12cc5f2ee1f05a6ca2c65b38-Paper-Conference.pdf#page=25)
 
 **확인 제안.** 같은 dexterous hand로 insertion을 할 때 demonstration, late-fusion block, parameter 수를 고정하고, 같은 fingertip 측정값을 TCP 기준으로 합친 wrench 하나로 넣을 때와 손가락별 token으로 넣을 때의 success rate를 비교해볼 수 있다.
+
+### 관련 논문
+
+- [ForceLab에서 손목 힘의 이력이 도움이 되는 조건](/paper/p/2612.28978/)
+- [CoFD가 손목 힘과 실제 변위를 짝짓는 방법](/paper/p/2612.21396/)
+- [WrenchVLA가 움직임 시연에서 힘 명령을 얻는 방법](/paper/p/2612.12116/)

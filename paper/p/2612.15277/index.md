@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.15277"
 permalink: /paper/p/2612.15277/
 comment_id: paper-2612.15277
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -157,7 +158,14 @@ The reusable design is the future supervision. A tracked object and the unfinish
 
 **Proposed check.** On the same physical layouts, give two executors trained with raw RGB or GPM exactly the same boxes and paths, then score the selected square, grasp and placement separately to locate any difference in game success.
 
+### Related Papers
+
+- [How TouchMeter measures progress through contact events](/paper/p/2612.17163/)
+- [How a VLA’s internal features signal when to stop](/paper/p/2612.19947/)
+- [How VSAS finds stalls in visual features and attention](/paper/p/2612.16143/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -216,3 +224,9 @@ RoboDojo의 효율 비교는 10개 과제에서 각 5개 배치, 총 50건을 �
 **한계(저자).** Pretraining에서 보기 드문 동작은 planner의 지시가 정확해도 실행에 실패할 수 있고, 실물에서 새 지시를 요청할 때마다 약 4초가 든다. [5절](https://arxiv.org/html/2612.15277v1#S5)
 
 **확인 제안.** 같은 실물 배치에서 raw RGB와 GPM으로 학습한 두 executor에 동일한 box와 경로를 주고, 칸 선택·말 집기·내려놓기를 각각 채점하면 어느 단계가 전체 게임 성공률 차이를 만드는지 확인할 수 있다.
+
+### 관련 논문
+
+- [TouchMeter가 접촉 사건을 근거로 진행도를 측정하는 방식](/paper/p/2612.17163/)
+- [VLA 내부 특징에서 과제를 멈출 시점을 읽는 방법](/paper/p/2612.19947/)
+- [VSAS가 시각 특징과 주의 패턴으로 동작 정체를 찾는 방법](/paper/p/2612.16143/)

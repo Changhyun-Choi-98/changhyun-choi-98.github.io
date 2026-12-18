@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06920
 permalink: /paper/p/2612.06920/
 comment_id: paper-2612.06920
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -264,7 +265,13 @@ The reusable part is the design: fixing the model, prompt and task and changing 
 
 **Proposed check.** Sweep the per-step deadline, for example 10 s and 30 s, and the reasoning effort on the two e-bike setups with three rides per cell. The deadline at which rides start to finish would turn "the clock is the obstacle" into a required inference time per control step.
 
+### Related Papers
+
+- [How a language model edits locomotion weights without gradients](/paper/p/2612.14417/)
+- [How BodyHarness previews and revises humanoid motions](/paper/p/2612.16041/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -395,3 +402,8 @@ Free pedaling은 예외다. Step마다 시간을 무제한으로 줘도 Opus는 
 **표에서 읽은 한계.** Range 안에서 PPO를 앞선 것은 setup 하나에서 seed 2개가 학습에 실패한 결과이고, "under a thousandth of its experience"라는 비교는 ride decision만 센 것이어서 모델이 이미 외우고 있던 G1 geometry와 session당 41–75분의 reasoning이 빠져 있다. Clock 결과도 시간 무제한과 3 s라는 두 점뿐이고, Table 7로 필자가 계산하면 time frozen에서 완주한 ride는 50 ms step 하나에 모델이 대략 7–9 s를 썼으므로, 이 연구로는 시간이 얼마나 있어야 충분한지 알 수 없다. [Table 3](https://arxiv.org/pdf/2612.06920v1#page=7) · [Table 7](https://arxiv.org/pdf/2612.06920v1#page=18)
 
 **확인 제안.** E-bike 두 setup에서 step당 deadline(예: 10 s, 30 s)과 reasoning effort를 바꿔 가며 cell당 3회씩 달려 본다. Ride가 완주하기 시작하는 deadline을 찾으면 "clock이 문제"라는 결론을 control step당 필요한 inference time으로 바꿔 말할 수 있다.
+
+### 관련 논문
+
+- [언어 모델이 기울기 계산 없이 보행 정책의 가중치를 고치는 과정](/paper/p/2612.14417/)
+- [BodyHarness가 휴머노이드의 움직임을 미리 보고 수정하는 과정](/paper/p/2612.16041/)

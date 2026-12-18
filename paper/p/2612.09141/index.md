@@ -8,6 +8,7 @@ paper_id: arxiv:2612.09141
 permalink: /paper/p/2612.09141/
 comment_id: paper-2612.09141
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-05'
 language: en
 comments: true
@@ -98,7 +99,14 @@ The paper tested adaptation and signal translation on UniTac, Touch2Touch and Ge
 
 A spatial field may be underdetermined by one net wrench. Comparing physically different contact patterns with similar net readings would reveal which field components remain identifiable. [pp. 3–5 Tables I–III, Figs. 2–3](https://arxiv.org/pdf/2612.09141v1#page=3)
 
+### Related Papers
+
+- [How AnyTouch 2 learns from four frames of tactile change](/paper/p/2602.09617/)
+- [Why GelSlim uses two exposures to estimate depth](/paper/p/2610.31334/)
+- [How a magnetic whisker measures texture during sliding](/paper/p/2612.07406/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -128,3 +136,9 @@ UniTac·Touch2Touch·GenForce 오프라인 실험은 센서 적응과 신호 번
 ## 추가 분석
 
 실측 순힘·모멘트 하나만으로 조밀한 접촉장이 얼마나 식별 가능한지는 별개다. 같은 wrench를 낼 수 있는 서로 다른 접촉 위치나 분포를 따로 만드는 비교가 그 경계를 밝힌다. [pp. 3–5 Tables I–III, Figs. 2–3](https://arxiv.org/pdf/2612.09141v1#page=3)
+
+### 관련 논문
+
+- [AnyTouch 2가 촉각 영상 네 장에서 배우는 변화](/paper/p/2602.09617/)
+- [GelSlim이 깊이를 추정할 때 노출이 다른 사진 두 장을 쓰는 이유](/paper/p/2610.31334/)
+- [자기식 촉각 센서가 표면을 따라 미끄러지며 질감을 구별하는 원리](/paper/p/2612.07406/)

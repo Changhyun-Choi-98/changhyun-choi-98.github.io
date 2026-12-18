@@ -1,10 +1,12 @@
 ---
+description: "인접한 VLA Transformer 층의 표현 유사도를 측정해 미세조정 전에 중복 층을 제거한다. π0, GR00T-N1.5, SmolVLA에서 학습과 추론 비용을 함께 줄이는 원리다."
 layout: post
 title: "Finetuning Vision-Language-Action Models Requires Fewer Layers Than You Think"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-22
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -67,3 +69,7 @@ CKA는 [Centered Kernel Alignment](https://arxiv.org/abs/1905.00414){:target="_b
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [UniFS가 모델 층별로 실행 주기를 학습하는 방법](/paper/briefs/unifs/)

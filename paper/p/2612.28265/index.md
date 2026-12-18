@@ -247,7 +247,13 @@ Hardware success rose by 15.4 percentage points. Cloth went from 6/13 to 10/13, 
 
 **Proposed check.** Give two agents the same recorded starts and editing budget, let each rehearse on a different rod model, then compare their frozen programs on fresh physical layouts, counting recovered grasps and completed routes separately.
 
+### Related Papers
+
+- [How Cléo rebuilds a scene to generate robot training data](/paper/p/2612.07934/)
+- [How InSpatio-R2S2R trains a dual-arm policy for changing light](/paper/p/2612.21930/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -352,3 +358,8 @@ Routing에서는 시뮬레이션의 초기 상태 세 개를 고정한 뒤 밧�
 **한계(저자).** 물체가 심하게 가려지면 그동안의 변형과 접촉을 관찰하기 어려워 보이는 모양을 복원해도 다음 움직임을 결정할 내부 상태를 놓칠 수 있다. [§5](https://arxiv.org/pdf/2612.28265v1#page=13)
 
 **확인 제안.** 같은 초기 상태 기록과 수정 기회를 두 agent에 주고 각각 다른 밧줄 모델에서 연습시킨 뒤, 프로그램을 고정하고 새로운 실물 배치에서 막힌 파지를 복구한 횟수와 전체 경로를 완성한 횟수를 따로 비교해 보자.
+
+### 관련 논문
+
+- [Cléo가 실제 장면을 재구성해 로봇 학습 데이터를 만드는 과정](/paper/p/2612.07934/)
+- [InSpatio-R2S2R가 조명 변화에 대응하는 양팔 정책을 학습하는 과정](/paper/p/2612.21930/)

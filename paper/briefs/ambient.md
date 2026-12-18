@@ -1,10 +1,12 @@
 ---
+description: "Ambient Diffusion Policy는 품질이 낮은 시연에서도 전체 경로나 짧은 동작을 배울 수 있는 구간을 찾는다. 잡음 단계에 따라 학습 데이터를 다르게 쓰는 이유를 살펴본다."
 layout: post
 title: "Ambient Diffusion Policy: Imitation Learning from Suboptimal Data in Robotics"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-11
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -42,3 +44,8 @@ permalink: /paper/briefs/ambient-diffusion-policy/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [VLAMotor가 실패 궤적을 학습 데이터로 바꾸는 과정](/paper/briefs/vla-motor/)
+- [World Value Models가 진행도로 시연을 선별하는 원리](/paper/briefs/wvm/)

@@ -1,10 +1,12 @@
 ---
+description: "Continuous Reasoning은 한 VLA가 만든 연속적인 추론 표현을 다른 모델도 받아 쓰도록 학습한다. 잠재 분포를 정규화하는 이유와 모델 간 전달 조건을 설명한다."
 layout: post
 title: "Continuous Reasoning for Vision-Language-Action"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-02
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -40,3 +42,8 @@ permalink: /paper/briefs/continuous-reasoning/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [세부 지시와 시각 정보의 양을 함께 조절하는 실험](/paper/briefs/s2/)
+- [Qwen-VLA가 다양한 과제를 공동 학습하는 방법](/paper/success-rate/qwen-vla/)

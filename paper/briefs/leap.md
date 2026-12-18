@@ -1,10 +1,12 @@
 ---
+description: "LeaP은 로봇의 관절 상태에 따라 행동 생성을 시작할 잡음 분포를 학습한다. 이 초기 분포를 flow matching과 diffusion bridge에 적용한 실험을 비교한다."
 layout: post
 title: "Where Should Action Generation Begin? A Learnable Source Prior for Generative Robot Policies"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-17
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -46,3 +48,8 @@ permalink: /paper/briefs/leap/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Flow Reversal Steering에서 목표 동작을 초기 잡음으로 바꾸는 과정](/paper/briefs/frs/)
+- [물리 제약을 만족하도록 확산 초기 잡음을 최적화하는 과정](/paper/briefs/optim-guide/)

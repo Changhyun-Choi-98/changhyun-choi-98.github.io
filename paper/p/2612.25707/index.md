@@ -8,6 +8,7 @@ paper_id: arxiv:2612.25707
 permalink: /paper/p/2612.25707/
 comment_id: paper-2612.25707
 date: '2026-12-17'
+last_modified_at: 2026-12-18
 published_on: '2026-12-16'
 language: en
 comments: true
@@ -217,7 +218,13 @@ For a grasp reflex, I would keep successful pulls with local slip in the test se
 
 **Proposed check.** Does FiLM buy usable reaction time on the same failures? On a gripper excluded from both fitting and calibration, pair the alarm times on jointly detected failures, report misses separately and count warnings that leave enough time for the measured actuator response.
 
+### Related Papers
+
+- [How FIRMGrasp checks force closure under uncertain friction](/paper/p/2607.25049/)
+- [How DexGS evaluates grasp stability and geometry together](/paper/p/2612.18062/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -314,3 +321,8 @@ Franka Hand, FinRay TPU, DIGIT Gel 모델에서 패드의 곡률 반경을 고�
 **한계(저자).** 실제 탄성체의 이력 현상, 광학 마커의 위치가 조금씩 밀리는 현상, 센서마다 다른 측정 시점은 24 ms 안에서 두 신호의 관계를 바꿀 수 있다. [§7](https://arxiv.org/pdf/2612.25707v1#page=8)
 
 **확인 제안.** 같은 실패에서 FiLM이 실제로 쓸 수 있는 대응 시간을 늘려 줄까? 학습과 임계값 보정 양쪽에서 뺀 gripper로 두 모델이 함께 감지한 실패의 경보 시각을 짝지어 비교하고, 놓친 실패와 구동기의 실측 응답 시간을 확보한 경고를 따로 세면 된다.
+
+### 관련 논문
+
+- [FIRMGrasp가 마찰이 불확실할 때 파지 안정성을 확인하는 법](/paper/p/2607.25049/)
+- [DexGS가 파지 유지와 기하 조건을 함께 평가하는 방식](/paper/p/2612.18062/)

@@ -200,7 +200,13 @@ The design worth carrying over is the separation between updating an estimate fr
 
 **Proposed check.** With the same frozen 9B planner, initial calibration and matched seeds, compare no wrist motion for inspection, early inspection and failure-gated inspection, recording steps spent on inspection and successful placements before timeout separately for each corruption level.
 
+### Related Papers
+
+- [How RoboVerify selects an action after a failed attempt](/paper/p/2611.40769/)
+- [When a robot should repair a step, replan or stop](/paper/p/2612.06597/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -287,3 +293,8 @@ RoboCasa 365에서는 카메라 세 대를 갖춘 이동형 로봇 PandaOmron의
 **한계(저자).** 시뮬레이션에 교란을 주는 실험만으로는 실제 카메라의 drift나 실물 로봇에서 빠르게 주고받는 접촉 피드백의 영향을 확인할 수 없다. [Limitations](https://arxiv.org/pdf/2612.22791v1#page=12)
 
 **확인 제안.** 9B와 초기 보정을 고정하고 같은 seed에서 추가 관측 생략, 선제 관측, 실패 후 관측을 비교해 교란 수준별로 관측에 쓴 step과 제한 시간 안에 물체를 옮긴 횟수를 함께 기록해 보자.
+
+### 관련 논문
+
+- [RoboVerify가 실패한 시도 뒤에 다음 행동을 고르는 방식](/paper/p/2611.40769/)
+- [실패한 동작을 고칠지, 다시 계획할지, 멈출지 결정하는 기준](/paper/p/2612.06597/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.24864"
 permalink: /paper/p/2612.24864/
 comment_id: paper-2612.24864
 date: '2026-12-16'
+last_modified_at: 2026-12-18
 published_on: '2026-12-15'
 language: en
 comments: true
@@ -262,7 +263,12 @@ The part of ExTra I would adopt first is the logging convention. Keeping each co
 
 **Proposed check.** On the same physical switch, vary controller stiffness with a fixed policy and compare the learned offset against an offset multiplied by the original stiffness divided by the new stiffness, measuring actuation and peak force at each setting.
 
+### Related Papers
+
+- [How fingertip contact calibrates joint torque sensors in a robot hand](/paper/p/2612.06487/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -353,3 +359,7 @@ Observer 자체의 평가는 KUKA 기록 223개와 UR5e 기록 120개에서 별�
 **한계(저자).** One-hot 입력을 쓰는 공유 residual은 학습한 네 과제에서만 검증했고, 로봇 사이에서 residual 하나를 공유하는 문제도 남아 있다. [한계와 후속 연구](https://arxiv.org/pdf/2612.24864v1#page=9)
 
 **확인 제안.** 같은 스위치에서 policy를 고정하고 제어기 강성을 바꿔 가며, 학습한 보정값을 그대로 쓸 때와 기존 강성을 새 강성으로 나눈 비율을 곱할 때의 스위치 작동률과 최대 힘을 함께 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [손끝 접촉을 이용한 로봇 손 관절 토크 센서 보정](/paper/p/2612.06487/)

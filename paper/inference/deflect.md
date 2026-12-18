@@ -1,10 +1,13 @@
 ---
+description: "DEFLECT는 최신 관측과 지연된 관측에서 나온 행동을 짝지어 선호 데이터를 만든다. 별도의 정답 라벨 없이 비동기 VLA를 지연에 강하게 학습하는 방법이다."
+redirect_from: /paper/real-time-inference/deflect/
 layout: post
 title: "DEFLECT: Delay-Robust Execution via Flow-matching Likelihood-Estimated Counterfactual Tuning for VLA Policies"
 nav_exclude: true
 section: paper
 subcategory: inference
 date: 2026-05-20
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -44,3 +47,8 @@ permalink: /paper/inference/deflect/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [LAGO가 추론 지연과 충돌을 함께 다루는 방식](/paper/briefs/lago/)
+- [PAINT가 이전 명령과 새 명령을 잇는 원리](/paper/briefs/paint/)

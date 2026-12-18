@@ -1,10 +1,12 @@
 ---
+description: "MotionWAM은 미래 영상을 생성하는 중간 특징과 전신 동작 토큰을 결합한다. Unitree G1이 이동과 물체 조작을 실시간으로 함께 수행하는 과정을 설명한다."
 layout: post
 title: "MotionWAM: Towards Foundation World Action Models for Real-Time Humanoid Loco-Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-09
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -48,3 +50,8 @@ permalink: /paper/briefs/motion-wam/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [AHA-WAM의 장기 계획과 단기 실행 분리](/paper/briefs/aha-wam/)
+- [DREAM-Chunk가 예측한 장면을 보고 행동 후보를 바꾸는 과정](/paper/briefs/dream-chunk/)

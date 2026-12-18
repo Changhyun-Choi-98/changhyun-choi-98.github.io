@@ -8,6 +8,14 @@ theme: just-the-docs
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
+  - jekyll-redirect-from
+
+redirect_from:
+  json: false
+
+paper_author:
+  name: Changhyun Choi
+  url: https://changhyunchoi.com/profile/
 
 defaults:
   - scope:

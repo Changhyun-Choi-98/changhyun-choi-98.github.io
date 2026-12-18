@@ -8,6 +8,7 @@ paper_id: arxiv:2612.19947
 permalink: /paper/p/2612.19947/
 comment_id: paper-2612.19947
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-12
 language: en
 comments: true
@@ -224,7 +225,12 @@ Stopping does not repair a policy that is stuck before the goal. When the author
 
 **Proposed check.** Would longer labels recover the lost Meta-World gain? Relabel its spring-back tasks with 60-step holds, retrain the head and score it at 30, 60 and 120 steps. The paper ran the 30-versus-60 comparison with retraining only for π₀ on LIBERO. [Table 12](https://arxiv.org/pdf/2612.19947v1#page=28)
 
+### Related Papers
+
+- [How APE tracks objects and fingers to catch failed actions](/paper/p/2612.13848/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -346,3 +352,7 @@ Label 하나마다 시뮬레이터를 30 step씩 돌려 볼 필요가 있을까?
 **한계(필자의 판단).** LIBERO에서 목표에 한 번이라도 도달한 비율은 제한 시간을 두 배로 늘린 조건에서만 보고됐다. 기본 제한 시간의 결과에는 최종 성공 수만 있어서, 평소 벤치마크 조건에서 이 policy들이 끝낸 일을 얼마나 망치는지는 알 수 없다. [Table 2](https://arxiv.org/pdf/2612.19947v1#page=6) · [Table 3](https://arxiv.org/pdf/2612.19947v1#page=12)
 
 **확인 제안.** 더 길게 멈춰 본 label을 쓰면 Meta-World에서 줄어든 이득이 돌아올까? 물체가 튕겨 돌아오는 과제의 label을 60 step 정지로 다시 만들어 head를 학습하고 30·60·120 step에서 각각 채점해 보면 된다. 논문에서 정지 길이를 바꿔 다시 학습한 비교는 LIBERO의 π₀에만 있다. [Table 12](https://arxiv.org/pdf/2612.19947v1#page=28)
+
+### 관련 논문
+
+- [APE가 물체와 손가락 움직임을 추적해 실패를 감지하는 방법](/paper/p/2612.13848/)

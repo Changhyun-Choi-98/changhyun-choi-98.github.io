@@ -1,10 +1,12 @@
 ---
+description: "DREAM-Chunk는 여러 행동 후보가 만들 미래를 미리 예측한다. 제어 중에는 현재 장면과 가장 가까운 후보로 전환해 VLA를 다시 호출하지 않고 변화에 대응한다."
 layout: post
 title: "DREAM-Chunk: Reactive Action Chunking with Latent World Model"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-18
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -51,3 +53,9 @@ permalink: /paper/briefs/dream-chunk/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [AHA-WAM의 장기 계획과 단기 실행 분리](/paper/briefs/aha-wam/)
+- [MotionWAM이 휴머노이드의 이동과 조작을 결합하는 방법](/paper/briefs/motion-wam/)
+- [VITAL이 촉각 예측으로 접촉 동작을 보정하는 방식](/paper/briefs/vital/)

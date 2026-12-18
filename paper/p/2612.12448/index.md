@@ -8,6 +8,7 @@ paper_id: arxiv:2612.12448
 permalink: /paper/p/2612.12448/
 comment_id: paper-2612.12448
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -184,7 +185,15 @@ The reusable design is to put a sensor check where its result can change the nex
 
 **Proposed check.** Pair a standalone program with interactive Basic on unseen initial states with identical sensor access, then record task success, wall and motion time, and the 95th percentile of observation-to-command latency. Keeping the simulation search cost for that program would also allow its deployment savings to be evaluated over repeated use.
 
+### Related Papers
+
+- [How RESET checks a simulator built from one demonstration](/paper/p/2611.31894/)
+- [How DemoEvo converts one demonstration into a camera-driven program](/paper/p/2612.19550/)
+- [How RehearseBot tests code in a reconstructed scene](/paper/p/2612.24939/)
+- [Why a mosaic task failed on real arms after success in Narcissus](/paper/p/2612.26114/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -258,3 +267,10 @@ Coffee Setup Mug의 두 시드는 중간 검사의 효력을 더 구체적으로
 **한계(저자).** 공간 추론과 코드 생성의 신뢰도는 범용 에이전트의 능력에 달려 있다. 실물 장면과 동역학을 연습용 시뮬레이터에 재구성하는 기능도 향후 과제로 남아 있다. [§7, p. 17](https://arxiv.org/pdf/2612.12448v1#page=17)
 
 **확인 제안.** 센서 접근 권한을 맞춘 상태에서 독립 프로그램과 대화형 Basic에 동일한 미지 초기 상태를 주고, 짝지은 실행마다 성공 여부, 완료 시간, 동작 시간과 관측 후 명령까지 지연의 95백분위수를 기록한다. 프로그램을 찾는 데 든 시뮬레이션 비용까지 남기면 과제를 몇 번 반복할 때 배포 중 절감한 비용이 개발비를 회수하는지도 계산할 수 있다.
+
+### 관련 논문
+
+- [RESET이 시연 한 번으로 만든 시뮬레이션을 검증하는 방법](/paper/p/2611.31894/)
+- [DemoEvo가 한 번의 시연을 카메라 입력으로 실행하는 코드로 옮기는 과정](/paper/p/2612.19550/)
+- [RehearseBot이 재구성한 장면에서 코드를 점검하는 방식](/paper/p/2612.24939/)
+- [Narcissus에서 성공한 모자이크 작업이 실제 로봇 팔에서는 실패한 이유](/paper/p/2612.26114/)

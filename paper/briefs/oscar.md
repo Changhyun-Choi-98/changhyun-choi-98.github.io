@@ -1,10 +1,12 @@
 ---
+description: "OSCAR는 로봇과 사람 손의 2D 관절 구조를 조건으로 미래 영상을 생성한다. RoboArena에서 이 영상으로 실제 정책 성능을 얼마나 잘 추정하는지 살펴본다."
 layout: post
 title: "OSCAR: Omni-Embodiment Skeleton-Conditioned World Action Model for Robotics"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-04
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - WAM
@@ -43,3 +45,8 @@ permalink: /paper/briefs/oscar/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [GRAIL이 합성한 사람 동작을 휴머노이드에 전달하는 과정](/paper/briefs/grail/)
+- [MotionWAM이 휴머노이드의 이동과 조작을 결합하는 방법](/paper/briefs/motion-wam/)

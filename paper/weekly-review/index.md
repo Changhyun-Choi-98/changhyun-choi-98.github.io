@@ -1,4 +1,5 @@
 ---
+description: "Follow weekly reviews of robotics papers on execution latency, policy training, failure recovery and the role of world models in robot control."
 layout: default
 title: Weekly Review
 parent: Papers

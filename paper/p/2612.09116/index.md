@@ -8,6 +8,7 @@ paper_id: arxiv:2612.09116
 permalink: /paper/p/2612.09116/
 comment_id: paper-2612.09116
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-05'
 language: en
 comments: true
@@ -129,7 +130,14 @@ The real setup used a six-axis RealMan RM65-B, wrist camera and Xense G1-WS, wit
 
 The architecture-preserving ablations test the information in history and foresight. A matched force-only experiment with shuffled history would address whether the same distinction transfers across sensor representations. [pp. 5–8 Tables 1–10](https://arxiv.org/pdf/2612.09116v1#page=6)
 
+### Related Papers
+
+- [How WiTac combines wrist images with each finger’s tactile history](/paper/p/2611.21057/)
+- [How TacInno encodes contact changes that vision misses](/paper/p/2611.26405/)
+- [How AnyTouch 2 learns from four frames of tactile change](/paper/p/2602.09617/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -159,3 +167,9 @@ The architecture-preserving ablations test the information in history and foresi
 ## 추가 분석
 
 과거와 미래 각각의 정보가 중요한지를 구조 고정 비교로 물은 점이 강점이다. 실제 힘만 있을 때도 같은 개선이 나는지는 동일 정책·동일 지연에서 힘 이력을 시간순으로 섞은 대조가 있어야 한다. [pp. 5–8 Tables 1–10](https://arxiv.org/pdf/2612.09116v1#page=6)
+
+### 관련 논문
+
+- [WiTac이 손목 영상과 손가락별 촉각 이력을 결합하는 방법](/paper/p/2611.21057/)
+- [TacInno가 시각으로 설명되지 않는 접촉 변화를 부호화하는 방법](/paper/p/2611.26405/)
+- [AnyTouch 2가 촉각 영상 네 장에서 배우는 변화](/paper/p/2602.09617/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.24575
 permalink: /paper/p/2612.24575/
 comment_id: paper-2612.24575
 date: 2026-12-16
+last_modified_at: 2026-12-18
 published_on: 2026-12-15
 language: en
 comments: true
@@ -205,7 +206,13 @@ For a new lifting policy I would start with the same initial states under Clean,
 
 **Proposed check.** To learn when the bottle lift first goes wrong, replay the same pre-contact state with several saturation thresholds and record the first changed joint command, the bottle’s distance from the wall and the final lift outcome for each seed.
 
+### Related Papers
+
+- [How T-Rex uses fingertip feedback to revise a motion in progress](/paper/p/2606.17055/)
+- [How DextraVerse compares fingertip force and deformation](/paper/p/2612.25982/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -290,3 +297,8 @@ Lift Bottle에서 촉각 누락을 포화로 바꾸자 100회당 성공 횟수�
 **한계(저자).** 오류마다 강한 설정 하나만 시험해 실물에서 오류가 발생하는 빈도를 추정할 수 없다. [§5](https://arxiv.org/pdf/2612.24575v1#page=11)
 
 **확인 제안.** 병을 드는 동작이 언제부터 어긋나는지 알아보려면 접촉 직전 상태를 동일하게 맞추고 포화 임곗값을 여러 수준으로 바꿔 가며 seed별로 최초로 달라진 관절 명령, 병과 벽 사이 거리, 최종 성공 여부를 기록해 보자.
+
+### 관련 논문
+
+- [T-Rex가 손끝 피드백으로 실행 중인 동작을 수정하는 방법](/paper/p/2606.17055/)
+- [DextraVerse가 손끝의 힘과 변형 신호를 비교한 실험](/paper/p/2612.25982/)

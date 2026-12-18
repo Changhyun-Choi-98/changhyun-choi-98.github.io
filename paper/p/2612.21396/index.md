@@ -8,6 +8,7 @@ paper_id: arxiv:2612.21396
 permalink: /paper/p/2612.21396/
 comment_id: paper-2612.21396
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-14
 language: en
 comments: true
@@ -228,7 +229,12 @@ CoFD addresses contacts that force alone cannot tell apart. Its most reusable id
 
 **Proposed check.** Train the Button policy twice with the same masking and seeds, once with the real probe trace and once with zeros while the flag still turns on after each probe. Similar scores on hard jams and detents would mean the flag and the forced retreat are enough. A higher detent score with the real trace would show that the policy can use the response to keep pressing when it should.
 
+### Related Papers
+
+- [When wrist force history helps in ForceLab](/paper/p/2612.28978/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -337,3 +343,7 @@ CoFD가 다루는 문제는 힘만으로 구분되지 않는 접촉이다. 다�
 **한계(필자의 판단).** Probe를 시작하는 force·contact 규칙은 task마다 따로 정했다. 처음 보는 기구에는 새 규칙이 필요하다. Recoverable jam은 45회 중 1회만 성공해 거의 풀지 못했다. [§IV-B와 Table III](https://arxiv.org/pdf/2612.21396v1#page=4)
 
 **확인 제안.** Button policy를 같은 masking과 seed로 두 번 학습하되, 한 번은 실제 probe trace를 넣고 한 번은 probe 뒤에 flag만 켜고 trace는 0으로 채운다. Hard jam과 detent 점수가 양쪽에서 비슷하면 flag와 강제로 물러나는 동작만으로 충분했다는 뜻이다. 실제 trace를 넣었을 때 detent 점수가 더 높다면, policy가 probe의 반응을 보고 계속 눌러야 할 때를 가려낸 것이다.
+
+### 관련 논문
+
+- [ForceLab에서 손목 힘의 이력이 도움이 되는 조건](/paper/p/2612.28978/)

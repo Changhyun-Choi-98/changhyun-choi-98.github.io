@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06597
 permalink: /paper/p/2612.06597/
 comment_id: paper-2612.06597
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -198,7 +199,14 @@ The paper addresses the step after failure detection: choosing among a local fix
 
 **Proposed check.** Run the same three robot tasks with repair disabled, so that every failure returns to GPT-5.5, and compare task completion, the number of planner calls and the time from a failure to the next executed primitive with the full system. This would show whether local repair changes outcomes on the robot and not only agreement with labels.
 
+### Related Papers
+
+- [How CaAP preserves program state during control handoffs](/paper/p/2611.40563/)
+- [Where ReCaP resumes execution after a code repair](/paper/p/2612.17848/)
+- [How SCALPEL checks the physical handoff after a code edit](/paper/p/2612.23648/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -307,3 +315,9 @@ Planning에서 틀린 한 건은 model이 `replan`을 골랐지만 GPT-5.5가 �
 **한계(필자의 판단).** 여기서 accuracy는 training data와 같은 collection에서 뽑은 sample 100개에 대해 rule로 붙인 label과 일치한 비율이고, single run이며 confidence interval이 없다. n = 100일 때 95% Wilson interval은 87.0%가 약 79–92%, 80.0%가 약 71–87%다(필자 계산). Learned model들은 rule로 label을 붙인 sample 10,139개를 봤지만 GPT-5.5는 zero-shot이고 prompt가 공개되지 않았다. Graph-based Recovery는 설명대로라면 `terminate`를 답하지 않으므로 terminate 9건을 맞힐 수 없다. Real robot의 표는 끝낸 task가 아니라 decision을 센 것이고, 0.025 s는 batch size와 측정 범위가 없어 closed loop에서의 응답 시간을 보여 주지는 못한다. [Table I](https://arxiv.org/pdf/2612.06597v1#page=6) · [Table II](https://arxiv.org/pdf/2612.06597v1#page=8) · [Section VI](https://arxiv.org/pdf/2612.06597v1#page=7)
 
 **확인 제안.** 같은 real robot task 세 개를 repair를 끄고 실행해 모든 failure가 GPT-5.5로 돌아가게 한 뒤, task completion, planner 호출 횟수, failure부터 다음 primitive 실행까지의 시간을 전체 시스템과 비교한다. 그러면 local repair가 label과의 일치율뿐 아니라 real robot에서의 결과도 바꾸는지 알 수 있다.
+
+### 관련 논문
+
+- [CaAP가 제어권이 넘어갈 때 프로그램 상태를 보존하는 방법](/paper/p/2611.40563/)
+- [ReCaP가 코드 수정 후 실행을 재개하는 위치](/paper/p/2612.17848/)
+- [SCALPEL이 코드 수정 전후의 물리 상태를 점검하는 방법](/paper/p/2612.23648/)

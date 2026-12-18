@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.14378"
 permalink: /paper/p/2612.14378/
 comment_id: paper-2612.14378
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -179,7 +180,14 @@ A transferable design choice is to store the contact that one hand should achiev
 
 **Proposed check.** With the same bottles, starting poses, retrieved snippets and planned wrist paths, compare geometry-only closing against tactile adjustment and log the first failed contact check alongside the final task outcome.
 
+### Related Papers
+
+- [How Contact Trajectory Prompting follows a single tactile demonstration](/paper/p/2610.18848/)
+- [How TouchMem ties tactile readings to reusable code](/paper/p/2612.01109/)
+- [How DexMem remembers fingertip events after contact ends](/paper/p/2612.21537/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -254,3 +262,9 @@ DaP는 성공한 snippet과 접촉 위치를 그 동작을 적용했던 물체�
 **한계(필자의 판단).** 목이 좁은 병의 4/10이라는 결과를 이해하려면 접촉 위치 선정, 첫 파지, 손목 복귀 전의 해제 중 어디서 실패했는지 알 필요가 있다. 그림 4에는 과제별 합계가, 그림 5에는 병당 실행 한 건이 실려 있어 실패한 여섯 번을 특정 단계에 배정할 근거는 부족하다. [그림 4D](https://arxiv.org/pdf/2612.14378v1#page=6) [그림 5A](https://arxiv.org/pdf/2612.14378v1#page=9)
 
 **확인 제안.** 같은 병·시작 pose·snippet·손목 계획을 두고 기하 정보로 정한 손가락 닫힘만 쓰는 조건과 촉각으로 닫힘을 조정하는 조건을 비교한다. 처음으로 통과하지 못한 접촉 검사와 최종 성공 여부를 함께 기록하면 어느 단계에서 차이가 생겼는지 알 수 있다.
+
+### 관련 논문
+
+- [Contact Trajectory Prompting이 하나의 촉각 시연을 따라가는 방법](/paper/p/2610.18848/)
+- [TouchMem이 촉각 기록과 재사용 가능한 코드를 연결하는 방법](/paper/p/2612.01109/)
+- [DexMem이 접촉이 끝난 뒤에도 손끝에 가해진 자극을 기억하는 방식](/paper/p/2612.21537/)

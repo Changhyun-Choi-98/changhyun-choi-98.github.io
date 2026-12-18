@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16278"
 permalink: /paper/p/2612.16278/
 comment_id: paper-2612.16278
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -177,7 +178,14 @@ The design worth carrying over is the division of labor at an alarm. A joint sco
 
 **Proposed check.** With the same injected episodes and recovery planner, compare target selection using the predicted factor against selection using the known injected factor, recording both reference rejection and final task success. This would help separate losses from misattribution, such as rotation being read as trajectory, from losses that remain even with the correct factor. [Fig. 4][recovery]
 
+### Related Papers
+
+- [Why SCORE keeps missed grasps in its demonstrations](/paper/p/2606.27475/)
+- [How Agentic Data Curation uses failures to revise demonstrations](/paper/p/2612.06252/)
+- [How FOCUS uses earlier frames to select demonstrations](/paper/p/2612.29411/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -269,3 +277,9 @@ LIBERO-10에서 교란을 주입했을 때 고정 복구는 전체 과제의 51.
 [physical]: https://arxiv.org/html/2612.16278v1#S4.SS5
 [physical-results]: https://arxiv.org/html/2612.16278v1#S4.F6
 [limitations]: https://arxiv.org/html/2612.16278v1#S5
+
+### 관련 논문
+
+- [SCORE가 파지에 실패한 시연을 남겨 두는 이유](/paper/p/2606.27475/)
+- [Agentic Data Curation이 실패 기록을 바탕으로 시연을 고치는 과정](/paper/p/2612.06252/)
+- [FOCUS가 이전 관측을 활용해 시연을 선별하는 방법](/paper/p/2612.29411/)

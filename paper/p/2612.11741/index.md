@@ -8,6 +8,7 @@ paper_id: arxiv:2612.11741
 permalink: /paper/p/2612.11741/
 comment_id: paper-2612.11741
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-10-23'
 language: en
 comments: true
@@ -170,7 +171,13 @@ For a robot policy that draws on human demonstrations, the distinction between a
 
 **Proposed check.** Repeat the two ordered Piper instructions over matched initial layouts, then swap the target and support colors. Record whether each run places the support inside the plate, forms a stack and preserves it, so the comparison can distinguish instruction ordering from grasp and release failures. [Table 15](https://arxiv.org/pdf/2612.11741v1#page=30)
 
+### Related Papers
+
+- [What FAR-1 tests about perception and spatial reasoning](/paper/p/2612.06623/)
+- [How π₁ recovers from a packing error with two levels of reasoning](/paper/p/pi1/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -241,3 +248,8 @@ MolmoSpaces에서는 과제에 따라 유리한 모델이 바뀐다. 문처럼 �
 사람 시연에서 로봇 policy를 학습할 때는 ‘측정한 값이 0인 동작’과 ‘측정할 수 없는 동작’을 구별해야 한다. Awomo는 일반 영상에서도 시각 목표를 유지하고, 동작을 측정할 수 있는 자료의 해당 좌표에만 동작 loss의 gradient를 준다. 저자들은 이 구조에서 사람 자료가 다지 손의 손가락 명령이나 mobile base 동작을 직접 지도할 수 없고, 매번 미래 영상까지 생성하는 비용이 재계획 빈도를 제한한다고 짚는다. 공개된 RoboDojo 배포본에는 추론용 가중치와 짝이 맞는 정규화 통계가 포함되어 있으며, 해당 모델 카드는 평가 전용 사용 조건을 명시한다. [§8](https://arxiv.org/pdf/2612.11741v1#page=31) · [저자 코드](https://github.com/Awomo-WestlakeDI/Awomo-0.5) · [RoboDojo 모델 카드](https://huggingface.co/Auwomo/Awomo-0.5-Robodojo)
 
 **확인 제안.** 순서가 있는 두 Piper 지시를 같은 초기 배치들에서 반복한 뒤, 받침 블록과 위에 놓을 블록의 색을 맞바꿔 본다. 받침을 접시에 넣었는지, 두 블록을 쌓았는지, 놓은 뒤에도 포개진 상태가 유지됐는지 차례로 기록하면 지시 순서를 놓친 경우와 파지·놓기에 실패한 경우를 구분할 수 있다. [표 15](https://arxiv.org/pdf/2612.11741v1#page=30)
+
+### 관련 논문
+
+- [FAR-1이 시각 인식과 공간 추론을 평가한 조건](/paper/p/2612.06623/)
+- [π₁이 두 단계의 추론으로 포장 실수를 복구하는 방법](/paper/p/pi1/)

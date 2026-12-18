@@ -8,6 +8,7 @@ paper_id: arxiv:2612.14417
 permalink: /paper/p/2612.14417/
 comment_id: paper-2612.14417
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -131,7 +132,14 @@ The transferable design choice is to keep the pre-event and post-event trajector
 
 **Limitation (authors).** The experiments use simulated locomotion, and several state or reward components would require estimation or external tracking on hardware. When sensor information disappears or the dynamics change substantially, the authors find cases where fine-tuning matches or exceeds direct editing. [Section 5](https://arxiv.org/pdf/2612.14417v1#page=9) · [Appendix D.3](https://arxiv.org/pdf/2612.14417v1#page=17)
 
+### Related Papers
+
+- [Why cycling tests separate direct control from generated Python](/paper/p/2612.06920/)
+- [How BodyHarness previews and revises humanoid motions](/paper/p/2612.16041/)
+- [How WorldEdit tests which policy weights to change](/paper/p/2612.21440/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -198,3 +206,9 @@ Offline Edit에서는 편집 중 쓸 수 있는 test episode를 64개로 고정�
 다른 제어기로 가져갈 만한 설계는 사건 전후의 궤적을 그때 구동 중이던 policy와 함께 보존하는 것이다. 그래야 어느 명령에서 반응이 달라졌는지 대조하고 실제로 다음 후보를 적용하기 전에 고장 설명 하나를 시험해 볼 수 있다. [§4.3.3과 표 3](https://arxiv.org/pdf/2612.14417v1#page=8)
 
 **한계(저자).** 실험은 simulation 보행에 한정됐고 일부 상태와 reward를 실물에서 얻으려면 추정기나 외부 tracking 장치가 필요하다. 센서 정보 자체가 사라지거나 몸체의 dynamics가 크게 바뀌는 조건에서는 fine-tuning이 직접 편집에 버금가거나 앞서는 사례도 관찰됐다. [§5](https://arxiv.org/pdf/2612.14417v1#page=9) · [부록 D.3](https://arxiv.org/pdf/2612.14417v1#page=17)
+
+### 관련 논문
+
+- [자전거 제어에서 언어 모델의 직접 명령과 생성한 코드가 달랐던 이유](/paper/p/2612.06920/)
+- [BodyHarness가 휴머노이드의 움직임을 미리 보고 수정하는 과정](/paper/p/2612.16041/)
+- [WorldEdit이 수정할 정책 가중치를 검증하는 방법](/paper/p/2612.21440/)

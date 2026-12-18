@@ -8,6 +8,7 @@ paper_id: arxiv:2611.26405
 permalink: /paper/p/2611.26405/
 comment_id: paper-2611.26405
 date: 2026-12-06
+last_modified_at: 2026-12-18
 published_on: 2026-11-19
 language: en
 comments: true
@@ -176,7 +177,14 @@ TacInno targets the case where a tactile branch learns little because images and
 
 **Proposed check.** The tactile-off test inserts a no-contact frame in the middle of a grasp, a state never seen in training. Replaying an in-contact frame from earlier in the same episode on the same seeds would show whether TacInno-VLA uses the timing of incipient slip or only the presence of contact. [Table 3](https://arxiv.org/html/2611.26405v3#S4.T3)
 
+### Related Papers
+
+- [How WiTac combines wrist images with each finger’s tactile history](/paper/p/2611.21057/)
+- [How EvoTac-VLA combines tactile history and predicted contact](/paper/p/2612.09116/)
+- [How AnyTouch 2 learns from four frames of tactile change](/paper/p/2602.09617/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -224,3 +232,9 @@ TacInno가 겨냥한 문제는 image와 명령만으로 gel의 변화를 대부�
 **한계(필자의 판단).** Simulation ablation의 touch 없는 행은 TacInno의 recipe로 학습한 변형이 아니라 Table 1의 multi-task π₀.₅여서, 57.5%p 차이에는 touch 외의 학습 조건 차이도 섞여 있다. 같은 시연으로 학습한 실물 ablation에서는 touch와 code loss를 함께 쓰면 70.5%, code loss 없이 touch만 쓰면 47.5%, touch를 빼면 51.5%였다. [Table 2](https://arxiv.org/html/2611.26405v3#S4.T2) · [Table 4](https://arxiv.org/html/2611.26405v3#S4.T4)
 
 **확인 제안.** Tactile-off test는 물체를 쥔 상태에서 학습 때 본 적 없는 무접촉 frame을 넣는다. 같은 seed에서 같은 episode의 이전 접촉 frame을 대신 넣으면, TacInno-VLA가 incipient slip의 시점을 이용하는지 접촉 여부만 이용하는지 구분할 수 있다. [Table 3](https://arxiv.org/html/2611.26405v3#S4.T3)
+
+### 관련 논문
+
+- [WiTac이 손목 영상과 손가락별 촉각 이력을 결합하는 방법](/paper/p/2611.21057/)
+- [EvoTac-VLA가 촉각 이력과 미래 접촉 예측을 결합하는 방법](/paper/p/2612.09116/)
+- [AnyTouch 2가 촉각 영상 네 장에서 배우는 변화](/paper/p/2602.09617/)

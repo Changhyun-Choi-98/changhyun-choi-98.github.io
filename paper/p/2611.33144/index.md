@@ -8,6 +8,7 @@ paper_id: arxiv:2611.33144
 permalink: /paper/p/2611.33144/
 comment_id: paper-2611.33144
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-24
 language: en
 comments: true
@@ -127,7 +128,14 @@ For the two FR3 arms and 22-joint Sharpa Wave SE hands, the authors calibrate ca
 
 A repeatable task can amortize the search cost over many executions. For a new task, the search starts again, and full randomization within DexJoCo is evidence about new layouts of known tasks. Reporting the first deployment cost alongside runtime tokens would show when reuse pays off. [p. 4](https://arxiv.org/pdf/2611.33144v1#page=4) · [p. 10](https://arxiv.org/pdf/2611.33144v1#page=10) · [p. 11](https://arxiv.org/pdf/2611.33144v1#page=11)
 
+### Related Papers
+
+- [How AGenCode tests hand control programs on unseen objects](/paper/p/2612.20951/)
+- [How GrimoDex transfers dexterous skills across robot hands](/paper/p/2612.28344/)
+- [How AgentDexSpan represents skills in object coordinates](/paper/p/2612.10606/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -164,3 +172,9 @@ FR3 두 대와 22관절 Sharpa Wave SE 양손의 카메라·손 장착 위치·�
 ## 추가 분석
 
 반복 작업은 사전에 쓴 탐색 비용을 여러 실행에 나눌 수 있다. 새 task에는 다시 탐색이 필요하고 DexJoCo의 무작위화는 기존 task의 새 배치에 대한 근거다. 첫 배포까지의 비용을 실행 token과 함께 기록하면 몇 번 반복해야 이득인지 판단할 수 있다. [p. 4](https://arxiv.org/pdf/2611.33144v1#page=4) · [p. 10](https://arxiv.org/pdf/2611.33144v1#page=10) · [p. 11](https://arxiv.org/pdf/2611.33144v1#page=11)
+
+### 관련 논문
+
+- [AGenCode가 새로운 물체에서 손 제어 코드의 일반화를 평가하는 방식](/paper/p/2612.20951/)
+- [GrimoDex가 서로 다른 로봇 손에 조작 기술을 옮기는 방법](/paper/p/2612.28344/)
+- [AgentDexSpan이 물체 좌표계에 기술을 저장하는 방식](/paper/p/2612.10606/)

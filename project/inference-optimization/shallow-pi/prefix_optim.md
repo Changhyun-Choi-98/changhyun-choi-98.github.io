@@ -1,4 +1,5 @@
 ---
+description: "Shallow-π의 고정 비용을 영상 임베딩과 prefill로 나눴다. LIBERO에서 가려진 손목 영상까지 처리하는 원인을 추적하고 불필요한 연산을 건너뛰는 실험을 했다."
 layout: post
 title: "4. Prefix Fixed-Cost Breakdown and Masked Image Skip"
 nav_exclude: true

@@ -1,4 +1,5 @@
 ---
+description: "ChatGPT가 정리한 OpenPI 프로젝트 안내서다. π0 계열의 모델 차이와 데이터 처리, 학습 및 추론 방법을 전체 구조와 연결해 설명한다."
 layout: default
 title: "[ChatGPT] OpenPI Complete Project Guide"
 nav_exclude: true

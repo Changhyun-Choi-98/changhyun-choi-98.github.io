@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06487
 permalink: /paper/p/2612.06487/
 comment_id: paper-2612.06487
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -184,7 +185,13 @@ The paper targets recalibration of an assembled hand, and its reusable idea is g
 
 **Proposed check.** Repeat the calibration with subsets of the recorded contacts (for example 10, 25 and 50) and with several independent force-gauge readings, then report the spread of the 17-measurement error. This would show how many contacts the 0.39 N result needs and how much of the remaining error comes from the one reference measurement.
 
+### Related Papers
+
+- [How ExTra separates external torque from the robot’s own motion](/paper/p/2612.24864/)
+- [How WrenchVLA derives force commands from motion demonstrations](/paper/p/2612.12116/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -276,3 +283,8 @@ Contact 50회를 모으는 전체 과정에 약 6분이 걸렸다. Metric scale�
 **한계(필자의 판단).** "Manual calibration과 동등하다"는 결론은 손 한 대, calibration 1회, test 측정 17회의 평균이 같다는 데 근거한다. Hardware 실험은 gain만 추정했으므로 contact로 offset을 추정하는 부분은 simulation의 Fisher 분석만이 뒷받침하고, force gauge 측정 1회가 gain 12개 전체의 scale을 정하는데 그 sensitivity는 보고되지 않았다([Fig. 7](https://arxiv.org/pdf/2612.06487v1#page=6)).
 
 **확인 제안.** 기록한 contact의 subset(예: 10, 25, 50회)과 서로 독립인 force gauge 측정 여러 개로 calibration을 반복하고, test 측정 17회에 대한 error의 spread를 보고한다. 그러면 0.39 N이라는 결과에 contact가 몇 회 필요한지, 남은 error 가운데 reference 측정 1회에서 오는 몫이 얼마인지 알 수 있다.
+
+### 관련 논문
+
+- [ExTra가 로봇 자체의 움직임과 외부 토크를 분리하는 방법](/paper/p/2612.24864/)
+- [WrenchVLA가 움직임 시연에서 힘 명령을 얻는 방법](/paper/p/2612.12116/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06044
 permalink: /paper/p/2612.06044/
 comment_id: paper-2612.06044
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -173,7 +174,13 @@ The display and the tactile teacher can be tested independently. A policy that w
 
 **Proposed check.** Train the two renderers on the same time-aligned demonstrations, match the overlay to the display’s pose, scale and visibility, then compare them from paired initial fixture placements. That would test whether the physical display adds value once the camera cues are matched.
 
+### Related Papers
+
+- [How THING encodes touch as visual tokens for a frozen policy](/paper/p/2612.09138/)
+- [How CIVI renders force measurements as image changes](/paper/p/2612.13510/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -222,3 +229,8 @@ Peg 끝이 구멍 가장자리를 누르는 순간을 생각해 보자. 전방 �
 **한계(저자).** Gear와 Peg에서 물리 디스플레이가 고정 overlay보다 20%p 높았지만, 별도 시연으로 학습하고 독립 시행으로 비교했기 때문에 그 차이를 물리 렌더링의 효과로 귀속할 수 없다. [V-C절과 그림 6](https://arxiv.org/html/2612.06044v1#S5.SS3)
 
 **확인 제안.** 시간 정렬된 동일 시연으로 두 renderer의 policy를 학습하고, overlay의 자세·크기·가려짐을 실제 LED와 맞춘 뒤 같은 fixture 초기 배치에서 짝지어 시험할 수 있다. 이렇게 하면 카메라에 주어지는 단서가 같을 때도 물리 디스플레이의 이점이 남는지 평가할 수 있다.
+
+### 관련 논문
+
+- [THING이 고정된 정책에 전달할 시각 토큰으로 촉각을 바꾸는 방식](/paper/p/2612.09138/)
+- [CIVI가 힘 측정값을 카메라 영상의 변화로 표현하는 방법](/paper/p/2612.13510/)

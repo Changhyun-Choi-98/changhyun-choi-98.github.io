@@ -8,6 +8,7 @@ paper_id: arxiv:2611.34778
 permalink: /paper/p/2611.34778/
 comment_id: paper-2611.34778
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-25
 language: en
 comments: true
@@ -118,7 +119,14 @@ The authors compare these choices over different benchmark–controller pairs. T
 
 The marginal value of calling the model depends on the program already in hand. After eight refinement rounds, fixed code and error-triggered calls scored 77.5% and 77.7% on a separate set of 186 matched settings. Comparing call policies requires recording the code-development budget. [p. 9](https://arxiv.org/pdf/2611.34778v1#page=9) · [p. 19](https://arxiv.org/pdf/2611.34778v1#page=19) · [p. 20](https://arxiv.org/pdf/2611.34778v1#page=20)
 
+### Related Papers
+
+- [When Reasoning on Call asks an agent for help](/paper/p/2611.26341/)
+- [How often Astra needs to check a delegated VLA on RoboMME](/paper/p/2612.26742/)
+- [How PLAMI reduces the cost of long-horizon planning](/paper/p/2612.19034/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -155,3 +163,9 @@ Harness는 언어 모델이 어떤 영상·메모·이력·도구를 받고 어�
 ## 추가 분석
 
 실행 중 모델을 부를 가치는 그때 이미 갖춘 코드의 품질에 달렸다. 개선 8회 뒤 별도의 공통 설정 186개에서는 고정 코드 77.5%, 실패 감지 후 호출 77.7%였다. 호출 규칙을 비교하려면 코드 개발 예산도 기록해야 한다. [p. 9](https://arxiv.org/pdf/2611.34778v1#page=9) · [p. 19](https://arxiv.org/pdf/2611.34778v1#page=19) · [p. 20](https://arxiv.org/pdf/2611.34778v1#page=20)
+
+### 관련 논문
+
+- [Reasoning on Call이 에이전트에게 도움을 요청하는 시점](/paper/p/2611.26341/)
+- [RoboMME에서 Astra가 VLA에 맡긴 과제를 확인하는 주기의 영향](/paper/p/2612.26742/)
+- [PLAMI가 긴 조작 과제에서 계획 비용을 줄이는 방법](/paper/p/2612.19034/)

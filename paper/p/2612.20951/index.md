@@ -8,6 +8,7 @@ paper_id: arxiv:2612.20951
 permalink: /paper/p/2612.20951/
 comment_id: paper-2612.20951
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-13
 language: en
 comments: true
@@ -255,7 +256,13 @@ The habit worth borrowing is to compare two versions scene by scene and ask wher
 
 **Proposed check.** Split the existing grasp results by whether the object has the same shape as a training object once size is normalized, for both the code and PPO. The two rates would show how much of the 98.95% carries over to new shapes.
 
+### Related Papers
+
+- [How GrimoDex transfers dexterous skills across robot hands](/paper/p/2612.28344/)
+- [How AgentDexSpan represents skills in object coordinates](/paper/p/2612.10606/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -396,3 +403,8 @@ Rotation reward는 HORA에서 가져온 metric으로, 값이 클수록 물체를
 [readme]: https://github.com/agencodeweb/agencodeweb.github.io/blob/9456f61d1081f2e60c81753dd24bc3f5c7e64c8d/README.md?plain=1#L24-L26
 [records]: https://github.com/agencodeweb/agencodeweb.github.io/blob/9456f61d1081f2e60c81753dd24bc3f5c7e64c8d/realworld.js#L2712-L2724
 [hora]: https://arxiv.org/abs/2210.04887
+
+### 관련 논문
+
+- [GrimoDex가 서로 다른 로봇 손에 조작 기술을 옮기는 방법](/paper/p/2612.28344/)
+- [AgentDexSpan이 물체 좌표계에 기술을 저장하는 방식](/paper/p/2612.10606/)

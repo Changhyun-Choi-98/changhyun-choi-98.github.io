@@ -1,10 +1,12 @@
 ---
+description: "ImageWAM은 이미지 편집 모델이 미래의 한 장면을 예측하며 만든 KV 캐시를 행동 생성에 쓴다. 전체 영상을 예측하는 방식과의 차이를 살펴본다."
 layout: post
 title: "ImageWAM: Do World Action Models Really Need Video Generation, or Just Image Editing?"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-22
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -48,3 +50,8 @@ permalink: /paper/briefs/imagewam/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Cosmos 3의 영상과 행동 통합 모델](/paper/briefs/cosmos3/)
+- [τ0-WM이 하나의 모델로 예측과 제어를 수행하는 방식](/paper/briefs/tau-0/)

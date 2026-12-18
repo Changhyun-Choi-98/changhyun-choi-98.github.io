@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.22483"
 permalink: /paper/p/2612.22483/
 comment_id: "paper-2612.22483"
 date: '2026-12-16'
+last_modified_at: 2026-12-18
 published_on: '2026-12-14'
 language: en
 comments: true
@@ -171,7 +172,14 @@ For insertion, a useful division of labour lets the planner check when the robot
 
 **Proposed check.** On matched charger and key layouts, keep the planner, controller and demonstrations fixed, hide only the map queries and projections from the planner, and compare success and the number of extra scans with the full system.
 
+### Related Papers
+
+- [How StateWAM remembers actions alongside a persistent 3D map](/paper/p/2612.11841/)
+- [How WorldRUA checks the path of a grasped object](/paper/p/2612.29099/)
+- [When depth prediction helps a wrist camera near contact](/paper/p/2612.12606/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -252,3 +260,9 @@ Neon 전수 평가에서는 일반화 과제마다 25회, 나머지 과제마다
 **한계(저자).** 지도와 조작용 기본 동작, 시연 요약을 함께 쓴 결과여서 각 요소의 기여도는 아직 알 수 없다. 실물에 적용하려면 카메라 자세의 정확도와 stereo에 충분한 표면 무늬를 확보하고 매 turn마다 수 초가 걸리는 planner 호출도 고려해야 한다. [부록 B](https://arxiv.org/pdf/2612.22483v2#page=10)
 
 **확인 제안.** 충전기와 열쇠 과제에서 각각 같은 배치, planner, controller, 시연을 쓰되 planner가 지도를 조회하거나 투영도를 보는 기능만 가렸을 때 성공률과 추가 scan 횟수가 얼마나 달라지는지 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [StateWAM이 3D 지도와 과거 행동을 함께 기억하는 방식](/paper/p/2612.11841/)
+- [WorldRUA가 손에 쥔 물체의 이동 경로를 확인하는 방법](/paper/p/2612.29099/)
+- [접촉 직전 손목 카메라의 한계를 깊이 예측으로 보완하는 시점](/paper/p/2612.12606/)

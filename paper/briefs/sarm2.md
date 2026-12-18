@@ -1,10 +1,12 @@
 ---
+description: "SARM2는 긴 조작 과제의 진행 단계를 추정하고 단계별 행동 가치를 학습한다. 이 신호로 SPIRAL의 잔차 강화학습을 개선하는 과정을 설명한다."
 layout: post
 title: "SARM2: Multi-Task Stage Aware Reward Modeling for Self Improving Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-10
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -47,3 +49,9 @@ permalink: /paper/briefs/sarm2/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [FlowDPG가 전체 ODE 역전파 없이 정책을 갱신하는 방법](/paper/briefs/flowdpg/)
+- [Q-VGM이 Q 함수의 기울기를 속도 학습 신호로 바꾸는 과정](/paper/briefs/q-vgm/)
+- [WAM-RL이 예측한 미래와 관측한 결과를 보상으로 연결하는 방법](/paper/briefs/wam-rl/)

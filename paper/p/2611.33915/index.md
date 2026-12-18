@@ -8,6 +8,7 @@ paper_id: "arxiv:2611.33915"
 permalink: /paper/p/2611.33915/
 comment_id: paper-2611.33915
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-11-25'
 language: en
 comments: true
@@ -165,7 +166,14 @@ The nine-task ablation helps explain why SEEK keeps both the code and the observ
 
 **Proposed check.** To test whether a grasp procedure can transfer, hold out a new task that also requires a rim grasp, give both conditions the same perception tools and time budget, and compare cold starts with transfer of the source task’s procedure and supporting records.
 
+### Related Papers
+
+- [How ENPIRE scores parallel trials and resets a real robot](/paper/briefs/enpire/)
+- [How Code as Policies turns instructions into executable Python](/paper/p/2209.07753/)
+- [How Code as DAgger simulates mistakes to collect recovery data](/paper/p/2612.10332/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -258,3 +266,9 @@ RoboDojo는 로봇 조작을 시뮬레이션에서 평가하는 벤치마크다.
 [code-method]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/docs/METHOD.md#one-control-step
 [direct-log]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/evaluation/astra-direct-seed2/results.json
 [seek-log]: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/c35062c707634e43010462d944c7a03c7cd37d37/evaluation/k5-frozen-seed2/results.json
+
+### 관련 논문
+
+- [ENPIRE가 실물 실험을 병렬로 채점하고 초기화하는 방법](/paper/briefs/enpire/)
+- [Code as Policies가 지시를 실행 가능한 Python 코드로 옮기는 과정](/paper/p/2209.07753/)
+- [Code as DAgger가 실수를 모사해 복구 시연을 수집하는 과정](/paper/p/2612.10332/)

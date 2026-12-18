@@ -8,6 +8,7 @@ paper_id: arxiv:2612.12561
 permalink: /paper/p/2612.12561/
 comment_id: paper-2612.12561
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -196,7 +197,15 @@ Sharing a readout is practical when the training set contains variations of a fa
 
 **Proposed check.** The authors suggest testing the same bottle with vision alone and with additional contact feedback, recording thread release and retention of the detached cap separately so that a successful turn cannot hide a failed grasp. [§VI, p. 8](https://arxiv.org/pdf/2612.12561v1#page=8)
 
+### Related Papers
+
+- [How MorphMPC transfers contacts to hands with fewer fingers](/paper/p/2612.07741/)
+- [How Sage-DexMan maps video to joint commands using hand kinematics](/paper/p/2612.24998/)
+- [How TouchHub transfers glove signals to robot fingertips](/paper/p/2612.07347/)
+- [How GR00T 2 teaches a Sharpa hand without task-specific teleoperation](/paper/p/gr00t-2/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -280,3 +289,10 @@ Bench2Dex에서는 측정값의 단위도 살펴야 한다. Condiments에서는 
 **한계(저자).** 실물 평가에서는 완성된 policy를 비교했기 때문에 한 손에 준 supervision이 다른 손의 학습에 얼마나 기여했는지는 아직 열려 있다. [§VI, 8쪽](https://arxiv.org/pdf/2612.12561v1#page=8)
 
 **확인 제안.** 저자들이 제안한 대로 같은 물병에서 vision만 쓸 때와 contact feedback을 추가할 때를 비교하고, 나사산이 풀렸는지와 분리된 뚜껑을 손에 남겼는지를 따로 채점하면 회전과 파지 중 어느 쪽이 달라졌는지 볼 수 있다. [§VI, 8쪽](https://arxiv.org/pdf/2612.12561v1#page=8)
+
+### 관련 논문
+
+- [MorphMPC가 손가락 수가 다른 손에 접촉 동작을 옮기는 방식](/paper/p/2612.07741/)
+- [Sage-DexMan이 손의 기구학을 이용해 영상을 관절 명령으로 옮기는 방법](/paper/p/2612.24998/)
+- [TouchHub가 장갑에서 받은 촉각 신호를 로봇 손끝에 옮기는 과정](/paper/p/2612.07347/)
+- [GR00T 2가 해당 과제의 원격 조작 시연 없이 Sharpa 손을 학습시키는 방법](/paper/p/gr00t-2/)

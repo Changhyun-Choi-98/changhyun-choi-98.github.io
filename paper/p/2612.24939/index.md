@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.24939"
 permalink: /paper/p/2612.24939/
 comment_id: paper-2612.24939
 date: '2026-12-16'
+last_modified_at: 2026-12-18
 published_on: '2026-12-15'
 language: en
 comments: true
@@ -205,7 +206,13 @@ For a grasp near an obstacle, I would keep separate records of the rehearsal ver
 
 **Proposed check.** To measure the value of warnings on discarded grasps, replay every candidate from identical saved benchmark states, hide those outcomes from the agent and compare the failure rates of rejected and released candidates at the same rehearsal budget.
 
+### Related Papers
+
+- [How RESET checks a simulator built from one demonstration](/paper/p/2611.31894/)
+- [How DemoEvo converts one demonstration into a camera-driven program](/paper/p/2612.19550/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -291,3 +298,8 @@ Stack에서는 그릇이 모두 테이블 위에 똑바로 서 있도록 유지�
 **한계(저자).** Depth가 빠진 부분에서는 형상을 생성해 채워야 할 수 있고, 검사기가 판정할 수 있는 조건은 미리 정의한 predicate에 한정되며, 팔을 멈추고 기다리는 방식이라 장면이 거의 변하지 않는 과제에 잘 맞는다. [§5](https://arxiv.org/pdf/2612.24939v1#page=12)
 
 **확인 제안.** 폐기한 grasp에 대한 경고도 유효했는지 보려면 저장한 동일한 평가 환경 상태에서 모든 후보를 다시 실행하고, 결과는 agent에게 숨긴 채 같은 예행연습 예산에서 폐기한 후보와 채택한 후보의 실패율을 비교할 수 있다.
+
+### 관련 논문
+
+- [RESET이 시연 한 번으로 만든 시뮬레이션을 검증하는 방법](/paper/p/2611.31894/)
+- [DemoEvo가 한 번의 시연을 카메라 입력으로 실행하는 코드로 옮기는 과정](/paper/p/2612.19550/)

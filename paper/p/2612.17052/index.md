@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.17052"
 permalink: /paper/p/2612.17052/
 comment_id: paper-2612.17052
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -156,7 +157,14 @@ The reusable comparison is to give both the original model and its distilled stu
 
 **Proposed check.** Repeat the block task on a physical robot with the same action horizon and camera views, crossing the noise and label settings while recording both the first action divergence and completion time.
 
+### Related Papers
+
+- [What the second network call changes in Minimal Iterative Policy](/paper/p/2512.01809/)
+- [How FAR generates an action chunk in one pass](/paper/p/2612.07966/)
+- [How Ψ₀.₁ steers a humanoid using a predicted camera view](/paper/p/2612.06431/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -219,3 +227,9 @@ Fast-WAM에서는 noise 입력을 그대로 두고 시작 timestep을 1000에서
 **한계(저자).** 영상과 action 사이 입력을 보정한 근거는 LingBot-VA 계열에 집중되며, 시뮬레이션의 무작위 장면에서 손실이 더 컸던 원인은 아직 밝혀지지 않았다. [§7, p. 8](https://arxiv.org/pdf/2612.17052v1#page=8)
 
 **확인 제안.** 실물 로봇에서 같은 action horizon과 카메라 시점으로 블록 정렬을 반복하면서 noise와 label을 각각 켜고 꺼 보면, 첫 동작이 달라진 시점과 정렬 완료 시간에 미치는 영향을 함께 확인할 수 있다.
+
+### 관련 논문
+
+- [Minimal Iterative Policy에서 두 번째 호출이 바꾸는 것](/paper/p/2512.01809/)
+- [FAR가 한 번의 추론으로 연속 동작을 생성하는 방법](/paper/p/2612.07966/)
+- [Ψ₀.₁이 예측한 카메라 영상으로 휴머노이드의 이동을 제어하는 방법](/paper/p/2612.06431/)

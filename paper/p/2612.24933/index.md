@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.24933"
 permalink: /paper/p/2612.24933/
 comment_id: "paper-2612.24933"
 date: '2026-12-16'
+last_modified_at: 2026-12-18
 published_on: '2026-12-15'
 language: en
 comments: true
@@ -307,7 +308,13 @@ The useful design choice for learning from human video is to keep a wrist trajec
 
 **Proposed check.** Keeping the Cover Blocks layouts, policy, initial subtask list and time limit fixed, measure premature transitions and final success with and without visual replanning.
 
+### Related Papers
+
+- [What scaling human video changes for Isaac 0.5](/paper/p/2612.07098/)
+- [How DexWAM learns from first-person video and robot actions](/paper/p/2612.09718/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -413,3 +420,8 @@ Object Sorting에서는 빨간 물체들을 오른쪽 통에, 파란 물체를 �
 **한계(필자의 판단).** 여섯 과제의 비교만으로는 agent가 하위 과제를 고른 뒤 동작의 결과까지 확인하는 과정에서 얼마나 이득을 얻었는지 가려내기 어렵다. [표 17](https://arxiv.org/pdf/2612.24933v1#page=28)
 
 **확인 제안.** Cover Blocks의 초기 배치와 policy, 최초 하위 과제 목록, 제한 시간을 같게 두고 시각 피드백에 따른 재계획 허용 여부에 따라 다음 단계로 너무 일찍 넘어간 횟수와 최종 성공률이 어떻게 달라지는지 비교해 보자.
+
+### 관련 논문
+
+- [Isaac 0.5에서 사람 영상의 규모를 늘렸을 때의 변화](/paper/p/2612.07098/)
+- [DexWAM이 1인칭 영상과 로봇 행동에서 배우는 방법](/paper/p/2612.09718/)

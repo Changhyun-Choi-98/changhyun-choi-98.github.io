@@ -8,6 +8,7 @@ paper_id: arxiv:2612.14377
 permalink: /paper/p/2612.14377/
 comment_id: paper-2612.14377
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -148,7 +149,13 @@ The toolbox trace suggests a reusable design choice. Give the policy both the re
 
 **Proposed check.** Repeat the mask ablation across paired toolbox positions and record shoulder-distance rejections, corrective moves and successful placements separately to locate the stage at which the overlay helps.
 
+### Related Papers
+
+- [How ACAP coordinates agents controlling different body parts](/paper/p/2611.31205/)
+- [How BodyHarness previews and revises humanoid motions](/paper/p/2612.16041/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -213,3 +220,8 @@ Reachability mask가 실제 결정에 어떤 도움을 주었는지는 Table 5�
 **한계(저자).** 호출 사이에 30 Hz controller가 움직여도 100개 simulation episode의 평균 실제 소요 시간은 170.7분이었고 그중 128.2분을 모델 응답 대기에 썼다. [§5, 11쪽](https://arxiv.org/pdf/2612.14377v1#page=11) · [Table 9, 18쪽](https://arxiv.org/pdf/2612.14377v1#page=18)
 
 **확인 제안.** 여러 공구상자 배치를 짝지어 mask 유무를 비교하고, 어깨 거리 검사에서 거절된 횟수와 자세 보정 횟수, 최종 배치 성공을 따로 기록하면 어느 단계부터 도움이 되는지 확인할 수 있다.
+
+### 관련 논문
+
+- [ACAP이 신체 부위별 에이전트의 제어를 조율하는 방법](/paper/p/2611.31205/)
+- [BodyHarness가 휴머노이드의 움직임을 미리 보고 수정하는 과정](/paper/p/2612.16041/)

@@ -1,10 +1,12 @@
 ---
+description: "Efficient-WAM은 저해상도 미래 예측으로 영상 생성 비용을 줄인다. 약 1B 규모 모델이 실물 로봇에서 행동 묶음당 약 98ms로 추론한 설계와 실험 조건을 설명한다."
 layout: post
 title: "Efficient-WAM: A 1B-Parameter World-Action Model with Low-Cost Future Imagination"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-10
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -46,3 +48,8 @@ permalink: /paper/briefs/efficient-wam/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Cosmos 3의 영상과 행동 통합 모델](/paper/briefs/cosmos3/)
+- [τ0-WM이 하나의 모델로 예측과 제어를 수행하는 방식](/paper/briefs/tau-0/)

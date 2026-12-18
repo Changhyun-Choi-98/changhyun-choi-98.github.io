@@ -8,6 +8,7 @@ paper_id: arxiv:2612.01109
 permalink: /paper/p/2612.01109/
 comment_id: paper-2612.01109
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-01
 language: en
 comments: true
@@ -123,7 +124,14 @@ At episode start the system selects skills relevant to the task. At each turn it
 
 A useful tactile representation and a useful memory are separate design choices. The bulb experiment favors features that can trigger a physical action. The weight task shows how a retrieved rule can add checks and time even when its input is informative. [p. 4](https://arxiv.org/pdf/2612.01109v1#page=4) · [p. 19](https://arxiv.org/pdf/2612.01109v1#page=19) · [p. 23](https://arxiv.org/pdf/2612.01109v1#page=23)
 
+### Related Papers
+
+- [How Contact Trajectory Prompting follows a single tactile demonstration](/paper/p/2610.18848/)
+- [How Dataset as Policy adapts recorded motions with stereo vision and touch](/paper/p/2612.14378/)
+- [How DexMem remembers fingertip events after contact ends](/paper/p/2612.21537/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -162,3 +170,9 @@ A useful tactile representation and a useful memory are separate design choices.
 ## 추가 분석
 
 행동을 바꿀 수 있는 촉각 표현과 가치 있는 기억은 각각의 설계 문제다. 전구에서는 물리 특징의 이점이 컸다. 무게 분류에서는 같은 유형의 특징을 읽어도 검색한 규칙이 추가 검사와 시간을 늘렸다. [p. 4](https://arxiv.org/pdf/2612.01109v1#page=4) · [p. 19](https://arxiv.org/pdf/2612.01109v1#page=19) · [p. 23](https://arxiv.org/pdf/2612.01109v1#page=23)
+
+### 관련 논문
+
+- [Contact Trajectory Prompting이 하나의 촉각 시연을 따라가는 방법](/paper/p/2610.18848/)
+- [Dataset as Policy가 스테레오 영상과 촉각으로 기록된 동작을 수정하는 방법](/paper/p/2612.14378/)
+- [DexMem이 접촉이 끝난 뒤에도 손끝에 가해진 자극을 기억하는 방식](/paper/p/2612.21537/)

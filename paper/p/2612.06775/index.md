@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06775
 permalink: /paper/p/2612.06775/
 comment_id: paper-2612.06775
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -163,7 +164,14 @@ A rising success curve does not say whether a robot's artifacts or its learning 
 
 **Proposed check.** The paper does not say how many independent learning runs a procedure-level claim needs. For the cited split of 3 of 3 against 1 of 3, a one-sided Fisher exact test gives p = 0.2 (our calculation, not the paper's). A run-level power calculation for Δ(B), or a rerun of that comparison with more runs per arm, would set the scale of the paired design.
 
+### Related Papers
+
+- [How RoboRSIBench tests whether practice transfers to a new task](/paper/p/2612.25122/)
+- [What carries over between workdays in Robot Daily Exam](/paper/p/2612.15352/)
+- [What changes when Thinker-RSI revises its own checks](/paper/p/2612.18668/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -273,3 +281,9 @@ Survey가 직접 측정한 값은 없다. 아래 수치는 모두 인용된 연�
 Success curve가 올라가도 robot의 artifact가 나아졌는지 학습 절차가 나아졌는지는 알 수 없으며, 이 survey에서 가져다 쓸 수 있는 설계는 independent learning run을 비교 단위로 세고 memory나 skill을 누적하는 연구에 같은 budget의 fresh-retry 조건과 revision을 freeze한 조건을 추가하는 것이다. 저자들은 이 review가 선택적이고 RSI의 빈도나 평균 효과를 추정하지 않으며 paired design은 예시라고 밝힌다. [§II-A](https://arxiv.org/pdf/2612.06775v1#page=2) · [§VII-B](https://arxiv.org/pdf/2612.06775v1#page=6) 필자가 읽어낸 한계를 더하면, query 기반 검색은 query 세 개의 처음 18개 record를 본 것이고 추가 검색의 규모, screening 건수, Table I·II의 행을 고른 규칙은 논문에 없다. 직접 세어 보면 reference 48편 중 29편이 2026년 문헌이고 그중 25편이 arXiv preprint이므로, survey가 전한 수치는 원 논문에서 확인한 뒤 써야 한다. [References](https://arxiv.org/pdf/2612.06775v1#page=7)
 
 **확인 제안.** 절차 수준의 주장에 independent learning run이 몇 번 필요한지는 논문에 없다. 인용된 3회 중 3회 대 3회 중 1회에 one-sided Fisher exact test를 적용하면 p = 0.2다(논문이 아니라 필자의 계산). Run 수준에서 Δ(B)의 power를 계산하거나 조건당 run 수를 늘려 그 비교를 다시 하면 paired design에 필요한 규모가 정해진다.
+
+### 관련 논문
+
+- [RoboRSIBench가 연습의 효과를 다른 과제에서 검증하는 방법](/paper/p/2612.25122/)
+- [Robot Daily Exam에서 다음 작업일까지 남는 기록과 기술](/paper/p/2612.15352/)
+- [Thinker-RSI가 스스로 검증 방식을 바꿀 때의 효과](/paper/p/2612.18668/)

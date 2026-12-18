@@ -1,4 +1,5 @@
 ---
+description: "A limited Realtime-VLA FLASH reproduction on an L40S covers LIBERO Goal, execution path timing and what changes when the wrist camera drops out."
 layout: post
 title: "2. Limited Closed-loop Reproduction, Route-level Profiling, and Wrist-camera Robustness"
 nav_exclude: true

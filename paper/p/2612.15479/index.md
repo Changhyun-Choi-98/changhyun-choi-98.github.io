@@ -8,6 +8,7 @@ paper_id: arxiv:2612.15479
 permalink: /paper/p/2612.15479/
 comment_id: paper-2612.15479
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -130,7 +131,13 @@ A reusable feature of this benchmark is the human-reviewable program that decide
 
 **Proposed check.** Have people label lift-and-place and push-only bottle trajectories that end at matched poses, then compare their judgments with the published verdict and a version that makes lifting a prerequisite. [Listing 2](https://arxiv.org/pdf/2612.15479v1#page=36)
 
+### Related Papers
+
+- [What the Vase Test reveals about impossible goals and flawed checks](/paper/p/2612.17223/)
+- [Why XR-Harness rejected a correct plan revision](/paper/p/2612.26417/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -193,3 +200,8 @@ Cosmos3와 MolmoAct-2는 한 번이라도 성공한 과제 수가 똑같이 14�
 **한계(저자).** 복원 장면은 주로 rigid object를 다룬다. 따르기와 문지르기는 용기의 자세나 솔의 움직임으로 채점하므로 옮겨진 물질의 양이나 실제로 닦인 정도는 측정하지 않는다. [§5](https://arxiv.org/pdf/2612.15479v1#page=11) · [Table 3](https://arxiv.org/pdf/2612.15479v1#page=26) · [Table 8](https://arxiv.org/pdf/2612.15479v1#page=34)
 
 **확인 제안.** 병의 최종 pose를 맞춘 뒤 들어 옮긴 시도와 밀어서만 옮긴 시도를 사람이 각각 판정하게 하고, 공개 채점기 및 들어 올리기를 성공의 필수 조건으로 추가한 채점기와의 일치율을 비교할 수 있다. [Listing 2](https://arxiv.org/pdf/2612.15479v1#page=36)
+
+### 관련 논문
+
+- [Vase Test가 불가능한 목표와 잘못된 채점에서 드러낸 문제](/paper/p/2612.17223/)
+- [XR-Harness가 올바른 계획 수정을 거부한 이유](/paper/p/2612.26417/)

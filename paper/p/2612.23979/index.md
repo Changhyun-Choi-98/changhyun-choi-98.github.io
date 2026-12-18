@@ -8,6 +8,7 @@ paper_id: arxiv:2612.23979
 permalink: /paper/p/2612.23979/
 comment_id: paper-2612.23979
 date: 2026-12-16
+last_modified_at: 2026-12-18
 published_on: 2026-12-15
 language: en
 comments: true
@@ -296,7 +297,13 @@ The useful design choice is to score sensor groups against the same demonstrated
 
 **Proposed check.** Across multiple training seeds, shuffle scores only among windows with comparable gripper opening and contact state, then compare first corrections and final success against the aligned policy on matched starts.
 
+### Related Papers
+
+- [How DextraVerse compares fingertip force and deformation](/paper/p/2612.25982/)
+- [How TacInno encodes contact changes that vision misses](/paper/p/2611.26405/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -405,3 +412,8 @@ G1에서는 UViP를 적용한 두 조건끼리 비교해 보자. 촉각을 추�
 **한계(필자의 판단).** [Appendix B](https://arxiv.org/pdf/2612.23979v1#page=13)의 순열은 점수와 파지 단계 사이의 관계까지 깨뜨리므로, 관찰한 향상분에는 접근과 손가락을 닫는 단계를 구별하는 효과도 들어갈 수 있다.
 
 **확인 제안.** 여러 training seed에서 그리퍼 벌림 폭과 접촉 상태가 비슷한 구간끼리만 점수를 섞고, 원래 짝을 유지한 policy와 같은 초기 상태에서 첫 보정 동작과 최종 성공 여부를 비교해 보자.
+
+### 관련 논문
+
+- [DextraVerse가 손끝의 힘과 변형 신호를 비교한 실험](/paper/p/2612.25982/)
+- [TacInno가 시각으로 설명되지 않는 접촉 변화를 부호화하는 방법](/paper/p/2611.26405/)

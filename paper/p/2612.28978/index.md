@@ -236,7 +236,13 @@ For a policy that sorts objects by weight, I would keep ForceLab’s first-entry
 
 **Proposed check.** Compare the two DP windows on identical starting poses and log the first zone, the time of entry and the final placement for every attempt to find where the 20-point gap opens.
 
+### Related Papers
+
+- [How ForceVLA routes wrist force and torque to experts](/paper/p/2505.22159/)
+- [How WrenchVLA derives force commands from motion demonstrations](/paper/p/2612.12116/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -349,3 +355,8 @@ Fig. 3은 DP가 성공한 시행을 골라 그렸다. 평면 지우기에서 빨
 **한계(저자).** 센서 잡음과 통신 지연의 영향, 실물 로봇으로의 전이는 후속 과제다. [§VI](https://arxiv.org/pdf/2612.28978v1#page=8)
 
 **확인 제안.** 두 DP의 초기 자세를 맞추고 매 시행의 첫 진입 구역과 진입 시점, 최종 배치 상태를 기록해 20%p의 격차가 어디서 벌어지는지 확인해 보자.
+
+### 관련 논문
+
+- [ForceVLA가 손목 힘과 토크를 전문가 모듈에 전달하는 방식](/paper/p/2505.22159/)
+- [WrenchVLA가 움직임 시연에서 힘 명령을 얻는 방법](/paper/p/2612.12116/)

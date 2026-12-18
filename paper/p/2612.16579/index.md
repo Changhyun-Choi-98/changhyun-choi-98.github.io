@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16579"
 permalink: /paper/p/2612.16579/
 comment_id: paper-2612.16579
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -161,7 +162,13 @@ Executing the next stage exposed a weakness in the entry check for the pencil fl
 
 **Proposed check.** On matched held-pencil starts, compare synchronized and time-shuffled fingertip forces with the same wrist images and use teachers, counting drops and completed strokes separately.
 
+### Related Papers
+
+- [How ViTacDex uses touch when the camera loses the object](/paper/p/2612.12760/)
+- [How REVEAL rotates an object to inspect a hidden side](/paper/p/2612.16866/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -227,3 +234,8 @@ MuJoCo는 5 ms마다 물리를 계산하고 20 ms마다 제어 명령을 받는�
 **한계(저자).** 정량 결과는 모두 시뮬레이션에서 측정했고, 연필이 거치대에 있는 상태에서 시작한 전체 교사 체인은 validation 512건 중 완전 성공이 0건이었다. [Table 4와 주석](https://arxiv.org/html/2612.16579v1#S5.T4) · [실물 자세 사진, Fig. 3](https://arxiv.org/html/2612.16579v1#S5.F3)
 
 **확인 제안.** 같은 연필 grasp, 손목 영상, 사용 교사를 두고 손끝 힘을 제때 전달했을 때와 시간 순서를 섞었을 때의 낙하 횟수와 최종 쓰기·지우기 성공 건수를 각각 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [ViTacDex가 카메라에서 물체가 사라질 때 촉각을 활용하는 방법](/paper/p/2612.12760/)
+- [REVEAL이 가려진 면을 살펴보기 위해 물체를 회전하는 방법](/paper/p/2612.16866/)

@@ -1,10 +1,12 @@
 ---
+description: "Flow 기반 VLA가 예측한 속도장의 불일치로 모델의 불확실성을 추정한다. VFD로 실패를 감지하고 SAVE로 추가 시연이 필요한 장면을 고르는 방법을 설명한다."
 layout: post
 title: "Uncertainty Quantification for Flow-Based Vision-Language-Action Models"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-17
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -46,3 +48,8 @@ permalink: /paper/briefs/vfd/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [VLAMotor가 실패 궤적을 학습 데이터로 바꾸는 과정](/paper/briefs/vla-motor/)
+- [VERITAS가 기하 검증으로 행동 후보를 선택하는 방식](/paper/inference/veritas/)

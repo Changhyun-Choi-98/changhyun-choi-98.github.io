@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16123"
 permalink: /paper/p/2612.16123/
 comment_id: paper-2612.16123
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -168,7 +169,13 @@ The gripper provides a measurement of the last decision’s outcome even when th
 
 **Proposed check.** Match the frozen policy, initial states, sampling seeds, candidate count and per-call computation, and compare the full rule with the same rule receiving zero mismatch evidence. Recording task success and the time from an empty grasp to the next useful correction would help distinguish improved feedback timing from gains already available through candidate disagreement. [Horizon rule, §3.4][horizon]
 
+### Related Papers
+
+- [When Apexio uses motion forecasts to replan](/paper/p/2612.13810/)
+- [How WM-Horizon uses attention to choose when to look again](/paper/p/2612.24268/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -252,3 +259,8 @@ LIBERO는 네 suite에 각각 과제 열 개가 있고 저자는 과제당 50 ep
 [banana]: https://arxiv.org/html/2612.16123v1#S4.F8
 [cost]: https://arxiv.org/html/2612.16123v1#S4.SS1.SSS5.Px2
 [event]: https://arxiv.org/html/2612.16123v1#S4.F6
+
+### 관련 논문
+
+- [Apexio가 로봇의 움직임을 예측해 재계획하는 시점](/paper/p/2612.13810/)
+- [WM-Horizon이 주의 패턴으로 다음 관측 시점을 정하는 방법](/paper/p/2612.24268/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07741
 permalink: /paper/p/2612.07741/
 comment_id: paper-2612.07741
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -187,7 +188,14 @@ MorphMPC targets the case where the robot has fewer usable contact sites than th
 
 **Proposed check.** Log the wall-clock time of the outer search for each embodiment, add it to the per-demonstration total and recompute the ratio to OmniRetarget. Stating how many times each result is executed afterwards would also help, because the RL cost is paid once and the MPC cost on every run.
 
+### Related Papers
+
+- [How Sage-DexMan maps video to joint commands using hand kinematics](/paper/p/2612.24998/)
+- [How HanToken compresses finger trajectories for two hands](/paper/p/2612.12561/)
+- [How TouchHub transfers glove signals to robot fingertips](/paper/p/2612.07347/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -277,3 +285,9 @@ MorphMPC가 겨냥한 문제는 로봇이 쓸 수 있는 contact site가 demonst
 **한계(필자의 판단).** 보고된 시간에는 outer search가 빠져 있다. HR-adapt 후보 40개 또는 60개를 하나씩 차례로, 각각 약 52 s에 rollout한다면 search만 약 2,100 s 또는 3,100 s가 걸려, RL pipeline의 3992.98 s, 3926.51 s와 같은 order of magnitude가 된다. 논문은 이 시간을 보고하지 않았고 후보를 parallel로 돌렸는지도 밝히지 않았다. Real robot에서는 SPIDER가 solver와 assignment 모두 MorphMPC와 다르고 MorphMPC (Fixed) 조건이 없다. 그래서 33/40 대 19/40만으로는 assignment를 고른 효과를 분리할 수 없다. [Table II](https://arxiv.org/pdf/2612.07741v1#page=11) · [Table IV](https://arxiv.org/pdf/2612.07741v1#page=13)
 
 **확인 제안.** Embodiment마다 outer search의 wall-clock time을 기록해 demonstration당 total에 더하고, OmniRetarget 대비 비율을 다시 계산한다. 각 결과를 이후 몇 번 실행하는지도 함께 밝히면 좋다. RL의 비용은 한 번만 들고 MPC의 비용은 실행할 때마다 들기 때문이다.
+
+### 관련 논문
+
+- [Sage-DexMan이 손의 기구학을 이용해 영상을 관절 명령으로 옮기는 방법](/paper/p/2612.24998/)
+- [HanToken이 양손의 손가락 궤적을 압축하는 방법](/paper/p/2612.12561/)
+- [TouchHub가 장갑에서 받은 촉각 신호를 로봇 손끝에 옮기는 과정](/paper/p/2612.07347/)

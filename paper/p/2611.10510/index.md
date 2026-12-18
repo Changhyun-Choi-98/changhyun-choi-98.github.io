@@ -8,6 +8,7 @@ paper_id: arxiv:2611.10510
 permalink: /paper/p/2611.10510/
 comment_id: paper-2611.10510
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-07
 language: en
 comments: true
@@ -101,7 +102,13 @@ The reusable design is the check after release. It creates a place to add a new 
 
 **Proposed check.** For the same hand-over layouts and frozen grasp routine, compare the existing visual hand-off check with a check that also reads fingertip contact, then count premature releases and full-task successes separately. [§3.9](https://arxiv.org/html/2611.10510v2#S3.SS9) · [Physical failure analysis](https://arxiv.org/html/2611.10510v2#S3.SS2)
 
+### Related Papers
+
+- [How ASPIRE turns verified code fixes into reusable skills](/paper/p/2607.00272/)
+- [How SEEK turns a failed grasp into reusable robot code](/paper/p/2611.33915/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -143,3 +150,8 @@ The reusable design is the check after release. It creates a place to add a new 
 다른 policy에 가져갈 설계는 release 직후의 확인 단계다. 이 지점에 새 관측을 넣으면 그 관측으로 고른 보정 동작이 전체 task의 성공까지 높였는지 검증할 수 있다. 저자들은 perception의 한계도 짚었다. 공구 정리에서 정확한 geometry를 쓴 계보는 41/47이었고 depth가 부정확한 다른 계보는 2/32였다.
 
 **확인 제안.** 같은 hand-over layout과 frozen grasp routine에서 영상으로만 hand-off를 판단하는 조건과 fingertip contact도 읽는 조건을 짝지어, 이른 release 횟수와 전체 task 성공 횟수를 각각 비교할 수 있다. [§3.9](https://arxiv.org/html/2611.10510v2#S3.SS9) · [실물 실패 분석](https://arxiv.org/html/2611.10510v2#S3.SS2)
+
+### 관련 논문
+
+- [ASPIRE가 검증된 코드 수정을 재사용 가능한 기술로 만드는 과정](/paper/p/2607.00272/)
+- [SEEK가 파지 실패를 재사용 가능한 로봇 코드로 바꾸는 과정](/paper/p/2611.33915/)

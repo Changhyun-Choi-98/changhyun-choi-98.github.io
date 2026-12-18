@@ -1,10 +1,12 @@
 ---
+description: "사전학습된 π0.5를 실제 공장의 포장 작업에 적용한 사례다. 원격 조작과 데이터 수집부터 실행 환경 구성, 실패 분석으로 이어지는 과정을 살펴본다."
 layout: post
 title: "A Factory-Floor Deployment Case Study of VLA Pipelines for Industrial Packaging Task: Workflow, Failures, and Lessons"
 nav_exclude: true
 section: paper
 subcategory: success-rate
 date: 2026-05-28
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - real-world
@@ -224,3 +226,8 @@ policy가 evaluation에서 최소 70% success를 달성해야 다음 data collec
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [HyperSim의 시뮬레이션 복구 시연과 실물 데이터 결합](/paper/success-rate/hypersim/)
+- [VLAMotor가 실패 궤적을 학습 데이터로 바꾸는 과정](/paper/briefs/vla-motor/)

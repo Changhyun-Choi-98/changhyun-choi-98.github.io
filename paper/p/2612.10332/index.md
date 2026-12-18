@@ -8,6 +8,7 @@ paper_id: arxiv:2612.10332
 permalink: /paper/p/2612.10332/
 comment_id: paper-2612.10332
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -112,7 +113,14 @@ Six simulated RoboDojo tasks used 25 rollouts per condition and included a durat
 
 Programmed deviations matter insofar as they resemble policy errors. A duration-matched additional-success-data control on hardware would isolate the value of recovery content. [pp. 6–9 Tables 1–3](https://arxiv.org/pdf/2612.10332v1#page=9)
 
+### Related Papers
+
+- [How ENPIRE scores parallel trials and resets a real robot](/paper/briefs/enpire/)
+- [How Code as Policies turns instructions into executable Python](/paper/p/2209.07753/)
+- [How SEEK turns a failed grasp into reusable robot code](/paper/p/2611.33915/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -142,3 +150,9 @@ RoboDojo 6개 과제는 clean·random 조건별로 25회 평가하고 같은 기
 ## 추가 분석
 
 교란 생성은 실제 정책이 방문하는 상태와 얼마나 겹치는지에 따라 가치가 달라진다. 실물에도 같은 길이의 추가 성공 시연을 모은 대조가 있으면 복구 데이터 자체의 기여를 더 잘 분리할 수 있다. [pp. 6–9 Tables 1–3](https://arxiv.org/pdf/2612.10332v1#page=9)
+
+### 관련 논문
+
+- [ENPIRE가 실물 실험을 병렬로 채점하고 초기화하는 방법](/paper/briefs/enpire/)
+- [Code as Policies가 지시를 실행 가능한 Python 코드로 옮기는 과정](/paper/p/2209.07753/)
+- [SEEK가 파지 실패를 재사용 가능한 로봇 코드로 바꾸는 과정](/paper/p/2611.33915/)

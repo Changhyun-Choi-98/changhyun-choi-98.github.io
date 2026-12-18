@@ -8,6 +8,7 @@ paper_id: arxiv:2612.26639
 permalink: /paper/p/2612.26639/
 comment_id: paper-2612.26639
 date: '2026-12-17'
+last_modified_at: 2026-12-18
 published_on: '2026-12-16'
 language: en
 comments: true
@@ -208,7 +209,13 @@ For a repetitive task, the useful distinction is whether a new observation moves
 
 **Proposed check.** Run the same shelf requests with matched initial pose offsets and a fixed set of recovery branches, alternating between a single pose estimate and wrist updates. Record first-attempt seals, final placements and time including retries to see whether better alignment increases throughput.
 
+### Related Papers
+
+- [How ARP separates visual control from task planning](/paper/p/2611.05155/)
+- [How FlashRUA queues motions and monitors them locally](/paper/p/2612.13580/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -299,3 +306,8 @@ Twin은 물체마다 렌더링과 경로 계획, 물리적 접촉에 사용할 �
 반복 작업에 가져올 만한 설계는 새 관측이 목표 위치를 바꿀 때와 다음 행동의 전제 자체를 무너뜨릴 때를 구분하는 것이다. 저자들이 상태 추정의 한계로 꼽은 정밀 조작과 다양한 변형 물체에서는 두 판단 모두 불확실해진다. [§VII](https://arxiv.org/pdf/2612.26639v1#page=8)
 
 **확인 제안.** 실물 선반에서 초기 pose 오차와 복구 분기를 동일하게 두고 같은 요청에 첫 추정치만 쓰는 조건과 손목 영상으로 갱신하는 조건을 번갈아 적용해 볼 수 있다. 첫 시도에서 흡착이 된 횟수, 최종 배치 횟수, 재시도까지 포함한 시간을 함께 재면 더 정확한 정렬이 처리량 증가로 이어지는지 알 수 있다.
+
+### 관련 논문
+
+- [ARP가 시각 제어와 과제 계획의 주기를 분리하는 방식](/paper/p/2611.05155/)
+- [FlashRUA가 동작을 미리 쌓고 로봇에서 실행을 감시하는 방식](/paper/p/2612.13580/)

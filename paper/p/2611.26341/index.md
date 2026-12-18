@@ -8,6 +8,7 @@ paper_id: arxiv:2611.26341
 permalink: /paper/p/2611.26341/
 comment_id: paper-2611.26341
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-19
 language: en
 comments: true
@@ -98,7 +99,14 @@ Before dispatching the prefix, RoC checks for a requested transition, declining/
 
 An event-triggered agent is only as timely as the evidence used to trigger it. The physical comparison supports selective intervention on these tasks. Reporting missed events and the time left to recover would help explain which failures still pass the monitor. [p. 4](https://arxiv.org/pdf/2611.26341v1#page=4) · [p. 7](https://arxiv.org/pdf/2611.26341v1#page=7)
 
+### Related Papers
+
+- [When robot agents should write control code or delegate to a policy](/paper/p/2611.34778/)
+- [How often Astra needs to check a delegated VLA on RoboMME](/paper/p/2612.26742/)
+- [How PLAMI reduces the cost of long-horizon planning](/paper/p/2612.19034/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -132,3 +140,9 @@ Chunk 앞부분을 실행하기 전에 전환 요청, 진행도의 하락·진�
 ## 추가 분석
 
 사건 기반 agent의 반응 시점은 감시기가 읽는 증거에 좌우된다. 실물 비교는 이 세 task에서 선택적 개입이 완주에 기여했음을 보여준다. 놓친 사건과 그때 남아 있던 복구 시간을 기록하면 감시기를 통과하는 실패를 설명할 수 있다. [p. 4](https://arxiv.org/pdf/2611.26341v1#page=4) · [p. 7](https://arxiv.org/pdf/2611.26341v1#page=7)
+
+### 관련 논문
+
+- [로봇 에이전트가 직접 제어 코드를 쓸 때와 정책에 맡길 때의 차이](/paper/p/2611.34778/)
+- [RoboMME에서 Astra가 VLA에 맡긴 과제를 확인하는 주기의 영향](/paper/p/2612.26742/)
+- [PLAMI가 긴 조작 과제에서 계획 비용을 줄이는 방법](/paper/p/2612.19034/)

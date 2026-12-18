@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.15470"
 permalink: /paper/p/2612.15470/
 comment_id: paper-2612.15470
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -144,7 +145,14 @@ A useful design choice for a robot-use policy is to record what a movement achie
 
 **Proposed check.** Keep the model, waypoint executor, credit assignment and training budget fixed, vary the observation history between the bounded receipt ledger and the full transcript, and record both the first failed subgoal and wall-clock time on the same held-out starts. [§§4.1–4.3](https://arxiv.org/pdf/2612.15470v1#page=7)
 
+### Related Papers
+
+- [How CaPtain credits observation steps that do not move the robot](/paper/p/2610.40799/)
+- [How PEAR teaches a reasoning model using simulated task success](/paper/p/2611.18562/)
+- [Why PyRUA-Coder keeps action context in Python comments](/paper/p/2612.17172/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -201,3 +209,9 @@ A useful design choice for a robot-use policy is to record what a movement achie
 이 논문에서 가져갈 수 있는 설계는 다음 관측이 들어와야만 방금 동작으로 이룬 일을 기록하도록 하는 것이다. 실패한 Long rollout 중 첫 grasp가 유효했던 비율을 보면 뒤에서 실패한 에피소드에서도 좋은 grasp를 학습에 보존할 이유가 있다. 동시에 최종 Long 성공률은 PEAR보다 낮아, grasp 이후 어느 하위 목표에서 여전히 막히는지까지는 남은 질문이다. [§3.1](https://arxiv.org/pdf/2612.15470v1#page=5) · [표 1](https://arxiv.org/pdf/2612.15470v1#page=7) · [그림 6b](https://arxiv.org/pdf/2612.15470v1#page=10)
 
 **확인 제안.** 모델과 waypoint 실행기, credit 배분, 학습 예산을 고정하고 관측 이력만 짧은 receipt 기록과 전체 transcript로 바꾼 뒤, 같은 평가 초기 상태에서 처음 실패한 하위 목표와 실제 경과 시간을 함께 기록하면 이력 선택의 효과를 분리할 수 있다. [§§4.1–4.3](https://arxiv.org/pdf/2612.15470v1#page=7)
+
+### 관련 논문
+
+- [CaPtain이 로봇을 움직이지 않는 관측에도 보상을 주는 원리](/paper/p/2610.40799/)
+- [PEAR가 시뮬레이션의 성공 보상으로 추론 모델을 학습하는 과정](/paper/p/2611.18562/)
+- [PyRUA-Coder가 행동 맥락을 Python 주석에 남기는 이유](/paper/p/2612.17172/)

@@ -1,4 +1,6 @@
 ---
+description: "Check the RunPod hardware and software used to test Realtime-VLA FLASH, including GPU, storage, CUDA, PyTorch and package versions."
+redirect_from: /project/paper-to-prototype-lab/flash-wam/runpod-setting/
 layout: post
 title: "1. Runpod Server Manifest"
 nav_exclude: true

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.25122
 permalink: /paper/p/2612.25122/
 comment_id: paper-2612.25122
 date: 2026-12-16
+last_modified_at: 2026-12-18
 published_on: 2026-12-15
 language: en
 comments: true
@@ -188,7 +189,12 @@ To test what a robot can reuse, I would keep the separate copy per exam seed and
 
 **Proposed check.** To isolate what checkout scanning contributes, repeat independent practice runs with and without A5, redistribute the same total steps among the allowed tasks, and compare distinct barcodes read, scanner retention and autonomous success on matched B3 seeds.
 
+### Related Papers
+
+- [What carries over between workdays in Robot Daily Exam](/paper/p/2612.15352/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -276,3 +282,7 @@ Zero-Shot과 비교해 선행 과제를 연습한 EmbodiedEvo는 주방에서 �
 **한계(저자).** 두 에이전트는 연습 결과를 검토하고 다음 시도에 남길 내용을 고르는 절차가 고정돼 있어 그 절차 자체를 개선할 수 있는지는 열린 문제다. [§5.6](https://arxiv.org/pdf/2612.25122v1#page=17) · [Embodied RSI survey가 제안한 두 학습 절차의 비교 방법](/paper/p/2612.06775/)
 
 **확인 제안.** 계산대 스캔 경험의 몫을 알아보려면 A5를 넣고 뺀 두 조건에서 총 step 수를 맞춰 연습을 독립적으로 반복한 뒤, 같은 B3 시험 seed에서 읽은 서로 다른 바코드 수, 스캐너를 끝까지 쥔 비율, 자율 성공률을 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [Robot Daily Exam에서 다음 작업일까지 남는 기록과 기술](/paper/p/2612.15352/)

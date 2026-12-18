@@ -8,6 +8,7 @@ paper_id: arxiv:2612.18668
 permalink: /paper/p/2612.18668/
 comment_id: paper-2612.18668
 date: 2026-12-14
+last_modified_at: 2026-12-18
 published_on: 2026-12-11
 language: en
 comments: true
@@ -256,7 +257,13 @@ A useful design choice is to log exactly what ran between two observations, so a
 
 **Proposed check.** On fresh layouts of the RoboDojo pouring task, run the original and revised checks with both the original and updated models under the same call budget, then compare where the gains occur across grasp, handoff and pouring. [Table 2](https://arxiv.org/pdf/2612.18668v1#page=13)
 
+### Related Papers
+
+- [What 48 studies establish about recursive self-improvement](/paper/p/2612.06775/)
+- [How RoboRSIBench tests whether practice transfers to a new task](/paper/p/2612.25122/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -359,3 +366,8 @@ Cruzr에서는 부품을 올려놓는 skill이 끝나도 양쪽 gripper가 닫�
 **한계(저자).** 별도의 Walker 상자 운반 개발 실험에서 처음 두 번은 실패하고 다음 세 번은 성공했지만, 이전의 경험이 다음 시도로 넘어갔고 경험을 쓰지 않는 대조군은 없었다. [§4.3.2](https://arxiv.org/pdf/2612.18668v1#page=19)
 
 **확인 제안.** RoboDojo 공 붓기 과제에서 처음 보는 물체 배치를 사용해 기존·수정 점검 기준과 갱신 전후 모델을 조합한 네 조건에 같은 호출 한도를 적용하고, 파지·인계·붓기 중 어느 단계에서 성공이 늘어나는지 비교해 보자. [Table 2](https://arxiv.org/pdf/2612.18668v1#page=13)
+
+### 관련 논문
+
+- [로봇의 재귀적 자기 개선을 다룬 48개 연구가 입증한 범위](/paper/p/2612.06775/)
+- [RoboRSIBench가 연습의 효과를 다른 과제에서 검증하는 방법](/paper/p/2612.25122/)

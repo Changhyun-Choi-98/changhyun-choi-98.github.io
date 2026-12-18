@@ -8,6 +8,7 @@ paper_id: arxiv:2612.25982
 permalink: /paper/p/2612.25982/
 comment_id: paper-2612.25982
 date: 2026-12-17
+last_modified_at: 2026-12-18
 published_on: 2026-12-16
 language: en
 comments: true
@@ -268,7 +269,13 @@ I would reuse the separation of wrist and finger control to collect demonstratio
 
 **Proposed check.** Train two Diffusion Policies on the same demonstrations with and without force, fix the checkpoint rule in advance, and test paired placements on both sides while scoring grasp, transport and release separately.
 
+### Related Papers
+
+- [How FTP-1 maps different tactile sensors onto a common hand](/paper/p/2606.13102/)
+- [How T-Rex uses fingertip feedback to revise a motion in progress](/paper/p/2606.17055/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -381,3 +388,8 @@ Isaac Lab에서는 실물 로봇의 기하 구조와 운동학을 그대로 모�
 **한계(필자의 판단).** 실물에서 다섯 번 성공한 결과는 시연 수집부터 배포까지 연결할 수 있음을 보여주지만, 같은 조건에서 비교할 기준이 없어 손끝 힘이 얼마나 기여했는지는 알 수 없다. [§4.2.1](https://arxiv.org/pdf/2612.25982v1#page=10)
 
 **확인 제안.** 같은 시연으로 힘 입력 유무만 바꿔 Diffusion Policy 두 개를 학습하고, checkpoint 선택 기준을 미리 정한 뒤 좌우에서 같은 큐브 배치를 짝지어 파지·운반·놓기의 성공을 따로 집계한다.
+
+### 관련 논문
+
+- [FTP-1이 서로 다른 촉각 센서를 공통 손 영역에 대응시키는 원리](/paper/p/2606.13102/)
+- [T-Rex가 손끝 피드백으로 실행 중인 동작을 수정하는 방법](/paper/p/2606.17055/)

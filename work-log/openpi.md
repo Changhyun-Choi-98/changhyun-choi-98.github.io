@@ -1,4 +1,5 @@
 ---
+description: "OpenPI 코드를 처음 읽을 때 어디서 시작할까? ChatGPT와 Codex가 분석한 모델 구조, 학습 설정과 추론 경로를 읽는 순서에 따라 정리했다."
 layout: post
 title: "OpenPI"
 nav_exclude: true

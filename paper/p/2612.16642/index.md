@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16642"
 permalink: /paper/p/2612.16642/
 comment_id: paper-2612.16642
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -156,7 +157,14 @@ A reusable design choice is to keep the condition that failed, the timing edit, 
 
 **Proposed check.** Starting from the same tower scenes and demonstration, compare a frozen library, the slower transport alone, the extra grasp check alone and both changes together, recording slips before placement as well as final success.
 
+### Related Papers
+
+- [How ASPIRE turns verified code fixes into reusable skills](/paper/p/2607.00272/)
+- [How ReSkill checks a repaired skill on the whole task](/paper/p/2611.10510/)
+- [How SEEK turns a failed grasp into reusable robot code](/paper/p/2611.33915/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -216,3 +224,9 @@ Fig. 4는 회차가 진행되면서 42개 과제의 결과가 어떻게 변했�
 **한계(저자).** 자원 관리에는 사람의 수정이 들어갈 수 있고 장면과 여러 도구가 동시에 달라지므로, 기록된 성공에서 변수 하나를 바꾼 인과 효과를 추려내기 어렵다. [Appendix A.6](https://arxiv.org/html/2612.16642v1#A1.SS6)
 
 **확인 제안.** 같은 타워 장면과 시연에서 자원을 동결한 조건, 운반 속도만 늦춘 조건, 파지 재확인만 추가한 조건, 두 수정을 함께 적용한 조건을 비교하고, 최종 성공과 배치 전 미끄러짐 횟수를 함께 기록한다.
+
+### 관련 논문
+
+- [ASPIRE가 검증된 코드 수정을 재사용 가능한 기술로 만드는 과정](/paper/p/2607.00272/)
+- [ReSkill이 고친 동작을 전체 과제에서 재검증하는 과정](/paper/p/2611.10510/)
+- [SEEK가 파지 실패를 재사용 가능한 로봇 코드로 바꾸는 과정](/paper/p/2611.33915/)

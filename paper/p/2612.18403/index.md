@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.18403"
 permalink: /paper/p/2612.18403/
 comment_id: paper-2612.18403
 date: '2026-12-14'
+last_modified_at: 2026-12-18
 published_on: '2026-12-11'
 language: en
 comments: true
@@ -241,7 +242,13 @@ A useful way to train memory for a delayed choice is to ask what the model can s
 
 **Proposed check.** Keep red in one position, vary how many intervening actions the robot must complete, and compare first-lid accuracy with and without recall training at each delay.
 
+### Related Papers
+
+- [How DrillMem chooses between summaries, keyframes and video](/paper/p/2612.06747/)
+- [What Native-RUA needs to remember after a grasp](/paper/p/2612.28879/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -347,3 +354,8 @@ Memory 사전학습을 더한 효과는 RMBench에서 85.22% 대비 1.45%p, Robo
 **한계(필자의 판단).** [Figure 5](https://arxiv.org/pdf/2612.18403v1#page=8)에서 가장 오래 기다려야 하는 조건은 언제나 빨강이 왼쪽에 있어, 그래프에는 판단 횟수와 함께 목표 위치와 그사이에 수행한 동작의 영향이 섞여 있다.
 
 **확인 제안.** 빨강의 위치를 한곳에 고정하고 중간에 수행할 동작 수를 바꿔 가며 각 간격에서 복원 학습 유무에 따른 첫 뚜껑 선택 정확도를 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [DrillMem이 사건 요약과 핵심 프레임, 동영상 중에서 고르는 방식](/paper/p/2612.06747/)
+- [Native-RUA가 물체를 집은 뒤에도 기억해야 하는 정보](/paper/p/2612.28879/)

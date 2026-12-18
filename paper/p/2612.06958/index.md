@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06958
 permalink: /paper/p/2612.06958/
 comment_id: paper-2612.06958
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -268,7 +269,14 @@ Genie Master-Harness targets what is lost at the boundary between agent and poli
 
 **Proposed check.** Run the six tasks with the harness's agent, detector and memory but with a policy trained on subtask instructions only, and report the per-task trial counts and the content of the initial memory. The remaining gap to 78.67% would measure what guidance adds inside the full workflow.
 
+### Related Papers
+
+- [How LoopROS turns failures into rules and motion tools](/paper/p/2612.16642/)
+- [How COHERE reuses tools across seemingly unrelated tasks](/paper/p/2612.27471/)
+- [What carries over between workdays in Robot Daily Exam](/paper/p/2612.15352/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -383,3 +391,9 @@ Genie Master-Harness가 겨냥한 문제는 agent와 policy의 경계에서 사�
 **필자가 읽어낸 한계.** Dual-system과 harness는 orchestrator model, guidance input, detector, memory가 한꺼번에 다르므로 Table 1의 39.84%p 차이를 EEP나 guidance의 효과로 돌릴 수 없다. Office-supply search는 Table 1에서 84%인데 memory 실험에서는 round 1에 4%로 시작해 round 5에 54%가 되며, Table 1에 쓴 "same initial memory"의 내용은 설명되지 않았다. [Section 4.1](https://arxiv.org/pdf/2612.06958v1#page=6) · [Section 4.5](https://arxiv.org/pdf/2612.06958v1#page=9)
 
 **확인 제안.** Harness의 agent, detector, memory는 그대로 두고 subtask instruction만으로 학습한 policy를 붙여 task 6개를 실행하고, task별 trial 수와 initial memory의 내용을 함께 보고한다. 그러면 78.67%와의 차이가 전체 workflow 안에서 guidance가 더하는 효과를 보여 준다.
+
+### 관련 논문
+
+- [LoopROS가 실패 기록을 규칙과 동작 도구로 바꾸는 과정](/paper/p/2612.16642/)
+- [COHERE가 서로 다른 과제에서 도구를 재사용하는 과정](/paper/p/2612.27471/)
+- [Robot Daily Exam에서 다음 작업일까지 남는 기록과 기술](/paper/p/2612.15352/)

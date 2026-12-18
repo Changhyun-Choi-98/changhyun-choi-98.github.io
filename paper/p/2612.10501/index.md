@@ -8,6 +8,7 @@ paper_id: arxiv:2612.10501
 permalink: /paper/p/2612.10501/
 comment_id: paper-2612.10501
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -120,7 +121,13 @@ On 100 refinement cases, Sol's success rose from 0% to 19%. On 25 separate cases
 
 Grounding a verbal score in the first failed rollout stage would make claims about execution more specific, especially when the relevant contact is hidden. [pp. 6–8 Tables 3, 5–6](https://arxiv.org/pdf/2612.10501v1#page=8)
 
+### Related Papers
+
+- [What FAR-1 tests about perception and spatial reasoning](/paper/p/2612.06623/)
+- [How Unified-RUA handles dialogue and motion with one model](/paper/p/2612.16356/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -150,3 +157,8 @@ Grounding a verbal score in the first failed rollout stage would make claims abo
 ## 추가 분석
 
 같은 장면을 잘 설명하더라도 제어에 필요한 정보가 모두 있는지는 별도 문제다. 점수와 최초 실패 단계를 같은 시행에 묶으면 가려진 접촉을 이해했는지와 물체를 실제 옮겼는지 구분할 수 있다. [pp. 6–8 Tables 3, 5–6](https://arxiv.org/pdf/2612.10501v1#page=8)
+
+### 관련 논문
+
+- [FAR-1이 시각 인식과 공간 추론을 평가한 조건](/paper/p/2612.06623/)
+- [Unified-RUA가 하나의 모델로 대화와 동작을 처리하는 방식](/paper/p/2612.16356/)

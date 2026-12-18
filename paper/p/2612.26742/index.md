@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.26742"
 permalink: /paper/p/2612.26742/
 comment_id: "paper-2612.26742"
 date: '2026-12-17'
+last_modified_at: 2026-12-18
 published_on: '2026-12-16'
 language: en
 comments: true
@@ -223,7 +224,13 @@ I would keep the step limit independent of the motion monitor. The PickXtimes tr
 
 **Proposed check.** Freeze two stores after a common development phase, one with the initial duration estimates alone and one with revised advice, then compare success within a fixed wall-clock deadline on the same fresh seeds, counting every trial.
 
+### Related Papers
+
+- [When Reasoning on Call asks an agent for help](/paper/p/2611.26341/)
+- [When robot agents should write control code or delegate to a policy](/paper/p/2611.34778/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -330,3 +337,8 @@ StopCube에서는 큐브가 목표 지점을 반복해서 지난다. 그리퍼�
 **한계(필자의 판단).** [같은 시드로 진행한 실험](https://arxiv.org/pdf/2612.26742v1#page=8)은 지침을 고정해 검토 빈도의 효과를 비교했으므로 경험을 쌓아 지침을 고친 효과는 별도로 확인해야 한다.
 
 **확인 제안.** 공통 개발 과정을 마친 뒤 초기 소요 시간 지침만 남긴 판본과 수정 지침까지 담은 판본을 각각 고정하고, 같은 새 시드에서 실패를 포함한 모든 시행 중 정해진 시간 안에 성공한 비율을 비교해 보자.
+
+### 관련 논문
+
+- [Reasoning on Call이 에이전트에게 도움을 요청하는 시점](/paper/p/2611.26341/)
+- [로봇 에이전트가 직접 제어 코드를 쓸 때와 정책에 맡길 때의 차이](/paper/p/2611.34778/)

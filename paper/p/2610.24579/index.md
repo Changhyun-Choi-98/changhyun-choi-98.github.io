@@ -8,6 +8,7 @@ paper_id: arxiv:2610.24579
 permalink: /paper/p/2610.24579/
 comment_id: paper-2610.24579
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-10-17
 language: en
 comments: true
@@ -101,7 +102,14 @@ At 20 Hz a control step lasts 50 ms. A measured median latency of 147 ms therefo
 
 This protocol lets a reader ask how far a target travels between observation and execution. The horizon sweep also captures the cost of an empty queue. Matching the simulator clock to measured latency is a concrete design to reuse when evaluating slower agents. [p. 7](https://arxiv.org/pdf/2610.24579v1#page=7) · [p. 18](https://arxiv.org/pdf/2610.24579v1#page=18) · [p. 21](https://arxiv.org/pdf/2610.24579v1#page=21)
 
+### Related Papers
+
+- [How RUABench weighs reasoning time against a moving target](/paper/p/2612.25287/)
+- [How StreamRUA rechecks queued grasps when objects move](/paper/p/2612.26902/)
+- [How Sys0.5 reacts when commands reach a robot hand late](/paper/p/2612.19876/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -135,3 +143,9 @@ This protocol lets a reader ask how far a target travels between observation and
 ## 추가 분석
 
 관측과 실행 사이 표적이 얼마나 이동하는지 볼 수 있는 평가다. horizon을 바꾸면 queue가 비는 비용도 드러난다. 느린 에이전트를 평가할 때도 측정한 지연에 맞춰 물리 시계를 진행시키는 설계를 가져올 수 있다. [p. 7](https://arxiv.org/pdf/2610.24579v1#page=7) · [p. 18](https://arxiv.org/pdf/2610.24579v1#page=18) · [p. 21](https://arxiv.org/pdf/2610.24579v1#page=21)
+
+### 관련 논문
+
+- [RUABench에서 추론 시간과 물체의 움직임이 성공에 미치는 영향](/paper/p/2612.25287/)
+- [StreamRUA가 물체가 움직일 때 대기 중인 파지 명령을 재검사하는 방법](/paper/p/2612.26902/)
+- [Sys0.5가 로봇 손의 명령 지연에 대응하는 방법](/paper/p/2612.19876/)

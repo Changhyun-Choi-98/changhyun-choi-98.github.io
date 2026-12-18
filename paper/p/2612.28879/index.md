@@ -246,7 +246,13 @@ A useful design choice for occluded manipulation is to store the identity of a t
 
 **Proposed check.** Repeat the [Fig. 3](https://arxiv.org/pdf/2612.28879v1#page=15) comparison on matched starts with a shared time limit, including failed runs and retries, and report how often each configuration finishes before the deadline.
 
+### Related Papers
+
+- [How DrillMem chooses between summaries, keyframes and video](/paper/p/2612.06747/)
+- [How WorldMemory reconstructs earlier observations to remember hidden objects](/paper/p/2612.18403/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -344,3 +350,8 @@ RTX 5090 한 장에서 요청을 한 번에 하나씩 처리하고 시뮬레이�
 **한계(저자).** 시뮬레이션에서는 추론 중에 물리 시간이 멈추고, 저자들은 빠르게 움직이는 대상과 모양이 변하는 물체를 다루는 일을 미해결 문제로 꼽는다. [§3.1](https://arxiv.org/pdf/2612.28879v1#page=8) · [§6](https://arxiv.org/pdf/2612.28879v1#page=20)
 
 **확인 제안.** [Fig. 3](https://arxiv.org/pdf/2612.28879v1#page=15)의 조건마다 같은 초기 상태와 제한 시간을 주고 실패와 재시도에 쓴 시간까지 포함해, 기한 안에 과제를 마친 비율을 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [DrillMem이 사건 요약과 핵심 프레임, 동영상 중에서 고르는 방식](/paper/p/2612.06747/)
+- [WorldMemory가 이전 관측을 복원해 가려진 물체의 위치를 기억하는 방식](/paper/p/2612.18403/)

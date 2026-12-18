@@ -1,10 +1,12 @@
 ---
+description: "DEHP는 현재 관측과 예측된 행동 묶음을 보고 다음 관측 전까지 몇 동작을 실행할지 결정한다. 기존 정책을 고정하고 실행 길이만 PPO로 학습하는 방법이다."
 layout: post
 title: "Dynamic Execution Horizon Prediction for Chunk-based Robot Policies"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-11
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -46,3 +48,9 @@ permalink: /paper/briefs/dehp/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [DVAC가 잡음 제거 단계의 분산으로 재계획하는 원리](/paper/briefs/dvac/)
+- [PACE가 궤적의 저속 구간을 실행 경계로 고르는 방법](/paper/briefs/pace/)
+- [Elastic Queries RL의 상태별 추론 예산 조절](/paper/briefs/eqrl/)

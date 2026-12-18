@@ -242,7 +242,13 @@ For a robot that keeps pulling at a trapped sleeve, I would keep the intended ef
 
 **Proposed check.** On matched hidden-sleeve starts, compare the two grasp prescriptions in [Appendix C.1](https://arxiv.org/pdf/2612.25417v1#page=16) and the [released skill](https://github.com/WhiteEurya/SkillGEM/blob/c9022c8f16628d500b9433f88dfc01e174f3b5bf/skills/slide_top_layer_off_fold/SKILL.md), scoring first-pull sleeve exposure separately from eventual episode success.
 
+### Related Papers
+
+- [How AgentDexSpan represents skills in object coordinates](/paper/p/2612.10606/)
+- [How OpenSauce transfers robot rules and code across platforms](/paper/p/2612.17072/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -347,3 +353,8 @@ Figure 5에서 소매를 당기다 몸판까지 펴진 효과는 전에 풀지 �
 로봇이 잘못된 곳을 계속 잡아당기는 문제를 추적할 때 필자라면 동작 전후 사진과 함께 기대한 효과를 남기겠다. 그래야 나중에 옷의 다른 곳에서 우연히 일어난 유용한 변화를 찾아낼 수 있다. [ASPIRE의 라디오 사례](/paper/p/2607.00272/)에서는 프로그램을 고쳐 실행해 본 뒤 다른 과제에도 쓸 수 있는 교훈을 얻고, SkillGEM에서는 로봇이 어떤 효과를 의도적으로 재현해 보기 전에 이미 그 효과를 후보로 포착한다. [SkillGEM, §§2–3](https://arxiv.org/pdf/2612.25417v1#page=3)
 
 **확인 제안.** 소매를 숨긴 초기 상태를 맞추고 [부록 C.1](https://arxiv.org/pdf/2612.25417v1#page=16)과 [공개 skill 문서](https://github.com/WhiteEurya/SkillGEM/blob/c9022c8f16628d500b9433f88dfc01e174f3b5bf/skills/slide_top_layer_off_fold/SKILL.md)의 두 grasp 규칙을 비교해 첫 당김에서 소매가 노출된 비율과 최종 episode 성공률을 따로 측정해 보자.
+
+### 관련 논문
+
+- [AgentDexSpan이 물체 좌표계에 기술을 저장하는 방식](/paper/p/2612.10606/)
+- [OpenSauce가 다른 로봇에 과제 규칙과 코드를 옮기는 방법](/paper/p/2612.17072/)

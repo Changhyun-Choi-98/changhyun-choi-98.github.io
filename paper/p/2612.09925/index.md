@@ -8,6 +8,7 @@ paper_id: arxiv:2612.09925
 permalink: /paper/p/2612.09925/
 comment_id: paper-2612.09925
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-06'
 language: en
 comments: true
@@ -108,7 +109,14 @@ The RB-Y1 carried two 20-DoF Wuji Hand 2 hands. The 10% condition used 20 teleop
 
 Unexpected slip can separate intended contact from measured contact. Holding the predicted action fixed while adding a sensed correction would test whether those two sources are complementary. [pp. 8–9 Tables 1–3; pp. 19–22 Tables 4–10](https://arxiv.org/pdf/2612.09925v1#page=8)
 
+### Related Papers
+
+- [How TouchWAM aligns human and robot motion with tactile signals](/paper/p/2612.09653/)
+- [What TouchScale learns from human hand pressure and video](/paper/p/2610.10288/)
+- [How DexWAM learns from first-person video and robot actions](/paper/p/2612.09718/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -138,3 +146,9 @@ RB-Y1에 20-DoF Wuji Hand 두 개를 달았다. 10%는 세 과제를 합쳐 원�
 ## 추가 분석
 
 예측 접촉과 실제로 측정한 접촉은 물체가 미끄러질 때 서로 다를 수 있다. 같은 시점에서 예측을 고정하고 감각 피드백만 추가하는 비교가 두 정보의 상보성을 시험한다. [pp. 8–9 Tables 1–3; pp. 19–22 Tables 4–10](https://arxiv.org/pdf/2612.09925v1#page=8)
+
+### 관련 논문
+
+- [TouchWAM이 사람과 로봇의 동작을 촉각 신호에 맞추는 과정](/paper/p/2612.09653/)
+- [TouchScale이 사람 손의 압력과 영상에서 학습한 정보](/paper/p/2610.10288/)
+- [DexWAM이 1인칭 영상과 로봇 행동에서 배우는 방법](/paper/p/2612.09718/)

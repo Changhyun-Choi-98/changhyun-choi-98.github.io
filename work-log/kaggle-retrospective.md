@@ -1,4 +1,5 @@
 ---
+description: "Three Kaggle competitions on an M4 Mac mini and RunPod made me ask how much my experiments added to public solutions and whether to keep chasing gold."
 layout: bilingual-post
 title: "Why I Stopped Chasing Kaggle Gold After Reaching 18th Place"
 title_ko: "Kaggle 금메달권에 들어간 뒤, 도전을 멈췄다"

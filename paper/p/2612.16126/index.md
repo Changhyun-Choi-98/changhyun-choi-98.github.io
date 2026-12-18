@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16126"
 permalink: /paper/p/2612.16126/
 comment_id: paper-2612.16126
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -149,7 +150,13 @@ The most informative comparison for a lab with one robot is the wine experiment,
 
 **Proposed check.** Repeat the wine comparison with paired initial bottle and glass positions and record hands-on guidance, reset time and wall-clock learning time separately. This would show how much operator effort each schedule takes to reach the same independently evaluated success threshold.
 
+### Related Papers
+
+- [How Dex-DAgger lets a human correct finger motions through a glove](/paper/p/2612.10550/)
+- [How SHEAR adds force feedback to assembly demonstrations](/paper/p/2612.16675/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -226,3 +233,8 @@ IDQL은 imitation 학습을 계속하면서 policy가 낸 후보 16개의 순위
 [finals]: https://arxiv.org/html/2612.16126v1#A3.T4
 [tutorial]: https://github.com/Aneeshers/live-imitation/blob/a4fb1b9462e155877c2e9bed87b61655db8b7eff/docs/TUTORIAL.md
 [tips]: https://github.com/Aneeshers/live-imitation/blob/a4fb1b9462e155877c2e9bed87b61655db8b7eff/TIPS.md
+
+### 관련 논문
+
+- [Dex-DAgger에서 사람이 장갑으로 손가락 동작을 교정하는 방법](/paper/p/2612.10550/)
+- [SHEAR가 조립 시연에 힘 피드백을 추가하는 방식](/paper/p/2612.16675/)

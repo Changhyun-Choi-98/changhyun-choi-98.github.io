@@ -8,6 +8,7 @@ paper_id: arxiv:2612.26909
 permalink: /paper/p/2612.26909/
 comment_id: paper-2612.26909
 date: 2026-12-17
+last_modified_at: 2026-12-18
 published_on: 2026-12-16
 language: en
 comments: true
@@ -240,7 +241,13 @@ To choose a checkpoint, I would report the arm and gripper probes separately and
 
 **Proposed check.** The authors suggest matching the same 4 × 4 targets with pooled image features and with training-only queries, keeping projector width, supervised positions and loss schedule fixed to isolate the effect of the separate tokens. [§X.B–C](https://arxiv.org/pdf/2612.26909v1#page=12)
 
+### Related Papers
+
+- [How DRIVE bounds the cost of choosing the wrong policy](/paper/p/2612.13815/)
+- [How PhAIL accounts for task difficulty and unequal trial counts](/paper/p/2612.16633/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -345,3 +352,8 @@ CALVIN 시뮬레이터에서는 A·B·C 환경에서 학습한 policy가 D 환�
 **한계(저자).** Query는 gradient가 전달되는 경로와 함께 감독하는 위치 수와 공간 해상도도 바꾼다.
 
 **확인 제안.** 저자들은 별도 token을 둔 효과를 분리하려고 projection head의 폭, 감독할 위치와 loss schedule을 고정하고 영역별로 묶은 영상 특징과 학습 전용 query가 똑같은 4 × 4 목표를 예측하도록 비교하자고 제안했다. [§X.B–C](https://arxiv.org/pdf/2612.26909v1#page=12)
+
+### 관련 논문
+
+- [DRIVE가 정책 선택에 따른 성능 손실의 상한을 구하는 방법](/paper/p/2612.13815/)
+- [PhAIL이 과제 난이도와 시행 횟수 차이를 반영하는 방법](/paper/p/2612.16633/)

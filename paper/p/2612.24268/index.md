@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.24268"
 permalink: /paper/p/2612.24268/
 comment_id: paper-2612.24268
 date: '2026-12-16'
+last_modified_at: 2026-12-18
 published_on: '2026-12-15'
 language: en
 comments: true
@@ -220,7 +221,12 @@ For a controller that already predicts video, WMH offers a way to schedule obser
 
 **Proposed check.** Repeat WMH and Matched Random on the same initial block layouts across several seeds, recording the first displacement, the next observation, eventual recovery and elapsed time to test whether seeing a shift sooner helps restore the stack.
 
+### Related Papers
+
+- [When Apexio uses motion forecasts to replan](/paper/p/2612.13810/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -313,3 +319,7 @@ WMH는 Fixed-16보다 14회 더 성공해 성공률이 23.3%p 높았다. 표의 
 **한계(저자).** 관측과 예측을 나타내는 visual token을 구분할 수 있어야 하며, 블록 쌓기 실패 사례처럼 일찍 다시 계획할 기회를 얻어도 복구 동작은 policy가 만들어야 한다. [한계](https://arxiv.org/pdf/2612.24268v1#page=9) · [Appendix G.1](https://arxiv.org/pdf/2612.24268v1#page=17)
 
 **확인 제안.** 같은 블록 초기 배치에서 WMH와 Matched Random을 여러 seed로 반복하고, 블록이 처음 어긋난 시각과 다음 관측 시각, 최종 복구 여부와 실제 경과 시간을 기록하면 어긋남을 일찍 보는 것이 다시 쌓는 데 도움이 되는지 확인할 수 있다.
+
+### 관련 논문
+
+- [Apexio가 로봇의 움직임을 예측해 재계획하는 시점](/paper/p/2612.13810/)

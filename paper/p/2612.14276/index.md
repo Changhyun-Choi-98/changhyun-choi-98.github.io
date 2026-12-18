@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.14276"
 permalink: /paper/p/2612.14276/
 comment_id: paper-2612.14276
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -187,7 +188,13 @@ TACT is useful when a robot has already chosen effective contact points and the 
 
 **Proposed check.** On the same physical cup and initial two-finger grasp, apply a repeatable load at matched inference delays with interpolation on and off, then record which fingers remain in contact, the cup’s rotation and the time to restore grip force.
 
+### Related Papers
+
+- [How TouchCompass adjusts current and future actions with touch](/paper/p/2612.13532/)
+- [How T-Rex uses fingertip feedback to revise a motion in progress](/paper/p/2606.17055/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -275,3 +282,8 @@ TACT가 겨냥한 상황은 이미 적절한 곳에 손가락을 댔고 쥐는 �
 [hardware]: https://arxiv.org/html/2612.14276v1#S5.F7
 [real-results]: https://arxiv.org/html/2612.14276v1#S5.SS3
 [conclusion]: https://arxiv.org/html/2612.14276v1#S6
+
+### 관련 논문
+
+- [TouchCompass가 촉각으로 현재와 다음 동작을 보정하는 방법](/paper/p/2612.13532/)
+- [T-Rex가 손끝 피드백으로 실행 중인 동작을 수정하는 방법](/paper/p/2606.17055/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16675"
 permalink: /paper/p/2612.16675/
 comment_id: paper-2612.16675
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -154,7 +155,14 @@ SHEAR makes the direction of a proposed motion available as a question the demon
 
 **Proposed check.** Keep the two-handed direction and step controls, robot observations, data budget and training objective fixed. Compare resistive torque on and off using success, peak force and SCR on the same distribution of initial poses to measure the additional contribution of the haptic return path. [§§III-A–B][coupling]
 
+### Related Papers
+
+- [How FINEST tests the value of force feedback during insertion](/paper/p/2612.04960/)
+- [How CoFD pairs wrist force with measured displacement](/paper/p/2612.21396/)
+- [When wrist force history helps in ForceLab](/paper/p/2612.28978/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -224,3 +232,9 @@ SHEAR에서 시연자는 손에 걸린 저항을 통해 지금 선택한 방향�
 [evaluation]: https://arxiv.org/pdf/2612.16675v1#page=6
 [results]: https://arxiv.org/pdf/2612.16675v1#page=7
 [limits]: https://arxiv.org/pdf/2612.16675v1#page=8
+
+### 관련 논문
+
+- [FINEST가 정밀 삽입에서 힘 피드백의 효과를 검증하는 방법](/paper/p/2612.04960/)
+- [CoFD가 손목 힘과 실제 변위를 짝짓는 방법](/paper/p/2612.21396/)
+- [ForceLab에서 손목 힘의 이력이 도움이 되는 조건](/paper/p/2612.28978/)

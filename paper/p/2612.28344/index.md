@@ -212,7 +212,13 @@ To reuse a grasp check across hands, I would keep the question about contact loc
 
 **Proposed check.** On matched puzzle layouts, keep the grasp trajectory and retry budget fixed, vary the decision rule among pad contact alone, height alone and both together, and count false acceptance of top contacts alongside completed assemblies.
 
+### Related Papers
+
+- [How AGenCode tests hand control programs on unseen objects](/paper/p/2612.20951/)
+- [How AgentDexSpan represents skills in object coordinates](/paper/p/2612.10606/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -303,3 +309,8 @@ GrimoDex의 SR은 TouchWAM-preview보다 11.0%p 높았다. 성공한 실행에 �
 **한계(필자의 판단).** 퍼즐 사례는 접촉 신호가 왜 모호한지 보여 주지만 [여섯 가지 대조](https://arxiv.org/pdf/2612.28344v1#page=8)로는 판정에 쓰는 각 신호의 기여를 분리할 수 없다. [저자들은 실물 검증을 후속 과제로 남겼다](https://arxiv.org/pdf/2612.28344v1#page=11).
 
 **확인 제안.** 같은 퍼즐 배치에서 grasp 궤적과 재시도 예산을 고정하고 패드 접촉만, 높이만, 둘을 함께 쓰는 세 판정 규칙을 비교해 윗면 접촉을 잘못 승인한 횟수와 퍼즐을 완성한 횟수를 함께 세어 보자.
+
+### 관련 논문
+
+- [AGenCode가 새로운 물체에서 손 제어 코드의 일반화를 평가하는 방식](/paper/p/2612.20951/)
+- [AgentDexSpan이 물체 좌표계에 기술을 저장하는 방식](/paper/p/2612.10606/)

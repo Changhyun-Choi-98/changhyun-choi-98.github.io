@@ -1,4 +1,5 @@
 ---
+description: "π0를 증류해 Shallow-π를 구현한 기록이다. 이후 속도와 동작을 비교할 기준 모델을 어떻게 준비했는지 설명한다."
 layout: post
 title: "1. Shallow-π implementation"
 nav_exclude: true

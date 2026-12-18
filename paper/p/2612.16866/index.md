@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16866"
 permalink: /paper/p/2612.16866/
 comment_id: paper-2612.16866
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -184,7 +185,13 @@ A transferable part of REVEAL is the decision to record what the hand actually d
 
 **Proposed check.** Repeat the current-frame and first-frame comparison on the physical hand with matched starting poses, identical call caps and the same D405-based motor feedback. Count first correct bindings separately from drops before and after the reply to distinguish a newly readable mark from a better retained grasp.
 
+### Related Papers
+
+- [How ViTacDex uses touch when the camera loses the object](/paper/p/2612.12760/)
+- [When REUSE changes a grasp to match an object’s intended use](/paper/p/2612.16579/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -272,3 +279,8 @@ Figure 1 아래에는 실물 주사위 영상과 그 위에 저자가 붙인 판
 [robot]: https://reveal-inhand.github.io/#robot
 [ball]: https://reveal-inhand.github.io/#fn2
 [limits]: https://arxiv.org/html/2612.16866v1#S5.SS0.SSS0.Px1
+
+### 관련 논문
+
+- [ViTacDex가 카메라에서 물체가 사라질 때 촉각을 활용하는 방법](/paper/p/2612.12760/)
+- [REUSE가 물체의 용도에 맞춰 다시 잡는 시점](/paper/p/2612.16579/)

@@ -1,10 +1,12 @@
 ---
+description: "물체까지 팔이 닿는지, 충돌은 없는지, 제어기가 궤적을 따라갈 수 있는지에 맞춰 DDIM 초기 잡음을 최적화한다. 고정된 확산 정책을 다른 로봇에 적용하는 방법을 설명한다."
 layout: post
 title: "Grounding Generative Policies in Physics: Optimization-Guided Diffusion for Robot Control"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-25
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -56,3 +58,8 @@ permalink: /paper/briefs/optim-guide/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Flow Reversal Steering에서 목표 동작을 초기 잡음으로 바꾸는 과정](/paper/briefs/frs/)
+- [LeaP가 관절 상태에 따라 초기 잡음을 학습하는 방법](/paper/briefs/leap/)

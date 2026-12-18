@@ -8,6 +8,7 @@ paper_id: "arxiv:2610.31334"
 permalink: /paper/p/2610.31334/
 comment_id: paper-2610.31334
 date: 2026-12-14
+last_modified_at: 2026-12-18
 published_on: 2026-10-22
 language: en
 comments: true
@@ -215,7 +216,13 @@ The rod example suggests a useful design choice for local contact estimation. Ke
 
 **Proposed check.** Move the same rod at controlled speeds, vary the delay between exposures and compare paired and tactile-only depth error over the contact region against a time-aligned membrane measurement.
 
+### Related Papers
+
+- [How AnyTouch 2 learns from four frames of tactile change](/paper/p/2602.09617/)
+- [How Explicit Contact Fields align sensors in physical coordinates](/paper/p/2612.09141/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -302,3 +309,8 @@ The rod example suggests a useful design choice for local contact estimation. Ke
 **한계(필자의 판단).** 같은 위치에서 두 영상을 찍더라도 물체가 움직이면 서로 다른 접촉 부위가 찍힐 수 있어, 접촉을 고정한 이번 실험만으로는 동작 중의 오차를 알기 어렵다. [§III](https://arxiv.org/pdf/2610.31334v2#page=3)
 
 **확인 제안.** 같은 막대를 일정한 속도로 움직이면서 두 촬영 사이의 시간을 바꾸고, 촬영 시각에 맞춰 따로 측정한 막의 변형을 기준으로 접촉 영역 안에서 촉각 단독과 두 입력의 깊이 오차를 비교해 보자.
+
+### 관련 논문
+
+- [AnyTouch 2가 촉각 영상 네 장에서 배우는 변화](/paper/p/2602.09617/)
+- [Explicit Contact Fields가 물리 좌표에서 센서 간 차이를 줄이는 방법](/paper/p/2612.09141/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2611.40769"
 permalink: /paper/p/2611.40769/
 comment_id: paper-2611.40769
 date: "2026-12-14"
+last_modified_at: 2026-12-18
 published_on: "2026-11-30"
 language: en
 comments: true
@@ -215,7 +216,13 @@ A grasp verifier can use a single record that pairs the target pad position with
 
 **Proposed check.** Replay those episodes with the same recovery budget at the annotated handover and one control step later, then report how often the object remains reachable and how often recovery succeeds in each group.
 
+### Related Papers
+
+- [When Bayesian-RUA moves a wrist camera after a failed grasp](/paper/p/2612.22791/)
+- [When a robot should repair a step, replan or stop](/paper/p/2612.06597/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -309,3 +316,8 @@ RoboCasa는 서랍 열기 같은 단일 과제 전체를 완료했는지 확인�
 **한계(필자의 판단).** 사람이 검토해 되돌리기 어려운 오류가 생기기 직전에 제어권을 넘겼으므로, 실제 감지기가 한 step 늦게 반응하면 물체가 이미 손이 닿지 않는 곳에 있을 수 있다. [§4](https://arxiv.org/pdf/2611.40769v3#page=7)
 
 **확인 제안.** 해당 episode를 지정한 개입 시점과 한 control step 뒤에서 같은 제어 횟수로 각각 재생해, 물체가 여전히 손이 닿는 곳에 있는 비율과 실제 복구율을 나란히 비교해 보자.
+
+### 관련 논문
+
+- [Bayesian-RUA가 파지에 실패한 뒤 손목 카메라를 움직이는 기준](/paper/p/2612.22791/)
+- [실패한 동작을 고칠지, 다시 계획할지, 멈출지 결정하는 기준](/paper/p/2612.06597/)

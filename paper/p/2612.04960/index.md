@@ -7,6 +7,7 @@ title: 'FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory
 description: "FINEST tests force feedback for precision insertion. With exploratory demonstrations, wrist sensing raised Type-C success from 13 to 16 of 20 real trials."
 permalink: /paper/p/2612.04960/
 date: 2026-12-06
+last_modified_at: 2026-12-18
 language: en
 comments: false
 comment_id: paper-2612.04960
@@ -185,7 +186,15 @@ FINEST studies recovery after contact by varying the corrective actions in the d
 
 **Proposed check.** Repeat the wrist-feedback comparison on a fresh set of initial poses shared by both conditions and report a confidence interval for the success-rate difference. Train a fingertip-feedback policy with the same demonstrations and architecture and test it on those poses to compare sensor placements.
 
+### Related Papers
+
+- [How SHEAR adds force feedback to assembly demonstrations](/paper/p/2612.16675/)
+- [How CoFD pairs wrist force with measured displacement](/paper/p/2612.21396/)
+- [When wrist force history helps in ForceLab](/paper/p/2612.28978/)
+- [How Sound2Place uses contact sounds to teach gentle placement](/paper/p/2612.18391/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -218,3 +227,10 @@ FINEST는 접촉 후 어긋난 부품을 다시 맞출 때 demonstration에서 r
 **한계.** 실제 Type-C insertion에서 exploratory demonstration으로 학습한 ACT에 wrist feedback을 추가하자 세 번 더 성공했지만(13/20 → 16/20), 조건당 20회로는 개선 폭을 정밀하게 추정하기 어렵다. [Table V](https://arxiv.org/html/2612.04960v1#S4.T5)
 
 **확인 제안.** 새로 정한 initial pose에서 두 조건을 각각 반복해 success rate 차이의 confidence interval을 구할 수 있다. 같은 demonstration과 architecture로 학습한 fingertip-feedback policy도 이 pose에서 평가하면 sensor 위치의 영향을 비교할 수 있다.
+
+### 관련 논문
+
+- [SHEAR가 조립 시연에 힘 피드백을 추가하는 방식](/paper/p/2612.16675/)
+- [CoFD가 손목 힘과 실제 변위를 짝짓는 방법](/paper/p/2612.21396/)
+- [ForceLab에서 손목 힘의 이력이 도움이 되는 조건](/paper/p/2612.28978/)
+- [Sound2Place가 접촉음으로 물체를 부드럽게 내려놓는 동작을 가르치는 방법](/paper/p/2612.18391/)

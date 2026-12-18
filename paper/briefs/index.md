@@ -1,4 +1,5 @@
 ---
+description: "Explore short Korean notes on robot learning papers covering vision-language-action models, world models, training data and closed-loop control."
 layout: default
 title: Briefs
 parent: Papers

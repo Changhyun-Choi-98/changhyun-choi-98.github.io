@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16041"
 permalink: /paper/p/2612.16041/
 comment_id: paper-2612.16041
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -174,7 +175,14 @@ A grasp verifier can use the correspondence between a token, its decoded action 
 
 **Proposed check.** On the physical shelf-to-table task, replay matched initial poses and target locations under direct execution, resampling and VLM-guided edits, recording planning latency, first-grasp success and retention through delivery for each trial.
 
+### Related Papers
+
+- [How ACAP coordinates agents controlling different body parts](/paper/p/2611.31205/)
+- [How MobileRUA exposes the reach of each arm to a planner](/paper/p/2612.14377/)
+- [Why cycling tests separate direct control from generated Python](/paper/p/2612.06920/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -244,3 +252,9 @@ Fig. 4(a)는 같은 비교를 다른 단위로 보여 준다. 한 번의 200 ms 
 **한계(필자의 판단).** 실물 운반과 양손 공 들기에는 접근부터 물체를 안정적으로 드는 과정까지 포함되지만 Table I은 과제 전체의 성공 횟수만 제시한다. 실물에서 token 수정이 접촉, 물체 유지, 최종 전달 중 어느 단계에 기여하는지는 추가 관측이 필요하다. [§IV-A, Table I과 Fig. 4](https://arxiv.org/pdf/2612.16041v1#page=5)
 
 **확인 제안.** 실물 선반–탁자 운반에서 시작 자세와 물체 위치를 맞춘 뒤 직접 실행, 재샘플링, VLM-guided 수정을 비교하고, 시행별 계획 시간과 첫 grasp 성공 여부, 운반 끝까지의 물체 유지 여부를 기록할 수 있다.
+
+### 관련 논문
+
+- [ACAP이 신체 부위별 에이전트의 제어를 조율하는 방법](/paper/p/2611.31205/)
+- [MobileRUA가 각 팔의 작업 범위를 계획기에 알려주는 방식](/paper/p/2612.14377/)
+- [자전거 제어에서 언어 모델의 직접 명령과 생성한 코드가 달랐던 이유](/paper/p/2612.06920/)

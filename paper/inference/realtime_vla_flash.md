@@ -1,10 +1,12 @@
 ---
+description: "Realtime-VLA FLASH는 경량 모델이 제안한 동작을 flow 일관성으로 검증한다. π0 계열 정책의 재계획 시간을 줄이는 추측 실행 과정을 살펴본다."
 layout: post
 title: "Realtime-VLA FLASH: Speculative Inference Framework for Diffusion-based VLAs"
 nav_exclude: true
 section: paper
 subcategory: inference
 date: 2026-05-21
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -122,3 +124,7 @@ FLASH의 verification은 accepted draft가 full-path rollout과 동일한 trajec
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [ReactVLA가 적은 추론 단계에서 동작을 만드는 방법](/paper/briefs/react-vla/)

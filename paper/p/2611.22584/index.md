@@ -8,6 +8,7 @@ paper_id: arxiv:2611.22584
 permalink: /paper/p/2611.22584/
 comment_id: paper-2611.22584
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-17
 language: en
 comments: true
@@ -97,7 +98,14 @@ The VLA also provides the generated chunk, its executed prefix and the remainder
 
 The forward path answers where a grasp should end. The return path shows what the motor policy proposes to do on its way there. The fixed-budget ablation makes the value of that second path measurable. An incorrect camera calibration would affect both the displayed error and the next correction. [p. 4](https://arxiv.org/pdf/2611.22584v1#page=4) · [p. 6](https://arxiv.org/pdf/2611.22584v1#page=6) · [p. 7](https://arxiv.org/pdf/2611.22584v1#page=7)
 
+### Related Papers
+
+- [Where Astra’s gripper targets meet geometric motion planning](/paper/p/2609.24170/)
+- [How ManipISA exposes the gap between planned and actual poses](/paper/p/2612.05002/)
+- [How WorldRUA checks the path of a grasped object](/paper/p/2612.29099/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -131,3 +139,9 @@ VLA는 생성한 chunk와 이미 실행한 앞부분, 남은 동작을 되돌려
 ## 추가 분석
 
 순방향은 파지를 끝낼 위치를 정하고, 역방향은 거기까지 하위 policy가 제안한 경로를 보여준다. 동일 예산 ablation에서 두 번째 경로의 가치를 볼 수 있다. 카메라 보정이 어긋나면 표시한 오차와 다음 보정이 함께 어긋날 수 있다. [p. 4](https://arxiv.org/pdf/2611.22584v1#page=4) · [p. 6](https://arxiv.org/pdf/2611.22584v1#page=6) · [p. 7](https://arxiv.org/pdf/2611.22584v1#page=7)
+
+### 관련 논문
+
+- [Astra가 고른 그리퍼 자세와 기하 경로 계획의 역할 분담](/paper/p/2609.24170/)
+- [ManipISA가 계획한 자세와 실제 자세의 오차를 보여주는 방식](/paper/p/2612.05002/)
+- [WorldRUA가 손에 쥔 물체의 이동 경로를 확인하는 방법](/paper/p/2612.29099/)

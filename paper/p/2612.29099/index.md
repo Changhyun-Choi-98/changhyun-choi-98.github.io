@@ -204,7 +204,12 @@ The design I would reuse is the ability to give an object two roles in the check
 
 **Proposed check.** With the same initial grasps and wrist measurements, compare immediate stopping against reporting the same slip at the next model turn. The distance the hand travels after losing the pen and the fraction of successful pickups after a drop would show what earlier intervention adds.
 
+### Related Papers
+
+- [How InteractVLA previews a target pose before execution](/paper/p/2611.22584/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -309,3 +314,7 @@ RoboVoLo에서는 B를 교체하고 성공 조건 설명과 힌트를 모두 껐
 **한계(저자).** RGB로 추정한 상자만으로는 구멍 안쪽을 비스듬히 깎아 낸 형상을 놓칠 수 있고, 틈이 1 mm보다 좁고 안이 보이지 않는 삽입 작업에서는 관절 추종 오차로 저항을 세밀하게 읽기 어렵다. [§5.3](https://arxiv.org/pdf/2612.29099v1#page=8)
 
 **확인 제안.** 초기 grasp와 손목 영상 판정 방식은 같게 두고, 펜을 놓치자마자 멈추는 조건과 다음 모델 호출 때 같은 감지 결과를 알리는 조건을 비교해 볼 수 있다. 펜을 놓친 뒤 손이 더 이동한 거리와 다시 집는 데 성공한 비율을 함께 재면 일찍 개입한 효과를 알 수 있다.
+
+### 관련 논문
+
+- [InteractVLA가 실행 전 목표 자세를 영상에 투영하는 방법](/paper/p/2611.22584/)

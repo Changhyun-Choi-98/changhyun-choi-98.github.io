@@ -8,6 +8,7 @@ paper_id: arxiv:2612.22083
 permalink: /paper/p/2612.22083/
 comment_id: paper-2612.22083
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-14
 language: en
 comments: true
@@ -218,7 +219,13 @@ The replay is worth borrowing whenever an agent tunes training. Rescaling its fi
 
 **Proposed check.** Replay the three OPAL+Info programs from outside development (Spatial seeds 1 and 2, Object seed 0) with a multiplier of 1 and score them on the same 500 states as the scaled versions. The difference between the two replays would isolate the size of the learning rate. Training would take about 11 GPU-hours at the paper's 3.7 hours per run (my estimate).
 
+### Related Papers
+
+- [How a language model edits locomotion weights without gradients](/paper/p/2612.14417/)
+- [How WorldEdit tests which policy weights to change](/paper/p/2612.21440/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -336,3 +343,8 @@ Agent가 학습 설정을 조정하는 연구라면 이 재실행 방법을 가�
 **한계(저자).** Full fine-tuning, 실물 로봇 데이터, 다른 policy, 더 긴 학습에서는 결과가 다를 수 있다. 저자들은 학습이 길수록 agent에게 유리할 것으로 본다. Agent의 무작위성은 training seed와 분리하지 않았고, peak를 고를 때 success rate를 전혀 보지 않은 것도 아니다. [§9](https://arxiv.org/pdf/2612.22083v1#page=20)
 
 **확인 제안.** 개발에 쓰지 않은 OPAL+Info 프로그램 세 개(Spatial seed 1과 2, Object seed 0)를 상수 1로 재실행하고, 상수를 곱한 버전과 같은 초기 상태 500개에서 평가한다. 두 재실행의 차이를 보면 learning rate 크기의 효과만 떼어 낼 수 있다. 논문에 나온 한 번당 3.7시간으로 치면 학습에는 약 11 GPU-hour가 든다(필자의 추정).
+
+### 관련 논문
+
+- [언어 모델이 기울기 계산 없이 보행 정책의 가중치를 고치는 과정](/paper/p/2612.14417/)
+- [WorldEdit이 수정할 정책 가중치를 검증하는 방법](/paper/p/2612.21440/)

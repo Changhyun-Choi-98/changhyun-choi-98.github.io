@@ -1,10 +1,12 @@
 ---
+description: "UniFS는 VLM과 행동 생성기 내부의 층을 서로 다른 주기로 실행한다. 특징을 재사용하는 시점과 연결 순서를 바꿨을 때 추론 지연과 과제 성공률을 비교한다."
 layout: post
 title: "UniFS: Unified Fast-to-Slow Hierarchical Architecture for Vision-Language-Action Models"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-24
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -69,3 +71,8 @@ permalink: /paper/briefs/unifs/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [오래된 시각 정보를 행동 이력으로 보완하는 비동기 제어](/paper/briefs/acting-understanding/)
+- [ElegantVLA가 계산 재사용 시점을 고르는 기준](/paper/inference/elegant-vla/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.10615
 permalink: /paper/p/2612.10615/
 comment_id: paper-2612.10615
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -95,7 +96,14 @@ With nine seeds and 16 environments per seed, 144 paired trials used the same 7.
 
 A matched 2×2 test of geometric observations and reward shaping would identify which component drives the gain. A measured net wrench alone does not locate all active contacts. [pp. 4–5 Fig. 2, Table I](https://arxiv.org/pdf/2612.10615v1#page=5)
 
+### Related Papers
+
+- [How FIRMGrasp checks force closure under uncertain friction](/paper/p/2607.25049/)
+- [How DexGS evaluates grasp stability and geometry together](/paper/p/2612.18062/)
+- [How FiLM separates harmless slip from an impending grasp failure](/paper/p/2612.25707/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -125,3 +133,9 @@ A matched 2×2 test of geometric observations and reward shaping would identify 
 ## 추가 분석
 
 접촉 정보를 정책에 추가한 효과와 그 정보로 보상을 준 효과가 섞여 있다. 같은 예산의 2×2 비교가 구조의 기여를 판별한다. 실측 net wrench만 있는 손에서는 접촉점을 별도로 추정해야 한다. [pp. 4–5 Fig. 2, Table I](https://arxiv.org/pdf/2612.10615v1#page=5)
+
+### 관련 논문
+
+- [FIRMGrasp가 마찰이 불확실할 때 파지 안정성을 확인하는 법](/paper/p/2607.25049/)
+- [DexGS가 파지 유지와 기하 조건을 함께 평가하는 방식](/paper/p/2612.18062/)
+- [FiLM이 안전한 미끄러짐과 파지 실패의 징후를 구분하는 방법](/paper/p/2612.25707/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07406
 permalink: /paper/p/2612.07406/
 comment_id: paper-2612.07406
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -153,7 +154,14 @@ The paper targets fine fabric relief that a flat pad would bridge, and two of it
 
 **Proposed check.** Scan a second specimen of each of the 25 fabrics with the trained model and thresholds fixed, and compare its accuracy and mean observation time with the current held-out set. Because standardization is global and the height is fixed, a variant that removes each scan's mean would also show how much of the result rests on the static signal level, which differed across the Fig. 5(d) examples. [Fig. 5](https://arxiv.org/pdf/2612.07406v1#page=4)
 
+### Related Papers
+
+- [How AnyTouch 2 learns from four frames of tactile change](/paper/p/2602.09617/)
+- [How Explicit Contact Fields align sensors in physical coordinates](/paper/p/2612.09141/)
+- [Why GelSlim uses two exposures to estimate depth](/paper/p/2610.31334/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -222,3 +230,9 @@ Full scan에서 25개 class 중 16개는 오류가 없었고, 가장 많은 오�
 **한계(필자의 판단).** Class당 specimen이 1장이므로 96.82%는 이 25장의 반복 scan을 구분할 수 있다는 뜻이지, 같은 직물의 새 조각을 알아본다는 뜻은 아니다. GRU-only 대비 1.59%p 차이는 training run 한 번의 결과이고 필자가 계산한 Wilson 95% interval도 겹치며(94.7–98.1%와 92.8–96.9%), replay로 얻은 시간 절감에는 model inference time과 실제 로봇이 멈추는 데 걸리는 시간이 빠져 있다. [Table I](https://arxiv.org/pdf/2612.07406v1#page=5) · [Section V](https://arxiv.org/pdf/2612.07406v1#page=5)
 
 **확인 제안.** 학습한 모델과 threshold를 고정한 채 25종 직물마다 두 번째 specimen을 scan해, accuracy와 평균 observation time을 현재 held-out set과 비교한다. 표준화가 전체 기준이고 높이가 고정되어 있으므로, scan마다 평균을 뺀 변형도 함께 평가하면 결과가 Fig. 5(d) 예시에서 서로 달랐던 신호의 static level에 얼마나 기대는지 알 수 있다. [Fig. 5](https://arxiv.org/pdf/2612.07406v1#page=4)
+
+### 관련 논문
+
+- [AnyTouch 2가 촉각 영상 네 장에서 배우는 변화](/paper/p/2602.09617/)
+- [Explicit Contact Fields가 물리 좌표에서 센서 간 차이를 줄이는 방법](/paper/p/2612.09141/)
+- [GelSlim이 깊이를 추정할 때 노출이 다른 사진 두 장을 쓰는 이유](/paper/p/2610.31334/)

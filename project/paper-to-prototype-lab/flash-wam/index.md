@@ -1,4 +1,6 @@
 ---
+description: "Reproduce parts of Realtime-VLA FLASH using public checkpoints. Find the RunPod setup, LIBERO Goal tests and a breakdown of inference time."
+redirect_from: /project/paper-to-prototype-lab/flash-wam/
 layout: default
 title: Realtime-VLA FLASH
 parent: Paper-to-Prototype Lab

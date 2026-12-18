@@ -1,10 +1,12 @@
 ---
+description: "Acting While Understanding은 느린 의미 해석과 빠른 행동 생성을 비동기로 실행한다. 이전 행동 이력과 지연을 반영한 학습으로 오래된 시각 정보를 보완하는 원리를 살펴본다."
 layout: post
 title: "Acting While Understanding: Asynchronous Semantic-Action Decoupling for Real-Time Vision-Language-Action Models"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-16
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -47,3 +49,9 @@ permalink: /paper/briefs/acting-understanding/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [UniFS가 모델 층별로 실행 주기를 학습하는 방법](/paper/briefs/unifs/)
+- [ElegantVLA가 계산 재사용 시점을 고르는 기준](/paper/inference/elegant-vla/)
+- [DAM-VLA가 서로 다른 주기의 센서 신호를 처리하는 방법](/paper/success-rate/dam-vla/)

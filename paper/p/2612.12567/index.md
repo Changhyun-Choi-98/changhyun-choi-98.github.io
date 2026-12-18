@@ -8,6 +8,7 @@ paper_id: arxiv:2612.12567
 permalink: /paper/p/2612.12567/
 comment_id: paper-2612.12567
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -167,7 +168,13 @@ For a deployment with repeated jobs, the accounting clock changes the question. 
 
 **Proposed check.** Repeat matched cube placements at fixed arrival times, meter the compute and servo supplies separately through the next job, and divide the combined energy of all attempts by the number of autonomous deposits. That would test whether the saving visible during active first-pass attempts survives in a continuously powered workcell. [Energy boundary and scope](https://arxiv.org/pdf/2612.12567v1#page=8)
 
+### Related Papers
+
+- [How Sys0.5 reacts when commands reach a robot hand late](/paper/p/2612.19876/)
+- [How FlashRUA queues motions and monitors them locally](/paper/p/2612.13580/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -238,3 +245,8 @@ Study 4는 한 번의 inference 비용을 바꾸기 위해 flow model의 적분 
 작업이 계속 들어오는 현장에서는 언제까지 전력을 적분할지에 따라 질문이 달라진다. 저자들의 계산에 따르면 다음 작업이 정해진 시각에 도착하고 보드를 계속 켜 두는 조건에서는 일찍 끝낸 시간이 대부분 대기 시간으로 바뀌고, 추가 요청 비용만 남아 비동기 실행이 시도당 약 33 J를 더 쓸 수 있다. [§VII](https://arxiv.org/pdf/2612.12567v1#page=7)
 
 **확인 제안.** 작업 도착 시각을 고정하고 같은 큐브 위치에서 두 방식을 반복해, 컴퓨팅 보드와 서보의 소비 에너지를 다음 작업이 시작될 때까지 각각 계측한 뒤 합산해 자율 완료 건수로 나눌 수 있다. 이 비교로 첫 파지에 성공한 시도에서 확인한 절감이 상시 전원을 쓰는 작업대에서도 유지되는지 검증할 수 있다. [측정 범위와 적용 한계](https://arxiv.org/pdf/2612.12567v1#page=8)
+
+### 관련 논문
+
+- [Sys0.5가 로봇 손의 명령 지연에 대응하는 방법](/paper/p/2612.19876/)
+- [FlashRUA가 동작을 미리 쌓고 로봇에서 실행을 감시하는 방식](/paper/p/2612.13580/)

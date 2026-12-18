@@ -8,6 +8,7 @@ paper_id: arxiv:2612.12116
 permalink: /paper/p/2612.12116/
 comment_id: paper-2612.12116
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -167,7 +168,14 @@ The useful design choice is to score what an early command does to later motion.
 
 **Proposed check.** Vary the plate height after training, keep the requested loads and approach distribution matched across policies, and measure the first-contact peak as well as settled-force success to test the consequence of that timing mismatch.
 
+### Related Papers
+
+- [How ForceVLA routes wrist force and torque to experts](/paper/p/2505.22159/)
+- [When wrist force history helps in ForceLab](/paper/p/2612.28978/)
+- [How CoFD pairs wrist force with measured displacement](/paper/p/2612.21396/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -234,3 +242,9 @@ Dynamics loss를 추가하면 회귀의 성공률은 7.3%p, flow matching의 성
 **한계(저자).** 학습용 rollout은 시연에서 기록한 외력과 로봇 모델 항을 그대로 사용한다. 도구가 시연보다 일찍 판에 닿더라도 학습 계산에는 여전히 원래 시연의 같은 시점에 기록된 반력이 들어간다. [§III, Scope](https://arxiv.org/pdf/2612.12116v1#page=3)
 
 **확인 제안.** 학습 후 판 높이를 바꾸고 policy 사이의 지시 하중과 접근 경로 분포를 맞춘 뒤, 첫 접촉의 최대 힘과 안정된 힘 기준의 성공률을 함께 재면 접촉 시점 차이가 미친 영향을 확인할 수 있다.
+
+### 관련 논문
+
+- [ForceVLA가 손목 힘과 토크를 전문가 모듈에 전달하는 방식](/paper/p/2505.22159/)
+- [ForceLab에서 손목 힘의 이력이 도움이 되는 조건](/paper/p/2612.28978/)
+- [CoFD가 손목 힘과 실제 변위를 짝짓는 방법](/paper/p/2612.21396/)

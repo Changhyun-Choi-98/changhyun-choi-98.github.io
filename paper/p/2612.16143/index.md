@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16143"
 permalink: /paper/p/2612.16143/
 comment_id: paper-2612.16143
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -164,7 +165,14 @@ The most transferable part of AVS is how it uses the policy’s response to set 
 
 **Proposed check.** Under each blur level, measure how many successful runs raise an alarm and how much time remains to intervene at the first crossing in failed runs.
 
+### Related Papers
+
+- [How TRACE reads action attention to detect robot failure](/paper/p/2612.06941/)
+- [What Glancer counts as a missed failure or a false alarm](/paper/p/2612.24607/)
+- [How APE tracks objects and fingers to catch failed actions](/paper/p/2612.13848/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -220,3 +228,9 @@ Steering 실험에서는 policy를 다시 실행해 지시를 끝까지 완수�
 **한계(저자).** 외부 카메라를 강하게 흐리면 π0.5의 성공 episode에서도 연구가 정한 정체 점수 기준을 넘는 decision 비율이 75.9%에 이르며, 실패 episode의 값은 91.3%다. [Table 5](https://arxiv.org/pdf/2612.16143v1#page=7) · [§15](https://arxiv.org/pdf/2612.16143v1#page=21)
 
 **확인 제안.** 영상을 흐리게 한 정도별로 성공 시행 중 실제 경보가 울린 비율과, 실패 시행에서 첫 경보 뒤 개입할 수 있었던 시간을 측정하면 위 차이의 운영상 의미를 확인할 수 있다.
+
+### 관련 논문
+
+- [TRACE가 행동 생성 중의 주의 패턴으로 실패를 감지하는 원리](/paper/p/2612.06941/)
+- [Glancer의 실패 감지에서 누락과 오경보가 발생한 조건](/paper/p/2612.24607/)
+- [APE가 물체와 손가락 움직임을 추적해 실패를 감지하는 방법](/paper/p/2612.13848/)

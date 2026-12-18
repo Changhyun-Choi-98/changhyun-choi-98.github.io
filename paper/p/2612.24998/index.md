@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.24998"
 permalink: /paper/p/2612.24998/
 comment_id: "paper-2612.24998"
 date: '2026-12-16'
+last_modified_at: 2026-12-18
 published_on: '2026-12-15'
 language: en
 comments: true
@@ -233,7 +234,13 @@ For a handover, the most reusable design is a second prediction of finger positi
 
 **Proposed check.** Following the [live and masked touch comparison in TouchWAM](/paper/p/2612.09653/), test a touch-trained variant with fingertip input enabled or masked on the same pipette setups, recording successful handovers, successful aspirations and full completions separately.
 
+### Related Papers
+
+- [How MorphMPC transfers contacts to hands with fewer fingers](/paper/p/2612.07741/)
+- [How HanToken compresses finger trajectories for two hands](/paper/p/2612.12561/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -329,3 +336,8 @@ Fig. 7d에서는 두 종류의 기하 예측, 모든 modality가 서로 정보�
 **한계(저자).** 현재 policy는 촉각 입력과 명시적인 관측 이력을 쓰지 않으며, 깊이 오차와 segmentation 지연은 실행 시점의 기하 정보에 영향을 줄 수 있다. [§5](https://arxiv.org/pdf/2612.24998v1#page=13)
 
 **확인 제안.** [TouchWAM의 촉각 입력 비교 실험](/paper/p/2612.09653/)처럼 촉각을 포함해 학습한 모델에서 같은 피펫 배치를 두고 손끝 입력을 제공하거나 가려 보면서, 피펫을 넘겨받은 횟수와 물 흡입에 성공한 횟수, 전체 성공 횟수를 따로 기록해 볼 수 있다.
+
+### 관련 논문
+
+- [MorphMPC가 손가락 수가 다른 손에 접촉 동작을 옮기는 방식](/paper/p/2612.07741/)
+- [HanToken이 양손의 손가락 궤적을 압축하는 방법](/paper/p/2612.12561/)

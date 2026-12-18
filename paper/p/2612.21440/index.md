@@ -8,6 +8,7 @@ paper_id: arxiv:2612.21440
 permalink: /paper/p/2612.21440/
 comment_id: paper-2612.21440
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-14
 language: en
 comments: true
@@ -224,7 +225,13 @@ The idea to take away is to give each claim its own test. When moving a policy t
 
 **Proposed check.** In the mixed cases the first world model learns from a policy connected to the wrong joints, which the authors mention as an untested and at most partial explanation. On the miswired Go2 with half gains, record a second 20-second probe right after the mapping is corrected, charge it to the same 30,000 steps, and count how many of at least ten new seeds walk with and without it. [Possible cause, p. 18][p18]
 
+### Related Papers
+
+- [How WISP writes neural policies from robot trials](/paper/p/2612.29333/)
+- [How OPAL compares a coding agent with a learning-rate sweep](/paper/p/2612.22083/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -374,3 +381,8 @@ Sharpa Wave 손은 손바닥을 아래로 향한 채 받침대 위의 0.1 kg 원
 [judge]: https://arxiv.org/pdf/2612.21440v1#page=26
 [lim]: https://arxiv.org/pdf/2612.21440v1#page=29
 [code]: https://arxiv.org/pdf/2612.21440v1#page=3
+
+### 관련 논문
+
+- [WISP가 로봇 시행 결과를 바탕으로 신경망 정책을 작성하는 과정](/paper/p/2612.29333/)
+- [OPAL이 코딩 에이전트와 학습률 탐색을 비교한 조건](/paper/p/2612.22083/)

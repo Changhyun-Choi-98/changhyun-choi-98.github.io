@@ -1,10 +1,12 @@
 ---
+description: "World Value Models는 영상과 지시에서 네 프레임 단위의 과제 진행도를 예측한다. 진행도 변화로 시연을 선별하고 학습 가중치를 조절하는 원리를 설명한다."
 layout: post
 title: "World Value Models for Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-25
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -60,3 +62,8 @@ permalink: /paper/briefs/wvm/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Ambient Diffusion Policy가 낮은 품질의 시연에서 얻는 정보](/paper/briefs/ambient-diffusion-policy/)
+- [VLAMotor가 실패 궤적을 학습 데이터로 바꾸는 과정](/paper/briefs/vla-motor/)

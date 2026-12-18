@@ -8,6 +8,7 @@ paper_id: arxiv:2612.09718
 permalink: /paper/p/2612.09718/
 comment_id: paper-2612.09718
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-06'
 language: en
 comments: true
@@ -123,7 +124,14 @@ The Tianji Gento Luna carried two 20-DoF Wuji2 hands. Five tasks had 150 demonst
 
 Time per chunk and one forward-pass latency have different denominators. The paper's useful comparison is the three-way execution study on the same task and device. [pp. 7–9 Tables 1–4; p. 13 Table 5; p. 14 Table 6](https://arxiv.org/pdf/2612.09718v1#page=13)
 
+### Related Papers
+
+- [What scaling human video changes for Isaac 0.5](/paper/p/2612.07098/)
+- [How Atom-0.5 separates human video from robot control data](/paper/p/2612.15177/)
+- [How HWM-0 learns robot actions from human video](/paper/p/2612.24933/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -153,3 +161,9 @@ Tianji Gento Luna 양팔에 20-DoF Wuji2 두 개를 달고 5개 과제에 각각
 ## 추가 분석
 
 chunk당 실행 시간과 단일 정책 순전파 지연을 구분해야 한다. 사용 가능한 비교는 같은 장비·과제에서 동기, 추론 겹치기, 학습 때부터 겹치기를 적용한 세 조건이다. [pp. 7–9 Tables 1–4; p. 13 Table 5; p. 14 Table 6](https://arxiv.org/pdf/2612.09718v1#page=13)
+
+### 관련 논문
+
+- [Isaac 0.5에서 사람 영상의 규모를 늘렸을 때의 변화](/paper/p/2612.07098/)
+- [Atom-0.5가 사람 영상과 로봇 시연에서 각각 배우는 정보](/paper/p/2612.15177/)
+- [HWM-0가 사람 영상에서 로봇 동작을 학습하는 과정](/paper/p/2612.24933/)

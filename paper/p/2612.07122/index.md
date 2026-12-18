@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07122
 permalink: /paper/p/2612.07122/
 comment_id: paper-2612.07122
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -233,7 +234,14 @@ AP-SysID targets the case where appearance fixes the plan but a hidden mass dist
 
 **Proposed check.** Run the VIP-Bench MPC comparison with the probing push on and off over the same paired scenes, and report per-episode differences in IoU and strict success. The paper does not say whether the main simulation tables used probing, and the run with probing disabled (47.07%, 44.42% in Table S11) is close to Table 1 (47.03%, 44.74%), so this would show how much the dedicated probe adds beyond the events that task pushes already produce. [Table S11](https://arxiv.org/pdf/2612.07122v1#page=15)
 
+### Related Papers
+
+- [How a 6D wrench couples a humanoid model to its payload](/paper/p/2612.07233/)
+- [How SWAP changes friction to test what one push reveals](/paper/p/2612.11970/)
+- [How Metamorphysics checks simulated grasps on real hardware](/paper/p/2612.29337/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -318,3 +326,9 @@ AP-SysID가 겨냥한 문제는 appearance가 plan을 정하지만 숨은 mass �
 **한계(필자의 판단).** 근거가 뒷받침하는 것은 CoM identification이지 friction identification이 아니다. Friction error는 fixed prior보다 크고, friction만 update하면 IoU가 −0.22, +2.44 point 변한다. Probing push만의 효과는 real robot에서만, counterweight 위치 하나의 3 trial로 분리됐다. 같은 조건으로 보이는 real-robot baseline(MPC, FixedPrior, counterweight 오른쪽)의 IoU는 Table 3에서 5 trial로 58.8%, Table 4에서 3 trial로 38.3%였다. [Table S6](https://arxiv.org/pdf/2612.07122v1#page=13) · [Table S8](https://arxiv.org/pdf/2612.07122v1#page=14) · [Table 3·4](https://arxiv.org/pdf/2612.07122v1#page=7)
 
 **확인 제안.** VIP-Bench의 MPC 비교를 같은 paired scene에서 probing push를 켠 경우와 끈 경우로 돌리고, episode별 IoU와 strict success 차이를 보고하면 된다. 논문은 main simulation table에서 probing을 썼는지 밝히지 않았고, probing을 끈 run(Table S11의 47.07%, 44.42%)이 Table 1(47.03%, 44.74%)과 거의 같다. 이 비교를 하면 task push가 이미 만들어 내는 event에 더해 probing push가 얼마나 기여하는지 알 수 있다. [Table S11](https://arxiv.org/pdf/2612.07122v1#page=15)
+
+### 관련 논문
+
+- [6D 힘과 토크로 휴머노이드와 운반 물체의 운동을 연결하는 방법](/paper/p/2612.07233/)
+- [SWAP이 마찰을 바꿔 한 번의 밀기에서 얻는 정보를 검증하는 법](/paper/p/2612.11970/)
+- [Metamorphysics에서 예측한 파지를 실물로 검증한 결과](/paper/p/2612.29337/)

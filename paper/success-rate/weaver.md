@@ -1,10 +1,12 @@
 ---
+description: "WEAVER는 여러 시점의 영상과 로봇 상태로 행동 후보의 미래와 가치를 예측한다. 오프라인 평가부터 합성 데이터 학습, 실행 중 후보 선택까지 살펴본다."
 layout: post
 title: "WEAVER, Better, Faster, Longer: An Effective World Model for Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: success-rate
 date: 2026-06-12
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -253,3 +255,8 @@ Tasks는 Stack Bowls, PnP Bag, PnP Marker, PnP Towel, Pour Beans이다. 이들�
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [OSCAR가 관절 구조를 영상 생성 조건으로 쓰는 이유](/paper/briefs/oscar/)
+- [SC3-Eval이 영상에서 행동을 복원해 평가의 신뢰도를 확인하는 방식](/paper/briefs/sc3-eval/)

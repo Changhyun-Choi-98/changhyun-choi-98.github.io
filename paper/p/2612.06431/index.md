@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06431
 permalink: /paper/p/2612.06431/
 comment_id: paper-2612.06431
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -234,7 +235,14 @@ In the switching test the video does not react to the answers and the replay wai
 
 **Proposed check.** Logging the age of the future image behind each executed chunk and the planner's per-chunk latency, then repeating the novel PnP settings with a slower world-model refresh, would separate how much success depends on what the image shows from how recent it is. [Fig. 10](https://arxiv.org/pdf/2612.06431v1#page=20)
 
+### Related Papers
+
+- [How Cardea adjusts access to predicted video for each action chunk](/paper/p/2612.27229/)
+- [How WAMology isolates the effect of video prediction on action](/paper/p/2612.29375/)
+- [What changing video noise does to a few-step LingBot-VA policy](/paper/p/2612.17052/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -333,3 +341,9 @@ Subtask 전환 실험에서 video는 모델의 답에 반응하지 않고, 재�
 **한계(필자의 판단).** Novel 설정의 차이는 설정당 6회와 그림으로만 제시된 baseline에 기대고 있고, planner의 호출 주기와 latency가 없어 0.8 s 갱신 주기를 둘러싼 timing을 확인할 수 없다. [Table 1](https://arxiv.org/pdf/2612.06431v1#page=10) · [Section 5](https://arxiv.org/pdf/2612.06431v1#page=11) · [Appendix I](https://arxiv.org/pdf/2612.06431v1#page=22)
 
 **확인 제안.** 실행한 chunk마다 조건으로 쓴 future image가 생성된 지 얼마나 지났는지와 planner의 chunk당 latency를 기록하고, world model 갱신 주기를 늘려 novel PnP 설정을 다시 평가하면, 성능이 이미지가 보여 주는 내용에 얼마나 의존하고 이미지가 얼마나 최근 것인지에 얼마나 의존하는지 구분할 수 있다. [Fig. 10](https://arxiv.org/pdf/2612.06431v1#page=20)
+
+### 관련 논문
+
+- [Cardea가 동작 묶음마다 미래 영상의 활용량을 조절하는 방식](/paper/p/2612.27229/)
+- [WAMology가 영상 예측이 행동에 주는 효과를 분리한 실험](/paper/p/2612.29375/)
+- [LingBot-VA의 추론 단계를 줄일 때 영상 잡음이 미치는 영향](/paper/p/2612.17052/)

@@ -272,7 +272,13 @@ A practical idea from Narcissus is to keep the original motor commands alongside
 
 **Proposed check.** Give the original and refitted twins the same two programs, guards and recovery budget, then count how often each predicts the better physical program on matched new boards, recording ties and safety stops separately.
 
+### Related Papers
+
+- [How Kinex refines a robot program before running it on hardware](/paper/p/2612.12448/)
+- [How Metamorphysics checks simulated grasps on real hardware](/paper/p/2612.29337/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -372,3 +378,8 @@ Narcissus에서 가져갈 만한 설계는 원래 모터 명령과 측정 결과
 **한계(필자의 판단).** 기록한 동작 하나를 더 정확히 재생하게 돼도, 새 제어 프로그램 두 개 중 어느 쪽이 실물에서 더 잘 작동할지 트윈이 예측할 수 있는지는 알 수 없다. [표 3–4](https://arxiv.org/pdf/2612.26114v1#page=9)
 
 **확인 제안.** 보정 전후의 트윈에 같은 두 프로그램과 같은 실행 규칙, 같은 복구 기회를 주고, 새 보드의 초기 조건을 맞춰 실물에서 더 나은 프로그램을 얼마나 자주 맞히는지 동률과 안전 정지를 구분해 집계해 보자.
+
+### 관련 논문
+
+- [Kinex가 실물 실행에 앞서 시뮬레이션에서 코드를 다듬는 과정](/paper/p/2612.12448/)
+- [Metamorphysics에서 예측한 파지를 실물로 검증한 결과](/paper/p/2612.29337/)

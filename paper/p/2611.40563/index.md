@@ -8,6 +8,7 @@ paper_id: arxiv:2611.40563
 permalink: /paper/p/2611.40563/
 comment_id: paper-2611.40563
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-30
 language: en
 comments: true
@@ -109,7 +110,14 @@ After a trial, LoreCraft aligns executed API calls with visual changes and recei
 
 “Reached the goal once” and “left the scene solved” answer different questions. Retaining the current scene makes an object that has tipped a recoverable event only when the agent can see it and has an appropriate recovery primitive. The two success definitions help reveal that gap. [p. 5](https://arxiv.org/pdf/2611.40563v1#page=5) · [p. 7](https://arxiv.org/pdf/2611.40563v1#page=7) · [p. 9](https://arxiv.org/pdf/2611.40563v1#page=9)
 
+### Related Papers
+
+- [Where ReCaP resumes execution after a code repair](/paper/p/2612.17848/)
+- [How SCALPEL checks the physical handoff after a code edit](/paper/p/2612.23648/)
+- [When a robot should repair a step, replan or stop](/paper/p/2612.06597/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -147,3 +155,9 @@ After a trial, LoreCraft aligns executed API calls with visual changes and recei
 ## 추가 분석
 
 도중에 한 번 목표에 도달한 것과 장면을 성공 상태로 남겨 둔 것은 서로 다른 결과다. 물체가 넘어져도 현재 장면에서 이어갈 수 있지만 agent가 변화를 보고 복구 동작을 수행할 수 있어야 한다. 두 성공 기준을 함께 쓰면 이 차이를 볼 수 있다. [p. 5](https://arxiv.org/pdf/2611.40563v1#page=5) · [p. 7](https://arxiv.org/pdf/2611.40563v1#page=7) · [p. 9](https://arxiv.org/pdf/2611.40563v1#page=9)
+
+### 관련 논문
+
+- [ReCaP가 코드 수정 후 실행을 재개하는 위치](/paper/p/2612.17848/)
+- [SCALPEL이 코드 수정 전후의 물리 상태를 점검하는 방법](/paper/p/2612.23648/)
+- [실패한 동작을 고칠지, 다시 계획할지, 멈출지 결정하는 기준](/paper/p/2612.06597/)

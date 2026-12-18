@@ -1,10 +1,12 @@
 ---
+description: "DAM-VLA는 서로 다른 주기로 들어오는 카메라와 센서 정보를 각자 저장한다. 관측 시점이 어긋나는 접촉 작업에서 X-VLA와 100Hz 제어기를 연결하는 방법이다."
 layout: post
 title: "DAM-VLA: Decoupled Asynchronous Multimodal Vision Language Action model"
 nav_exclude: true
 section: paper
 subcategory: success-rate
 date: 2026-06-11
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -439,3 +441,8 @@ force signal은 external F/T sensor가 아니라 Franka built-in joint-torque es
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [오래된 시각 정보를 행동 이력으로 보완하는 비동기 제어](/paper/briefs/acting-understanding/)
+- [UniFS가 모델 층별로 실행 주기를 학습하는 방법](/paper/briefs/unifs/)

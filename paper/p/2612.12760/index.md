@@ -8,6 +8,7 @@ paper_id: arxiv:2612.12760
 permalink: /paper/p/2612.12760/
 comment_id: paper-2612.12760
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -190,7 +191,13 @@ The transferable design is the age attached to each retained pose. Together with
 
 **Proposed check.** Repeat a fixed set of objects, grasps and rotation commands with fresh pose, missing pose and full occlusion. Within each condition, intervene on fingertip feedback and use an independent pose reference to score angular error alongside completed goals and drops. This would test whether touch mainly prolongs support or also improves the final orientation.
 
+### Related Papers
+
+- [When REUSE changes a grasp to match an object’s intended use](/paper/p/2612.16579/)
+- [How REVEAL rotates an object to inspect a hidden side](/paper/p/2612.16866/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -267,3 +274,8 @@ Table II는 저자들이 구성한 손안 회전 과제에서 입력을 달리�
 다른 손에도 적용할 만한 설계는 마지막으로 믿을 만한 자세를 보관하면서 그 값이 얼마나 오래되었는지 함께 입력하는 것이다. Depth와 손끝 접촉을 독립된 경로로 읽으면 자세 추적이 끊긴 순간에도 어느 관측이 여전히 유효한지 policy에 알려 줄 수 있다. 저자들은 특히 납작하거나 긴 물체에서 접촉 구성이 빠르게 바뀔 때 실물 제어의 반응성이 시뮬레이션에 미치지 못한다고 짚었다. 저자 프로젝트 페이지에서 실물 영상은 볼 수 있으며, 2026년 12월 9일 기준 실행 가능한 policy나 가중치 링크는 확인되지 않았다. [§VI](https://arxiv.org/pdf/2612.12760v1#page=12) · [저자 프로젝트 페이지](https://he-relier.github.io/ViTacDex/)
 
 **확인 제안.** 같은 물체·초기 파지·회전 명령으로 자세를 계속 제공하는 조건, 자세만 끊는 조건, 시야 전체를 가리는 조건을 반복한다. 각 조건에서 손끝 입력을 바꾸고 독립적인 자세 계측으로 각도 오차·목표 달성 수·낙하 횟수를 함께 기록하면, 촉각이 파지를 오래 유지하는 데 기여하는지 최종 방향까지 정확하게 만드는지 구분할 수 있다.
+
+### 관련 논문
+
+- [REUSE가 물체의 용도에 맞춰 다시 잡는 시점](/paper/p/2612.16579/)
+- [REVEAL이 가려진 면을 살펴보기 위해 물체를 회전하는 방법](/paper/p/2612.16866/)

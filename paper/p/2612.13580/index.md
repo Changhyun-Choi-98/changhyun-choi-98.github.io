@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.13580"
 permalink: /paper/p/2612.13580/
 comment_id: "paper-2612.13580"
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -165,7 +166,14 @@ A queue makes it possible to reduce repeated reasoning when a robot revisits kno
 
 **Proposed check.** Repeat the same calibrated transfer at real-time pacing and on a physical arm, logging completed visual checks, distance traveled between image capture and rest, task outcome and full episode time. [Timing condition, Eq. 4][monitor]
 
+### Related Papers
+
+- [How ARP separates visual control from task planning](/paper/p/2611.05155/)
+- [How SpecRUA prepares visual queries while the robot moves](/paper/p/2612.14929/)
+- [How Explicit Intelligence combines a complete plan with wrist feedback](/paper/p/2612.26639/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -242,3 +250,9 @@ Table 4는 planner를 7B 모델로 바꾸고 평가 분포도 바꾼다. 학습�
 [learnresults]: https://arxiv.org/html/2612.13580v3#S5.SS4
 [t4]: https://arxiv.org/html/2612.13580v3#S5.T4
 [limits]: https://arxiv.org/html/2612.13580v3#S6
+
+### 관련 논문
+
+- [ARP가 시각 제어와 과제 계획의 주기를 분리하는 방식](/paper/p/2611.05155/)
+- [SpecRUA가 로봇이 움직이는 동안 시각 질의를 준비하는 방법](/paper/p/2612.14929/)
+- [Explicit Intelligence가 전체 계획과 손목 피드백을 결합하는 방법](/paper/p/2612.26639/)

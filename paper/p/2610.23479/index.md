@@ -261,7 +261,13 @@ For a reusable robot interface, the most instructive return value is a suggested
 
 **Proposed check.** Keep the model, calibration and initial views fixed, enable or hide only the suggested wrist pose, and compare height error, elapsed time and successful presses as button heights vary.
 
+### Related Papers
+
+- [How OpenRUA exposes robot controls through ROS 2](/paper/p/2610.02459/)
+- [Why PyRUA-Coder keeps action context in Python comments](/paper/p/2612.17172/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -362,3 +368,8 @@ API를 공유해도 로봇별 adapter와 prompt가 필요하다. 시뮬레이션
 **한계(필자의 판단).** GPT-6.3-Astra로 RoboDojo에서 부문별 평균 성공률 93.2%를 얻은 조건은 재시도를 포함해 episode당 평균 1,429초가 걸렸고 모델이 생각하는 동안 시뮬레이션이 멈췄으므로, 움직이는 장면에 제때 대응할 수 있는지는 이 결과로 판단하기 어렵다. [Table 1](https://arxiv.org/pdf/2610.23479v4#page=6) · [Table 24](https://arxiv.org/pdf/2610.23479v4#page=42) · [부록 E.4](https://arxiv.org/pdf/2610.23479v4#page=34)
 
 **확인 제안.** 모델, 보정 정보와 첫 영상을 고정하고 손목 자세 제안만 보여주거나 가린 뒤, 버튼 높이를 바꿔가며 높이 오차와 소요 시간, 누르기 성공률을 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [OpenRUA가 ROS 2로 로봇 제어 기능을 제공하는 방식](/paper/p/2610.02459/)
+- [PyRUA-Coder가 행동 맥락을 Python 주석에 남기는 이유](/paper/p/2612.17172/)

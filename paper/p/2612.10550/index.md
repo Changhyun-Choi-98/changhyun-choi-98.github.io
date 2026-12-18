@@ -8,6 +8,7 @@ paper_id: arxiv:2612.10550
 permalink: /paper/p/2612.10550/
 comment_id: paper-2612.10550
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -112,7 +113,13 @@ On a Tianji Marvin M6 with two Sharpa Wave hands, one round added 20 corrective 
 
 Matching episode count makes the effect of correction mode visible. Linking command discontinuity at hand-back to the subsequent outcome would show where compliant correction pays off. [pp. 8–12 Figs. 5–8, Table 2](https://arxiv.org/pdf/2612.10550v1#page=10)
 
+### Related Papers
+
+- [How Live Imitation updates a policy during human coaching](/paper/p/2612.16126/)
+- [How SHEAR adds force feedback to assembly demonstrations](/paper/p/2612.16675/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -141,3 +148,8 @@ Tianji Marvin M6 양팔과 Sharpa Wave 양손으로 과제당 교정 20개를 �
 ## 추가 분석
 
 교정 궤적의 수를 맞춘 비교 덕분에 데이터 양 이상의 차이를 볼 수 있다. 어떤 접촉 사건에서 손을 돌려받을 때 이득이 큰지는 인계 직전·직후 오차와 완주를 같은 시행에서 연결해야 한다. [pp. 8–12 Figs. 5–8, Table 2](https://arxiv.org/pdf/2612.10550v1#page=10)
+
+### 관련 논문
+
+- [Live Imitation이 사람의 지도 중에 정책을 갱신하는 방식](/paper/p/2612.16126/)
+- [SHEAR가 조립 시연에 힘 피드백을 추가하는 방식](/paper/p/2612.16675/)

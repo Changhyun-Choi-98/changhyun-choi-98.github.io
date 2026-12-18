@@ -8,6 +8,7 @@ paper_id: arxiv:2611.31894
 permalink: /paper/p/2611.31894/
 comment_id: paper-2611.31894
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-24
 language: en
 comments: true
@@ -117,7 +118,13 @@ For cross-embodiment work, the design worth reusing is an object-level success c
 
 **Proposed check.** In a drawer test with varied pull resistance, hold the reconstructed geometry and visual criterion fixed. Compare vision-only node checks with checks that also read measured contact forces, using the same start layouts and reporting both detected stalls and completed real pulls. [Table 4](https://arxiv.org/html/2611.31894v2#S4.T4) · [Limitations](https://arxiv.org/html/2611.31894v2#S5)
 
+### Related Papers
+
+- [How DemoEvo converts one demonstration into a camera-driven program](/paper/p/2612.19550/)
+- [How RehearseBot tests code in a reconstructed scene](/paper/p/2612.24939/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -159,3 +166,8 @@ For cross-embodiment work, the design worth reusing is an object-level success c
 Cross-embodiment 연구에 가져갈 만한 설계는 손을 바꿔도 유지할 수 있는 물체 중심의 성공 조건이다. 반면 저자들의 무거운 서랍 실험은 기하적으로 그럴듯한 replay만으로 접촉력을 얼마나 알 수 있는지에 한계가 있음을 보여 준다.
 
 **확인 제안.** 서랍을 당기는 데 필요한 저항을 바꾸되 복원 기하와 시각적 성공 조건은 고정한다. 같은 초기 layout에서 영상만 읽는 node와 측정한 접촉력도 읽는 node를 비교하고, 걸림을 감지한 횟수와 실물에서 끝까지 당긴 횟수를 함께 기록할 수 있다. [Table 4](https://arxiv.org/html/2611.31894v2#S4.T4) · [저자가 밝힌 한계](https://arxiv.org/html/2611.31894v2#S5)
+
+### 관련 논문
+
+- [DemoEvo가 한 번의 시연을 카메라 입력으로 실행하는 코드로 옮기는 과정](/paper/p/2612.19550/)
+- [RehearseBot이 재구성한 장면에서 코드를 점검하는 방식](/paper/p/2612.24939/)

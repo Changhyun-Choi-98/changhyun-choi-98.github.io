@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07934
 permalink: /paper/p/2612.07934/
 comment_id: paper-2612.07934
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -194,7 +195,14 @@ Cléo targets the pause that an RUA imposes on hardware by moving the agent's re
 
 **Proposed check.** Run V1 and V6 on objects that never appeared in any real rollout during development. If the gain holds, the curve reflects generalization to new objects and not adaptation to the six evaluation objects.
 
+### Related Papers
+
+- [How InSpatio-R2S2R trains a dual-arm policy for changing light](/paper/p/2612.21930/)
+- [When AOE changes a simulator and when it changes robot code](/paper/p/2612.28265/)
+- [How RehearseBot tests code in a reconstructed scene](/paper/p/2612.24939/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -276,3 +284,9 @@ Cléo가 겨냥한 문제는 RUA가 hardware 실행을 멈추게 만든다는 �
 **필자가 읽은 한계.** RUA와의 비교는 simulation task 하나뿐이다. 그 task로 여러 round 학습한 policy와, 로봇을 직접 조작하는 general-purpose frontier model을 비교한 것이고, training이 agent의 search를 amortize한다는 서술을 뒷받침할 development cost 수치가 없다. Real-robot 곡선은 version마다 같은 object 6개를 다시 측정했는데, real loop는 real rollout을 보고 simulation을 고친다. 그 object들이 이 loop에 쓰였는지 논문은 밝히지 않는다. [§2](https://arxiv.org/pdf/2612.07934v1#page=2) · [Fig. 6](https://arxiv.org/pdf/2612.07934v1#page=5)
 
 **확인 제안.** Development 중 어떤 real rollout에도 나오지 않은 object로 V1과 V6를 평가한다. 향상이 유지되면 이 곡선은 평가 object 6개에 맞춰진 결과가 아니라 새 object로의 generalization을 보여 준다.
+
+### 관련 논문
+
+- [InSpatio-R2S2R가 조명 변화에 대응하는 양팔 정책을 학습하는 과정](/paper/p/2612.21930/)
+- [AOE가 시뮬레이터와 로봇 코드 중 수정 대상을 결정하는 기준](/paper/p/2612.28265/)
+- [RehearseBot이 재구성한 장면에서 코드를 점검하는 방식](/paper/p/2612.24939/)

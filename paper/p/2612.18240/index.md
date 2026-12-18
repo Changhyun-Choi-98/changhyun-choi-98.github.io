@@ -8,7 +8,7 @@ paper_id: arxiv:2612.18240
 permalink: /paper/p/2612.18240/
 comment_id: paper-2612.18240
 date: 2026-12-14
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 published_on: 2026-12-11
 language: en
 comments: true
@@ -239,7 +239,13 @@ The most useful record for debugging a failed correction is the set of correctio
 
 **Proposed check.** Give the LLM exactly the support counts used by iKUN and compare advice alone with enforced replacement on matched layouts, tracking lost first moves and final wins separately. [§E.7](https://arxiv.org/pdf/2612.18240v1#page=26)
 
+### Related Papers
+
+- [How Auto-Insert handles abort limits that were never measured](/paper/p/2612.22108/)
+- [How WorldRUA checks the path of a grasped object](/paper/p/2612.29099/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -338,3 +344,8 @@ ins11에서 Claude가 I20 뒤에 I19를 실행했을 때는 실패했다. I20 �
 **한계(저자).** 각 단계에서 후속 동작을 16개씩만 표본으로 뽑으면 원래 도달 가능했던 실패 사례의 37~44%에서 결정적인 실패 시점을 잘못 짚었다. [§B.7](https://arxiv.org/pdf/2612.18240v1#page=17)
 
 **확인 제안.** 같은 배치에서 iKUN이 쓰는 명령별 득표수를 LLM에 알려 주기만 할 때와 교체를 강제할 때의 첫 단계 손실과 최종 성공을 각각 비교해 보자. [§E.7](https://arxiv.org/pdf/2612.18240v1#page=26)
+
+### 관련 논문
+
+- [Auto-Insert가 실측하지 않은 중단 조건을 다루는 방식](/paper/p/2612.22108/)
+- [WorldRUA가 손에 쥔 물체의 이동 경로를 확인하는 방법](/paper/p/2612.29099/)

@@ -8,6 +8,7 @@ paper_id: "https://www.pi.website/download/pi1.pdf"
 permalink: /paper/p/pi1/
 comment_id: paper-pi1
 date: 2026-12-17
+last_modified_at: 2026-12-18
 published_on: 2026-12-16
 language: en
 comments: true
@@ -309,7 +310,12 @@ For a packing robot, the most useful design in π₁ is the explicit check betwe
 
 **Proposed check.** Rescore the same 21 trials per π model for exact contents, a sealed bag and a passing final weight check, then report complete kits per hour alongside time spent on corrections.
 
+### Related Papers
+
+- [Why Awomo-0.5I represents actions as image patches](/paper/p/2612.11741/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -459,3 +465,7 @@ Simulation 평균과 다른 예도 있다. UFactory Lite 6에서는 thinking을 
 **한계(필자의 판단).** 진행도 92%만으로는 고객이 주문한 그대로의 키트를 받을 빈도를 알 수 없다. [Fig. 11](https://www.pi.website/download/pi1.pdf#page=13)
 
 **확인 제안.** 두 π 모델이 각각 수행한 21회를 같은 기준으로 다시 채점해 부품 수량, 밀봉, 최종 무게 검사를 모두 통과한 키트의 시간당 개수와 오류를 고치는 데 쓴 시간을 함께 보고하면 어떨까.
+
+### 관련 논문
+
+- [Awomo-0.5I이 행동을 이미지 패치로 표현하는 이유](/paper/p/2612.11741/)

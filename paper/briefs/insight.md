@@ -1,10 +1,12 @@
 ---
+description: "InSight는 기존 시연을 기본 동작으로 나눈 뒤 새 과제에 부족한 동작을 찾아낸다. 로봇이 해당 동작을 수집하고 검증해 다음 과제에도 쓰도록 학습하는 방법이다."
 layout: post
 title: "InSight: Self-Guided Skill Acquisition via Steerable VLAs"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-25
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -63,3 +65,8 @@ permalink: /paper/briefs/insight/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [새 과제의 시연을 검색해 고정된 정책에 전달하는 방법](/paper/briefs/recap/)
+- [SMoDP가 기술별로 전문가를 재사용하는 원리](/paper/success-rate/smodp/)

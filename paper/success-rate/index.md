@@ -1,4 +1,5 @@
 ---
+description: "Explore studies of robot task success across simulation and real deployments, including sensor timing, skill routing, recovery data and policy evaluation."
 layout: default
 title: Success Rate
 parent: Papers

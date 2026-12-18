@@ -1,10 +1,12 @@
 ---
+description: "ElegantVLA는 조작 단계가 얼마나 민감한지에 따라 시각 언어 모델과 행동 생성기의 계산을 재사용한다. 연산을 건너뛰는 시점과 제어 성능의 관계를 살펴본다."
 layout: post
 title: "ElegantVLA: Learning When to Think for Efficient Vision-Language-Action Models"
 nav_exclude: true
 section: paper
 subcategory: inference
 date: 2026-05-29
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -493,3 +495,7 @@ real-world appendix에서 FLOPs speedup은 2.18×이지만 wall-clock speedup은
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [오래된 시각 정보를 행동 이력으로 보완하는 비동기 제어](/paper/briefs/acting-understanding/)

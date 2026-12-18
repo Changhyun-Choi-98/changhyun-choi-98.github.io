@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06623
 permalink: /paper/p/2612.06623/
 comment_id: paper-2612.06623
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -193,7 +194,14 @@ FAR-1 targets the gap between fast single-task perception models and slow genera
 
 **Proposed check.** Table 7 measures question answering and pointing, not control. Training two policies that differ only in the backbone (FAR-1 against Qwen3-VL-8B or Molmo2-ER), with the same action head, demonstrations, tasks and trial count, would show whether the lead in Table 7 carries over to closed-loop success rate.
 
+### Related Papers
+
+- [How e2RUA pairs visual questions with actions in the same scene](/paper/p/2612.10501/)
+- [How Unified-RUA handles dialogue and motion with one model](/paper/p/2612.16356/)
+- [Why Awomo-0.5I represents actions as image patches](/paper/p/2612.11741/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -283,3 +291,9 @@ FAR-1이 겨냥한 문제는 빠른 single-task perception model과 느린 gener
 **한계(필자의 판단).** 77×와 13×는 GPU 대여 요금과 API 가격을 비교한 값이어서 측정한 compute나 latency가 아니라 가격 비율이다. SAM 3는 SA-Co/Gold(54.1 대 49.4)와 COCO box AP(56.4 대 52.6)에서 FAR-1 fast mode보다 여전히 높고, video object segmentation 4종과 OVIS에서도 FAR-1보다 높다. 공개 자료로 확인할 수 없는 점은 세 가지다. Training dataset 목록이 없어 zero-shot 여부를 확인할 수 없고, 공개 repository에는 benchmark 4종의 review flag만 있고 고친 답이 없어 검수한 문항 set을 그대로 재구성할 수 없으며, FAR-1이 production의 로봇 약 500대에 쓰인다는 blog의 서술에는 task와 metric이 없다. [Table 1](https://arxiv.org/pdf/2612.06623v1#page=11) · [Fig. 5](https://arxiv.org/pdf/2612.06623v1#page=12) · [Appendix D.4](https://arxiv.org/pdf/2612.06623v1#page=60) · [Review labels](https://github.com/amazon-far/far-1-cleaned-benchmarks) · [Blog](https://far.amazon/blog/far-1-base/)
 
 **확인 제안.** Table 7은 question answering과 pointing을 잰 것이지 control을 잰 것이 아니다. Backbone만 다른 두 policy(FAR-1 대 Qwen3-VL-8B 또는 Molmo2-ER)를 같은 action head, demonstration, task, trial 수로 학습해 비교하면 Table 7의 우위가 closed-loop success rate로 이어지는지 확인할 수 있다.
+
+### 관련 논문
+
+- [e2RUA가 같은 장면에서 시각 질문과 로봇 행동을 짝지은 이유](/paper/p/2612.10501/)
+- [Unified-RUA가 하나의 모델로 대화와 동작을 처리하는 방식](/paper/p/2612.16356/)
+- [Awomo-0.5I이 행동을 이미지 패치로 표현하는 이유](/paper/p/2612.11741/)

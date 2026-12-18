@@ -244,7 +244,13 @@ WAMology offers a useful control for policies trained on video. Keep the auxilia
 
 **Proposed check.** Cross both histories with both execution lengths at matched training steps on the same stirring layouts, logging drops, successful re-grasps, cumulative waiting time and completion within 60 seconds to separate opportunities to retry from the ability to recover. [Real-robot protocol](https://arxiv.org/pdf/2612.29375v1#page=8)
 
+### Related Papers
+
+- [How Ψ₀.₁ steers a humanoid using a predicted camera view](/paper/p/2612.06431/)
+- [How Cardea adjusts access to predicted video for each action chunk](/paper/p/2612.27229/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -346,3 +352,8 @@ WAMology offers a useful control for policies trained on video. Keep the auxilia
 영상으로 학습하는 policy에서 WAMology의 통제 방법을 가져올 만하다. 보조 학습을 유지한 채 action head가 읽는 특징만 바꾸는 방식이다. 관측과 예측에 보내는 attention으로 [같은 policy가 다시 관측하는 시점을 바꾼 WM-Horizon 실험](/paper/p/2612.24268/)을 함께 보면 실행 길이도 따로 검증할 방법을 알 수 있다.
 
 **확인 제안.** 학습 step과 젓기 초기 배치를 맞추고 과거 영상 유무와 실행 길이 두 가지를 교차해 주걱을 놓친 횟수, 다시 집은 횟수, 누적 대기 시간과 60초 내 성공 여부를 기록하면 재시도 기회가 늘었는지 복구 능력이 좋아졌는지 구분할 수 있다. [실물 평가 절차](https://arxiv.org/pdf/2612.29375v1#page=8)
+
+### 관련 논문
+
+- [Ψ₀.₁이 예측한 카메라 영상으로 휴머노이드의 이동을 제어하는 방법](/paper/p/2612.06431/)
+- [Cardea가 동작 묶음마다 미래 영상의 활용량을 조절하는 방식](/paper/p/2612.27229/)

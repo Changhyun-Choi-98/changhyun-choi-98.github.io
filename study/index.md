@@ -1,4 +1,5 @@
 ---
+description: "Study the mathematical foundations of generative models with notes on variational inference, autoencoders and diffusion."
 layout: default
 title: Study
 parent: Archive

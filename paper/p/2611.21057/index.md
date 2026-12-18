@@ -7,6 +7,7 @@ title: 'WiTac: Wrist-Informed Tactile Representations for Contact-Rich Manipulat
 description: "WiTac combines wrist images with each finger’s tactile history. On four real bimanual tasks, GR00T N1.7 reached 66.3% success versus 47.5% without wrist fusion."
 permalink: /paper/p/2611.21057/
 date: 2026-12-06
+last_modified_at: 2026-12-18
 language: en
 comment_id: paper-2611.21057
 aliases:
@@ -307,7 +308,14 @@ The design to take from WiTac is to fuse touch with wrist vision inside a pretra
 
 **Proposed check.** Pretrain a variant that keeps kinematics, wrist cross-attention, every pretraining objective and the gated interface but replaces the tactile maps with constants. Evaluate it alongside WiTac and WiTac-NW on the four tasks with several training seeds and report intervals for the success-rate differences. This would measure what touch adds once wrist fusion is in place.
 
+### Related Papers
+
+- [How TacInno encodes contact changes that vision misses](/paper/p/2611.26405/)
+- [How EvoTac-VLA combines tactile history and predicted contact](/paper/p/2612.09116/)
+- [How AnyTouch 2 learns from four frames of tactile change](/paper/p/2602.09617/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -383,3 +391,9 @@ WiTac에서 가져갈 설계는 touch와 wrist 영상의 fusion을 action expert
 **한계.** 저자들은 platform 하나, task 네 개, 현재 frame의 wrist image만 쓴 점을 한계로 든다. [Section 5](https://arxiv.org/html/2611.21057v3#S5) Table 5를 보면 full WiTac과 separate injection(66.3% 대 50.0%)은 fusion 위치와 masked visual recovery가 함께 다르다. 주로 fusion 위치만 다른 visual recovery 없는 WiTac은 58.8%로, 80회 중 7회 더 성공했다. [Table 5](https://arxiv.org/html/2611.21057v3#S4.T5)
 
 **확인 제안.** Kinematics, wrist cross-attention, 모든 pretraining objective와 gated interface는 그대로 두고 tactile map만 상수로 바꾼 variant를 pretraining한다. 네 task에서 WiTac, WiTac-NW와 함께 여러 training seed로 평가하고 success rate 차이의 interval을 보고하면, wrist fusion이 있을 때 touch가 더하는 정보를 측정할 수 있다.
+
+### 관련 논문
+
+- [TacInno가 시각으로 설명되지 않는 접촉 변화를 부호화하는 방법](/paper/p/2611.26405/)
+- [EvoTac-VLA가 촉각 이력과 미래 접촉 예측을 결합하는 방법](/paper/p/2612.09116/)
+- [AnyTouch 2가 촉각 영상 네 장에서 배우는 변화](/paper/p/2602.09617/)

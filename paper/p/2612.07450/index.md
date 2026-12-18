@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07450
 permalink: /paper/p/2612.07450/
 comment_id: paper-2612.07450
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -208,7 +209,14 @@ The reusable idea is to keep every token on the pretrained FFN path and to spend
 
 **Proposed check.** Evaluate the trained tactile models with tactile tokens zeroed or taken from another episode at test time, on the same initial conditions, and repeat training with a few seeds. This would show whether the 2 × 2 gap comes from the router using touch or from the extra Routed Expert capacity.
 
+### Related Papers
+
+- [How UViP estimates when tactile input helps predict a grasp](/paper/p/2612.23979/)
+- [How DextraVerse compares fingertip force and deformation](/paper/p/2612.25982/)
+- [How TacInno encodes contact changes that vision misses](/paper/p/2611.26405/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -302,3 +310,9 @@ CALVIN에서 capacity sweep은 c = 0.25(4.54)에서 가장 높았고, TMSG를 �
 **한계(필자의 판단).** 논문의 출발점인 "touch를 넣으면 성능이 떨어진다"는 관찰은 dense fusion에서 UniVTAC 8개 task 중 2개(Lift Can, Insert HDMI)와 실물 4개 task 중 1개(Pick Screw, 8/20 → 6/20)에서만 성립하고, 나머지 task는 simulation에서 8–36점, 실물에서 15–30점 올랐다. 또 touch를 넣었을 때 AM-TEC가 앞선 폭의 상당 부분은 touch 없이도 나타나므로(UniVTAC +7.0점, 실물 +12.5점), touch가 dense π₀.₅보다 AM-TEC에서 더 도움이 된 폭은 UniVTAC 3.0점(11.9 대 8.9)과 실물 80 trial 중 10회뿐이며 이것도 training seed 하나의 결과다. [Table 2](https://arxiv.org/pdf/2612.07450v1#page=6) · [Fig. 6](https://arxiv.org/pdf/2612.07450v1#page=7)
 
 **확인 제안.** 학습한 tactile 모델을 같은 초기 조건에서 test 때만 tactile token을 0으로 바꾸거나 다른 episode의 값으로 바꿔 평가하고, 학습도 seed 몇 개로 반복한다. 그러면 2 × 2 비교의 차이가 router가 touch를 활용한 결과인지, Routed Expert로 늘어난 capacity의 결과인지 구분할 수 있다.
+
+### 관련 논문
+
+- [UViP가 파지 예측에 촉각이 유용한 시점을 찾는 방식](/paper/p/2612.23979/)
+- [DextraVerse가 손끝의 힘과 변형 신호를 비교한 실험](/paper/p/2612.25982/)
+- [TacInno가 시각으로 설명되지 않는 접촉 변화를 부호화하는 방법](/paper/p/2611.26405/)

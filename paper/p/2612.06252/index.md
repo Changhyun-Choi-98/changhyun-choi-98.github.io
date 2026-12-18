@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06252
 permalink: /paper/p/2612.06252/
 comment_id: paper-2612.06252
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-03
 language: en
 comments: true
@@ -111,7 +112,14 @@ The agent may change the data mixture, demonstration count, training duration or
 
 The teacher succeeding on every scene can conceal an observation or recovery problem for the student. Aligning failures by task stage gives the data editor a specific intervention to try. The substantial development and training budgets belong in any comparison with an agent that acts online. [p. 4](https://arxiv.org/pdf/2612.06252v1#page=4) · [p. 6](https://arxiv.org/pdf/2612.06252v1#page=6) · [p. 7](https://arxiv.org/pdf/2612.06252v1#page=7)
 
+### Related Papers
+
+- [Why SCORE keeps missed grasps in its demonstrations](/paper/p/2606.27475/)
+- [How FOCUS uses earlier frames to select demonstrations](/paper/p/2612.29411/)
+- [How SAVER learns recovery from successful demonstrations](/paper/p/2612.16278/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -148,3 +156,9 @@ Agent는 데이터 혼합 비율·시연 수·학습 길이·다시 관측하기
 ## 추가 분석
 
 교사가 모든 장면에서 성공해도 학생에게 필요한 관측이나 복구 동작이 빠져 있을 수 있다. 단계별 실패 정렬은 데이터에서 무엇을 바꿀지 특정하게 해 준다. 온라인에서 직접 행동하는 agent와 비교할 때는 배포 전 개발·학습 예산도 포함해야 한다. [p. 4](https://arxiv.org/pdf/2612.06252v1#page=4) · [p. 6](https://arxiv.org/pdf/2612.06252v1#page=6) · [p. 7](https://arxiv.org/pdf/2612.06252v1#page=7)
+
+### 관련 논문
+
+- [SCORE가 파지에 실패한 시연을 남겨 두는 이유](/paper/p/2606.27475/)
+- [FOCUS가 이전 관측을 활용해 시연을 선별하는 방법](/paper/p/2612.29411/)
+- [SAVER가 성공한 시연으로 오류 복구를 학습하는 방법](/paper/p/2612.16278/)

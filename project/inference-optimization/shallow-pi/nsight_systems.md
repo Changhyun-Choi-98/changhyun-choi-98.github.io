@@ -1,4 +1,5 @@
 ---
+description: "Nsight Systems로 Shallow-π의 GPU 실행 기록을 추적했다. 모델 추론에서 시간이 많이 걸리는 구간을 찾고 최적화 방향을 좁힌 과정을 소개한다."
 layout: post
 title: "3. Nsight Systems profiling & further optimization"
 nav_exclude: true

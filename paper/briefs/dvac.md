@@ -1,10 +1,12 @@
 ---
+description: "DVAC는 잡음을 제거하는 마지막 단계들에서 행동 예측이 얼마나 달라지는지 측정한다. 안정적인 앞부분만 실행하고 언제 다시 계획하는지 살펴본다."
 layout: post
 title: "Denoising Tells When to Replan: Denoising-Variance Adaptive Chunking for Flow-Based Robot Policies"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-03
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -40,3 +42,8 @@ permalink: /paper/briefs/dvac/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [DEHP가 강화학습으로 실행 길이를 정하는 방식](/paper/briefs/dehp/)
+- [PACE가 궤적의 저속 구간을 실행 경계로 고르는 방법](/paper/briefs/pace/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.25287"
 permalink: /paper/p/2612.25287/
 comment_id: "paper-2612.25287"
 date: '2026-12-17'
+last_modified_at: 2026-12-18
 published_on: '2026-12-15'
 language: en
 comments: true
@@ -225,7 +226,13 @@ For a moving target, I would keep RUABench’s paired timestamps and add the ins
 
 **Proposed check.** On the same Load Eggs layouts, compare aiming at the last observed cup position with extrapolating it to release time from two frames, holding the model and grasp routine fixed and scoring both placement error and the final two-second hold.
 
+### Related Papers
+
+- [What moves during policy inference in LIBERO-Dynamic](/paper/p/2610.24579/)
+- [How StreamRUA rechecks queued grasps when objects move](/paper/p/2612.26902/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -309,3 +316,8 @@ Panda의 동일한 630개 장면을 Medium으로 실행했을 때 평균 Score�
 **한계(저자).** 동기식으로 진행한 이번 시뮬레이션 실험에 이어, 저자들은 실물 로봇 평가와 느린 판단에 빠른 피드백 제어를 결합하는 연구를 후속 과제로 꼽았다. [§7](https://arxiv.org/pdf/2612.25287v1#page=19)
 
 **확인 제안.** 같은 Load Eggs 장면에서 모델과 파지 절차를 고정한 채 마지막 영상의 빈칸을 목표로 삼을 때와 두 프레임으로 손을 펼 시점의 위치를 예측할 때를 비교해, 내려놓은 위치의 오차와 최종 2초 유지 조건 충족 여부를 함께 측정해 볼 수 있다.
+
+### 관련 논문
+
+- [LIBERO-Dynamic에서 정책이 추론하는 동안 물체가 움직일 때의 결과](/paper/p/2610.24579/)
+- [StreamRUA가 물체가 움직일 때 대기 중인 파지 명령을 재검사하는 방법](/paper/p/2612.26902/)

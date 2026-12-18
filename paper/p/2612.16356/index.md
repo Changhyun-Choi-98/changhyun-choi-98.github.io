@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16356"
 permalink: /paper/p/2612.16356/
 comment_id: paper-2612.16356
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -168,7 +169,14 @@ The sensor task rewards a specific use of computation. The agent has to acquire 
 
 **Proposed check.** On a physical arm, repeat the paired destination task while timestamping camera exposure, tool return and the first applied command for each new chunk. Comparing those intervals on direct and deliberative turns would show which decisions can change the motion before the eight-command buffer runs out. [Timing protocol][setup]
 
+### Related Papers
+
+- [What FAR-1 tests about perception and spatial reasoning](/paper/p/2612.06623/)
+- [How e2RUA pairs visual questions with actions in the same scene](/paper/p/2612.10501/)
+- [How Fast-RUA shortens the time to a robot tool call](/paper/p/2612.06021/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -253,3 +261,9 @@ Action 표시 뒤에는 위치가 고정된 query들이 붙는다. 이들을 같
 [training]: https://arxiv.org/html/2612.16356v1#A2
 [general]: https://arxiv.org/html/2612.16356v1#A2.T5
 [scenes]: https://arxiv.org/html/2612.16356v1#A3.T6
+
+### 관련 논문
+
+- [FAR-1이 시각 인식과 공간 추론을 평가한 조건](/paper/p/2612.06623/)
+- [e2RUA가 같은 장면에서 시각 질문과 로봇 행동을 짝지은 이유](/paper/p/2612.10501/)
+- [Fast-RUA가 로봇 도구를 호출하는 데 걸리는 시간을 줄이는 방법](/paper/p/2612.06021/)

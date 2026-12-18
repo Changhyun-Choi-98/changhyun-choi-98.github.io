@@ -1,10 +1,12 @@
 ---
+description: "ACE-Ego-0는 사람의 1인칭 영상을 로봇 학습에 쓸 수 있는 행동으로 변환한다. 서로 다른 신체와 촬영 주기의 데이터를 맞추고 추정 오차를 다루는 방법을 설명한다."
 layout: post
 title: "ACE-Ego-0: Unifying Egocentric Human and Robotic Data for VLA Pretraining"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-17
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -78,3 +80,8 @@ permalink: /paper/briefs/ace-ego/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [EgoEngine이 디지털 트윈에서 로봇 시연을 만드는 방법](/paper/briefs/egoengine/)
+- [Do as I Do의 사람 손 궤적 복원과 물리 보정](/paper/briefs/do-as-i-do/)

@@ -1,10 +1,12 @@
 ---
+description: "Learning Action Priors는 상태와 행동 궤적만으로 움직임을 먼저 학습한다. 이 정보를 새 VLA의 행동 디코더로 옮길 때 초기화와 증류가 맡는 역할을 설명한다."
 layout: post
 title: "Learning Action Priors for Cross-embodiment Robot Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-26
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -70,3 +72,8 @@ permalink: /paper/briefs/action-prior/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Qwen-RobotManip이 로봇 간 상태와 행동 표현을 맞추는 방식](/paper/briefs/qwen-robotmanip/)
+- [SPACE가 목표 변위를 로봇별 명령으로 변환하는 과정](/paper/briefs/space/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2610.02459
 permalink: /paper/p/2610.02459/
 comment_id: paper-2610.02459
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-10-01
 language: en
 comments: true
@@ -104,7 +105,14 @@ The authors counted these behaviours by inspecting programs and traces. A script
 
 A fresh workspace tests whether a model can build a solution on first exposure while allowing many turns of trial and repair. Up to 500 turns and 240 active minutes were available. A moving target would put a different price on those turns. [p. 9](https://arxiv.org/pdf/2610.02459v1#page=9) · [p. 21](https://arxiv.org/pdf/2610.02459v1#page=21)
 
+### Related Papers
+
+- [How Code as Policies turns instructions into executable Python](/paper/p/2209.07753/)
+- [How HexaShell turns image coordinates into robot motions](/paper/p/2610.23479/)
+- [Why PyRUA-Coder keeps action context in Python comments](/paper/p/2612.17172/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -141,3 +149,9 @@ A fresh workspace tests whether a model can build a solution on first exposure w
 ## 추가 분석
 
 처음 보는 task에서 해법을 구성하는 능력을 시험하되, 그 한 에피소드 안에는 수정 기회가 많다. 최대 500턴과 활성 시간 240분을 허용했다. 움직이는 물체라면 같은 판단 시간에도 물체 상태가 달라질 수 있다. [p. 9](https://arxiv.org/pdf/2610.02459v1#page=9) · [p. 21](https://arxiv.org/pdf/2610.02459v1#page=21)
+
+### 관련 논문
+
+- [Code as Policies가 지시를 실행 가능한 Python 코드로 옮기는 과정](/paper/p/2209.07753/)
+- [HexaShell이 영상 좌표를 로봇 동작으로 바꾸는 방식](/paper/p/2610.23479/)
+- [PyRUA-Coder가 행동 맥락을 Python 주석에 남기는 이유](/paper/p/2612.17172/)

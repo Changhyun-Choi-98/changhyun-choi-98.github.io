@@ -1,10 +1,12 @@
 ---
+description: "Qwen-RobotManip은 서로 다른 로봇의 상태와 행동을 공통 기준에 맞춘다. 사람 시연의 변환과 문맥 내 적응이 새로운 장면과 로봇에서 어떤 역할을 하는지 살펴본다."
 layout: post
 title: "Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-17
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -49,3 +51,8 @@ permalink: /paper/briefs/qwen-robotmanip/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [상태와 행동만으로 사전학습한 디코더를 VLA에 옮기는 방법](/paper/briefs/action-prior/)
+- [SPACE가 목표 변위를 로봇별 명령으로 변환하는 과정](/paper/briefs/space/)

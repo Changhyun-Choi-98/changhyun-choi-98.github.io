@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06941
 permalink: /paper/p/2612.06941/
 comment_id: paper-2612.06941
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -195,7 +196,14 @@ TRACE targets runtime failure detection for chunked flow-matching policies, wher
 
 **Proposed check.** On the unseen LIBERO-10 tasks, let each detector halt the policy at its alarm, with every method's rule calibrated by the same criterion. Report the success rate, the fraction of would-be successes that were halted, and the steps saved on failures.
 
+### Related Papers
+
+- [How VSAS finds stalls in visual features and attention](/paper/p/2612.16143/)
+- [What Glancer counts as a missed failure or a false alarm](/paper/p/2612.24607/)
+- [How APE tracks objects and fingers to catch failed actions](/paper/p/2612.13848/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -287,3 +295,9 @@ TRACE가 겨냥한 문제는 chunk 단위 flow-matching policy의 runtime failur
 **한계(필자의 판단).** Table 1의 π₀.₅ 행에서 TRACE의 규칙은 더 촘촘한 grid에서 FPR ≤ 15% 조건으로 TWA를 최대화해 골랐고, baseline은 bACC를 최대화하는 규칙을 썼다. bACC 최대화 규칙에서 TRACE의 TWA는 seen .624, unseen .610으로 TDQC LSTM-TD0의 .694, .678보다 낮다. AUC는 규칙과 무관하다. Robometer와의 paired 비교에서 true positive alarm의 위치 중앙값은 horizon의 .505였고, 길이를 통제하면 AUC가 .598–.779로 떨어졌다. 따라서 LIBERO에서 성공과 실패가 갈리는 상당 부분은 가장 빠른 성공 rollout이 이미 끝난 뒤에 나타난다. [Table 1](https://arxiv.org/pdf/2612.06941v1#page=5) · [Appendix A](https://arxiv.org/pdf/2612.06941v1#page=10) · [Table 11](https://arxiv.org/pdf/2612.06941v1#page=9)
 
 **확인 제안.** LIBERO-10 unseen task에서 각 detector가 alarm 시점에 policy를 멈추게 하고, 모든 방법의 규칙을 같은 기준으로 calibration한다. Success rate, 성공했을 rollout 중 멈춘 비율, 실패 rollout에서 아낀 step 수를 보고한다.
+
+### 관련 논문
+
+- [VSAS가 시각 특징과 주의 패턴으로 동작 정체를 찾는 방법](/paper/p/2612.16143/)
+- [Glancer의 실패 감지에서 누락과 오경보가 발생한 조건](/paper/p/2612.24607/)
+- [APE가 물체와 손가락 움직임을 추적해 실패를 감지하는 방법](/paper/p/2612.13848/)

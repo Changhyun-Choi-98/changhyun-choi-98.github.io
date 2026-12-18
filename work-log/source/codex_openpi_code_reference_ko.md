@@ -1,4 +1,5 @@
 ---
+description: "Codex가 정리한 OpenPI 코드 레퍼런스다. 디렉터리와 파일별 역할을 찾고 핵심 패키지와 예제별 실행 경로를 대조할 수 있다."
 layout: default
 title: "[Codex] OpenPI Code Reference"
 nav_exclude: true

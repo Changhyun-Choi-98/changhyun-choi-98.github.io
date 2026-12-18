@@ -1,10 +1,12 @@
 ---
+description: "VITAL은 장기 시각 예측으로 전체 움직임을 고르고 단기 촉각 예측으로 접촉 동작을 보정한다. 고정된 확산 정책의 행동을 실행 중에 바꾸는 과정을 살펴본다."
 layout: post
 title: "Inference-time Policy Steering via Vision and Touch"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-16
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -46,3 +48,8 @@ permalink: /paper/briefs/vital/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [DREAM-Chunk가 예측한 장면을 보고 행동 후보를 바꾸는 과정](/paper/briefs/dream-chunk/)
+- [VERITAS가 기하 검증으로 행동 후보를 선택하는 방식](/paper/inference/veritas/)

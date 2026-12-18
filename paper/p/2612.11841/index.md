@@ -8,6 +8,7 @@ paper_id: arxiv:2612.11841
 permalink: /paper/p/2612.11841/
 comment_id: paper-2612.11841
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-06'
 language: en
 comments: true
@@ -167,7 +168,14 @@ The code URL printed on the first page returned HTTP 404 on December 9, 2026. [C
 
 **Proposed check.** To test whether contact feedback adds information beyond remembered vision, keep the visual memory and starting states fixed, mask cameras just before or just after grasp, and compare second-lift completion with and without measured contact feedback.
 
+### Related Papers
+
+- [How DrillMem chooses between summaries, keyframes and video](/paper/p/2612.06747/)
+- [How WorldMemory reconstructs earlier observations to remember hidden objects](/paper/p/2612.18403/)
+- [What Native-RUA needs to remember after a grasp](/paper/p/2612.28879/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -235,3 +243,9 @@ Backbone은 Wan2.2-TI2V-5B로 초기화한 X-WAM transformer다. 최대 32개의
 2026년 12월 9일 확인한 논문 첫 페이지의 코드 저장소 주소는 HTTP 404를 반환했다. [코드 주소를 적은 원문](https://arxiv.org/pdf/2612.11841v1#page=1)
 
 **확인 제안.** 기억한 영상에 실제 접촉 신호가 얼마나 더 보태는지 보려면 시각 기억과 초기 배치를 같게 두고 파지 직전과 직후에 각각 카메라를 가려볼 수 있다. 같은 조건에서 측정한 contact feedback을 켜고 끄며 두 번째 집기까지 마친 비율을 비교한다.
+
+### 관련 논문
+
+- [DrillMem이 사건 요약과 핵심 프레임, 동영상 중에서 고르는 방식](/paper/p/2612.06747/)
+- [WorldMemory가 이전 관측을 복원해 가려진 물체의 위치를 기억하는 방식](/paper/p/2612.18403/)
+- [Native-RUA가 물체를 집은 뒤에도 기억해야 하는 정보](/paper/p/2612.28879/)

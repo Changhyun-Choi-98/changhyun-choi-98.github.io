@@ -113,6 +113,8 @@ module PaperCatalog
         fail_post.call("duplicate paper_id #{data['paper_id']}") unless identities.add?(id)
         fail_post.call("duplicate permalink #{page.url}") if urls.fetch(page.url).size > 1
         fail_post.call("missing authors") if Array(data["authors"]).empty?
+        # Without an explicit byline, jekyll-seo-tag uses the paper's first author.
+        data["author"] = site.config.fetch("paper_author")
         format = data["paper_format"]
         headings = if format == "custom"
                      data["custom_sections"]

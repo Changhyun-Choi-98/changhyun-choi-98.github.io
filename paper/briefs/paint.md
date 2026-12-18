@@ -1,10 +1,12 @@
 ---
+description: "PAINT는 이전에 실행한 동작과 새 행동 묶음이 자연스럽게 이어지도록 초기 잡음을 조절한다. 역방향 ODE와 repainting을 이용한 비동기 추론 과정을 살펴본다."
 layout: post
 title: "Start Right, Arrive Right: Asynchronous Execution via Initial Noise Selection"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-22
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -57,3 +59,8 @@ permalink: /paper/briefs/paint/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Flow Reversal Steering에서 목표 동작을 초기 잡음으로 바꾸는 과정](/paper/briefs/frs/)
+- [LeaP가 관절 상태에 따라 초기 잡음을 학습하는 방법](/paper/briefs/leap/)

@@ -1,10 +1,12 @@
 ---
+description: "PolicyTrim은 두 단계의 GRPO 학습으로 VLA가 한 번에 실행할 수 있는 행동 길이를 늘린다. 정책 호출 횟수와 실제 제어 단계 수가 어떻게 달라지는지 살펴본다."
 layout: post
 title: "PolicyTrim: Boosting Intrinsic Policy Efficiency of Vision-Language-Action Models"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-25
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -51,3 +53,8 @@ permalink: /paper/briefs/policytrim/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [PACE가 궤적의 저속 구간을 실행 경계로 고르는 방법](/paper/briefs/pace/)
+- [DEHP가 강화학습으로 실행 길이를 정하는 방식](/paper/briefs/dehp/)

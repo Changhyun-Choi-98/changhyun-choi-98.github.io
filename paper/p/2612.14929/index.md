@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.14929"
 permalink: /paper/p/2612.14929/
 comment_id: paper-2612.14929
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -139,7 +140,14 @@ The useful interface for another robot-use agent is a query with an explicit obs
 
 **Proposed check.** Across matched physical bottle carries at several wrist rotations, compare reusing the waypoint with measuring the object and basket again, recording placement error as well as time to the next command.
 
+### Related Papers
+
+- [How ARP separates visual control from task planning](/paper/p/2611.05155/)
+- [How FlashRUA queues motions and monitors them locally](/paper/p/2612.13580/)
+- [How Explicit Intelligence combines a complete plan with wrist feedback](/paper/p/2612.26639/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -202,3 +210,9 @@ LIBERO-Pro Object Task의 task 5, seed 47에서는 Franka Panda가 바비큐 소
 **한계(저자).** 위치 재사용 검사에는 명시적인 회전 검사가 없다. 운반 중 손목이 돌아가면 표면점이 충분히 일치해도 목적지에 맞추는 데 필요한 수평 변위가 달라질 수 있다. [부록 C.1](https://arxiv.org/pdf/2612.14929v1#page=18)
 
 **확인 제안.** 실물에서 같은 병을 여러 손목 회전각으로 옮기면서 이전 위치를 재사용한 경우와 병·바구니를 다시 측정한 경우의 배치 오차, 다음 명령까지 걸린 시간을 함께 비교할 수 있다.
+
+### 관련 논문
+
+- [ARP가 시각 제어와 과제 계획의 주기를 분리하는 방식](/paper/p/2611.05155/)
+- [FlashRUA가 동작을 미리 쌓고 로봇에서 실행을 감시하는 방식](/paper/p/2612.13580/)
+- [Explicit Intelligence가 전체 계획과 손목 피드백을 결합하는 방법](/paper/p/2612.26639/)

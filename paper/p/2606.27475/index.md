@@ -245,7 +245,14 @@ When planning to train further in simulation, I would test whether adding a demo
 
 **Proposed check.** Match the total number of training steps across the two demonstration sets, impose identical displacements after first contact, and report first-attempt success separately from successful lifts per induced miss.
 
+### Related Papers
+
+- [How Agentic Data Curation uses failures to revise demonstrations](/paper/p/2612.06252/)
+- [How FOCUS uses earlier frames to select demonstrations](/paper/p/2612.29411/)
+- [How SAVER learns recovery from successful demonstrations](/paper/p/2612.16278/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -352,3 +359,9 @@ Simulation에서 추가로 학습할 계획이라면, 새 시연을 넣었을 �
 **한계(저자).** 익숙한 동작이라면 simulation이 그 효과를 비교적 정확하게 예측할 수 있다고 가정하는데, [Soccer Push 실험과 §VI](https://arxiv.org/pdf/2606.27475v2#page=8)에서 보듯 두 환경의 접촉 특성이 크게 다르면 이 가정이 약해진다.
 
 **확인 제안.** 두 집단의 시연에 포함된 전체 step 수를 맞추고 첫 접촉 뒤 같은 변위로 물체를 옮긴 뒤, 첫 시도 성공률과 강제로 유도한 실패 중 다시 들어 올린 비율을 따로 보고해 보자.
+
+### 관련 논문
+
+- [Agentic Data Curation이 실패 기록을 바탕으로 시연을 고치는 과정](/paper/p/2612.06252/)
+- [FOCUS가 이전 관측을 활용해 시연을 선별하는 방법](/paper/p/2612.29411/)
+- [SAVER가 성공한 시연으로 오류 복구를 학습하는 방법](/paper/p/2612.16278/)

@@ -1,4 +1,5 @@
 ---
+description: "ChatGPT가 OpenPI의 모델 정의와 핵심 호출 경로를 코드 단위로 분석했다. 입력과 출력이 어떤 함수와 자료 구조를 거치는지 따라간다."
 layout: default
 title: "[ChatGPT] OpenPI Core Code Deep Dive"
 nav_exclude: true

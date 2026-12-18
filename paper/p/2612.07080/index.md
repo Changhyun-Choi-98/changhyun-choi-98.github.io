@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07080
 permalink: /paper/p/2612.07080/
 comment_id: paper-2612.07080
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -174,7 +175,14 @@ Sprout-and-Graft targets two ways that agent-written controllers stop improving:
 
 **Proposed check.** Pass the start arm against an identical copy of itself through the round-6 reserved layouts and Eq. 1 to estimate how often the gate grafts a no-op, and set that rate beside the observed 31 grafts in 147 sprouts.
 
+### Related Papers
+
+- [How Robota-RSI revises instructions and tools using execution feedback](/paper/p/2612.13193/)
+- [What changes when Thinker-RSI revises its own checks](/paper/p/2612.18668/)
+- [Why XR-Harness rejected a correct plan revision](/paper/p/2612.26417/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -251,3 +259,9 @@ Sprout-and-Graft는 agent가 작성한 controller의 개선이 멈추는 두 경
 **한계(필자의 판단).** 논문은 gate의 판정 내역만 보여 줄 뿐 잘못된 graft의 비율과 최종 점수에 대한 효과는 보여 주지 않는다. 같은 arm 두 개를 Eq. 1에 넣는 A/A 실행도, 같은 compute로 trunk만 돌리거나 최고 점수로 고른 line도 없고, coding-agent model과 비용도 보고되지 않았다. "LLM-free"는 language model을 호출하지 않는다는 뜻일 뿐 step마다 fine-tuning한 DA3 Giant와 SAM model 2개(GPU memory 약 27 GB)가 돌 수 있으며, site의 hidden seed에서 group 4개 평균은 README self-test보다 5.87점 낮았다(80.09 대 85.96). [Section 7.1](https://arxiv.org/pdf/2612.07080v1#page=13) · [Section 8](https://arxiv.org/pdf/2612.07080v1#page=21)
 
 **확인 제안.** Start arm과 그 동일한 사본을 round 6의 reserved layout과 Eq. 1에 통과시키면, gate가 아무 변화 없는 candidate를 graft하는 비율을 추정할 수 있다. 이 비율을 실제 관측한 graft 비율(sprout 147개 중 31개)과 나란히 놓고 보면 된다.
+
+### 관련 논문
+
+- [Robota-RSI가 실행 결과를 바탕으로 지시와 도구를 수정하는 과정](/paper/p/2612.13193/)
+- [Thinker-RSI가 스스로 검증 방식을 바꿀 때의 효과](/paper/p/2612.18668/)
+- [XR-Harness가 올바른 계획 수정을 거부한 이유](/paper/p/2612.26417/)

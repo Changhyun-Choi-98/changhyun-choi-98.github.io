@@ -1,4 +1,5 @@
 ---
+description: "DDPM을 변분 추론 관점에서 이해하기 위해 VAE의 핵심 개념을 정리했다. 잠재변수를 도입하는 이유와 학습 목적함수가 나오는 과정을 따라간다."
 layout: post
 title: "0. VAE(Variational AutoEncoder)"
 nav_exclude: true

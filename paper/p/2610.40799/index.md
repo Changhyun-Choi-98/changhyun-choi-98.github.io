@@ -245,7 +245,13 @@ For code-writing policies, the useful design is to estimate physical progress at
 
 **Proposed check.** Keep the reward schedule, starts and training budget fixed and compare a host-success critic with one trained on strict success across several seeds. Count missed and false declarations separately to see whether earlier stopping preserves the final scene.
 
+### Related Papers
+
+- [How PEAR teaches a reasoning model using simulated task success](/paper/p/2611.18562/)
+- [How Phycoder learns to verify the gripper motions it plans](/paper/p/2612.15470/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -344,3 +350,8 @@ SO-101은 관절 다섯 개에 평행 그리퍼, 고정된 head camera와 손목
 **한계(저자).** Host success를 예측하는 critic은 이미 성공한 장면에서 한 번 더 확인하는 행동과 즉시 끝내는 행동을 구분할 근거가 약하고, 학습 후반의 checkpoint에서 그 문제가 드러났다. [부록 C.4](https://arxiv.org/pdf/2610.40799v3#page=26)
 
 **확인 제안.** 보상 규칙과 초기 상태, 학습량을 맞추고 여러 seed에서 host success와 strict success를 각각 학습 목표로 둔 critic을 비교해 볼 수 있다. 종료를 놓친 횟수와 잘못 선언한 횟수를 따로 세면 더 빨리 끝내면서도 최종 장면의 성공을 유지하는지 알 수 있다.
+
+### 관련 논문
+
+- [PEAR가 시뮬레이션의 성공 보상으로 추론 모델을 학습하는 과정](/paper/p/2611.18562/)
+- [Phycoder가 계획한 그리퍼 움직임을 검증하도록 학습하는 과정](/paper/p/2612.15470/)

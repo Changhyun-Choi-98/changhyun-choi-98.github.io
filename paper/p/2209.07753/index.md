@@ -8,6 +8,7 @@ paper_id: arxiv:2209.07753
 permalink: /paper/p/2209.07753/
 comment_id: paper-2209.07753
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2022-09-16
 language: en
 comments: true
@@ -98,7 +99,14 @@ The boundary is concrete on the physical UR5e. MDETR and an in-hand RealSense D4
 
 The reusable interface is a function such as “get object position.” The program built from it may change on each instruction. A useful replication would save one generated file, move the objects and measure what that file handles without another model call. [p. 5](https://arxiv.org/pdf/2209.07753v4#page=5) · [p. 6](https://arxiv.org/pdf/2209.07753v4#page=6)
 
+### Related Papers
+
+- [How ENPIRE scores parallel trials and resets a real robot](/paper/briefs/enpire/)
+- [How Code as DAgger simulates mistakes to collect recovery data](/paper/p/2612.10332/)
+- [How SEEK turns a failed grasp into reusable robot code](/paper/p/2611.33915/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -132,3 +140,9 @@ Prompt는 로봇이 제공하는 Python 함수와 지시문–코드 예시를 �
 ## 추가 분석
 
 재사용 단위는 물체 위치를 얻는 함수처럼 명확한 인터페이스다. 그 함수들을 조합한 프로그램은 지시마다 달라질 수 있다. 같은 파일의 배치 일반화를 확인하려면 생성한 코드를 한 번 저장하고 물체만 옮겨 추가 모델 호출 없이 평가하면 된다. [p. 5](https://arxiv.org/pdf/2209.07753v4#page=5) · [p. 6](https://arxiv.org/pdf/2209.07753v4#page=6)
+
+### 관련 논문
+
+- [ENPIRE가 실물 실험을 병렬로 채점하고 초기화하는 방법](/paper/briefs/enpire/)
+- [Code as DAgger가 실수를 모사해 복구 시연을 수집하는 과정](/paper/p/2612.10332/)
+- [SEEK가 파지 실패를 재사용 가능한 로봇 코드로 바꾸는 과정](/paper/p/2611.33915/)

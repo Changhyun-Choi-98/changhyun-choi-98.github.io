@@ -1,10 +1,13 @@
 ---
+description: "OxyGen은 VLA가 행동과 언어 과제를 병렬로 처리할 때 관측 KV 캐시를 공유한다. 중복 prefill을 줄여 행동 갱신 빈도와 언어 처리량을 높이는 원리다."
+redirect_from: /paper/real-time-inference/oxygen/
 layout: post
 title: "OxyGen: Unified KV Cache Management for VLA Inference under Multi-Task Parallelism"
 nav_exclude: true
 section: paper
 subcategory: inference
 date: 2026-05-19
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -135,3 +138,8 @@ Update or Remove:
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [미세조정 전에 중복된 VLA 층을 제거하는 기준](/paper/briefs/clp/)
+- [UniFS가 모델 층별로 실행 주기를 학습하는 방법](/paper/briefs/unifs/)

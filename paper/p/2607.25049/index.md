@@ -8,6 +8,7 @@ paper_id: arxiv:2607.25049
 permalink: /paper/p/2607.25049/
 comment_id: paper-2607.25049
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-07-27
 language: en
 comments: true
@@ -186,7 +187,14 @@ FIRMGrasp targets the gap between the friction a grasp is planned for and the fr
 
 **Proposed check.** Repeat the bare and PTFE trials with mass-matched specimens and several grasps on each side of $$\varepsilon^{(\beta)}$$ = 0 per object, then report slip rate by margin sign.
 
+### Related Papers
+
+- [Why the direction of a task force matters for grasp selection](/paper/p/2612.10615/)
+- [How DexGS evaluates grasp stability and geometry together](/paper/p/2612.18062/)
+- [How FiLM separates harmless slip from an impending grasp failure](/paper/p/2612.25707/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -290,3 +298,9 @@ FIRMGrasp가 겨냥한 문제는 grasp를 계획할 때 가정한 마찰과 실�
 **한계(필자의 판단).** 물체 내 AUC에서 0.14 quantile의 epsilon(0.636)과 critical-friction score(0.622)도 $$\varepsilon^{(\beta)}$$(0.634)만큼 순위를 잘 매긴다. 따라서 순위 개선은 낮은 마찰에서 평가한 효과이고, tail mean이 더하는 것은 더 나은 순위보다 $$\Delta_\beta$$ reserve다. 저자들은 가벼운 정적 lift로는 drop 비율이 갈리지 않았다고 밝혔다. 그에 더해 slip한 grasp 하나는 질량도 함께 바뀌었고, $$\varepsilon^{(\beta)}$$가 음수인 box와 nominal cup grasp는 slip하지 않았으므로, 실물 데이터는 아직 margin이 slip을 예측한다는 것을 보여 주지 못한다. [Table III](https://arxiv.org/pdf/2607.25049v3#page=6) · [Table V](https://arxiv.org/pdf/2607.25049v3#page=7)
 
 **확인 제안.** 질량을 맞춘 bare·PTFE 시편으로, 물체마다 $$\varepsilon^{(\beta)}$$ = 0 양쪽에 놓인 grasp 여러 개를 다시 시험하고 margin 부호별 slip 비율을 보고하면 된다.
+
+### 관련 논문
+
+- [파지를 고를 때 과제에 필요한 힘의 방향이 중요한 이유](/paper/p/2612.10615/)
+- [DexGS가 파지 유지와 기하 조건을 함께 평가하는 방식](/paper/p/2612.18062/)
+- [FiLM이 안전한 미끄러짐과 파지 실패의 징후를 구분하는 방법](/paper/p/2612.25707/)

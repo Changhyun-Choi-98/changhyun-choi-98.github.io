@@ -8,6 +8,7 @@ paper_id: arxiv:2612.17848
 permalink: /paper/p/2612.17848/
 comment_id: paper-2612.17848
 date: 2026-12-14
+last_modified_at: 2026-12-18
 published_on: 2026-12-11
 language: en
 comments: true
@@ -189,7 +190,13 @@ The useful design choice is to record which physical effect still needs verifica
 
 **Proposed check.** Replay identical grasp losses and persistent camera faults with and without the hand-back instruction, recording completion, repeated alarms and time to finish to see when an early return costs more time than it saves.
 
+### Related Papers
+
+- [How CaAP preserves program state during control handoffs](/paper/p/2611.40563/)
+- [How SCALPEL checks the physical handoff after a code edit](/paper/p/2612.23648/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -286,3 +293,8 @@ ReCaP와 Direct Agent는 실행 중에 모두 Qwen3.8-27B를 쓴다. 추론 강�
 **한계(저자).** 외부에서 조정할 수 있는 설정만으로는 고장을 해소하기 어렵고 계속 진단이 필요하다면 agent가 제어권을 유지할 만한 이유가 있다. [§VII](https://arxiv.org/pdf/2612.17848v1#page=8)
 
 **확인 제안.** 파지 이탈과 카메라가 계속 가려지는 상황을 각각 동일하게 재현하고 제어권 반환 지시 유무에 따라 작업 완료 여부와 반복 알람 횟수, 완료 시간을 기록해 일찍 반환할수록 오히려 오래 걸리는 조건을 찾을 수 있다.
+
+### 관련 논문
+
+- [CaAP가 제어권이 넘어갈 때 프로그램 상태를 보존하는 방법](/paper/p/2611.40563/)
+- [SCALPEL이 코드 수정 전후의 물리 상태를 점검하는 방법](/paper/p/2612.23648/)

@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.13815"
 permalink: /paper/p/2612.13815/
 comment_id: paper-2612.13815
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -145,7 +146,14 @@ With a fixed policy menu, an agreed scoring rule and a recorded reset cost, a te
 
 **Proposed check.** Run near-tied checkpoints in shared blocks across days, record within-block outcomes and robot minutes, and compare the two certificates against a separate balanced evaluation from those dates.
 
+### Related Papers
+
+- [How PhAIL accounts for task difficulty and unequal trial counts](/paper/p/2612.16633/)
+- [Why better pose prediction can select a weaker policy](/paper/p/2612.26909/)
+- [How TwinTrial checks world model rankings against real trials](/paper/p/2612.26425/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -227,3 +235,9 @@ LIBERO 실험의 세 후보는 π0, π0-FAST, π0.5다. 각 policy와 과제의 
 [tri-runs]: https://arxiv.org/pdf/2612.13815v1#page=41
 [tri-graded]: https://arxiv.org/pdf/2612.13815v1#page=42
 [accounting]: https://arxiv.org/pdf/2612.13815v1#page=43
+
+### 관련 논문
+
+- [PhAIL이 과제 난이도와 시행 횟수 차이를 반영하는 방법](/paper/p/2612.16633/)
+- [자세 예측이 더 정확한 모델이 실제 제어에서는 뒤처진 이유](/paper/p/2612.26909/)
+- [TwinTrial이 실물 실험으로 세계 모델의 정책 순위를 검증하는 방식](/paper/p/2612.26425/)

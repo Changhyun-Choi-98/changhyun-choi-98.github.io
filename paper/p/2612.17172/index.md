@@ -8,6 +8,7 @@ paper_id: arxiv:2612.17172
 permalink: /paper/p/2612.17172/
 comment_id: paper-2612.17172
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -185,7 +186,14 @@ A design worth borrowing is to keep a measured outcome and its meaning available
 
 **Proposed check.** Run the two supervised checkpoints on paired physical toy piles and record target identity, false success declarations and elapsed time, to test whether the simulation advantage from annotations carries over to the final recognition decision. [Table 4][table4] · [Fig. 11][fig11]
 
+### Related Papers
+
+- [How Code as Policies turns instructions into executable Python](/paper/p/2209.07753/)
+- [How OpenRUA exposes robot controls through ROS 2](/paper/p/2610.02459/)
+- [How HexaShell turns image coordinates into robot motions](/paper/p/2610.23479/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -278,3 +286,9 @@ RoboDojo와 RoboTwin에서는 PEAR의 episode 중 약 3분의 2가 256,000 token
 [loop]: https://arxiv.org/html/2612.17172v1#S6
 [limits]: https://arxiv.org/html/2612.17172v1#S7
 [videos]: https://dagroup-pku.github.io/PyRUA-Lean/coder/#repeat-trials
+
+### 관련 논문
+
+- [Code as Policies가 지시를 실행 가능한 Python 코드로 옮기는 과정](/paper/p/2209.07753/)
+- [OpenRUA가 ROS 2로 로봇 제어 기능을 제공하는 방식](/paper/p/2610.02459/)
+- [HexaShell이 영상 좌표를 로봇 동작으로 바꾸는 방식](/paper/p/2610.23479/)

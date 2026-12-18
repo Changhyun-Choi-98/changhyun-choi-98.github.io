@@ -1,10 +1,12 @@
 ---
+description: "AHA-WAM은 긴 구간의 움직임을 계획하는 비디오 모델과 짧은 행동을 실행하는 모델을 분리한다. 최신 관측으로 계획을 보정하는 OVCR의 역할을 설명한다."
 layout: post
 title: "AHA-WAM: Asynchronous Horizon-Adaptive World-Action Modeling with Observation-Guided Context Routing"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-09
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - WAM
@@ -47,3 +49,8 @@ permalink: /paper/briefs/aha-wam/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [MotionWAM이 휴머노이드의 이동과 조작을 결합하는 방법](/paper/briefs/motion-wam/)
+- [DREAM-Chunk가 예측한 장면을 보고 행동 후보를 바꾸는 과정](/paper/briefs/dream-chunk/)

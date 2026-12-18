@@ -1,10 +1,12 @@
 ---
+description: "PACE는 예측 궤적에서 속도가 낮아지는 지점을 동작 전환의 단서로 쓴다. 추가 학습 없이 실행 길이를 조절하는 원리와 고정 길이 방식의 차이를 설명한다."
 layout: post
 title: "PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-02
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -40,3 +42,9 @@ permalink: /paper/briefs/pace/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [DEHP가 강화학습으로 실행 길이를 정하는 방식](/paper/briefs/dehp/)
+- [DVAC가 잡음 제거 단계의 분산으로 재계획하는 원리](/paper/briefs/dvac/)
+- [PolicyTrim의 학습을 통한 실행 구간 확장](/paper/briefs/policytrim/)

@@ -1,10 +1,12 @@
 ---
+description: "Retrieve, Don’t Retrain은 새 과제 시연을 검색해 고정된 로봇 정책에 전달한다. 다른 하드웨어로 수집한 궤적을 매 제어 단계에서 행동 생성에 활용하는 방법을 설명한다."
 layout: post
 title: "Retrieve, Don’t Retrain: Extending Vision-Language-Action Models to New Tasks at Test Time"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-16
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -49,3 +51,8 @@ permalink: /paper/briefs/recap/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [InSight가 기존 시연에 없는 기본 동작을 학습하는 방법](/paper/briefs/insight/)
+- [SMoDP가 기술별로 전문가를 재사용하는 원리](/paper/success-rate/smodp/)

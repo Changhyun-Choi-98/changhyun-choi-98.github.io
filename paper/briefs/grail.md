@@ -1,10 +1,12 @@
 ---
+description: "GRAIL은 3D 물체와 영상 생성 모델로 사람이 물체를 다루며 이동하는 장면을 합성한다. 이 데이터를 Unitree G1의 전신 추적과 시각 제어에 쓰는 과정을 설명한다."
 layout: post
 title: "GRAIL: Generating Humanoid Loco-Manipulation from 3D Assets and Video Priors"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-04
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -46,3 +48,8 @@ permalink: /paper/briefs/grail/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [ACE-Ego-0의 사람 영상과 로봇 행동 정렬](/paper/briefs/ace-ego/)
+- [EgoEngine이 디지털 트윈에서 로봇 시연을 만드는 방법](/paper/briefs/egoengine/)

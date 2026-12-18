@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.16912"
 permalink: /paper/p/2612.16912/
 comment_id: paper-2612.16912
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -173,7 +174,13 @@ A transferable design choice is to preserve the information history at a failed 
 
 **Proposed check.** The authors count full-task success on hardware and show one Pin Extract recovery. Applying a matched, repeatable slip to both students and reporting re-grasps and completed extractions conditional on that slip would distinguish avoiding a failed grasp from recovering after it. [Fig. 7][recovery] · [Fig. 9][real-figure]
 
+### Related Papers
+
+- [How Code as DAgger simulates mistakes to collect recovery data](/paper/p/2612.10332/)
+- [How RePract designs assembly recovery trials from scans](/paper/p/2612.18043/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -254,3 +261,8 @@ Tool Hook은 시야의 문제도 보여준다. 갈고리로 선반에서 큐브�
 [hardware]: https://arxiv.org/html/2612.16912v1#S4.SS6
 [real-figure]: https://arxiv.org/html/2612.16912v1#S4.F9
 [code-student]: https://github.com/123qwedsa123/CodeScaff/blob/6285d8e3ac2f109185ea3438a999097ecb2e3a1a/codescaff/distill/policy.py#L83-L158
+
+### 관련 논문
+
+- [Code as DAgger가 실수를 모사해 복구 시연을 수집하는 과정](/paper/p/2612.10332/)
+- [RePract가 스캔을 이용해 조립 실패 복구 연습을 설계하는 방법](/paper/p/2612.18043/)

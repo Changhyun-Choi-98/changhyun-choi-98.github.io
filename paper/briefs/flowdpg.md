@@ -1,10 +1,12 @@
 ---
+description: "FlowDPG는 잡음이 남은 행동을 깨끗한 행동으로 투영하고 critic의 기울기로 학습 목표를 만든다. 전체 ODE를 역전파하지 않고 실물 로봇 정책을 개선하는 원리다."
 layout: post
 title: "FlowDPG: Deterministic Policy Gradient on Flow Matching Policies for Real-World Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-24
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -60,3 +62,8 @@ permalink: /paper/briefs/flowdpg/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Q-VGM이 Q 함수의 기울기를 속도 학습 신호로 바꾸는 과정](/paper/briefs/q-vgm/)
+- [물체 자세로 기본 VLA 명령을 보정하는 잔차 강화학습](/paper/briefs/object-centric/)

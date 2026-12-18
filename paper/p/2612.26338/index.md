@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.26338"
 permalink: /paper/p/2612.26338/
 comment_id: "paper-2612.26338"
 date: 2026-12-17
+last_modified_at: 2026-12-18
 published_on: 2026-12-16
 language: en
 comments: true
@@ -197,7 +198,12 @@ I would keep the separation between the clip that triggers a pause and the fresh
 
 **Proposed check.** Replay matched disturbances in simulation with and without the second look, recording how often review preserves a good grasp, how many failures remain recoverable at the pause and the elapsed time to completion.
 
+### Related Papers
+
+- [How Tripwire interrupts motion when a person intervenes](/paper/p/2611.27182/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -292,3 +298,7 @@ I would keep the separation between the clip that triggers a pause and the fresh
 **한계(저자).** 잘못된 phase나 부정확한 설명이 판정을 그르칠 수 있고 reward는 설명의 사실 여부를 검사하지 않는다. [§6](https://arxiv.org/pdf/2612.26338v1#page=14)
 
 **확인 제안.** 같은 교란을 가한 시뮬레이션에서 정지 시점에 영상을 다시 보는 조건과 생략하는 조건을 비교해 성공한 파지를 지킨 횟수, 정지 시점에도 복구 가능한 실패 수, 완료까지 걸린 시간을 기록해 볼 수 있다.
+
+### 관련 논문
+
+- [Tripwire가 사람의 개입에 맞춰 로봇 동작을 멈추는 방식](/paper/p/2611.27182/)

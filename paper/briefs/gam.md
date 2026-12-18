@@ -1,10 +1,12 @@
 ---
+description: "GAM은 사전학습된 3D 기하 모델을 로봇 정책의 중심에 둔다. 같은 잠재 공간에서 미래 장면의 기하 구조와 로봇 행동을 함께 예측하는 방법을 분석한다."
 layout: post
 title: "Geometric Action Model for Robot Policy Learning"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-16
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -51,3 +53,8 @@ permalink: /paper/briefs/gam/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [3DThinkVLA가 학습할 때만 3D 교사를 쓰는 방법](/paper/briefs/3dthinkvla/)
+- [GEAR-VLA가 다른 로봇으로 동작을 옮기는 좌표 표현](/paper/briefs/gear-vla/)

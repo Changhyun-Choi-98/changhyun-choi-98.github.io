@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.17072"
 permalink: /paper/p/2612.17072/
 comment_id: paper-2612.17072
 date: '2026-12-11'
+last_modified_at: 2026-12-18
 published_on: '2026-12-10'
 language: en
 comments: true
@@ -174,7 +175,14 @@ The most transferable part of the example is a condition that another robot can 
 
 **Proposed check.** Adapt the same source package twice on NERO, withholding only the post-push observation rule from one copy, then measure wrong-pose grasp attempts and full-task success on matched object placements.
 
+### Related Papers
+
+- [How AgentDexSpan represents skills in object coordinates](/paper/p/2612.10606/)
+- [How SkillGEM transfers rules learned on one T-shirt to unseen shirts](/paper/p/2612.25417/)
+- [How COHERE reuses tools across seemingly unrelated tasks](/paper/p/2612.27471/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -264,3 +272,9 @@ Skill을 다른 모델이 해석해도 되는지는 같은 고정 패키지를 �
 [freeze]: https://arxiv.org/pdf/2612.17072v1#page=14
 [learned]: https://arxiv.org/pdf/2612.17072v1#page=12
 [model-table]: https://arxiv.org/pdf/2612.17072v1#page=13
+
+### 관련 논문
+
+- [AgentDexSpan이 물체 좌표계에 기술을 저장하는 방식](/paper/p/2612.10606/)
+- [SkillGEM이 티셔츠 한 장에서 배운 규칙을 다른 옷에 적용하는 방법](/paper/p/2612.25417/)
+- [COHERE가 서로 다른 과제에서 도구를 재사용하는 과정](/paper/p/2612.27471/)

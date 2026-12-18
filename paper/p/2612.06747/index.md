@@ -8,6 +8,7 @@ paper_id: arxiv:2612.06747
 permalink: /paper/p/2612.06747/
 comment_id: paper-2612.06747
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -201,7 +202,14 @@ DrillMem targets decisions that depend on a past event whose required evidence d
 
 **Proposed check.** Run WM Only and DrillMem-Tool under the five-seed protocol, 130 rollouts each, and report per-seed TSR together with planning latency and the measurement hardware. This would show how much of the 5.4–11.6 point gain remains over working memory alone and whether the single-seed ordering holds.
 
+### Related Papers
+
+- [How TouchMem ties tactile readings to reusable code](/paper/p/2612.01109/)
+- [How DexMem remembers fingertip events after contact ends](/paper/p/2612.21537/)
+- [How WorldMemory reconstructs earlier observations to remember hidden objects](/paper/p/2612.18403/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -287,3 +295,9 @@ DrillMem이 겨냥한 것은 과거 event에 의존하는 결정이며, 필요�
 **필자가 읽은 한계.** Full Context에는 working memory가 없으므로 five-seed에서 DrillMem과 벌어진 차이에는 working memory, memory bank, Driller의 효과가 합쳐져 있고, 이를 분리할 variant인 WM Only는 single-seed table에만 있다. 그 table에서 WM Only의 TSR은 planner가 직접 retrieval을 하는 두 variant와 같거나 높고 DrillMem보다 7.7%p와 3.9%p 낮은데, 26개 task를 한 번씩 실행했다면 rollout 2회와 1회 차이다. Abstract는 five-seed success rate와 single-seed latency를 한 문장에 함께 적었고, Driller 자체의 decision accuracy는 측정하지 않았으며, memory는 simulation의 episode 하나 안에만 있다. [Table 3](https://arxiv.org/pdf/2612.06747v1#page=8)
 
 **확인 제안.** WM Only와 DrillMem-Tool을 five-seed protocol로 각각 rollout 130회 실행하고, seed별 TSR을 planning latency, 측정 hardware와 함께 보고한다. 그러면 5.4–11.6%p의 향상 중 working memory만 쓸 때보다 얼마가 더 남는지, single-seed에서 본 순서가 유지되는지 알 수 있다.
+
+### 관련 논문
+
+- [TouchMem이 촉각 기록과 재사용 가능한 코드를 연결하는 방법](/paper/p/2612.01109/)
+- [DexMem이 접촉이 끝난 뒤에도 손끝에 가해진 자극을 기억하는 방식](/paper/p/2612.21537/)
+- [WorldMemory가 이전 관측을 복원해 가려진 물체의 위치를 기억하는 방식](/paper/p/2612.18403/)

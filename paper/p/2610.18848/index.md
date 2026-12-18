@@ -6,6 +6,7 @@ permalink: /paper/p/2610.18848/
 nav_exclude: true
 section: paper
 date: 2026-12-06
+last_modified_at: 2026-12-18
 published_on: 2026-10-13
 language: en
 comments: false
@@ -113,7 +114,14 @@ CTP preserves each finger’s contact history so the policy can compare live con
 
 **Proposed check.** Keep the trained policy and reference demonstration fixed. At each height, compare wiping success with wrench alone, maps alone and both to see which signal the policy relies on as contact occurs earlier or later.
 
+### Related Papers
+
+- [How Dataset as Policy adapts recorded motions with stereo vision and touch](/paper/p/2612.14378/)
+- [How TouchMem ties tactile readings to reusable code](/paper/p/2612.01109/)
+- [How DexMem remembers fingertip events after contact ends](/paper/p/2612.21537/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -155,3 +163,9 @@ CTP는 손가락별 contact history를 유지해 policy가 지금 느끼는 접�
 **한계.** 닦을 면의 높이를 ±2 cm 바꿨을 때 live fingertip wrench와 optical map을 함께 끄자 평균 success rate가 75%p 떨어졌다. 이 비교만으로는 각 신호가 얼마나 기여했는지 알기 어렵다. [Fig. 7](https://arxiv.org/pdf/2610.18848v1#page=7)
 
 **확인 제안.** 학습한 policy와 reference demonstration을 고정하고 각 높이에서 wrench만, map만, 둘 다 쓸 때의 success rate를 비교하면 접촉 시점이 달라질 때 policy가 어느 신호에 의존하는지 확인할 수 있다.
+
+### 관련 논문
+
+- [Dataset as Policy가 스테레오 영상과 촉각으로 기록된 동작을 수정하는 방법](/paper/p/2612.14378/)
+- [TouchMem이 촉각 기록과 재사용 가능한 코드를 연결하는 방법](/paper/p/2612.01109/)
+- [DexMem이 접촉이 끝난 뒤에도 손끝에 가해진 자극을 기억하는 방식](/paper/p/2612.21537/)

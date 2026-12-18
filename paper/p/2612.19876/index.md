@@ -8,6 +8,7 @@ paper_id: arxiv:2612.19876
 permalink: /paper/p/2612.19876/
 comment_id: paper-2612.19876
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-12
 language: en
 comments: true
@@ -205,7 +206,13 @@ The part to reuse is the interface. The executor receives joint targets along wi
 
 **Proposed check.** Eq. 2 sets the executor’s share separately for active targets and for gaps, and the authors tested shares of 0.25 to 1 while targets remain. Setting that share to 0 until the chunk runs out and to 1 afterward, at 500 and 1000 ms, would separate the gain from filling gaps from the gain from correcting stale targets. [Eq. 2](https://arxiv.org/pdf/2612.19876v1#page=3)
 
+### Related Papers
+
+- [How RUABench weighs reasoning time against a moving target](/paper/p/2612.25287/)
+- [How overlapping inference and motion affects Jetson energy use](/paper/p/2612.12567/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -305,3 +312,8 @@ Feedback을 받는 주기는 저자들이 보고한 두 장면에서 큰 차이�
 **한계(필자의 판단).** 주요 결과는 training seed 하나에서 나왔다. 1000 ms에서 3천만 step을 학습한 seed 세 개의 평균은 16.2 ± 3.1%였다. 그중 한 seed는 1억 2천만 step을 학습하자 12.6%에서 22.2%로 올랐고, 이것이 주 결과에 쓴 checkpoint다(Table I에서는 24.4%). 긴 지연에서의 수치는 학습량에 따라 크게 달라지는데, 그 효과를 확인한 seed가 하나뿐이다. [Table III](https://arxiv.org/pdf/2612.19876v1#page=8)
 
 **확인 제안.** 식 2에서는 target이 남아 있을 때와 떨어졌을 때 executor의 비중을 따로 정할 수 있고, 저자들은 target이 남아 있을 때의 비중을 0.25부터 1까지 시험했다. Chunk가 끝날 때까지는 0, 그 뒤에는 1로 두고 500 ms와 1000 ms에서 비교하면 공백을 메워 얻은 이득과 낡은 target을 고쳐 얻은 이득을 나눠 볼 수 있다. [식 2](https://arxiv.org/pdf/2612.19876v1#page=3)
+
+### 관련 논문
+
+- [RUABench에서 추론 시간과 물체의 움직임이 성공에 미치는 영향](/paper/p/2612.25287/)
+- [추론과 동작을 겹쳐 실행할 때 Jetson의 에너지 소비 변화](/paper/p/2612.12567/)

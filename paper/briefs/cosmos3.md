@@ -1,10 +1,12 @@
 ---
+description: "NVIDIA Cosmos 3는 언어와 영상, 소리, 행동을 한 모델에서 다룬다. 같은 모델이 미래 예측과 행동 복원, 로봇 제어를 어떻게 수행하는지 살펴본다."
 layout: post
 title: "Cosmos 3: Omnimodal World Models for Physical AI"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-03
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - WAM
@@ -52,3 +54,8 @@ permalink: /paper/briefs/cosmos3/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [τ0-WM이 하나의 모델로 예측과 제어를 수행하는 방식](/paper/briefs/tau-0/)
+- [ImageWAM이 미래 영상 한 장의 특징을 활용하는 원리](/paper/briefs/imagewam/)

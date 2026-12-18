@@ -8,6 +8,7 @@ paper_id: arxiv:2612.07966
 permalink: /paper/p/2612.07966/
 comment_id: paper-2612.07966
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-12-04
 language: en
 comments: true
@@ -251,7 +252,13 @@ FAR asks which parts of a WAM are needed for one bounded job: predicting the nex
 
 **Proposed check.** Keep FAR's encoder, data and action transformer fixed and change one thing at a time: unfreeze the encoder, add a future-latent prediction loss, or replace the L1 head with a flow-matching head. Running these on the released fixed cases with several training seeds, and reading LIBERO Long separately, would show which mechanism accounts for the 2.00-point gap there.
 
+### Related Papers
+
+- [What the second network call changes in Minimal Iterative Policy](/paper/p/2512.01809/)
+- [What changing video noise does to a few-step LingBot-VA policy](/paper/p/2612.17052/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -392,3 +399,8 @@ FAR가 묻는 것은 범위가 정해진 문제 하나다. Task를 ID로 알려 
 **한계(필자의 판단).** 이 결과가 보여 주는 것은 세 mechanism 없이도 비슷한 success rate에 도달할 수 있다는 점이고, 각 mechanism의 기여가 얼마인지는 보여 주지 않는다. 유일한 ablation은 encoder를 바꾸는 것이고, baseline은 FAR와 backbone, pretraining data, training recipe가 한꺼번에 다르다. Baseline이 task를 어떤 형태로 받는지도 논문에 없다. 상위 method 간 차이는 LIBERO 2,000 episode 중 6개, RoboTwin 2.0 10,000 episode 중 45개로 작고, seed 수와 variance가 없다. 공개된 training script는 default로 매 epoch 뒤에 같은 고정 case에서 EMA weight를 평가하는데, 논문은 어느 epoch의 결과를 보고했는지 밝히지 않는다. Real robot에서는 latency만으로 결과의 순서가 정해지지 않는다. π₀.₅는 FastWAM보다 빠르지만(279.76 ms 대 565.04 ms) 3.0 cm/s에서 성공한 trial이 더 적고(3/20 대 15/20), 고정된 policy에 delay만 더한 trial도 없다. Fig. 3의 robot latency는 acceleration 없는 simulation 값과 비슷하므로, 5.70 ms는 GPU benchmark에서 나온 값이고 robot loop에서 보인 값이 아니다. [Table 4](https://arxiv.org/pdf/2612.07966v1#page=7) · [training.py](https://github.com/adobe-research/ASimpleWAM/blob/b8e56f59ed49cf2e793535f7cb925e872d516eae/FAR/far/training.py)
 
 **확인 제안.** FAR의 encoder, data, action transformer를 고정하고 한 가지씩만 바꾼다. Encoder의 freeze를 풀거나, future latent prediction loss를 더하거나, L1 head를 flow-matching head로 바꾼다. 공개된 고정 case에서 training seed 여러 개로 실행하고 LIBERO Long을 따로 보면, 그 suite의 2.00%p 차이가 어느 mechanism에서 오는지 알 수 있다.
+
+### 관련 논문
+
+- [Minimal Iterative Policy에서 두 번째 호출이 바꾸는 것](/paper/p/2512.01809/)
+- [LingBot-VA의 추론 단계를 줄일 때 영상 잡음이 미치는 영향](/paper/p/2612.17052/)

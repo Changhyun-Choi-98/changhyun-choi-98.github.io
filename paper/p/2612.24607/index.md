@@ -264,7 +264,13 @@ A useful design choice is to keep the visual score separate from the rule that i
 
 **Proposed check.** Set one- and two-check thresholds on separate calibration runs to match the fraction of clean runs interrupted, then measure how many held-out failures each rule catches before the last possible corrective action.
 
+### Related Papers
+
+- [How TRACE reads action attention to detect robot failure](/paper/p/2612.06941/)
+- [How VSAS finds stalls in visual features and attention](/paper/p/2612.16143/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -383,3 +389,8 @@ RoboDyna LoadTrain에서는 시뮬레이션의 UR5가 기차가 한 바퀴 도�
 **한계(저자).** RGB만으로는 힘의 변화나 완전히 가려진 곳에서 일어나는 미끄러짐을 놓칠 수 있고, 경보가 정확해도 planner가 복구에 실패할 수 있다. [§5](https://arxiv.org/pdf/2612.24607v1#page=10)
 
 **확인 제안.** 별도의 보정용 실행에서 정상 동작을 중단시키는 비율이 같도록 한 번 확인하는 규칙과 두 번 확인하는 규칙의 임계값을 각각 정한 뒤, 처음 보는 실패 사례에서 동작을 바로잡을 수 있는 마지막 시점까지 몇 건을 감지하는지 비교해 볼 수 있다.
+
+### 관련 논문
+
+- [TRACE가 행동 생성 중의 주의 패턴으로 실패를 감지하는 원리](/paper/p/2612.06941/)
+- [VSAS가 시각 특징과 주의 패턴으로 동작 정체를 찾는 방법](/paper/p/2612.16143/)

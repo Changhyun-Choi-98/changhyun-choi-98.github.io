@@ -1,10 +1,12 @@
 ---
+description: "HyperSim은 시뮬레이션의 현실성과 실패 복구 경로의 다양성을 높인다. 실제 시연 없이 전이하는 조건과 소량의 실물 데이터를 섞어 학습하는 조건을 비교한다."
 layout: post
 title: "HyperSim: A Holistic Sim-To-Real Framework For Robust Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: success-rate
 date: 2026-05-27
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - sim2real
@@ -277,3 +279,8 @@ HyperSim은 실용적으로 강력하지만, environment scan, GPGS reconstructi
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [공장 포장 과제에 π0.5를 배포하며 확인한 문제](/paper/success-rate/factory-floor/)
+- [VLAMotor가 실패 궤적을 학습 데이터로 바꾸는 과정](/paper/briefs/vla-motor/)

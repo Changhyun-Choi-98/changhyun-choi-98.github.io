@@ -8,6 +8,7 @@ paper_id: arxiv:2612.11970
 permalink: /paper/p/2612.11970/
 comment_id: paper-2612.11970
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -171,7 +172,14 @@ A contact model can be tested at three distinct points in this fixture. Does the
 
 **Proposed check.** Cross two target pushes with shared and redrawn fields at matched probe cost, then repeat at near and far footprints. Report when the predicted ranking changes, whether both paired outcomes support that change across roots, and what the chosen push earns on the live continuation.
 
+### Related Papers
+
+- [How AP-SysID infers friction and center of mass from motion](/paper/p/2612.07122/)
+- [How a 6D wrench couples a humanoid model to its payload](/paper/p/2612.07233/)
+- [How Metamorphysics checks simulated grasps on real hardware](/paper/p/2612.29337/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -249,3 +257,9 @@ Gate는 세 조건 모두에서 대조군보다 나았다. 짧고 넓은 블록�
 **한계(저자).** 국소 효과를 채점하는 실험은 시뮬레이션 블록에 정해진 한 가지 밀기만 적용했다. 한 번 당겨 본 뒤 두 밀기 중 어느 쪽이 더 나을지 순위를 매기는 능력까지 확인하려면 두 행동 모두에서 마찰장을 바꾼 효과를 관측해야 한다. [§7](https://arxiv.org/pdf/2612.11970v1#page=8)
 
 **확인 제안.** 탐색 비용을 고정하고 두 가지 밀기 명령에 마찰장 유지·재표집을 각각 적용한 뒤, 가까운 곳을 당긴 조건과 먼 곳을 당긴 조건에서 반복한다. 예측 순위가 뒤바뀐 조건, 여러 시작 상태에서 두 밀기의 쌍체 결과가 그 변화를 지지하는지, 실제 탐색 직후 선택한 밀기의 순보상을 함께 기록한다.
+
+### 관련 논문
+
+- [AP-SysID가 물체의 움직임에서 마찰과 질량중심을 추정하는 방법](/paper/p/2612.07122/)
+- [6D 힘과 토크로 휴머노이드와 운반 물체의 운동을 연결하는 방법](/paper/p/2612.07233/)
+- [Metamorphysics에서 예측한 파지를 실물로 검증한 결과](/paper/p/2612.29337/)

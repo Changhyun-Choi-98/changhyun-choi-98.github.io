@@ -1,10 +1,12 @@
 ---
+description: "LAGO는 비동기 Diffusion Policy의 추론 지연을 고려해 궤적을 보정한다. 실물 로봇이 행동 묶음을 바꿀 때 생기는 급격한 움직임과 장애물 충돌을 다룬다."
 layout: post
 title: "LAGO Policy: Latency-Aware Asynchronous Diffusion Policies with Goal-Directed Collision-Free Planning for Smooth Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-17
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -71,3 +73,8 @@ permalink: /paper/briefs/lago/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [PAINT가 이전 명령과 새 명령을 잇는 원리](/paper/briefs/paint/)
+- [DEFLECT가 관측 지연에 대응해 정책을 학습하는 방식](/paper/inference/deflect/)

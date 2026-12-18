@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.26902"
 permalink: /paper/p/2612.26902/
 comment_id: "paper-2612.26902"
 date: '2026-12-17'
+last_modified_at: 2026-12-18
 published_on: '2026-12-16'
 language: en
 comments: true
@@ -232,7 +233,13 @@ For a delayed grasp, I would log the planned and current object versions alongsi
 
 **Proposed check.** With the same planner and initial layouts, vary payload height and compare the current rule with a rule that estimates the bottom surface, recording early releases, unnecessary holds and completed placements. [Table 6][ablate]
 
+### Related Papers
+
+- [What moves during policy inference in LIBERO-Dynamic](/paper/p/2610.24579/)
+- [How RUABench weighs reasoning time against a moving target](/paper/p/2612.25287/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -357,3 +364,8 @@ RoboSuite에서는 과제에 따라 기하 제어 방식도 바뀐다. 너트 �
 [allglobal]: https://github.com/synsis/StreamRUA/blob/449cc3846a3046a8a8fb07722f4a8d8e5a4aecef/outputs/v2_rt1x_dynamic/drift_rt1x_global_low/aggregate.json
 [allstream]: https://github.com/synsis/StreamRUA/blob/449cc3846a3046a8a8fb07722f4a8d8e5a4aecef/outputs/v2_rt1x_dynamic/drift_rt1x_stream_low/aggregate.json
 [task7]: https://github.com/synsis/StreamRUA/blob/449cc3846a3046a8a8fb07722f4a8d8e5a4aecef/outputs/v2_rt1x_dynamic/drift_rt1x_stream_low/libero_spatial_swap_t7_s2/events.jsonl
+
+### 관련 논문
+
+- [LIBERO-Dynamic에서 정책이 추론하는 동안 물체가 움직일 때의 결과](/paper/p/2610.24579/)
+- [RUABench에서 추론 시간과 물체의 움직임이 성공에 미치는 영향](/paper/p/2612.25287/)

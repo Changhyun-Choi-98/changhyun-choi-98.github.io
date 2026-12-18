@@ -201,7 +201,13 @@ Keeping a failed setup trace gives a tool designer evidence that a binary task s
 
 **Proposed check.** Give fresh agents matched cap-opening scenes and equal time budgets, change only the version of `screw-cap`, and score setup completion and successful opening after setup separately.
 
+### Related Papers
+
+- [How Genie Master-Harness guides a policy with visual instructions](/paper/p/2612.06958/)
+- [How LoopROS turns failures into rules and motion tools](/paper/p/2612.16642/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -293,3 +299,8 @@ System 1이 준비와 실행 양쪽에서 새로 만든 tool을 사용한 episod
 **한계(저자).** 두 버전 사이에는 새 항목이 추가되고 기존 항목의 내용도 바뀌었다. 기존 항목을 수정한 것만으로 성능이 얼마나 개선됐는지는 아직 알 수 없다. [§V](https://arxiv.org/pdf/2612.27471v1#page=7)
 
 **확인 제안.** 새 agent들에게 뚜껑을 여는 과제의 초기 장면과 제한 시간을 맞춰 주고 `screw-cap` 버전만 바꿔서 장면 준비 완료율과 준비에 성공한 뒤 뚜껑을 여는 비율을 따로 측정해 볼 수 있다.
+
+### 관련 논문
+
+- [Genie Master-Harness가 시각 지시로 정책을 유도하는 과정](/paper/p/2612.06958/)
+- [LoopROS가 실패 기록을 규칙과 동작 도구로 바꾸는 과정](/paper/p/2612.16642/)

@@ -1,10 +1,12 @@
 ---
+description: "VERITAS는 로봇 정책이 만든 여러 행동 후보를 기하 정보로 검증해 하나를 고른다. 성공한 궤적을 다시 모방학습에 쓰는 과정도 설명한다."
 layout: post
 title: "Visual Verification Enables Inference-time Steering and Autonomous Policy Improvement"
 nav_exclude: true
 section: paper
 subcategory: inference
 date: 2026-06-17
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - inference-time
@@ -160,3 +162,8 @@ verifier는 policy가 제안한 후보 중 best를 고를 뿐이므로, pretrain
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [VFD가 불확실성이 큰 동작과 추가 시연 대상을 찾는 원리](/paper/briefs/vfd/)
+- [VLAMotor가 실패 궤적을 학습 데이터로 바꾸는 과정](/paper/briefs/vla-motor/)

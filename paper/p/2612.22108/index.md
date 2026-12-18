@@ -8,6 +8,7 @@ paper_id: arxiv:2612.22108
 permalink: /paper/p/2612.22108/
 comment_id: paper-2612.22108
 date: 2026-12-15
+last_modified_at: 2026-12-18
 published_on: 2026-12-14
 language: en
 comments: true
@@ -209,7 +210,13 @@ Two practices here are useful beyond insertion. Measure a signal in the stage an
 
 **Proposed check.** Start several sessions from the same Auto-Insert repository with the same vision models and calibration tools, and allow self-written aborts in half of them. Comparing seated parts, along with runs stopped while the part was still in the gripper, would show what the ban adds.
 
+### Related Papers
+
+- [How Contact Harness pairs a frozen model with compliant motion](/paper/p/2611.29377/)
+- [How iKUN checks whether the next move stays reachable](/paper/p/2612.18240/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -331,3 +338,8 @@ Scratch가 실패한 14번은 모두 agent가 스스로 써넣은 검사에서 �
 [p14]: https://arxiv.org/pdf/2612.22108v1#page=14
 [p15]: https://arxiv.org/pdf/2612.22108v1#page=15
 [readme]: https://github.com/dexmal/Auto-Insert/blob/98cbc5886619ea0052dc04cebc8df0b4688dba95/README.md
+
+### 관련 논문
+
+- [Contact Harness가 고정된 모델에 유연한 접촉 제어를 결합하는 과정](/paper/p/2611.29377/)
+- [iKUN이 다음 동작을 실행할 여지가 남는지 확인하는 방법](/paper/p/2612.18240/)

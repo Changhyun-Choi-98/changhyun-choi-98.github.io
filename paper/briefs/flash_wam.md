@@ -1,11 +1,12 @@
 ---
+description: "Flash-WAM은 영상과 행동의 잡음 특성에 맞춰 서로 다른 방식으로 모델을 증류한다. 미래 예측과 행동 생성에 필요한 단계를 줄였을 때 속도와 성능이 어떻게 달라지는지 살펴본다."
 layout: post
 title: "Flash-WAM: Modality-Aware Distillation for World Action Models"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-05
-last_modified_at: 2026-06-12
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - WAM
@@ -44,3 +45,8 @@ permalink: /paper/briefs/flash-wam/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Efficient-WAM이 저해상도 미래 예측으로 줄인 비용](/paper/briefs/efficient-wam/)
+- [SANTS가 장면에 따라 영상 생성 단계를 건너뛰는 방법](/paper/inference/sants/)

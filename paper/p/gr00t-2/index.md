@@ -8,6 +8,7 @@ paper_id: "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepape
 permalink: /paper/p/gr00t-2/
 comment_id: paper-gr00t-2
 date: 2026-12-17
+last_modified_at: 2026-12-18
 published_on: 2026-11-09
 language: en
 comments: true
@@ -351,7 +352,12 @@ The part of X-Adapt I would reuse is the decision to preserve the location of th
 
 **Proposed check.** On one hand and one flask task, hold demonstrations, torque supervision and latency fixed, then compare no touch, synchronized touch and time-shifted touch on drops after first contact and completed transfers.
 
+### Related Papers
+
+- [How HanToken compresses finger trajectories for two hands](/paper/p/2612.12561/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -507,3 +513,7 @@ X-Adapt에서 다른 로봇 손에 가장 먼저 적용해 보고 싶은 설계�
 **한계(필자의 판단).** XHAND와 Sharpa 실험은 손과 학습 표적, 과제가 함께 달라져 최신 힘 관측이 물체를 건네다 놓치는 실패를 얼마나 줄일지 판단하기 어렵다. [Tables 5–6, 50–56쪽](https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=50)
 
 **확인 제안.** 같은 손과 플라스크 과제에서 시연, 토크 감독, 지연을 고정한 뒤 촉각 입력을 생략한 조건과 동기화한 조건, 입력 시점을 일부러 어긋나게 한 조건의 첫 접촉 후 낙하율과 완수율을 비교해 보자.
+
+### 관련 논문
+
+- [HanToken이 양손의 손가락 궤적을 압축하는 방법](/paper/p/2612.12561/)

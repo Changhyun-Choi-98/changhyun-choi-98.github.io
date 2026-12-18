@@ -8,6 +8,7 @@ paper_id: arxiv:2611.27182
 permalink: /paper/p/2611.27182/
 comment_id: paper-2611.27182
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-20
 language: en
 comments: true
@@ -226,7 +227,14 @@ TRIP targets the blind interval in which a policy keeps acting while a turn-base
 
 **Proposed check.** Rerun the XR comparison with physics running during agent and VLM inference, with several seeds per scene and target-split scenes reported separately. That would show whether the 61.3% → 81.3% safety gain holds once check and agent latency cost robot time and once the tasks are less familiar to the policy.
 
+### Related Papers
+
+- [When a ReSET alarm leads to a successful intervention](/paper/p/2612.24820/)
+- [How FMSA detects moments that need human intervention](/paper/p/2612.26338/)
+- [When Reasoning on Call asks an agent for help](/paper/p/2611.26341/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -334,3 +342,9 @@ TRIP이 겨냥한 문제는 policy가 계속 움직이는 동안 turn-based agen
 **한계(필자의 판단).** Scene 168개 중 132개는 RoboCasa365 pretrain split, 36개는 target split의 task로 만들었고, policy들은 RoboCasa365 데이터로 학습했는데 결과는 split별로 나뉘어 있지 않다. 또 각 scene은 시작 상태 하나로 한 번만 실행해, scene 하나가 유형별 점수를 2.4 point 움직인다([Section 3.4](https://arxiv.org/pdf/2611.27182v3#page=4)).
 
 **확인 제안.** Agent와 VLM inference 중에도 physics가 흐르게 하고, scene마다 seed를 여러 개 쓰며, target split scene을 따로 보고하는 조건으로 XR 비교를 다시 돌린다. 그러면 check와 agent latency가 robot time을 잡아먹고 policy에 덜 익숙한 task일 때도 safety 61.3% → 81.3% 이득이 유지되는지 알 수 있다.
+
+### 관련 논문
+
+- [ReSET의 경보가 실제 복구로 이어지는 조건](/paper/p/2612.24820/)
+- [FMSA가 사람의 개입이 필요한 순간을 감지하는 방법](/paper/p/2612.26338/)
+- [Reasoning on Call이 에이전트에게 도움을 요청하는 시점](/paper/p/2611.26341/)

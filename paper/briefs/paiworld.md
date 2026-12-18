@@ -1,10 +1,12 @@
 ---
+description: "PAIWorld는 카메라 위치와 깊이 정보를 활용해 여러 시점에서 일관된 미래 영상을 만든다. 로봇의 행동을 조건으로 장면을 예측할 때 3D 구조를 유지하는 방법이다."
 layout: post
 title: "PAIWorld: A 3D-Consistent World Foundation Model for Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-18
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -49,3 +51,8 @@ permalink: /paper/briefs/paiworld/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [UniviewVLA가 행동의 불확실성을 줄일 시점을 고르는 방법](/paper/briefs/univiewvla/)
+- [SC3-Eval이 영상에서 행동을 복원해 평가의 신뢰도를 확인하는 방식](/paper/briefs/sc3-eval/)

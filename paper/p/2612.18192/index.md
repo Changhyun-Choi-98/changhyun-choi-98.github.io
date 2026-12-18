@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.18192"
 permalink: /paper/p/2612.18192/
 comment_id: paper-2612.18192
 date: '2026-12-14'
+last_modified_at: 2026-12-18
 published_on: '2026-12-11'
 language: en
 comments: true
@@ -181,7 +182,13 @@ For long tasks, the design worth borrowing is to save the state at each handoff 
 
 **Proposed check.** Train a single skill and the three-stage version with matched rewards and interaction budgets, then freeze both and measure contact failures and full closure on the same held-out layouts.
 
+### Related Papers
+
+- [How PhaseDiag isolates failures by restarting at a task stage](/paper/p/2612.08042/)
+- [How PACE directs replay toward forgotten task stages](/paper/p/2612.14682/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -259,3 +266,8 @@ RoboCasa에서는 과제마다 별도 policy를 학습한다. 저자들은 훈�
 **한계(필자의 판단).** 저자는 서랍 닫기를 손잡이에 접근하기, 접촉하기, 밀기로 나누는 예를 들었지만 이 과제에서는 추가 보상을 고정한 PPO도 이미 99.65%에 도달했다. 마지막 훈련 성공률만으로는 처음 보는 서랍에도 이런 분할이 유효한지 판단하기 어렵다. [§4.3과 Table 3](https://arxiv.org/pdf/2612.18192v1#page=9)
 
 **확인 제안.** 보상과 interaction 예산을 맞춰 단일 skill과 세 단계로 나눈 버전을 학습한 뒤 둘 다 고정하고, 학습에 쓰지 않은 같은 배치에서 손잡이 접촉 실패와 서랍을 완전히 닫은 횟수를 따로 세어 볼 수 있다.
+
+### 관련 논문
+
+- [PhaseDiag가 단계별 재시작으로 실패 원인을 좁히는 방법](/paper/p/2612.08042/)
+- [PACE가 망각이 일어난 과제 단계에 재학습을 집중하는 방식](/paper/p/2612.14682/)

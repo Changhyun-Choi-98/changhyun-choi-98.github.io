@@ -259,7 +259,13 @@ The most useful part of this twin for diagnosing a failed grasp is the synchroni
 
 **Proposed check.** For repeated physical starts with identical gains and force limits, compare twins with fixed and movable trays on how often they predict a stop before the estimated force reaches the limit, counting false alarms on completed lifts as well.
 
+### Related Papers
+
+- [How AP-SysID infers friction and center of mass from motion](/paper/p/2612.07122/)
+- [How a 6D wrench couples a humanoid model to its payload](/paper/p/2612.07233/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -377,3 +383,8 @@ MMP는 아직 떨어져 있는 두 표면이라도 다음 계산 시점까지 �
 **한계(저자).** 트레이를 고정한 채 시각 관측 오차만 바꿔서는 아무리 많이 예측해도 손가락이 트레이를 밀었을 때의 영향을 확인할 수 없다. [부록 H](https://arxiv.org/pdf/2612.29337v1#page=24)
 
 **확인 제안.** 제어 이득과 힘 제한을 맞춘 실물 반복 실험에서 트레이를 고정한 트윈과 움직일 수 있게 한 트윈이 실물의 접촉력 추정치가 한계에 이르기 전에 정지를 얼마나 잘 예측하는지 비교하고, 기어를 잘 들어 올린 시도에서 잘못 경고한 횟수도 함께 세면 좋겠다.
+
+### 관련 논문
+
+- [AP-SysID가 물체의 움직임에서 마찰과 질량중심을 추정하는 방법](/paper/p/2612.07122/)
+- [6D 힘과 토크로 휴머노이드와 운반 물체의 운동을 연결하는 방법](/paper/p/2612.07233/)

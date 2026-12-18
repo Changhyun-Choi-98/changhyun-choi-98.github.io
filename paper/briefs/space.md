@@ -1,10 +1,12 @@
 ---
+description: "SPACE는 로봇이 도달해야 할 말단의 6자유도 변위를 예측한다. 로봇별 선형 변환을 미리 보정하고 실행 중에도 갱신해 하드웨어 차이에 대응한다."
 layout: post
 title: "SPACE: Enabling Learning from Cross-Robot Data Toward Generalist Policies"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-25
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -70,3 +72,8 @@ permalink: /paper/briefs/space/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [상태와 행동만으로 사전학습한 디코더를 VLA에 옮기는 방법](/paper/briefs/action-prior/)
+- [Qwen-RobotManip이 로봇 간 상태와 행동 표현을 맞추는 방식](/paper/briefs/qwen-robotmanip/)

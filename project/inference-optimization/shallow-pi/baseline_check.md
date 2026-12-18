@@ -1,4 +1,5 @@
 ---
+description: "Shallow-π의 추론 속도를 프로파일러 없이 먼저 측정했다. 이후 최적화 실험과 비교할 기준 지연 시간과 측정 환경을 정리했다."
 layout: post
 title: "2. Shallow-π Baseline Latency Check"
 nav_exclude: true

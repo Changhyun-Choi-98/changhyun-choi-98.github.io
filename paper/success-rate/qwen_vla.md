@@ -1,10 +1,12 @@
 ---
+description: "Qwen-VLA는 Qwen3.5와 flow 기반 행동 디코더를 결합한다. 로봇의 형태를 지시에 반영하고 조작, 이동, 사람 동작과 궤적 예측을 함께 학습하는 구조를 설명한다."
 layout: post
 title: "Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments"
 nav_exclude: true
 section: paper
 subcategory: success-rate
 date: 2026-06-01
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -490,3 +492,8 @@ long-duration real-world deployment와 failure recovery는 열린 문제로 남�
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [서로 다른 VLA가 공유하는 연속 추론 표현](/paper/briefs/continuous-reasoning/)
+- [세부 지시와 시각 정보의 양을 함께 조절하는 실험](/paper/briefs/s2/)

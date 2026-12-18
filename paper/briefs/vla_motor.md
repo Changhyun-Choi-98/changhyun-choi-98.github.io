@@ -1,10 +1,12 @@
 ---
+description: "VLAMotor는 훈련 분포에서 벗어난 다양한 조건을 찾아 VLA의 실패를 유도한다. 실패 궤적을 VLM으로 고쳐 미세조정 데이터로 활용하는 과정을 설명한다."
 layout: post
 title: "VLAMotor: Test-Guided Enhancement of Vision-Language-Action Models via Agent-Based Data Synthesis"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-02
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -40,3 +42,8 @@ permalink: /paper/briefs/vla-motor/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Ambient Diffusion Policy가 낮은 품질의 시연에서 얻는 정보](/paper/briefs/ambient-diffusion-policy/)
+- [World Value Models가 진행도로 시연을 선별하는 원리](/paper/briefs/wvm/)

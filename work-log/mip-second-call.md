@@ -1,4 +1,5 @@
 ---
+description: "What does a second call to the Minimal Iterative Policy change? I tested its effect on task success and explored where the gain came from."
 layout: bilingual-post
 title: "What Does MIP's Second Call Add?"
 title_ko: "MIP의 second call은 무엇을 더하는가"

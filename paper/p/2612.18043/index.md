@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.18043"
 permalink: /paper/p/2612.18043/
 comment_id: "paper-2612.18043"
 date: 2026-12-14
+last_modified_at: 2026-12-18
 published_on: 2026-12-11
 language: en
 comments: true
@@ -205,7 +206,13 @@ The 21 false alarms suggest that a robot using conservative inspection should pr
 
 **Proposed check.** With the same candidates and validation budget, compare selection by total successes with a rule that first excludes candidates that spoil finished assemblies. Count both rescued failures and lost successes on fresh layouts.
 
+### Related Papers
+
+- [How Code as DAgger simulates mistakes to collect recovery data](/paper/p/2612.10332/)
+- [How CodeScaff converts imperfect code into recovery demonstrations](/paper/p/2612.16912/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -308,3 +315,8 @@ Frozen은 시뮬레이션 설정과 유형별 연습 할당량을 모두 고정�
 **한계(저자).** 떨어지거나 뒤집힌 부품까지 처리하려면 초기 조립 프로그램도 개선해야 할 수 있으며, 실물에서는 여전히 사람이 다음 시행을 준비해야 한다. [§5](https://arxiv.org/pdf/2612.18043v1#page=9)
 
 **확인 제안.** 후보와 검증 예산을 고정하고 전체 성공 횟수로 코드를 고르는 방식과 기존 성공을 망친 후보를 먼저 제외하는 방식을 비교해 보자. 새 배치에서는 복구 덕분에 성공한 건수와 복구 때문에 실패한 건수를 함께 센다.
+
+### 관련 논문
+
+- [Code as DAgger가 실수를 모사해 복구 시연을 수집하는 과정](/paper/p/2612.10332/)
+- [CodeScaff가 불완전한 코드로 복구 시연을 만드는 과정](/paper/p/2612.16912/)

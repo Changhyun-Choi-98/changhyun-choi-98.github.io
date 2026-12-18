@@ -8,6 +8,7 @@ paper_id: arxiv:2606.17055
 permalink: /paper/p/2606.17055/
 comment_id: paper-2606.17055
 date: 2026-12-06
+last_modified_at: 2026-12-18
 published_on: 2026-06-15
 language: en
 comments: true
@@ -140,7 +141,13 @@ Caching the visual plan gives a finger-wise wrench policy a specific moment to c
 
 **Proposed check.** During card extraction, hold the visual cache and noise seed fixed, swap fresh touch for time-delayed touch at the first slip, and measure the next finger command and whether the card comes free. [Table 2](https://arxiv.org/html/2606.17055v2#S5.T2) · [Recorded failure modes](https://arxiv.org/html/2606.17055v2#A8) · [Related paper on cross-sensor transfer · FTP-1](/paper/p/2606.13102/)
 
+### Related Papers
+
+- [How RoboTouch tests policies under 14 tactile sensor faults](/paper/p/2612.24575/)
+- [How DextraVerse compares fingertip force and deformation](/paper/p/2612.25982/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -181,3 +188,8 @@ Caching the visual plan gives a finger-wise wrench policy a specific moment to c
 Visual plan을 cache하면 finger-wise wrench를 받아 다음 명령을 수정할 시점을 명시할 수 있다. Table 2는 비동기 갱신의 효과를 과제 전체 점수로 측정하므로, 어느 접촉에서 나온 첫 보정이 실제로 도움이 됐는지는 따로 살펴볼 여지가 있다.
 
 **확인 제안.** 카드를 뽑다 처음 미끄러진 시점에 visual cache와 noise seed를 고정하고, 최신 touch를 지연된 touch로 바꿔 다음 손가락 명령과 최종 카드 추출 성공 여부를 함께 측정한다. [Table 2](https://arxiv.org/html/2606.17055v2#S5.T2) · [저자들의 실패 사례](https://arxiv.org/html/2606.17055v2#A8) · [센서 간 transfer를 다룬 FTP-1](/paper/p/2606.13102/)
+
+### 관련 논문
+
+- [RoboTouch가 14가지 촉각 센서 오류에서 정책을 평가하는 방식](/paper/p/2612.24575/)
+- [DextraVerse가 손끝의 힘과 변형 신호를 비교한 실험](/paper/p/2612.25982/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2607.00272
 permalink: /paper/p/2607.00272/
 comment_id: paper-2607.00272
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-06-30
 language: en
 comments: true
@@ -120,7 +121,14 @@ In the transfer experiment, the transferable asset is the library. For each unse
 
 A diagnosis can transfer when the executable implementation needs to change. The physical result includes debugging on YAM, while the unseen-task table forbids it. Those two budgets distinguish reusable know-how from performance available immediately at deployment. [p. 5](https://arxiv.org/pdf/2607.00272v2#page=5) · [p. 11](https://arxiv.org/pdf/2607.00272v2#page=11) · [p. 26](https://arxiv.org/pdf/2607.00272v2#page=26)
 
+### Related Papers
+
+- [How ReSkill checks a repaired skill on the whole task](/paper/p/2611.10510/)
+- [How SEEK turns a failed grasp into reusable robot code](/paper/p/2611.33915/)
+- [How LoopROS turns failures into rules and motion tools](/paper/p/2612.16642/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -157,3 +165,9 @@ Coordinator는 실패 징후, 적용 조건, 해결책을 담은 짧은 skill을
 ## 추가 분석
 
 실행 코드를 다시 써야 하더라도 진단 방법은 옮겨갈 수 있다. 실물 YAM 결과는 현장 디버깅을 포함하고, 미지 장기 task 표는 이를 금지했다. 두 예산을 함께 봐야 지식의 전이와 즉시 배포 가능한 성능을 나눌 수 있다. [p. 5](https://arxiv.org/pdf/2607.00272v2#page=5) · [p. 11](https://arxiv.org/pdf/2607.00272v2#page=11) · [p. 26](https://arxiv.org/pdf/2607.00272v2#page=26)
+
+### 관련 논문
+
+- [ReSkill이 고친 동작을 전체 과제에서 재검증하는 과정](/paper/p/2611.10510/)
+- [SEEK가 파지 실패를 재사용 가능한 로봇 코드로 바꾸는 과정](/paper/p/2611.33915/)
+- [LoopROS가 실패 기록을 규칙과 동작 도구로 바꾸는 과정](/paper/p/2612.16642/)

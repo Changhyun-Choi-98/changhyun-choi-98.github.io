@@ -8,6 +8,7 @@ paper_id: arxiv:2612.11103
 permalink: /paper/p/2612.11103/
 comment_id: paper-2612.11103
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -106,7 +107,14 @@ On RoboDojo with DeepSeek-V4.1-Flash at low effort, the tool layer raised succes
 
 Time per success can improve when more episodes succeed. Reporting per-episode calls, tokens, measured latency and success together would separate harness changes from assumptions about future silicon. [pp. 14–15 Tables 2–3](https://arxiv.org/pdf/2612.11103v1#page=15)
 
+### Related Papers
+
+- [How Fast-RUA shortens the time to a robot tool call](/paper/p/2612.06021/)
+- [What Lento 1.0 measures as time per action](/paper/p/2612.18627/)
+- [What SPAR-9B includes in its JSON action latency](/paper/p/2612.22941/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -136,3 +144,9 @@ RoboDojo에서 DeepSeek-V4.1-Flash low의 원래 에이전트와 도구 추가�
 ## 추가 분석
 
 성공당 시간은 성공률만 높아져도 줄어든다. 호출 수·토큰 수·실측 벽시계 지연과 성공률을 같은 seed별로 함께 보면 도구의 이득과 가속기의 가정을 분리할 수 있다. [pp. 14–15 Tables 2–3](https://arxiv.org/pdf/2612.11103v1#page=15)
+
+### 관련 논문
+
+- [Fast-RUA가 로봇 도구를 호출하는 데 걸리는 시간을 줄이는 방법](/paper/p/2612.06021/)
+- [Lento 1.0의 동작당 시간에 포함되는 처리 단계](/paper/p/2612.18627/)
+- [SPAR-9B가 JSON 명령을 내릴 때 측정한 지연의 범위](/paper/p/2612.22941/)

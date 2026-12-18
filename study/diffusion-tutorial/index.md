@@ -1,4 +1,5 @@
 ---
+description: "Work through the probabilistic foundations of diffusion models, starting with a variational autoencoder and its training objective."
 layout: default
 title: Diffusion Tutorial
 parent: Study

@@ -1,4 +1,5 @@
 ---
+description: "Learn what appears publicly when you comment on this blog, what information is collected and how to request removal of a comment."
 layout: default
 title: Comment privacy
 permalink: /comments/privacy/

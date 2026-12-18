@@ -1,4 +1,5 @@
 ---
+description: "Follow robotics papers from published claims to working prototypes, with closed-loop trials, latency measurements and explicit reproduction limits."
 layout: default
 title: Paper-to-Prototype Lab
 parent: Project

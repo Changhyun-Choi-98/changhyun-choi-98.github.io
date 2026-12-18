@@ -1,10 +1,12 @@
 ---
+description: "τ0-WM은 영상 확산 모델 하나로 행동 생성과 미래 예측, 정책 평가를 수행한다. 각 용도에서 무엇을 입력으로 주고 어떤 결과를 얻는지 비교한다."
 layout: post
 title: "τ0-WM: A Unified Video-Action World Model for Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-02
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - WAM
@@ -40,3 +42,8 @@ permalink: /paper/briefs/tau-0/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [Cosmos 3의 영상과 행동 통합 모델](/paper/briefs/cosmos3/)
+- [ImageWAM이 미래 영상 한 장의 특징을 활용하는 원리](/paper/briefs/imagewam/)

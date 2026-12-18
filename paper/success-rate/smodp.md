@@ -1,10 +1,12 @@
 ---
+description: "SMoDP는 여러 전문가 중 하나를 고르는 라우터에 동작의 의미를 학습시킨다. 서로 다른 조작 과제에서 같은 기술을 재사용하도록 만드는 원리다."
 layout: post
 title: "SMoDP: Semantically Structured Mixture-of-Experts for Compositional Robotic Manipulation"
 nav_exclude: true
 section: paper
 subcategory: success-rate
 date: 2026-05-25
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - MoE
@@ -237,3 +239,8 @@ Ablation에서 experts/layer를 4에서 6, 8로 늘리면 성능이 오히려 �
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [InSight가 기존 시연에 없는 기본 동작을 학습하는 방법](/paper/briefs/insight/)
+- [새 과제의 시연을 검색해 고정된 정책에 전달하는 방법](/paper/briefs/recap/)

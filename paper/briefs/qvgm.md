@@ -1,10 +1,12 @@
 ---
+description: "Q-VGM은 π0.5가 수집한 궤적에서 행동 가치를 학습한다. Q 함수의 기울기를 잡음 제거 단계별 속도 보정 신호로 바꿔 VLA를 미세조정하는 원리를 설명한다."
 layout: post
 title: "Q-VGM: Q-Guided Value-Gradient Matching for Flow-Matching VLA Policies"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-09
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -46,3 +48,8 @@ permalink: /paper/briefs/q-vgm/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [FlowDPG가 전체 ODE 역전파 없이 정책을 갱신하는 방법](/paper/briefs/flowdpg/)
+- [물체 자세로 기본 VLA 명령을 보정하는 잔차 강화학습](/paper/briefs/object-centric/)

@@ -8,6 +8,7 @@ paper_id: arxiv:2611.31205
 permalink: /paper/p/2611.31205/
 comment_id: paper-2611.31205
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-23
 language: en
 comments: true
@@ -91,7 +92,13 @@ The comparison manipulates responsibility as well as concurrency. *Direct* gives
 
 Task duration depends on which actions can overlap. Preparing two flowers admits concurrency, while two grippers using the same opening must still take turns. A contact-response deadline would require a separate measurement from disturbance to correction. [p. 8](https://arxiv.org/pdf/2611.31205v1#page=8) · [p. 10](https://arxiv.org/pdf/2611.31205v1#page=10)
 
+### Related Papers
+
+- [How MobileRUA exposes the reach of each arm to a planner](/paper/p/2612.14377/)
+- [How BodyHarness previews and revises humanoid motions](/paper/p/2612.16041/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -125,3 +132,8 @@ Hyper-agent는 조정이 필요할 때 이력, member 보고, 그룹별 현재 �
 ## 추가 분석
 
 과제 시간은 어떤 동작을 겹칠 수 있는지에 달렸다. 두 꽃의 준비는 겹칠 수 있지만 같은 입구에 넣는 동작은 순서를 지켜야 한다. 접촉 반응의 마감시간을 평가하려면 외란부터 첫 보정까지 별도로 재야 한다. [p. 8](https://arxiv.org/pdf/2611.31205v1#page=8) · [p. 10](https://arxiv.org/pdf/2611.31205v1#page=10)
+
+### 관련 논문
+
+- [MobileRUA가 각 팔의 작업 범위를 계획기에 알려주는 방식](/paper/p/2612.14377/)
+- [BodyHarness가 휴머노이드의 움직임을 미리 보고 수정하는 과정](/paper/p/2612.16041/)

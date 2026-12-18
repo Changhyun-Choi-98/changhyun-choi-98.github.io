@@ -8,6 +8,7 @@ paper_id: arxiv:2612.19034
 permalink: /paper/p/2612.19034/
 comment_id: paper-2612.19034
 date: '2026-12-14'
+last_modified_at: 2026-12-18
 published_on: '2026-12-11'
 language: en
 comments: true
@@ -248,7 +249,13 @@ The useful design choice is to let the agent examine evidence of a failed placem
 
 **Proposed check.** Keep the cameras, eight columns, call budgets and initial scenes fixed, then compare uniformly sampled frames with gripper-event sampling on the same unseen combinations. Count missed grasps detected, unnecessary retries, final success and inference cost.
 
+### Related Papers
+
+- [When Reasoning on Call asks an agent for help](/paper/p/2611.26341/)
+- [When robot agents should write control code or delegate to a policy](/paper/p/2611.34778/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -345,3 +352,8 @@ UR5 전체 50회의 평균 실행 시간은 390초, 에이전트 추론 비용�
 **한계(필자의 판단).** [Table 10](https://arxiv.org/pdf/2612.19034v1#page=16)에서는 영상 요약 전체를 제거했기 때문에 여러 시점을 더 보여 준 효과와 그리퍼가 움직인 시점을 골라 보여 준 효과를 분리하기 어렵다.
 
 **확인 제안.** 처음 보는 동작 조합에서 카메라, 8열 구성, 호출 예산과 초기 장면을 맞춘 뒤 균등하게 고른 프레임과 그리퍼 상태 변화에 맞춰 고른 프레임을 비교한다. 집기 실패를 발견한 횟수와 불필요한 재시도, 최종 성공률과 추론 비용을 함께 측정한다.
+
+### 관련 논문
+
+- [Reasoning on Call이 에이전트에게 도움을 요청하는 시점](/paper/p/2611.26341/)
+- [로봇 에이전트가 직접 제어 코드를 쓸 때와 정책에 맡길 때의 차이](/paper/p/2611.34778/)

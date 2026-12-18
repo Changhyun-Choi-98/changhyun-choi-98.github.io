@@ -1,10 +1,12 @@
 ---
+description: "ActionMap은 로봇 팔의 이동과 회전, 그리퍼 명령을 히트맵으로 예측한다. 정답에 가까운 동작에도 학습 신호를 주는 방식과 단일 좌표 예측의 차이를 살펴본다."
 layout: post
 title: "ActionMap: Robot Policy Learning via Voxel Action Heatmap"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-08
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -46,3 +48,9 @@ permalink: /paper/briefs/actionmap/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [PointAction이 3D 점의 움직임을 로봇 명령으로 바꾸는 과정](/paper/briefs/pointaction/)
+- [MolmoMotion이 물체 위 점의 3D 궤적을 예측하는 과정](/paper/briefs/molmomotion/)
+- [µ0가 여러 영상에서 3D 상호작용을 학습하는 방식](/paper/briefs/mu-0/)

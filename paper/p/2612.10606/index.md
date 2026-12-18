@@ -8,6 +8,7 @@ paper_id: arxiv:2612.10606
 permalink: /paper/p/2612.10606/
 comment_id: paper-2612.10606
 date: '2026-12-08'
+last_modified_at: 2026-12-18
 published_on: '2026-12-07'
 language: en
 comments: true
@@ -115,7 +116,14 @@ With the same 24 RoboCasa GR-1 tasks, direct URDF mapping yielded 39.8% and the 
 
 Errors at a skill boundary can compound. Chaining handle acquisition and drawer opening, then scoring the second skill conditional on the first, would test the transition that isolated hardware trials leave open. [pp. 4–5 Fig. 3, Tables I–II](https://arxiv.org/pdf/2612.10606v1#page=5)
 
+### Related Papers
+
+- [How PyRUA-Dex improves programs for two robot hands](/paper/p/2611.33144/)
+- [How AGenCode tests hand control programs on unseen objects](/paper/p/2612.20951/)
+- [How GrimoDex transfers dexterous skills across robot hands](/paper/p/2612.28344/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -145,3 +153,9 @@ Errors at a skill boundary can compound. Chaining handle acquisition and drawer 
 ## 추가 분석
 
 실물에서 스킬 경계의 오차는 다음 스킬로 전파될 수 있다. 서랍 손잡이 찾기와 열기를 연속시켜 첫 단계 성공에 조건부인 두 번째 단계의 성공을 측정하면 라이브러리 재사용의 실제 한계를 볼 수 있다. [pp. 4–5 Fig. 3, Tables I–II](https://arxiv.org/pdf/2612.10606v1#page=5)
+
+### 관련 논문
+
+- [PyRUA-Dex가 양손 조작 코드를 개선하는 과정](/paper/p/2611.33144/)
+- [AGenCode가 새로운 물체에서 손 제어 코드의 일반화를 평가하는 방식](/paper/p/2612.20951/)
+- [GrimoDex가 서로 다른 로봇 손에 조작 기술을 옮기는 방법](/paper/p/2612.28344/)

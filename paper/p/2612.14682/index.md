@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.14682"
 permalink: /paper/p/2612.14682/
 comment_id: paper-2612.14682
 date: '2026-12-10'
+last_modified_at: 2026-12-18
 published_on: '2026-12-09'
 language: en
 comments: true
@@ -121,7 +122,14 @@ A reusable part of PACE is the pairing of an intervention with a physical event 
 
 **Proposed check.** Repeat the two replay recipes on new matched layouts with the same frame budget, and report paired gains and losses for both first approach and final placement to test whether the acquisition advantage persists when bowl locations change. [§V-C–D](https://arxiv.org/pdf/2612.14682v1#page=4)
 
+### Related Papers
+
+- [How PhaseDiag isolates failures by restarting at a task stage](/paper/p/2612.08042/)
+- [When CoGrow splits a skill or retrains its controller](/paper/p/2612.18192/)
+- [How ReSkill checks a repaired skill on the whole task](/paper/p/2611.10510/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -172,3 +180,9 @@ Loss나 성공 횟수만으로 행동의 근거를 판단하기 어려운 이유
 PACE에서 다른 실험에 옮길 만한 설계는 개입을 고를 때 그 가설을 반박할 수 있는 물리적 사건도 함께 정한다는 점이다. 기존에 성공한 상태의 식별자를 남겨 두면 어느 update를 택할지도 명료해진다. 논문의 ‘새 성공 수 + 가중치를 곱한 보존 수’ 목적식에 표의 관측값을 대입하면, PACE는 새 성공 3개를 더 얻는 대신 보존 5개를 잃으므로 기존 성공 하나의 가치를 새 성공의 0.6으로 둘 때 두 replay 방법이 동점이다(필자의 계산). [식 2](https://arxiv.org/pdf/2612.14682v1#page=2) · [표 I](https://arxiv.org/pdf/2612.14682v1#page=4)
 
 **확인 제안.** 두 replay 방법의 frame 예산을 맞추고 새로운 layout에서도 같은 초기 상태끼리 비교해, 목표에 처음 접근한 사건과 최종 배치 각각에서 얻은 성공과 잃은 성공을 세면 위치가 바뀌어도 새 과제의 우위가 지속되는지 시험할 수 있다. [§V-C–D](https://arxiv.org/pdf/2612.14682v1#page=4)
+
+### 관련 논문
+
+- [PhaseDiag가 단계별 재시작으로 실패 원인을 좁히는 방법](/paper/p/2612.08042/)
+- [CoGrow가 기술을 분리하거나 제어기를 재학습하는 기준](/paper/p/2612.18192/)
+- [ReSkill이 고친 동작을 전체 과제에서 재검증하는 과정](/paper/p/2611.10510/)

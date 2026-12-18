@@ -228,7 +228,13 @@ I would inspect the score at alignment before discarding a trajectory, because F
 
 **Proposed check.** To test whether the Ethernet gain depends on motion cues, compare the true earlier frame with a frame from a different demonstration at a similar connector pose, using identical scoring windows, retained counts and multiple policy seeds.
 
+### Related Papers
+
+- [Why SCORE keeps missed grasps in its demonstrations](/paper/p/2606.27475/)
+- [How SAVER learns recovery from successful demonstrations](/paper/p/2612.16278/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -332,3 +338,8 @@ Ethernet 케이블을 꽂을 때 과거 영상으로 시연을 고른 policy는 
 **한계(저자).** 컵과 손잡이가 같은 색이면 어느 카메라에서도 손잡이와 걸이의 상대 위치를 구분하기 어려워 두 모델의 예측이 일치할 수 있다. [§5.2](https://arxiv.org/pdf/2612.29411v1#page=8)
 
 **확인 제안.** Ethernet에서 움직임 단서가 중요했는지 알아보려면 실제 과거 영상과 커넥터 자세가 비슷한 다른 시연의 영상을 비교하되, 점수를 매기는 구간과 남기는 시연 수를 맞추고 여러 policy seed로 반복해 볼 수 있다.
+
+### 관련 논문
+
+- [SCORE가 파지에 실패한 시연을 남겨 두는 이유](/paper/p/2606.27475/)
+- [SAVER가 성공한 시연으로 오류 복구를 학습하는 방법](/paper/p/2612.16278/)

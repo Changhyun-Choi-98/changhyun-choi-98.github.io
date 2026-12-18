@@ -8,6 +8,7 @@ paper_id: arxiv:2611.18562
 permalink: /paper/p/2611.18562/
 comment_id: paper-2611.18562
 date: 2026-12-07
+last_modified_at: 2026-12-18
 published_on: 2026-11-13
 language: en
 comments: true
@@ -136,7 +137,14 @@ On the physical dual-arm YAM, the prompt describes the new robot and its cameras
 
 Simulated success can teach a model to make robot commands more precise. The effort ablation shows how much of the resulting policy depends on computation after a new image arrives. Hardware evaluation under a fixed elapsed-time budget would make the tradeoff observable. [p. 4](https://arxiv.org/pdf/2611.18562v2#page=4) · [p. 8](https://arxiv.org/pdf/2611.18562v2#page=8) · [p. 9](https://arxiv.org/pdf/2611.18562v2#page=9)
 
+### Related Papers
+
+- [How CaPtain credits observation steps that do not move the robot](/paper/p/2610.40799/)
+- [How Phycoder learns to verify the gripper motions it plans](/paper/p/2612.15470/)
+- [Why PyRUA-Coder keeps action context in Python comments](/paper/p/2612.17172/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -183,3 +191,9 @@ PEAR는 학습을 실행하는 인프라이고, RURL(robot-use reinforcement lea
 ## 추가 분석
 
 시뮬레이션 성공 보상으로 모델의 로봇 명령을 더 정확하게 만들 수 있다. 추론 예산 ablation은 새 영상이 들어온 뒤의 계산에 policy 성능이 얼마나 의존하는지 보여준다. 실물에서 경과 시간 예산을 고정하면 그 대가를 확인할 수 있다. [p. 4](https://arxiv.org/pdf/2611.18562v2#page=4) · [p. 8](https://arxiv.org/pdf/2611.18562v2#page=8) · [p. 9](https://arxiv.org/pdf/2611.18562v2#page=9)
+
+### 관련 논문
+
+- [CaPtain이 로봇을 움직이지 않는 관측에도 보상을 주는 원리](/paper/p/2610.40799/)
+- [Phycoder가 계획한 그리퍼 움직임을 검증하도록 학습하는 과정](/paper/p/2612.15470/)
+- [PyRUA-Coder가 행동 맥락을 Python 주석에 남기는 이유](/paper/p/2612.17172/)

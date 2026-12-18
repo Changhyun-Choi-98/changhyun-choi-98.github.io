@@ -8,6 +8,7 @@ paper_id: arxiv:2612.13532
 permalink: /paper/p/2612.13532/
 comment_id: paper-2612.13532
 date: '2026-12-09'
+last_modified_at: 2026-12-18
 published_on: '2026-12-08'
 language: en
 comments: true
@@ -199,8 +200,13 @@ A controller can make a sensible local correction and still lose it at the next 
 
 **Proposed check.** Apply the same plate rotation just before and just after the last denoising step, keeping CRAC, the weights and the control rate fixed. The change in the next position target and the final gear-engagement score would show how late a contact change can still influence that chunk.
 
+### Related Papers
+
+- [How TACT steers a flow policy’s noise using touch](/paper/p/2612.14276/)
+- [How T-Rex uses fingertip feedback to revise a motion in progress](/paper/p/2606.17055/)
 
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -265,3 +271,8 @@ N0-TWAM 대비 전체 평균 이득 23.00점에 대해 과제별로 시행을 �
 당장 필요한 보정에 성공해도 다음 chunk가 이전 정렬에서 출발하면 접촉을 다시 잃을 수 있다. 기어 사례처럼 접촉 직전에 예측한 촉각과 chunk 경계 양옆의 실제 명령을 함께 기록하면, 어느 시점에 그 보정이 사라졌는지 추적할 수 있다. 이 실험에서 검증된 구성은 평행 그리퍼의 두 광학 패드와, 다음 동작을 생성하면서 접촉 상태를 다섯 번 읽을 수 있는 실행 주기다. [그림 8](https://arxiv.org/html/2612.13532v1#S5.F8) · [표 11](https://arxiv.org/html/2612.13532v1#A4.T11.fig2)
 
 **확인 제안.** CRAC·가중치·제어 주기를 고정하고, 마지막 denoising step 직전과 직후에 같은 각도로 받침판을 돌려 볼 수 있다. 다음 chunk의 첫 목표 위치 변화와 최종 기어 맞물림을 함께 측정하면, 얼마만큼 늦게 도착한 접촉까지 해당 chunk를 고칠 수 있는지 확인할 수 있다.
+
+### 관련 논문
+
+- [TACT가 촉각으로 flow 정책의 잡음을 조절하는 방법](/paper/p/2612.14276/)
+- [T-Rex가 손끝 피드백으로 실행 중인 동작을 수정하는 방법](/paper/p/2606.17055/)

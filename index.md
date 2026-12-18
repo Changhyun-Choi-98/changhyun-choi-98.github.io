@@ -1,4 +1,7 @@
 ---
+last_modified_at: 2026-12-18
+description: "Robot learning notes by Changhyun Choi on dexterous manipulation, tactile sensing and multimodal policies, with paper reviews and robot inference experiments."
+title_category: Robot Learning, Dexterous Manipulation and Tactile Sensing
 title: Home
 layout: default
 nav_order: 1

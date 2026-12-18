@@ -1,10 +1,12 @@
 ---
+description: "3DThinkVLA는 학습할 때만 3D 모델과 추론 교사를 사용한다. 실행 시 2D 영상만 받는 VLA에 공간 추론 능력을 전달하는 과정을 살펴본다."
 layout: post
 title: "3DThinkVLA: Endowing Vision-Language-Action Models with Latent 3D Priors via 3D-Thinking-Guided Co-training"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-04
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - VLA
@@ -44,3 +46,9 @@ permalink: /paper/briefs/3dthinkvla/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [GAM이 기하 모델로 미래 장면과 행동을 함께 예측하는 방법](/paper/briefs/gam/)
+- [GEAR-VLA가 다른 로봇으로 동작을 옮기는 좌표 표현](/paper/briefs/gear-vla/)
+- [WAM4D가 배포 시 깊이 예측 모듈을 제거하는 방법](/paper/briefs/wam4d/)

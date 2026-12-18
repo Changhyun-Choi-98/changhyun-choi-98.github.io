@@ -1,4 +1,5 @@
 ---
+description: "Follow experiments on reducing robot policy latency, from measuring the Shallow-π baseline to profiling image encoding and attention."
 layout: default
 title: Inference Optimization
 parent: Project

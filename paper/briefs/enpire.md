@@ -8,7 +8,7 @@ paper_id: "arxiv:2606.19980"
 permalink: /paper/briefs/enpire/
 comment_id: paper-enpire
 date: 2026-06-22
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-18
 published_on: 2026-06-18
 language: en
 comments: true
@@ -223,7 +223,14 @@ A tactile-policy experiment can reuse ENPIRE's fixed reset and independent scori
 
 **Proposed check.** Pair initial pin poses across policies trained with and without the finger signal, hold demonstrations and retry budgets fixed, and use an independent seating-depth reference to score first-attempt success and recovery after an initial miss separately.
 
+### Related Papers
+
+- [How Code as Policies turns instructions into executable Python](/paper/p/2209.07753/)
+- [How Code as DAgger simulates mistakes to collect recovery data](/paper/p/2612.10332/)
+- [How SEEK turns a failed grasp into reusable robot code](/paper/p/2611.33915/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -297,3 +304,9 @@ Tactile policy를 비교할 때 ENPIRE에서 가져올 수 있는 것은 동일�
 **한계(필자의 판단).** 원문의 verifier는 영상 정렬·높이·end-effector 추정 하중을 결합하므로, 손가락별 접촉 신호가 policy의 첫 접근에서 걸림을 감지하는 데 얼마나 기여할지는 별도 비교가 필요하다. [Fig. 9](https://arxiv.org/pdf/2606.19980v2#page=17)
 
 **확인 제안.** 손가락 신호를 제공한 policy와 제외한 policy에 처음 핀 자세를 짝지어 주고 demonstration과 재시도 한도를 맞춘 뒤, 독립적인 삽입 깊이 측정값으로 첫 시도 성공률과 첫 실패 뒤 복구율을 각각 채점한다.
+
+### 관련 논문
+
+- [Code as Policies가 지시를 실행 가능한 Python 코드로 옮기는 과정](/paper/p/2209.07753/)
+- [Code as DAgger가 실수를 모사해 복구 시연을 수집하는 과정](/paper/p/2612.10332/)
+- [SEEK가 파지 실패를 재사용 가능한 로봇 코드로 바꾸는 과정](/paper/p/2611.33915/)

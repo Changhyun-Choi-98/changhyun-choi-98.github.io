@@ -1,10 +1,12 @@
 ---
+description: "UniviewVLA는 외부 카메라와 손목 카메라로 보조 시점을 예측한다. 움직임과 관련된 토큰 16개로 정보를 압축하고 행동의 불확실성이 낮은 시점을 고르는 과정이다."
 layout: post
 title: "UniviewVLA: A Unified Multiview Vision-Language-Action Model with World Modeling"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-24
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -58,3 +60,8 @@ permalink: /paper/briefs/univiewvla/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [PAIWorld가 카메라 간 기하 일관성을 유지하는 방법](/paper/briefs/paiworld/)
+- [SC3-Eval이 영상에서 행동을 복원해 평가의 신뢰도를 확인하는 방식](/paper/briefs/sc3-eval/)

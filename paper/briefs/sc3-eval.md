@@ -1,10 +1,12 @@
 ---
+description: "SC3-Eval은 가상 영상에서 복원한 행동을 로봇에 내린 명령과 대조한다. 여러 시점의 영상을 생성하는 세계 모델로 정책을 평가할 때 신뢰도를 판단하는 방법이다."
 layout: post
 title: "SC3-Eval: Evaluating Robot Foundation Models via Self-Consistent Video Generation"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-19
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -115,3 +117,8 @@ permalink: /paper/briefs/sc3-eval/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [OSCAR가 관절 구조를 영상 생성 조건으로 쓰는 이유](/paper/briefs/oscar/)
+- [WEAVER가 행동 후보의 미래와 가치를 예측하는 과정](/paper/success-rate/weaver/)

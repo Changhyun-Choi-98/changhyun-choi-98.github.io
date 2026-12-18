@@ -1,4 +1,5 @@
 ---
+description: "OpenPI 설치부터 체크포인트 추론까지 순서대로 따라간다. Codex가 create_trained_policy와 Policy.infer의 주요 코드를 줄 단위로 해설한다."
 layout: default
 title: "[Codex] OpenPI Usage Line by Line"
 nav_exclude: true

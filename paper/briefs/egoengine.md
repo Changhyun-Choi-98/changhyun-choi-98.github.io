@@ -1,10 +1,12 @@
 ---
+description: "EgoEngine은 사람의 1인칭 조작 영상을 디지털 트윈에 옮겨 로봇 시점 영상과 실행 가능한 궤적을 함께 만든다. 이 시연으로 실제 다지 손 정책을 학습하는 과정을 살펴본다."
 layout: post
 title: "EgoEngine: From Egocentric Human Videos to High-Fidelity Dexterous Robot Demonstrations"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-12
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -46,3 +48,8 @@ permalink: /paper/briefs/egoengine/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [ACE-Ego-0의 사람 영상과 로봇 행동 정렬](/paper/briefs/ace-ego/)
+- [Do as I Do의 사람 손 궤적 복원과 물리 보정](/paper/briefs/do-as-i-do/)

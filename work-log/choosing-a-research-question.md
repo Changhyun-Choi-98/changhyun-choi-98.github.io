@@ -1,4 +1,5 @@
 ---
+description: "How does a robotics team choose a research question? A reflection on moving from graduate research to industry and starting with the team’s task."
 layout: bilingual-post
 title: "What Problem Is Our Team Trying to Solve?"
 title_ko: "지금 우리 파트가 풀려는 문제는 무엇인가"

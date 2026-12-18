@@ -8,6 +8,7 @@ paper_id: "arxiv:2612.23648"
 permalink: /paper/p/2612.23648/
 comment_id: "paper-2612.23648"
 date: 2026-12-16
+last_modified_at: 2026-12-18
 published_on: 2026-12-15
 language: en
 comments: true
@@ -198,7 +199,13 @@ The most useful record to keep beside a repair is the measured margin at the han
 
 **Proposed check.** For each audited failure, rerun the parent and candidate from matched initial states and report how often a previous success was lost, separating those cases from failures common to both versions.
 
+### Related Papers
+
+- [How CaAP preserves program state during control handoffs](/paper/p/2611.40563/)
+- [Where ReCaP resumes execution after a code repair](/paper/p/2612.17848/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -295,3 +302,8 @@ LIBERO와 LIBERO-PRO의 Spatial 과제만 모은 별도 실험에서는 어느 �
 **한계(저자).** 시뮬레이션 결과만으로는 통계적 비열등성이나 실물 로봇에서의 검증 비용을 판단할 수 없다. [결론](https://arxiv.org/pdf/2612.23648v1#page=9)
 
 **확인 제안.** 감사에서 실패한 사례마다 수정 전후 프로그램을 동일한 초기 상태에서 실행해, 양쪽 모두 실패한 경우와 수정 뒤에만 실패한 경우를 나눠 집계해 보자.
+
+### 관련 논문
+
+- [CaAP가 제어권이 넘어갈 때 프로그램 상태를 보존하는 방법](/paper/p/2611.40563/)
+- [ReCaP가 코드 수정 후 실행을 재개하는 위치](/paper/p/2612.17848/)

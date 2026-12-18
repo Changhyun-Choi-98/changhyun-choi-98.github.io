@@ -8,6 +8,7 @@ paper_id: arxiv:2612.18627
 permalink: /paper/p/2612.18627/
 comment_id: paper-2612.18627
 date: '2026-12-14'
+last_modified_at: 2026-12-18
 published_on: '2026-12-11'
 language: en
 comments: true
@@ -266,7 +267,13 @@ The useful design choice is to let the code handle reported failures and reserve
 
 **Proposed check.** Repeat the same timed plate shifts with monitoring on and off, interleave stationary trials, and report unnecessary stops alongside the distribution of time from a real shift to a corrected reach. That would reveal when early interruption saves time and what it costs on an undisturbed path.
 
+### Related Papers
+
+- [How Fast-RUA shortens the time to a robot tool call](/paper/p/2612.06021/)
+- [What SPAR-9B includes in its JSON action latency](/paper/p/2612.22941/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -378,3 +385,8 @@ RUAInfer는 팔이 감속해 멈추는 동안 미리 카메라 영상을 보낸�
 **한계(저자).** 다섯 동작은 통신이 안정적인 환경에서 평행 gripper의 위치와 자세를 제어하도록 구성했다. 힘을 조절해야 하는 조립이나 여러 손가락을 쓰는 조작에는 더 다양한 피드백이 필요할 수 있다. [§6](https://arxiv.org/pdf/2612.18627v1#page=20)
 
 **확인 제안.** Observer를 켜고 끈 상태에서 같은 시점에 접시를 옮기는 시행과 그대로 두는 시행을 섞고, 불필요한 중단 횟수와 접시가 움직인 순간부터 경로를 수정해 접근할 때까지의 시간 분포를 함께 기록해 보자. 그러면 일찍 멈춰 시간을 아끼는 조건과 방해가 없을 때 드는 비용을 함께 판단할 수 있다.
+
+### 관련 논문
+
+- [Fast-RUA가 로봇 도구를 호출하는 데 걸리는 시간을 줄이는 방법](/paper/p/2612.06021/)
+- [SPAR-9B가 JSON 명령을 내릴 때 측정한 지연의 범위](/paper/p/2612.22941/)

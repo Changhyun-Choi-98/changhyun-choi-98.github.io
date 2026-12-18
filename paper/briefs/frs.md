@@ -1,10 +1,12 @@
 ---
+description: "FRS는 대략적인 목표 동작을 역방향 ODE로 초기 잡음에 옮긴다. 학습된 VLA가 이를 다시 복원하면서 더 정교한 움직임을 만드는 과정을 설명한다."
 layout: post
 title: "Improving Robotic Generalist Policies via Flow Reversal Steering"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-12
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -56,3 +58,8 @@ permalink: /paper/briefs/frs/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [LeaP가 관절 상태에 따라 초기 잡음을 학습하는 방법](/paper/briefs/leap/)
+- [물리 제약을 만족하도록 확산 초기 잡음을 최적화하는 과정](/paper/briefs/optim-guide/)

@@ -235,7 +235,13 @@ For a fast controller that must correct a misplaced object, the design worth car
 
 **Proposed check.** Repeat the same rim placements with the same checkpoint and motion limits, alternating a fresh post-release image with a replay of the pre-release image while keeping measured pose feedback live. Compare correctly seated blocks per attempt and time to the first corrective movement.
 
+### Related Papers
+
+- [How Fast-RUA shortens the time to a robot tool call](/paper/p/2612.06021/)
+- [What Lento 1.0 measures as time per action](/paper/p/2612.18627/)
+
 <!-- paper:ko -->
+
 
 ## 한눈에 보기
 
@@ -335,3 +341,8 @@ FDPO를 11시간 동안 40회 업데이트하면 두 과제의 점수는 87.46%�
 **한계(필자의 판단).** M을 놓은 사례에서는 팔이 시야를 벗어난 뒤 다시 집는 과정을 볼 수 있지만, 블록이 일부 가려져 있을 때 같은 모델이 얼마나 자주 복구하는지는 알 수 없다. [Fig. 16a](https://arxiv.org/pdf/2612.22941v1#page=27)
 
 **확인 제안.** 같은 checkpoint와 동작 제한으로 블록이 테두리에 걸린 상황을 반복하되, pose 측정값은 계속 갱신하고 영상만 놓은 뒤 새로 받은 경우와 놓기 직전 영상을 다시 보여 준 경우로 나눈다. 시도 중 홈 안에 제대로 놓은 비율과 첫 교정 동작까지 걸린 시간을 비교한다.
+
+### 관련 논문
+
+- [Fast-RUA가 로봇 도구를 호출하는 데 걸리는 시간을 줄이는 방법](/paper/p/2612.06021/)
+- [Lento 1.0의 동작당 시간에 포함되는 처리 단계](/paper/p/2612.18627/)

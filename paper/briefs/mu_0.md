@@ -1,10 +1,12 @@
 ---
+description: "µ0는 로봇 행동 라벨 없이 여러 영상에서 3D 상호작용 궤적을 학습한다. 학습된 모델을 고정하고 내부 특징을 행동 생성기에 전달하는 원리를 살펴본다."
 layout: post
 title: "µ0: A Scalable 3D Interaction-Trace World Model"
 nav_exclude: true
 section: paper
 subcategory: briefs
 date: 2026-06-15
+last_modified_at: 2026-12-18
 tags:
   - Korean
   - success-rate
@@ -46,3 +48,8 @@ permalink: /paper/briefs/mu-0/
 
 
 {% comment %}{% include comments.html %}{% endcomment %}
+
+### 관련 논문
+
+- [ActionMap이 행동의 공간적 근접성을 학습하는 방식](/paper/briefs/actionmap/)
+- [PointAction이 3D 점의 움직임을 로봇 명령으로 바꾸는 과정](/paper/briefs/pointaction/)

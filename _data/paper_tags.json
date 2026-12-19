@@ -803,6 +803,14 @@
           },
           "score-matching": {
             "label": "Score Matching"
+          },
+          "autoregressive-normalizing-flow": {
+            "label": "Autoregressive Normalizing Flow",
+            "aliases": [
+              "자기회귀 정규화 흐름",
+              "Autoregressive NF"
+            ],
+            "parent": "autoregression"
           }
         }
       },

@@ -7,10 +7,7 @@
   {%- endif -%}
   {%- assign post_pages = post_pages | sort_pages_by_date -%}
 
-  {%- assign filtered_posts = "" | split: "" -%}
-  {%- for post_page in post_pages -%}
-    {%- assign filtered_posts = filtered_posts | push: post_page -%}
-  {%- endfor -%}
+  {%- assign filtered_posts = post_pages -%}
 
   {%- assign current_index = "" -%}
   {%- for post_page in filtered_posts -%}

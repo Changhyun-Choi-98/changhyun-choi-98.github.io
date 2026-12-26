@@ -844,6 +844,10 @@
           },
           "mixture-of-experts": {
             "label": "Mixture of Experts"
+          },
+          "equivariant-network": {
+            "label": "Equivariant Network",
+            "aliases": ["SE(3)-equivariant", "equivariance", "equivariant network", "등변", "등변 네트워크"]
           }
         }
       },
@@ -1829,6 +1833,10 @@
           },
           "policy-code": {
             "label": "Policy Code"
+          },
+          "policy-weights": {
+            "label": "Policy Weights",
+            "aliases": ["weight generation", "weight tokens", "weight-space programming", "hypernetwork", "가중치 생성"]
           }
         }
       },
@@ -2093,6 +2101,10 @@
           "phail": {
             "label": "PhAIL",
             "aliases": ["Physical AI Leaderboard", "피에일"]
+          },
+          "behavior-1k": {
+            "label": "BEHAVIOR-1K",
+            "aliases": ["BEHAVIOR-1K", "BEHAVIOR Challenge"]
           }
         }
       },

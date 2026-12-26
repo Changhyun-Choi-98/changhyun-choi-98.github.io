@@ -28,26 +28,26 @@ featured_tags: [system.rua, agent.failure-recovery, topic.failure-detection, tas
 conditions:
   - label: "BEHAVIOR-1K · simulated Galaxea R1 Pro · GroundedRUA, GPT-6.2-Sol Medium · 100 tasks on instance 301 · 63.0% SR, mean Q 0.731"
     source: "§§2.1–2.4 and 3.1–3.2, Table 1, Fig. 3, Appendix A.1, Tables S1–S2"
-    tags: [methodrole.proposed-method, family.vlm, lineage.vlm, adapt.frozen-backbone, role.planner, role.controller, topic.3d-perception, evalenv.simulation, embodiment.mobile-manipulator, armcount.bimanual, eef.parallel-gripper, modality.language, cameraview.multi-view, frame.robot-base-frame, action.cartesian-pose, action.joint-position, action.gripper-command, execution.closed-loop, protocol.closed-loop-rollout, protocol.automated-scoring, exposure.zero-shot, evalcoverage.multi-task-evaluation, probe.matched-baseline, metric.success-rate, metric.task-score]
+    tags: [methodrole.proposed-method, family.vlm, lineage.vlm, adapt.frozen-backbone, role.planner, role.controller, topic.3d-perception, evalenv.simulation, bench.behavior-1k, embodiment.mobile-manipulator, armcount.bimanual, eef.parallel-gripper, modality.language, cameraview.multi-view, frame.robot-base-frame, action.cartesian-pose, action.joint-position, action.gripper-command, execution.closed-loop, protocol.closed-loop-rollout, protocol.automated-scoring, exposure.zero-shot, evalcoverage.multi-task-evaluation, probe.matched-baseline, metric.success-rate, metric.task-score]
     sensors:
       - [cameraview.head-camera, modality.rgb-d, origin.simulated, use.policy-input, use.planner-input, use.controller-feedback, stage.inference-only]
       - [cameraview.wrist-camera, site.wrist, modality.rgb-d, origin.simulated, use.policy-input, use.planner-input, use.verifier-input, stage.inference-only]
       - [modality.proprioception, origin.simulated, use.policy-input, use.controller-feedback, use.verifier-input, stage.inference-only]
   - label: "BEHAVIOR-1K · GroundedRUA, GPT-6.2-Sol Max · 300 episodes on instances 301, 306 and 308 · 70.7% SR, 78.0% Pass@2"
     source: "§3.2, Table 1, Fig. 3"
-    tags: [methodrole.proposed-method, family.vlm, lineage.vlm, adapt.frozen-backbone, evalenv.simulation, embodiment.mobile-manipulator, armcount.bimanual, eef.parallel-gripper, execution.closed-loop, protocol.closed-loop-rollout, protocol.automated-scoring, exposure.zero-shot, evalcoverage.multi-task-evaluation, metric.success-rate, metric.task-score]
+    tags: [methodrole.proposed-method, family.vlm, lineage.vlm, adapt.frozen-backbone, evalenv.simulation, bench.behavior-1k, embodiment.mobile-manipulator, armcount.bimanual, eef.parallel-gripper, execution.closed-loop, protocol.closed-loop-rollout, protocol.automated-scoring, exposure.zero-shot, evalcoverage.multi-task-evaluation, metric.success-rate, metric.task-score]
   - label: "BEHAVIOR-1K · MobileRUA (GPT-6.2-Sol Medium) and RoboHarness V2 (GPT-6 Astra Medium) reported runs · instance 301 · 42.0% and 26.0% SR"
     source: "§3.2, Table 1, Fig. 3"
-    tags: [methodrole.baseline, family.vlm, evalenv.simulation, embodiment.mobile-manipulator, armcount.bimanual, protocol.closed-loop-rollout, protocol.automated-scoring, evalcoverage.multi-task-evaluation, metric.success-rate, metric.task-score]
+    tags: [methodrole.baseline, family.vlm, evalenv.simulation, bench.behavior-1k, embodiment.mobile-manipulator, armcount.bimanual, protocol.closed-loop-rollout, protocol.automated-scoring, evalcoverage.multi-task-evaluation, metric.success-rate, metric.task-score]
   - label: "BEHAVIOR-1K · trained, routed and self-improving entries on their reported splits · HiPhys-RSI 48.2% SR, GPT-Ada 60.8% SR"
     source: "Table 1"
-    tags: [methodrole.baseline, family.vla, family.wam, evalenv.simulation, metric.success-rate, metric.task-score]
+    tags: [methodrole.baseline, family.vla, family.wam, evalenv.simulation, bench.behavior-1k, metric.success-rate, metric.task-score]
   - label: "S20 ablation · Full GroundedRUA, GPT-6.2-Sol Max · 20 paired tasks, instance 301, seed 0 · 15/20, mean Q 0.860"
     source: "§3.3, Table 2, Figs. 4–5, Appendix A.2"
-    tags: [methodrole.proposed-method, family.vlm, lineage.vlm, adapt.frozen-backbone, evalenv.simulation, embodiment.mobile-manipulator, armcount.bimanual, probe.controlled-ablation, ablation.compute-matched, statistics.paired-trials, statistics.significance-test, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score]
+    tags: [methodrole.proposed-method, family.vlm, lineage.vlm, adapt.frozen-backbone, evalenv.simulation, bench.behavior-1k, embodiment.mobile-manipulator, armcount.bimanual, probe.controlled-ablation, ablation.compute-matched, statistics.paired-trials, statistics.significance-test, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score]
   - label: "S20 ablation · five reduced interfaces without guards, local 3D, motion options or feedback · 6/20 to 14/20"
     source: "§3.3, Table 2, Figs. 4–5, Appendix A.2"
-    tags: [methodrole.ablation, evalenv.simulation, embodiment.mobile-manipulator, armcount.bimanual, probe.controlled-ablation, ablation.compute-matched, statistics.paired-trials, statistics.significance-test, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score]
+    tags: [methodrole.ablation, evalenv.simulation, bench.behavior-1k, embodiment.mobile-manipulator, armcount.bimanual, probe.controlled-ablation, ablation.compute-matched, statistics.paired-trials, statistics.significance-test, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate, metric.task-score]
   - label: "Trajectory audit · 300 GroundedRUA Max episodes · controller arrival versus object effect, regrasps within eight actions, stall causes, restored placements"
     source: "§3.4, Table 3, Figs. 4c and 5b, Appendix A.2"
     tags: [evalenv.simulation, protocol.offline-evaluation, probe.error-analysis, auditoutcome.failure-mode, datasource.simulation-data, dataunit.trajectory, task.grasping, task.regrasping, task.pick-and-place, metric.recovery-rate]

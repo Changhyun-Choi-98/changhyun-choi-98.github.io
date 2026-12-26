@@ -45,7 +45,7 @@ conditions:
     tags: [methodrole.frozen-tool, annotation.segmentation-mask, annotation.pseudo-label, modality.language]
   - label: "EquiKey predictor · SE(3)-Transformer score model and vector-neuron pose model · one demonstration, 1.21–2.13M parameters, 1.3–1.6 h on one RTX 4070"
     source: "§3.2, Eqs. 5–6, Appendix B, Fig. 3 and Fig. 5"
-    tags: [methodrole.proposed-method, backbone.gnn, mechanism.regression, learning.supervised-learning, traincoverage.single-task-training, modality.point-cloud, modality.rgb-d, metric.training-time, repro.hyperparameters]
+    tags: [methodrole.proposed-method, backbone.equivariant-network, backbone.gnn, mechanism.regression, learning.supervised-learning, traincoverage.single-task-training, modality.point-cloud, modality.rgb-d, metric.training-time, repro.hyperparameters]
   - label: "Equivariance statements · rigid transform of a reconstructed point cloud under correspondence-preserving sampling"
     source: "Appendix C, including ‘Equivariance in practice’"
     tags: [methodrole.proposed-method, protocol.theoretical-proof]
@@ -56,7 +56,7 @@ conditions:
   - label: "RoboTwin 2.0 · 10 held-out tasks, one demonstration each · EquiKey with frozen EquiKey-VLA · 77.1% Easy, 76.9% Hard over 100 rollouts per task"
     source: "§3.4, §4.1, Table 1, Appendix E, Tables 5–6"
     base_model: modelname.pi0-5
-    tags: [methodrole.proposed-method, family.vla, lineage.foundation-vla, adapt.frozen-backbone, adapt.module-addition, transfer.few-shot-adaptation, transfer.cross-task-transfer, evalenv.simulation, bench.robotwin-2-0, embodiment.fixed-base-arm, armcount.bimanual, eef.parallel-gripper, scenario.tabletop, task.pick-and-place, exposure.one-shot, exposure.held-out, exposure.out-of-distribution, split.task-split, unseen.unseen-task, heldfrom.fine-tuning-holdout, robust.visual-shift, object.clutter, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, protocol.automated-scoring, execution.action-chunking, metric.success-rate]
+    tags: [methodrole.proposed-method, backbone.equivariant-network, family.vla, lineage.foundation-vla, adapt.frozen-backbone, adapt.module-addition, transfer.few-shot-adaptation, transfer.cross-task-transfer, evalenv.simulation, bench.robotwin-2-0, embodiment.fixed-base-arm, armcount.bimanual, eef.parallel-gripper, scenario.tabletop, task.pick-and-place, exposure.one-shot, exposure.held-out, exposure.out-of-distribution, split.task-split, unseen.unseen-task, heldfrom.fine-tuning-holdout, robust.visual-shift, object.clutter, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, protocol.automated-scoring, execution.action-chunking, metric.success-rate]
     sensors: &sim
       - [modality.rgb-d, cameraview.head-camera, origin.simulated, use.planner-input, stage.training-and-inference]
       - [modality.rgb, cameraview.multi-view, origin.simulated, use.policy-input, stage.training-and-inference]
@@ -78,7 +78,7 @@ conditions:
     tags: [methodrole.ablation, probe.controlled-ablation, probe.matched-baseline, ablation.data-matched, backbone.transformer, evalenv.simulation, bench.robotwin-2-0, exposure.one-shot, protocol.closed-loop-rollout, metric.success-rate, metric.pose-error]
   - label: "RoboTwin 2.0 keypose accuracy · 10 held-out tasks × 5 object configurations · 1.48 / 2.21 cm and 3.31° / 4.64°"
     source: "Appendix E.1, Fig. 7"
-    tags: [methodrole.proposed-method, evalenv.simulation, bench.robotwin-2-0, protocol.open-loop-prediction, metric.pose-error, exposure.one-shot, unseen.unseen-pose]
+    tags: [methodrole.proposed-method, backbone.equivariant-network, evalenv.simulation, bench.robotwin-2-0, protocol.open-loop-prediction, metric.pose-error, exposure.one-shot, unseen.unseen-pose]
   - label: "RoboTwin 2.0 ablation · keyposes from annotated expert demonstrations instead of predictions · 85.7% Easy, 84.1% Hard"
     source: "§4.3, Table 3, Table 8"
     tags: [methodrole.ablation, probe.controlled-ablation, ablation.oracle-state, evalenv.simulation, bench.robotwin-2-0, protocol.closed-loop-rollout, metric.success-rate]
@@ -97,7 +97,7 @@ conditions:
   - label: "Real UR5 · three tasks with one demonstration each · EquiKey with frozen EquiKey-VLA · 73.3% over 20 rollouts per task"
     source: "§4.2, Table 2, Appendix F, Table 10, Fig. 4 and Fig. 8"
     base_model: modelname.pi0-5
-    tags: [methodrole.proposed-method, family.vla, lineage.foundation-vla, adapt.frozen-backbone, transfer.few-shot-adaptation, evalenv.real-robot, embodiment.fixed-base-arm, armcount.single-arm, eef.parallel-gripper, scenario.tabletop, task.pick-and-place, task.pouring, object.articulated-object, exposure.one-shot, exposure.out-of-distribution, split.task-split, unseen.unseen-task, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, execution.action-chunking, control.position-control, action.cartesian-pose, action.gripper-command, frame.robot-base-frame, collectionmethod.teleoperation, datasource.real-world-data, datasource.robot-demonstrations, metric.success-rate]
+    tags: [methodrole.proposed-method, backbone.equivariant-network, family.vla, lineage.foundation-vla, adapt.frozen-backbone, transfer.few-shot-adaptation, evalenv.real-robot, embodiment.fixed-base-arm, armcount.single-arm, eef.parallel-gripper, scenario.tabletop, task.pick-and-place, task.pouring, object.articulated-object, exposure.one-shot, exposure.out-of-distribution, split.task-split, unseen.unseen-task, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, execution.action-chunking, control.position-control, action.cartesian-pose, action.gripper-command, frame.robot-base-frame, collectionmethod.teleoperation, datasource.real-world-data, datasource.robot-demonstrations, metric.success-rate]
     sensors: &real
       - [modality.rgb-d, cameraview.external-camera, origin.measured, use.planner-input, stage.training-and-inference]
       - [modality.rgb, cameraview.external-camera, origin.measured, use.policy-input, stage.training-and-inference]
@@ -105,7 +105,7 @@ conditions:
   - label: "Real UR5 · three tasks with 50 demonstrations each · objects inside and outside the demonstrated area · EquiKey 90.0% and 66.7% over 10 rollouts per task and area"
     source: "§4.2, Table 2, Appendix F, Table 10"
     base_model: modelname.pi0-5
-    tags: [methodrole.proposed-method, family.vla, lineage.foundation-vla, evalenv.real-robot, embodiment.fixed-base-arm, armcount.single-arm, eef.parallel-gripper, scenario.tabletop, exposure.in-distribution, exposure.out-of-distribution, unseen.unseen-pose, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, metric.success-rate]
+    tags: [methodrole.proposed-method, backbone.equivariant-network, family.vla, lineage.foundation-vla, evalenv.real-robot, embodiment.fixed-base-arm, armcount.single-arm, eef.parallel-gripper, scenario.tabletop, exposure.in-distribution, exposure.out-of-distribution, unseen.unseen-pose, evalcoverage.multi-task-evaluation, protocol.closed-loop-rollout, metric.success-rate]
     sensors: *real
   - label: "Real UR5 · π0, π0.5 and X-VLA trained on the pooled data of all six tasks, and π0.5 with LoRA, FLA or FTM · best 18.3% on the one-demonstration tasks"
     source: "§4.2, Table 2, Table 10"

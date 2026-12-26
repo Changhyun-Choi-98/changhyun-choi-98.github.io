@@ -35,7 +35,7 @@ conditions:
   - label: "Writer · Qwen3.5-9B with rank-32 LoRA · next-token loss on 4,890 expert deltas from 163 simulated tasks"
     source: "§3.4, Eq. 3, Appendix B, Table S3"
     base_model: modelname.qwen
-    tags: [methodrole.proposed-method, lineage.vlm, adapt.lora, trainstage.fine-tuning, learning.supervised-learning, objective.next-token-prediction, mechanism.autoregression, inference.deterministic, modality.language, annotation.language-instruction, traincoverage.multi-task-training, traincoverage.multi-embodiment-training, datasource.simulation-data]
+    tags: [methodrole.proposed-method, action.policy-weights, lineage.vlm, adapt.lora, trainstage.fine-tuning, learning.supervised-learning, objective.next-token-prediction, mechanism.autoregression, inference.deterministic, modality.language, annotation.language-instruction, traincoverage.multi-task-training, traincoverage.multi-embodiment-training, datasource.simulation-data]
     sensors:
       - [modality.rgb, cameraview.multi-view, origin.simulated, use.planner-input, stage.training-and-inference]
   - label: "Written network · shared MLP plus a 9,342-parameter rank-8 delta on frozen DINOv2 features · 16 ms per step"
@@ -55,10 +55,10 @@ conditions:
     tags: [methodrole.ablation, probe.controlled-ablation, learning.imitation-learning, learning.online-rl, object.tight-tolerance, object.sustained-contact, evalenv.simulation, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate]
   - label: "Seen tasks and in-task splits · 146 tasks, held-out paraphrases, out-of-range geometry and 20 unseen YCB objects · 50 episodes × 3 seeds"
     source: "§§4.1–4.2, Table 2, Appendix C, Table S5"
-    tags: [methodrole.proposed-method, evalenv.simulation, bench.meta-world, bench.maniskill3, bench.robodojo, exposure.seen, exposure.held-out, unseen.unseen-instruction, unseen.unseen-object, split.object-split, armcount.single-arm, armcount.bimanual, scenario.tabletop, task.pick-and-place, task.insertion, task.button-pressing, evalcoverage.multi-task-evaluation, evalcoverage.multi-embodiment-evaluation, statistics.multiple-seeds, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate]
+    tags: [methodrole.proposed-method, action.policy-weights, evalenv.simulation, bench.meta-world, bench.maniskill3, bench.robodojo, exposure.seen, exposure.held-out, unseen.unseen-instruction, unseen.unseen-object, split.object-split, armcount.single-arm, armcount.bimanual, scenario.tabletop, task.pick-and-place, task.insertion, task.button-pressing, evalcoverage.multi-task-evaluation, evalcoverage.multi-embodiment-evaluation, statistics.multiple-seeds, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate]
   - label: "Whole-task holdout · 5 ML45 test, 6 ManiSkill3 and 8 RoboDojo Open tasks · one write per task, anytime success · 18.5% mean of three splits"
     source: "§§4.1–4.2, Table 2, Appendices C–E, Tables S4 and S7"
-    tags: [methodrole.proposed-method, evalenv.simulation, bench.meta-world, bench.maniskill3, bench.robodojo, exposure.zero-shot, exposure.held-out, unseen.unseen-task, split.task-split, armmodel.franka-panda, armcount.single-arm, armcount.bimanual, task.tool-use, task.insertion, probe.error-analysis, statistics.multiple-seeds, statistics.standard-deviation, statistics.confidence-interval, evalcoverage.multi-task-evaluation, evalcoverage.multi-embodiment-evaluation, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate]
+    tags: [methodrole.proposed-method, action.policy-weights, evalenv.simulation, bench.meta-world, bench.maniskill3, bench.robodojo, exposure.zero-shot, exposure.held-out, unseen.unseen-task, split.task-split, armmodel.franka-panda, armcount.single-arm, armcount.bimanual, task.tool-use, task.insertion, probe.error-analysis, statistics.multiple-seeds, statistics.standard-deviation, statistics.confidence-interval, evalcoverage.multi-task-evaluation, evalcoverage.multi-embodiment-evaluation, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate]
   - label: "Fine-tuned π₀.₅ baseline · 100 two-camera demonstrations per training task from the state-based experts · 5.5% on whole-task holdout"
     source: "§4.2, Table 2, Appendices D and I, Table S6"
     tags: [methodrole.baseline, modelname.pi0-5, family.vla, trainstage.fine-tuning, learning.imitation-learning, datasource.simulation-data, collectionmethod.policy-rollouts, execution.action-chunking, dataquality.data-scaling, evalenv.simulation, exposure.zero-shot, unseen.unseen-task, protocol.closed-loop-rollout, metric.success-rate]
@@ -73,10 +73,10 @@ conditions:
       - [origin.simulated, origin.privileged, use.planner-input, stage.inference-only]
   - label: "NetScribe on the same 39 targets · fixed goal, final-state scoring · 41.8% static, 44.5% dynamic, 47.9% fine-grained"
     source: "§4.3, Table 3, Appendix D"
-    tags: [methodrole.proposed-method, execution.closed-loop, object.tight-tolerance, object.sustained-contact, evalenv.simulation, exposure.zero-shot, unseen.unseen-task, unseen.unseen-object, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate]
+    tags: [methodrole.proposed-method, action.policy-weights, execution.closed-loop, object.tight-tolerance, object.sustained-contact, evalenv.simulation, exposure.zero-shot, unseen.unseen-task, unseen.unseen-object, protocol.closed-loop-rollout, protocol.automated-scoring, metric.success-rate]
   - label: "Failure-driven revision · five held-out ManiSkill3 skills and 11 miscalibrated Meta-World pairs · one failed episode per revision"
     source: "§3.5, §4.6, Appendix G"
-    tags: [methodrole.proposed-method, agent.failure-recovery, mechanism.iterative-refinement, trainstage.test-time-adaptation, robust.calibration-drift, robust.recovery-trial, bench.maniskill3, bench.meta-world, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate]
+    tags: [methodrole.proposed-method, action.policy-weights, agent.failure-recovery, mechanism.iterative-refinement, trainstage.test-time-adaptation, robust.calibration-drift, robust.recovery-trial, bench.maniskill3, bench.meta-world, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate]
     sensors:
       - [modality.rgb, origin.simulated, use.planner-input, stage.training-and-inference]
   - label: "AOR on the same failures · program rewritten for three rounds · 12.0% to 27.9%"
@@ -96,7 +96,7 @@ conditions:
     tags: [methodrole.ablation, probe.controlled-ablation, execution.action-chunking, bench.maniskill3, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate]
   - label: "Held-out skill families · toss, turn and press removed in turn, base and writer retrained, one seed each · 24.3% over 16 tasks"
     source: "Appendix I, Table S8"
-    tags: [methodrole.proposed-method, exposure.zero-shot, unseen.unseen-task, split.task-split, task.button-pressing, bench.maniskill3, bench.meta-world, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate]
+    tags: [methodrole.proposed-method, action.policy-weights, exposure.zero-shot, unseen.unseen-task, split.task-split, task.button-pressing, bench.maniskill3, bench.meta-world, evalenv.simulation, protocol.closed-loop-rollout, metric.success-rate]
   - label: "Public release checked 2026-12-25 · factory and policy-format code, state-based experts for 177 tasks · writer, vision-based experts and data not yet released"
     source: "Appendix K; GitHub repository at commit 1b7cb93; Hugging Face model page"
     tags: [release.open-code, release.training-code, release.open-weights, access.public-download, repro.hyperparameters]

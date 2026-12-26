@@ -24,3 +24,7 @@ paper/briefs/template.md
 paper/inference/template.md
 paper/success-rate/template.md
 paper/tactile/template.md
+
+# New paper originals stay in the private media archive. Git tracks the URL manifest.
+/paper/p/*/images/
+/_scripts/__pycache__/

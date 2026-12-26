@@ -1,4 +1,5 @@
 require "set"
+require_relative "paper_media"
 
 module PaperCatalog
   class Taxonomy
@@ -100,6 +101,7 @@ module PaperCatalog
       taxonomy = Taxonomy.new(site.data.fetch("paper_tags"))
       labels = taxonomy.labels
       identities = Set.new
+      media = PaperMedia.prepare(site)
       published_figures = Set.new
       urls = site.pages.group_by(&:url)
       site.pages.select { |page| page.data["layout"] == "paper-brief" }.each do |page|
@@ -166,7 +168,10 @@ module PaperCatalog
             fail_post.call("figure needs English and Korean #{key}") unless text.is_a?(Hash) && %w[en ko].all? { |lang| !text[lang].to_s.strip.empty? }
           end
           image = figure["image"]
-          fail_post.call("missing local image #{image}") unless image.start_with?("/") && File.file?(site.in_source_dir(image.delete_prefix("/")))
+          unless media.key?(image)
+            preview = Jekyll.env != "production" && PaperMedia::PATH.match?(image) && File.file?(site.in_source_dir(image.delete_prefix("/")))
+            fail_post.call("unregistered figure #{image}") unless preview
+          end
           published_figures << image
         end
       end

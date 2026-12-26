@@ -1,9 +1,11 @@
 require "addressable/uri"
 require "nokogiri"
+require_relative "paper_media"
 
 module LinkTargets
-  def self.apply(html, internal_hosts)
+  def self.apply(html, internal_hosts, media = nil)
     document = Nokogiri::HTML5.parse(html)
+    PaperMedia.rewrite(document, media) if media
     document.css("a[href]").each do |link|
       uri = Addressable::URI.parse(link["href"].strip)
       next unless uri.scheme.nil? || %w[http https].include?(uri.scheme.downcase)
@@ -25,5 +27,5 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |page|
 
   config = page.site.config
   hosts = Array(config["internal_link_hosts"]) + [Addressable::URI.parse(config["url"]).host]
-  page.output = LinkTargets.apply(page.output, hosts.compact.map(&:downcase))
+  page.output = LinkTargets.apply(page.output, hosts.compact.map(&:downcase), page.site.data.fetch("paper_media"))
 end

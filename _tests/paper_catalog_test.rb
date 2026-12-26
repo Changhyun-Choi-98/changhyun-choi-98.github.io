@@ -56,7 +56,9 @@ raise "included an unpublished paper's figure" if site.static_files.include?(unp
 image_paths = site.static_files.map(&:relative_path).to_set
 site.pages.select { |page| page.data["layout"] == "paper-brief" }.each do |page|
   Array(page.data["figures"]).each do |figure|
-    raise "#{page.path}: figure excluded from build: #{figure['image']}" unless image_paths.include?(figure.fetch("image"))
+    path = figure.fetch("image")
+    raise "#{page.path}: local copy still deployed" if image_paths.include?(path)
+    raise "#{page.path}: missing image URL" unless site.data.fetch("paper_media").key?(path)
   end
   %w[Korean English].each do |label|
     id = "post-language.#{label.downcase}"

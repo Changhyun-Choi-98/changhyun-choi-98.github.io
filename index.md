@@ -27,7 +27,7 @@ Notes on <strong>dexterous manipulation</strong>, <strong>tactile sensing</stron
 
 <div class="home-brand">
   <img class="home-brand-logo" src="{{ page.image.path | relative_url }}" alt="{{ page.image.alt }}">
-  <p class="home-brand-caption">C for "C"hanghyun "C"hoi . "c"om<br>Adapted from the C programming language logo.</p>
+  <p class="home-brand-caption">C for "C"hanghyun "C"hoi . "c"om<br>Adapted from the C programming language logo</p>
 </div>
 
 ---

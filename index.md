@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-30
 description: "Robot learning notes by Changhyun Choi on dexterous manipulation, tactile sensing and multimodal policies, with paper reviews and robot inference experiments."
 title_category: Robot Learning, Dexterous Manipulation and Tactile Sensing
 title: Home
@@ -7,10 +7,10 @@ layout: default
 nav_order: 1
 permalink: /
 image:
-  path: /assets/images/C_Logo.png
+  path: /assets/images/C_Logo.png?v=d5301e51
   width: 360
   height: 405
-  alt: C language logo
+  alt: Changhyun Choi logo
 ---
 
 <div style="text-align: center; margin: 2.5rem 0 2rem 0;">
@@ -26,7 +26,7 @@ Notes on <strong>dexterous manipulation</strong>, <strong>tactile sensing</stron
 </div>
 
 <div class="home-brand">
-  <img class="home-brand-logo" src="{{ '/assets/images/C_Logo.png' | relative_url }}" alt="C language logo">
+  <img class="home-brand-logo" src="{{ page.image.path | relative_url }}" alt="{{ page.image.alt }}">
   <p class="home-brand-caption">(C for "C"hanghyun "C"hoi . "c"om)</p>
 </div>
 

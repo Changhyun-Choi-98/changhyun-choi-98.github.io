@@ -4,6 +4,7 @@ url: "https://changhyunchoi.com"
 internal_link_hosts: [changhyunchoi.com, www.changhyunchoi.com, changhyun-choi-98.github.io]
 baseurl: ""
 theme: just-the-docs
+favicon_ico: /favicon.ico?v=d5301e51
 
 plugins:
   - jekyll-sitemap

@@ -619,6 +619,22 @@
     "source": "a5de1e02a1de5b12c2afa16877c7e4d0277e91dddfdeb33658952c151039e12a",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/375eb08b32e4505ad1b973329e942e5acc30f1b38227c054378cd938e7074ea5.webp"
   },
+  "/paper/p/2608.01456/images/house-tours.png": {
+    "source": "fb27e8afb8ec514ab05ec4824866386dc16e2cea661151c90533d6ff66c96b9a",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/6e6738d7ece3eefef5c968865cee55f25242cb9efb8bf60b1aa500e5132e66a4.webp"
+  },
+  "/paper/p/2608.01456/images/memento.png": {
+    "source": "7d80ce36578cad60a165c4abdce277b50642d44dd18d6601f6f3bc5b0f033277",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/768bd8046e256dfaa538e0acb8e5328af77e08f4ee38985b391fd4e7c82e38a9.webp"
+  },
+  "/paper/p/2608.01456/images/memory-ablations.png": {
+    "source": "29eccb39984d2cd3672f50e3ed6f26804d0a36b2493ab7458fc3450107c22551",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/319344125dffe60c333020eff98d6cebf1772e9264801f0e8fd4e80b481f84a6.webp"
+  },
+  "/paper/p/2608.01456/images/preference-tiers.png": {
+    "source": "89859664a6054cee385558c749567a5ac8601c3df07171a798fef7c376e45a69",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/5021c7dddbe1fe1240468993c186838734f4a0c2f209ab756d9cb3e03c98d702.webp"
+  },
   "/paper/p/2609.24170/images/figure-2.webp": {
     "source": "b344e17d5a591c658c5a680c83f84d2083e5bc79908bee54a839b0595813c2b0",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/b344e17d5a591c658c5a680c83f84d2083e5bc79908bee54a839b0595813c2b0.webp"
@@ -2238,6 +2254,38 @@
   "/paper/p/2612.22108/images/auto-insert-token-cost.webp": {
     "source": "59fef9185035dd4c6ca430ac26c9022022abeca414e5557a77ee103f04813a29",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/59fef9185035dd4c6ca430ac26c9022022abeca414e5557a77ee103f04813a29.webp"
+  },
+  "/paper/p/2612.22178/images/figure-3.png": {
+    "source": "589bc5e7c3fa4ae396531f33808b7f79fcf9a360ba8eb0bfc66ed320397ee5ca",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/9bd01cef31a9ba7a7508efc910391fdcf40b0e80f424afb94cfa21f638681a04.webp"
+  },
+  "/paper/p/2612.22178/images/figure-4.png": {
+    "source": "015bc5d129ab66eb945e858a9cbeca45a3982ac311dc54c38e3ba9b51a696bcd",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/507c60ae11c399c84aaabf0213d77369c9d42929e8aea33da0c8f7252a5066b6.webp"
+  },
+  "/paper/p/2612.22178/images/figure-6.png": {
+    "source": "6fbcf992c2bd51ec3af359907be76a9a70b69397a87fb7d37b65f96a5f58ec03",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/686e343132082386fc3f2819db69e1bb1ca14971aefb03e2a01155350a688991.webp"
+  },
+  "/paper/p/2612.22178/images/figure-8.png": {
+    "source": "df107506a656a2a5fecb0f33b6b0fba1dae0dee64ca6971d83658764e1a53f58",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/6d866dff970c4d119bc3f4b46fda9fb89e532bbbc6266ab9b1de8b9c1c726c3a.webp"
+  },
+  "/paper/p/2612.22199/images/figure-2.png": {
+    "source": "34c06dee50feed0fccabf15ff8bf05136a79a9edf7081ba5d9c01a698d548625",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/2bfa19a566517e38d5d1de1a3956c83d2ae046f3e41b0b98b6c23f4faf12af41.webp"
+  },
+  "/paper/p/2612.22199/images/figure-4.png": {
+    "source": "c48841d759f3542753735ee23d871338df212d025df395e47a9d9058c0eb894f",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/818e372d888256998281731197451428cb3f1fbab2e319897ea7123b97de934e.webp"
+  },
+  "/paper/p/2612.22199/images/figure-5.png": {
+    "source": "915b1f9c99a4f6e24795d259edc7dbb4edfb31d81a5b6b7a27e5f464e6915fc9",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/01cff164bc331359ff50b2dc4f8dd706321c3c9a7fd592fc7b289b321c58bd8d.webp"
+  },
+  "/paper/p/2612.22199/images/figure-7.png": {
+    "source": "0f116e271d6709c147ceccceb2a135909780be626403ff628f18017f55210ed0",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/9ea93de87debb4208398c75f6ccbeb02d9d4cb9da4710509f123a1e964d2178d.webp"
   },
   "/paper/p/2612.22483/images/charger.png": {
     "source": "dab3fc3d5f113d059af0b95e9eb9692143e4b298eeb4baeabf6a893b735e3058",
@@ -4939,6 +4987,26 @@
     "source": "c1b1208edcd311e101b5711dbeadcd666ff18cd518a3bf9f75fae6d05bf4742f",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/3e551d1949ed7fda5873402406bb638abbbca77332dded93aa6279e7540cedef.webp"
   },
+  "/paper/p/2612.44350/images/fig2-three-stages.png": {
+    "source": "f3076a36a6315c8b5017451d26f93290c7011a3eb14431e1292855e32cdea1b3",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/b98746aa6dfeb0365cbe1b355fd5149b4013b6384b55a7282939d1eb0ae5a58d.webp"
+  },
+  "/paper/p/2612.44350/images/fig4-bottle-supervision.png": {
+    "source": "4a38dd7489f7cf20c41425f9b36f61f3ac45bc7ca7fa492122f09662f51b949d",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/479d7d2b152ed1e69b5796008ca7e7425ffc83f2eb9edbce1a9671dded9fdf1e.webp"
+  },
+  "/paper/p/2612.44350/images/fig5-rtc-monitor.png": {
+    "source": "cb9df2567890fd947964b2e0f75083a21f4fe30a85a5bb7b23aca69ec6118d45",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/b0c035458a7c91273772b6ed98838760d641d7f4fbe32da9f3ed78af83c1a132.webp"
+  },
+  "/paper/p/2612.44350/images/fig7-selection-retrieval.png": {
+    "source": "4cb1104aa03c5a9f5caba97f98b538bca635fb6505b5fc16b49854f06e47aaa3",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/81a13319fa5922e4ef98a34e45f896b5e54070ab2f2ff874aa046e6b4d600964.webp"
+  },
+  "/paper/p/2612.44350/images/fig8-replay.png": {
+    "source": "84917f38f02ca096a5e2f0e3825123ffd8295cbe9d7d07a54c7d8fc4ae01fa89",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/4d467171eda138f26f182d98764accc814ba133583ef52331edff1285e68cd97.webp"
+  },
   "/paper/p/2612.44398/images/fig05-backbone.png": {
     "source": "d9b165f5d0315d1bd375d239594b082c3cb67ff55bb859ad3314f0546a60cb43",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/0beb63252b5120d2d0544ceaf90173b3b27fbfdc854dffac39b4f3d0714ea2fe.webp"
@@ -4994,6 +5062,26 @@
   "/paper/p/2612.44553/images/qwen-score-swap.png": {
     "source": "c3c61e33c767657dd0bc20a6e33d89feb0e6426a597cfb72cd7a55223263bef5",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/964f1f8c3c961661ea20a2f181d574ca0e3be42352833368d107167328408ccd.webp"
+  },
+  "/paper/p/2612.44596/images/burner-timing.png": {
+    "source": "22d8aceadd7734f07011b1af5ff54dfb886d77669ec721fa25763274d326737c",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/62f55c6f54db08ab42fba1e5c2d238fce1f6a4194012a53069b7b4b77cef7e48.webp"
+  },
+  "/paper/p/2612.44596/images/core-outcomes.png": {
+    "source": "ff9e0b7a8781fd99446bf54fcb4bcfeb62d11a35026be30ef5f566c945c7932c",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f2fc89d94e79cca1a1a58fd706b44377d6c5752bf9ff0b5d70c9355bfed2d5d5.webp"
+  },
+  "/paper/p/2612.44596/images/core-scenarios.png": {
+    "source": "e37e415169544a310732264568af0456615f622ef8b25a1cef00a160362ca2b7",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/a29c79dc7ab0c3cf628a25b3efc940b7afd108be81d203bbabc14f909cf7b464.webp"
+  },
+  "/paper/p/2612.44596/images/mini-protocol.png": {
+    "source": "40cd2cccd374fecce11b14633c787ca956ae3bafe07d8814670fd22dedb2b23d",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/53606f25560ebcc8e0cb5957159c31192d26a934f6e93f3e7de1b4e847ef73b0.webp"
+  },
+  "/paper/p/2612.44596/images/plate-displacement.png": {
+    "source": "a7081e0cf66eacfa153cb15a38ffafb08be4a028c959c29a9270e2443b8f7dcb",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/177d9f4c84b380e19b8f6803094fed9acdbe61fcb474593d2bc86bb38cb80483.webp"
   },
   "/paper/p/2612.44851/images/figure-2.png": {
     "source": "b85fedc7dbe53d765157319e58b3a74d9e40020e14e0b00b34fa59a27334a71d",
@@ -5183,6 +5271,18 @@
     "source": "73e7d7090ce5de3a6d69a49bd17530a398e168f41722dddc18fea568dd2f2da8",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/d6fd59faa53699422b51e3072b68d3bd5da2200a72b1fe41832cd61eccb2a5a4.webp"
   },
+  "/paper/p/2612.47164/images/adaptive-keypose.png": {
+    "source": "47abafcdbb0a84d6491c6c6a8a6351f37e3ccd0ddf4e84ddac93e4d17208bd4f",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/510e962f0dff4d52c8e327f1f2787b9420bfa214353a3b9f56e643d7933083e2.webp"
+  },
+  "/paper/p/2612.47164/images/cover-and-cube.png": {
+    "source": "208e78deac0e0d998408929b500cd6653eab8c572ef078a9cb16680dc17f656a",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/6ec54a42511b3a343899fe40591a96dadd46947b32af4f84e37607a7dd5d5dba.webp"
+  },
+  "/paper/p/2612.47164/images/robomme-by-task.png": {
+    "source": "32ca4565f019fc3cf66b50023147dcd85c15767e081df94f23e0fb8fd6eedbdc",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/e240a7e17ea3e7752973c83f6a1b86de751dbf03e9ee992c99fef0982a5ec307.webp"
+  },
   "/paper/p/2612.47757/images/fig2-paired-schedules.png": {
     "source": "8da5fdfcc7f4e8b4f8af9694c433c878c9ec7525a9bbae9b8727ad944eada9ee",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/1739231139b3d41379ca453a2c27dce1722dc629027e6c7c849967481a292307.webp"
@@ -5234,6 +5334,18 @@
   "/paper/p/2612.47970/images/paired-outcomes.png": {
     "source": "f10dd5bf97fb8e6de8b3109ac927e9edbe65acf3219662fd46b80b55f7a908dc",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/700cf4e73de4468e54d27140e308a1020ebf61b1d78ea7c7f6a8961c7aa3a255.webp"
+  },
+  "/paper/p/2612.48085/images/goal-mask.png": {
+    "source": "965d08cfa31c0f70f6555feb53a996d09dfac957c4851eee0e7c222451d9ab7a",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/82fbd9ab9dbf7d819fffc324850dc55aa5bac4d8964247aa4b9295117def0904.webp"
+  },
+  "/paper/p/2612.48085/images/goal-runtime.png": {
+    "source": "d7fb6d5e4f4813c7b75f81675b7a7edbf34f0635d74e848d8d3d829e0737fa08",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/9564a89e6aaf9f70e35744009af9d5e4dfbee72257c46d16a7a8a82b274005f1.webp"
+  },
+  "/paper/p/2612.48085/images/physical-rollouts.png": {
+    "source": "40d2d81411b35d631b5e788ddf2b29f7aa88e23d0da6aeb09197603f646aaa57",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/989e07830e3f955621e36ea34bcc4e3e27bae02e089f32e53209b524c706a4e9.webp"
   },
   "/paper/p/2612.48092/images/figure-1.png": {
     "source": "4af2af27793756a45ef6bdab261da077fa35e3482eaed4376bb90eca48250d98",
@@ -5306,6 +5418,342 @@
   "/paper/p/2612.48877/images/figure-2.png": {
     "source": "83552b6bb75c98617dd4b1a382d815946d6b32e5a85168ba50e073c37e0234b9",
     "url": "https://choi-paper-figures-202612.changhyun-choi-98.workers.dev/8ca918c008ad7270cab3e3e370e585689adc05aa361d97a3b4dbf8810418b944.webp"
+  },
+  "/paper/p/2612.49170/images/fig2-reasoning.png": {
+    "source": "abd58e492330c68b050beec0de4b73802960e15b51fad0b7d05480e62adde2bf",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/12348006aacc43a3829d3102e1fcd0476041289c8dd8a278538095645b41066f.webp"
+  },
+  "/paper/p/2612.49170/images/fig4-prefix.png": {
+    "source": "ef1794ab84da91d26c5a1241059497ddabd839b8ec3274281523483412b302c8",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/689fe114ff6365188969a81111e4298d528ff3e867311b577cdc080aab9a52da.webp"
+  },
+  "/paper/p/2612.49170/images/fig5-efficiency.png": {
+    "source": "7104542c55f24e68ccfa246cc4fafd2833db46ad0173459ecc1e70fabb193de8",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/d207f7d23ea5501ddee1b2551eb8e1ec3484ee2c8042e72a2be5da7eaeaeb719.webp"
+  },
+  "/paper/p/2612.49170/images/fig6-recovery.png": {
+    "source": "f2a52e63957895d61672e343b1665c1ef9a49f9fc3b45c8fdffb421d330edcdd",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f07282ac34057b809981aaf045d0d810e26f941255a28d8cbf2d66534d9217c3.webp"
+  },
+  "/paper/p/2612.49170/images/fig7-bowl.png": {
+    "source": "c1b0020fe85ad385a718a498a164cfcaa902c55c9bed17114021ff3d41bbc537",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/95034a4cfb7a83b5d51cc719587fc70afc7012fe92aad49bced0e290f9df21ff.webp"
+  },
+  "/paper/p/2612.49205/images/pivla-architecture.png": {
+    "source": "12a399f327509539dc410f67773c229c54148441fb6aeb78d98582952a575b19",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/722b950e63ddaf4684a23af53d9bd3b17d05da004db9212ce52c545556237967.webp"
+  },
+  "/paper/p/2612.49205/images/pivla-cartons.png": {
+    "source": "3b1c9813b0cf7a20a2acc8348969d6971fcd367539a29b11f09468fb48f89199",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/e6431c12f8f6a3e558d35c530e697f5df264a59f76d54a3f47fc1b751948b3f0.webp"
+  },
+  "/paper/p/2612.49205/images/pivla-load-sweep.png": {
+    "source": "bf11b2db74e2225ae7d45587b59c57c80b6527fa23766b18dcc830a889a0efb8",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/174eef636db2fac3b76c3031faf8eb0405d6c79fc3719ba49dcb0a6abdfc04c9.webp"
+  },
+  "/paper/p/2612.49205/images/pivla-successful-grasps.png": {
+    "source": "2af9f72cc6932a1367ecd7b5337847171afa5f0741aed2b47b120c6d920d15b4",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/9cbbbfb1f212a47cc8fe3b7d0b12b03b7982cfb09ab58e9fa5732701b64f2fc6.webp"
+  },
+  "/paper/p/2612.49210/images/one-stream.png": {
+    "source": "043291c94cd01370143adf558e1635a8232ca235e8ce28c4f93a5a80d3e010fd",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/3ff5c7714fbc69b8cc2c1f52f923ce772f7d0c2d4c450e052a3aba22b94959cd.webp"
+  },
+  "/paper/p/2612.49210/images/physical-benchmarks.png": {
+    "source": "89dcb302da7cb2c3e8782d7583560a9315468983c8c9821a5c1c4435cc0f71d7",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/4941aa9e24ba09725a6fe7f6ae12aa9f35ce7bce0b7abf77c96920548f092e5e.webp"
+  },
+  "/paper/p/2612.49210/images/spell-agi.png": {
+    "source": "e00c145b0dc4d5c157b947cb6ae79078e554ef6bda5a850e19c56a23c961caa0",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f3554be82a9a0529ab9977404bfb9eec3a14027c6898c54f4d1f2812db08e6a1.webp"
+  },
+  "/paper/p/2612.49210/images/supervisor.png": {
+    "source": "ab313534c7151514863d08abb53f2310cd1619ade78b06efd29f354fec36ec4e",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/aa42f8c01b8157ea62b4ca2f44dcb2cbb2e11219c341c9ba2424a69d114df2d0.webp"
+  },
+  "/paper/p/2612.49308/images/figure-18.png": {
+    "source": "df14d28729e852e622d8bfd3d703cd7c6039e017175bdf13081c302e28b26ea2",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/3ef859d653946db6c3ea9d8816acec9cc27acd9ef64d60f8e9f5aac08943dea5.webp"
+  },
+  "/paper/p/2612.49308/images/figure-20.png": {
+    "source": "567219dbcc15ebefcfa15593bd14ebc71efb042d2ae918b82b15bc466993d2fb",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/713bc6cf168291c7be54a5b304346b19eb03160e0a0098aec922d163da3380ed.webp"
+  },
+  "/paper/p/2612.49308/images/figure-24.png": {
+    "source": "1870d24ba9a61f03097bd852c227b720684887b9ea7054f62a907a39699a5b21",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/4c66bc3fa3552829cc9e28a5e727a4e396c06d6789672dcc03d26c54575da2dd.webp"
+  },
+  "/paper/p/2612.49308/images/figure-3.png": {
+    "source": "366fe1aa663a1053a7e1179927756f34f8a7f2bff0ec8bd61969be3dc403ca72",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/6e06d514934019dd1999d751b531fb5df3d78164e0e05f2235a06c5350470d89.webp"
+  },
+  "/paper/p/2612.49308/images/figure-6.png": {
+    "source": "80f11ea2410f641da06a8d12689aa5c4b73dc94ac0b35fcf9f29b2ab53cb65de",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/afb172552234bc26fddd9ad393feff4e0c91de28a37812f1f86d109744f32f7f.webp"
+  },
+  "/paper/p/2612.49571/images/open-top-tasks.png": {
+    "source": "e38dc103169612e7c02306e470113f96811ffbea9398e252c0b1fb1d2e1450b3",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/e34eaa3addfde510e366411f4f1a2cf084f06ed440216fbdecd6d425da6d6c2d.webp"
+  },
+  "/paper/p/2612.49571/images/runtime-and-break-even.png": {
+    "source": "8323ac5109439059c17468a8e97ea0ad791290bfe84a8dabee58b70d65be3195",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/d768310e8ec03d4ab187e97865078dfae69b3e704efd1d148f030b958bbcf484.webp"
+  },
+  "/paper/p/2612.49571/images/scope-compilation.png": {
+    "source": "b74265c1b1d5a8cc578298f0443789c2fd7c2fded6d498999e812b98df979fd3",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/23375c5204086174c3d470165e6d35ce6774a24e27e2b387b63051f9f2c914dc.webp"
+  },
+  "/paper/p/2612.49828/images/fig1-read-act-check.png": {
+    "source": "02b67ad8179a5ef76aa6a09b762cba26495c58fc80867b700c6f524c2e41e9a9",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f93c5d7ddff3e36542a8299520f1d88e601326f1fec59e459c147472618a81d6.webp"
+  },
+  "/paper/p/2612.49828/images/fig2-success-by-task.png": {
+    "source": "35a294c1f0cfe7764b7d921f3784420025e452021136dbabc695461edb43e190",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/dcc17c8a572ec75727c6a4735a54042ad60f887e9239792495f96bf6d439429e.webp"
+  },
+  "/paper/p/2612.49850/images/fig-a2-load-center.png": {
+    "source": "46e65b74412d77a9cd259ede44edfa4657513f7b4a142c6a32fd1e64abf19d7f",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/623ba12ca343acc4ba34a1335e7bdff971fdf5940ad1233f74c45d9a24e38216.webp"
+  },
+  "/paper/p/2612.49850/images/fig-a3-same-margin.png": {
+    "source": "c6ea0415aeaf6028627a5da33b97b87373ad442f06448d66cac184e29d300bbc",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/62fc18a7c510d22a14861469ddd0523f0c698527766337ac958f9c7543ac91b1.webp"
+  },
+  "/paper/p/2612.49850/images/fig1-tower-overhang.png": {
+    "source": "46cd048ebf7ed4e390a4a783d192372bb4905c5869e0ca9b890c067b7cbb1fd7",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/fc0ba82fcfee707bcc084f2d365e94fb2ff4dbb45ba1c67d9a8fd0e438e051db.webp"
+  },
+  "/paper/p/2612.49850/images/fig2-research-loop.png": {
+    "source": "d0136244d1d4ee4a592e07ef9081a8cf156085fe9b1efd7cddfc1628d6b35d3d",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/964c2daab4276e8fd4dd9546a86056191d987aca4305c598801abe2870e55545.webp"
+  },
+  "/paper/p/2612.49850/images/fig4-paired-targets.png": {
+    "source": "a6b123337cd04e57b506d7e81656dedd83bece2a09eafebfb4a91e4e37f5dee6",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/595759f2a2d97efa35ac95041151cf9b6a18da249042755c91717d94f936d554.webp"
+  },
+  "/paper/p/2612.49850/images/fig7-physical-trials.png": {
+    "source": "402277cbb3de540b4891bf3b0609bf363d49b8f1aec000c13e0e6f358340ed12",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/4a036fe1b14fd2ad86941d8d1cd6b7453d96bfa3435ce5cc390532694362289c.webp"
+  },
+  "/paper/p/2612.49881/images/fig1-schedule.png": {
+    "source": "326ebe61aea65bfd8c5b1c2e83a5b1454ae449638b6c7f24ec4ee84910f877ba",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/5dd99b6cf54eeab5fc02b83f2273fbad004d898c9c5cac34f15d80f800761e12.webp"
+  },
+  "/paper/p/2612.49881/images/fig2-grasps.png": {
+    "source": "7590a7eb2621e107d6736c43148518fb2ade6815a08dc78e5b4343498fb35c91",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/5ff22e5d5097dba039e56f8a16692fbb6681fda89cdd913826a064ea656d568f.webp"
+  },
+  "/paper/p/2612.49881/images/fig4-paired-wins.png": {
+    "source": "ef9f021a2f0b11565e1bf89413d07fad806aa780c3b3680571bc29d29ed5b281",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/bddf9249f04a3543f4a3e9177f7b83d21d83d6460dd1bc86b76b5d65acce40b3.webp"
+  },
+  "/paper/p/2612.49881/images/fig5-speaker-swap.png": {
+    "source": "7087af4207575c665f4ce7a44e03482d0fa57d40bba2f3176c78056b983ab98d",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f4af4433d1db3c1fde9dba80d84e901d23ebdb37d8d48d6d3a508191a27499fb.webp"
+  },
+  "/paper/p/2612.49881/images/fig6-claps.png": {
+    "source": "63c47d2630ab359b96074cc23aa4c59367a5695cafd246904370bf4d482561fa",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/243b773f735e12f2c45062a815ccbcfe0bfe49f66fb8007517a32e1c16415a15.webp"
+  },
+  "/paper/p/2612.49932/images/insert-harness-probe.png": {
+    "source": "9007df4c705b823d5033210f54da557004caa31629f81a0f14decf402fff2d11",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/da871ad05f3a0bba6c0401b1d9907d4d0047171e6e5645589673652675c796d3.webp"
+  },
+  "/paper/p/2612.49932/images/paired-depth.png": {
+    "source": "810e8d30987ebf6db3246d7570a75585f8aaff0f05da519e3226f94f9340828b",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/a7e9e302865be6e167547b60dcb4cd8cb7be30d2d182c2ea311cdf1bfe0363b8.webp"
+  },
+  "/paper/p/2612.49932/images/usb-a-development.png": {
+    "source": "32a2c9543faf4a1426b07741dd12c37c5899e990b52b98be4118b60811699a70",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/80efef9eb05df69fe9d985707436491dd1c1c4ee5d9f7ed9a771f14dc33878df.webp"
+  },
+  "/paper/p/2612.50100/images/fig1-task-package.png": {
+    "source": "c7180ab610515eb149036143240f21e7964ec02e3a88ca89c538ad6ce346e83f",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f1dc56095a1c80a74204d7b5ee2462504a89c17a7b543d57b0e10de5a7359fa7.webp"
+  },
+  "/paper/p/2612.50100/images/fig2-card-release.png": {
+    "source": "3f68f617ec7cdc627af8f14c29973342fb3a5da868d564ae91f7dbdcadabed16",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/aef3f0bd87fa27ac82aae79efe6c0cbf6ced9faaeb2181a43de66d312ef713ed.webp"
+  },
+  "/paper/p/2612.50100/images/fig3-click-mouse.png": {
+    "source": "6f962a991e4890be3c5514f669d7a27ad1454289c1017d7c475474ae387b2304",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/622b1396417b29e81c3f5c4166064f4a5377fd5b7187f050aeb4f8150075f370.webp"
+  },
+  "/paper/p/2612.50263/images/arms-blender-lid.png": {
+    "source": "f0a1e0b921f121e0724b33e35c1d876825ab848cb834410089dd02ab49bb99ad",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/be8b4299c6f340f4af6506f933d012f1eca17b9540c58f8ca998978831cef4e9.webp"
+  },
+  "/paper/p/2612.50263/images/arms-matched-branches.png": {
+    "source": "d5268d2bb2b1e86d0e3ee7302924b66c1bf6d2d472d732eb9ec7c3821c807bf8",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f3d2ca3d9c33d99949d59f2f67bec300f39769edaa86b0e0c925db5f94b5f936.webp"
+  },
+  "/paper/p/2612.50263/images/arms-physical-stack.png": {
+    "source": "d830a117a7927e3c84b34ac0730748f34f71c004e21bd5878b2f1e1213f07699",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/a8a5aa26036477ef4ed630370e141ee302fe837b016e043c43391a8bc30dd53c.webp"
+  },
+  "/paper/p/2612.50263/images/arms-recovery-routing.png": {
+    "source": "399bbf9743b3d75dcb568615d5e8067af62aeb74c8fc5d5cf7ef7dd637151d25",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/cd48e50f6d2fcefb0f4e68692bbd17748ed08d3c28c57320a48d223f7a069ab5.webp"
+  },
+  "/paper/p/2612.50477/images/fig2-parts.png": {
+    "source": "2bdd938574bde795525bbf151e514552f36ea7b30ddb05a6efb4f75c795abe82",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/0863055de9a47a62eaaa35a0fe8a58ba3ee3a69682c50d930da3397d16be8aa3.webp"
+  },
+  "/paper/p/2612.50477/images/fig5-update.png": {
+    "source": "e4f603251e5e43e356dd736124ad55a2047fd5b029b6c9a3d2a41dcb514086b6",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/346140e400b9dac21638e70668e0befcc6f09a0b97d35c64c08209fe9d3e85ee.webp"
+  },
+  "/paper/p/2612.50477/images/fig7-layout56.png": {
+    "source": "792fee5511f5314b8251ae59fb00212dfd1883ba19fafa03f86dc3b068beb167",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/79eef60c04a9a5a08cfb2d16b3b68d20fd66fb586cb0c01ba4edae10aaa3132c.webp"
+  },
+  "/paper/p/2612.50477/images/fig9-positions.png": {
+    "source": "23459f60a77ad0ace6474987be9c987372c5bb0588bc27f99ff5eb759e9a3060",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/cfdb260dcf26dea067f34fae09463db98effc97c51210dc22fbb8588bd455424.webp"
+  },
+  "/paper/p/2612.50648/images/latency-and-roc.png": {
+    "source": "11094e3438973baa200b456ab2dcc9fcfe5c40a53ec76daeabc1f0d99af78be1",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/0dd0a16f9e48689354b8c04ae33a369af6162916f1e553bc695d3a1e5dd5b0f2.webp"
+  },
+  "/paper/p/2612.50648/images/piper-baskets.png": {
+    "source": "b26844f9c131eed8b36dfb9ba831e020d1af08bed1dedeeb8e799193c9df706d",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/8f70d79a4966b5c3d936123011acacd1a35581d255f1e58d399629f3567df310.webp"
+  },
+  "/paper/p/2612.50648/images/streaming-monitor.png": {
+    "source": "0c086853d51513d37e14aa7bbab1aa71ea86bf3a6f3335cb0be2c9488be8c59a",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/4f6e0d2963583726add0fa36b91b3a143dbbec904647d5760125a4d30309875b.webp"
+  },
+  "/paper/p/2612.50662/images/cover-motion.png": {
+    "source": "e9e433219d7d7e3cd5051af4957244294a24bba2ab75f466ddf87519bfdc2ded",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/5a34cda17aaba1882729c89dbb9af2a84a3f0695066f0b5743b2c371aee53e2e.webp"
+  },
+  "/paper/p/2612.50662/images/paired-ablations.png": {
+    "source": "3322805cab0206304a1884e3157065579f72968fdf062e20c1bda52f89ded007",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/1ce43e9582fbd729dc43c4624246260f89f1585c52f2fd687abe83ab44d6a9f7.webp"
+  },
+  "/paper/p/2612.50662/images/replay-and-delay.png": {
+    "source": "cb4de0e20e2cb8cf80f8c673a0231fadbf31068827e73ce0a665cff80438b5ff",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/24fb5cfafc1dd2abc9d23fb88de8b8c526642b3881e7dbf6fe61d6bface8db56.webp"
+  },
+  "/paper/p/2612.50662/images/writer-and-reader.png": {
+    "source": "c25a9e8270304a496a44a915a18e3a07a12a9e66b50404b90227a6e40bd3fd82",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/b1cdd43e737cde6477d3677a84fb62625a0cda2d38042598ba950d20058297fc.webp"
+  },
+  "/paper/p/2612.50692/images/fig1-headphones.png": {
+    "source": "19d797c484208421b0ec19316c725f162604f525fb81638db7448f595b77608f",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/b7c58cc88b55a46c26b94be8304d79f4a330fd897335f2df2729cb0524b12226.webp"
+  },
+  "/paper/p/2612.50692/images/fig2-coverage.png": {
+    "source": "7a8ca732814c3dc46932b9d50940d73dd70d6116b805063b826238c396657429",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/de20060cad1929d6c898177f32c43323dbc84d527c821f95730c8aba8d7d2b1e.webp"
+  },
+  "/paper/p/2612.50692/images/fig3-geometry.png": {
+    "source": "9c918b57061301a37b82ca6a3ad9dc5710d2e9e1fb890cfb2ca34c650b54d7f3",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/2ed49f6aea506289d5b690a83262391a5a509ac8e6732813d1422d2078302298.webp"
+  },
+  "/paper/p/2612.50692/images/fig4-placements.png": {
+    "source": "18861d6d05ef8ff9d91b5a01fadad9685c86203a7b7279b7fced215d964c77ca",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/99f7cec1472cdb2fdbf00606957c0d967e23ebca5b4bbc2d91830a49003c9c35.webp"
+  },
+  "/paper/p/2612.50975/images/fig1-overview.png": {
+    "source": "242a06c97490d22e7d9adbcb97a89235e6db7ae2fbb8e05e7af9e11671931a52",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/285add9d56dc7b896c5fc6d3a5827546d2438ba486bf4359a6a99696e3c4263a.webp"
+  },
+  "/paper/p/2612.50975/images/fig3-transfer.png": {
+    "source": "0a2859d5dad2e1d0b950a2441142037e58b47ac3646521f76c898e356e218f2b",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/0ac62a6af92380cdfbb026b957e27a552db036863e70b83b69efc34f1b90b246.webp"
+  },
+  "/paper/p/2612.50975/images/fig4-transfer-matrices.png": {
+    "source": "8f2116b834b4ed2e6f69369b850e59f9618b6625427eab75707a56f6281a8151",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/81b1d3db250d9ecae4e8f028e4615ec008853a4957898c1e35b4112cfc982694.webp"
+  },
+  "/paper/p/2612.51037/images/attention-and-masks.png": {
+    "source": "5959e0cc53249ffdc5e1260fecd272022b3a61d363f70bac98f88407864e9214",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/4ffd8b019783fce8c1d1fad17a2e873cd16239aa437882c29c7bd0fd9c8be0c7.webp"
+  },
+  "/paper/p/2612.51037/images/instruction-paths.png": {
+    "source": "e9d8e195f1234d6ad3e5a22801609230512cb5e7acc9e13fa924c5b35859bc6e",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/943cb3608e2728ba2bdf0e1baf08fcc8b4bf892ebd81df7d56fae9b1d274a4a2.webp"
+  },
+  "/paper/p/2612.51037/images/onion-on-plate.png": {
+    "source": "d04d22156cdc5b998469d274f574a19d838b9fef18eb4be97da2163c614d3924",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/0afc609a20bc243b3d1a87a757aa1158bbb3fd97522f42c3d96abc30643a066c.webp"
+  },
+  "/paper/p/2612.51037/images/three-architectures.png": {
+    "source": "65b4f1bc86f306626b42b3c0ae0fadb47486277f855490a62ca8924e1e11c270",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/36ad7d4dbdee79d8c80d602dd9d201710fcd05380bc673a4baee08a1ce19cc2c.webp"
+  },
+  "/paper/p/2612.51061/images/fig14-control.png": {
+    "source": "f4517b16a360a02c0f9ecabaf45c29242c6e31822683352a4955b45ba7482b8f",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/c89250c145d8e52401faa6b0bbfba9ebe799f60c7c5d4c2025453e514fa01bde.webp"
+  },
+  "/paper/p/2612.51061/images/fig16-psnr.png": {
+    "source": "545bf45e2d5f0af0ad991f30e8ce0fb54d8d6ba2d19c85aabfec4d2f3dfa5502",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/fdf04e15d367add622141498a3dc6615eca0dece5afb831bb6f72396816b6c10.webp"
+  },
+  "/paper/p/2612.51061/images/fig3-update.png": {
+    "source": "915d032932e09c48d255aa22a3c8d976b2c3692e7246ccb46ee4e56477077dfb",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/7dd6263f552c94ef1372bbef331456ab148ad24aaf644abc076405af8b01522f.webp"
+  },
+  "/paper/p/2612.51061/images/fig5-folding.png": {
+    "source": "3222767665f15608de6055e20a60f6d269c9396da9c76db4d2745e397c5f46a5",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/3fa8115d0ef0434afe293721b5717d2e809a5383a2374e608f74af1db570f66b.webp"
+  },
+  "/paper/p/2612.51071/images/chip-inputs.png": {
+    "source": "d70a5cddc3fde680072c5a48b9183e3d80314cabf87cec263be6e2fc1f9833f0",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/7aec5ac7d313b1d6e393f4b42809fc8444c3cef60cd917d675cfdd9923ae5492.webp"
+  },
+  "/paper/p/2612.51071/images/coordination.png": {
+    "source": "c1ac3d269bdd41e7c3dcc8b3d347831b185200a97ade085c2f5bf62b1264a315",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/f360f5527b735d895821489a4d80e493661761841fd15c05028117e5ff78233d.webp"
+  },
+  "/paper/p/2612.51071/images/cup-transfer.png": {
+    "source": "2c2014084c2c83fb807af8bc693614b4e7239bb73153be6920dc613059c2ccd6",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/50f2f48c37781bef852e029a517c48f069be8911cdef2c134895423aac166cca.webp"
+  },
+  "/paper/p/2612.51071/images/tweezers-retry.png": {
+    "source": "9c25fa003516ac701e3056e27f1483aef435de71194060322c6f0d9b36d26d30",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/980880865bae60ac768e89bfce4816b95dbfa2224522a47a18a9dffd2d84957c.webp"
+  },
+  "/paper/p/2612.51082/images/fig-1-success.png": {
+    "source": "f3ee66d842387c1ccf59fe8c19e24faf4a7f5860258d7becb361af3a3f5d60ec",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/1eb7b3521f8abd0e4a808ef6e519416d659763b48b9adcb482130edbef4690b8.webp"
+  },
+  "/paper/p/2612.51082/images/fig-2-expert-ranking.png": {
+    "source": "f9984bc302ab0ab394821fd17449462feb834e09ee7f7d568e24ed6c573d1714",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/cce2dc10ef663ba2f48852380428c89e8d12b26d8edaafb91dfffcb8ed353af2.webp"
+  },
+  "/paper/p/2612.51095/images/figure-1-interventions.png": {
+    "source": "9f5598e8c073d295065374bddd54bc7d0d814846bc60819f464876b0a28f2416",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/8d26f23ce6e312020326aac4c058da4b23699fbe220d2232a6c4c2cc8d5f2057.webp"
+  },
+  "/paper/p/2612.51095/images/figure-4-path-and-turns.png": {
+    "source": "0df0121bb26218f89a37a39a95b0f7d6c9d613e7d6b301d20260957e00171c95",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/da5af40fd30bcda3a6296a727efe25df6cdb5960c1090866d3418e0d2f6eca38.webp"
+  },
+  "/paper/p/2612.51095/images/figure-5-grasp-confirmation.png": {
+    "source": "c3abba0b24c8de08beae3ab5bab1f7086001bc6d22a2be12fe38011a809e721c",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/6463dbca63c06674f6048338395f007994c03bec6f4cacaad3cc55b6e2d3b54e.webp"
+  },
+  "/paper/p/2612.51119/images/fig2-takeovers.png": {
+    "source": "1605da29c8b22306fade6dd8d44c86dd340aec995a04a8f2106fc1dd18a332ab",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/2ad67fde90e3d8e262d22218f3de7647c479675afd1440c6045d3c3b4ce5a7ba.webp"
+  },
+  "/paper/p/2612.51119/images/fig5-timing.png": {
+    "source": "d3906c205c88eb1f25236ac98853fda373409ea3212faba5f0231d2f3b738989",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/fcee53d23ae445d69d7a708e72b2db04f5872fd68a84c191cb12ccd1b4ca121c.webp"
+  },
+  "/paper/p/2612.51119/images/fig6-hardware.png": {
+    "source": "e176d3568f7a9cacf2663cbe5fb28c203ed6b1f6b17070334827bd0f5733e79a",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/ffdbc06e3c45e15ca66afb665e10e3f82cb9b778bb8c9e70aca1a9536b0bf3b2.webp"
+  },
+  "/paper/p/2612.51119/images/fig7-drawer.png": {
+    "source": "82917ee6ed6f34f67e9973b5d3c6aa4d9d64b48aadf76644166537c00e06bf67",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/13a006aba80b4d979260aaa48b2638e44d45e2014af88a4660023fde6f63ae08.webp"
+  },
+  "/paper/p/2612.51119/images/fig8-masking.png": {
+    "source": "eaf74419f1c601ebad0b991f3670991c7fb4bc952f5860f500a76b34b2674d46",
+    "url": "https://choi-paper-figures-202701.changhyun-choi-98.workers.dev/e3ca45fe40d7ce3f3a00fabd422f43a810154b807a05038d8a98a7f17893f2aa.webp"
   },
   "/paper/p/dextutor/images/pour.png": {
     "source": "481d1c6e611dce9697f091e2aa70977faeb94bfc32e3c0c2a116b7dc78388fca",
